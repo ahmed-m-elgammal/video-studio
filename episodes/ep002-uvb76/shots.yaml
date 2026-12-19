@@ -33,6 +33,7 @@
   start: 17.4
   end: 22.8
   scene: antenna
+  pose: standing
   x: 0.38
   ground: 1300
   height: 300

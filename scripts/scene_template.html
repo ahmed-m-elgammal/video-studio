@@ -714,9 +714,11 @@ function glow(cx, cy, radius, strength) {
   ctx.restore();
 }
 
-function drawPersona(x, baseY, height) {
-  /* The Listener, from assets/listener.svg. One file, every film. */
-  const persona = DATA.persona;
+function drawPersona(pose, x, baseY, height) {
+  /* The Listener, from assets/listener.svg or assets/listener-standing.svg.
+     One character, two poses, the same construction. Every film draws these. */
+  const personas = DATA.personas || {};
+  const persona = personas[pose] || personas.seated;
   if (!persona || !persona.parts || !persona.parts.length) return;
   const [vx, vy, vw, vh] = persona.viewBox;
   const scale = height / vh;
@@ -735,7 +737,17 @@ function drawPersona(x, baseY, height) {
       else ctx.rect(part.x, part.y, part.w, part.h);
       ctx.fill();
     } else if (part.t === "p") {
-      ctx.fill(new Path2D(part.d));
+      const path = new Path2D(part.d);
+      if (part.sw) {
+        // An open line in the drawing: the headphone band, the arm.
+        ctx.strokeStyle = COL.bg;
+        ctx.lineWidth = part.sw;
+        ctx.lineCap = part.cap || "butt";
+        ctx.lineJoin = part.join || "miter";
+        ctx.stroke(path);
+      } else {
+        ctx.fill(path);
+      }
     } else if (part.t === "g") {
       const points = part.pts.split(/\s+/).filter(Boolean).map((pair) => pair.split(",").map(Number));
       if (points.length < 3) continue;
@@ -774,7 +786,7 @@ function shotFigure(s, p, t) {
     rule(mastX - 26, topY + 520, mastX + 26, topY + 520, COL.bg, 7);
     rule(mastX, topY + 40, mastX - 420, groundY, COL.bg, 3);
     rule(mastX, topY + 40, mastX + 420, groundY, COL.bg, 3);
-    drawPersona(figX, groundY + 6, figH);
+    drawPersona(s.pose || "seated", figX, groundY + 6, figH);
   } else if (scene === "desk") {
     const deskY = s.ground === undefined ? 1330 : s.ground;
     glow(W * 0.5, 980, 620, 0.14);
@@ -794,10 +806,10 @@ function shotFigure(s, p, t) {
     ctx.fillRect(0, deskY + 70, W, H - deskY - 70);
     ctx.restore();
     rule(0, deskY + 70, W, deskY + 70, "rgba(233,231,226,0.16)", 2);
-    drawPersona(figX, deskY + 96, figH);
+    drawPersona(s.pose || "seated", figX, deskY + 96, figH);
   } else {
     glow(W * 0.5, 900, 820, 0.13);
-    drawPersona(figX, s.ground === undefined ? 1440 : s.ground, figH);
+    drawPersona(s.pose || "seated", figX, s.ground === undefined ? 1440 : s.ground, figH);
   }
 
   if (s.spike) {
