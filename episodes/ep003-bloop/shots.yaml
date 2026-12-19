@@ -1,0 +1,107 @@
+# ep003 · eleven shots over 60 seconds. Cuts land on the narration's beats.
+# s03 is the money shot: one spike in the ocean's noise floor, with the distance under it.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.8
+  from: 0
+  to: 5000
+  settle: 0.55
+  unit: "KILOMETRES"
+
+- id: s02
+  kind: title
+  start: 2.8
+  end: 6.9
+  label: "SUMMER 1997"
+  display: "THE SOUTH PACIFIC"
+
+- id: s03
+  kind: spectrum
+  start: 6.9
+  end: 15.2
+  label: "WHAT THE ARRAY HEARD"
+  at: 0.58
+  peak: "UNKNOWN"
+  axis: "SOUTH PACIFIC · SUMMER 1997"
+  band:
+    from: 0.08
+    to: 0.92
+    label: "DETECTED ON SENSORS OVER 5,000 KM APART"
+
+- id: s04
+  kind: title
+  start: 15.2
+  end: 20.9
+  display: "THE BLOOP"
+  sub: "NOAA Pacific Marine Environmental Laboratory"
+
+- id: s05
+  kind: lines
+  start: 20.9
+  end: 26.6
+  label: "WHAT IT BECAME"
+  rows:
+    - "AN ANIMAL, THEY SAID"
+    - "NOAA NEVER BOUGHT IT"
+    - "THE STORY RAN AHEAD"
+
+- id: s06
+  kind: timeline
+  start: 26.6
+  end: 32.3
+  label: "THE TURN"
+  ticks: 96
+  from_label: "1997"
+  to_label: "2005"
+  note: "EIGHT YEARS"
+
+- id: s07
+  kind: lines
+  start: 32.3
+  end: 37.5
+  label: "WHAT THE ICE DOES"
+  rows:
+    - "CRACKING"
+    - "FRACTURING"
+    - "CALVING"
+
+- id: s08
+  kind: stat
+  start: 37.5
+  end: 41.4
+  label: "THE ANSWER"
+  value: "ICEQUAKE"
+  caption: "AN ICEBERG BREAKING UP"
+  bar:
+    value: 1.0
+    note: "NOAA: detected on multiple sensors over 5,000 km away"
+
+- id: s09
+  kind: counter
+  start: 41.4
+  end: 47.5
+  from: 1
+  to: 16
+  settle: 0.75
+  unit: "TIMES NORMAL SPEED"
+  sub: "How the recording is usually played"
+
+- id: s10
+  kind: lines
+  start: 47.5
+  end: 51.9
+  label: "THE SAME RECORDING"
+  rows:
+    - "NOT A VOICE"
+    - "A QUAKE"
+
+- id: s11
+  kind: finale
+  start: 51.9
+  end: 60.0
+  rows:
+    - "1997 · A SOUND"
+    - "2005 · AN ICEQUAKE"
+  note: "ep003 · every claim in sources.md"
