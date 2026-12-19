@@ -410,23 +410,32 @@ def silent_track(duration: float, out_path: Path) -> Path:
 # --------------------------------------------------------------------- render
 
 
+def render_command(
+    engine_dir: Path, scene: Path, audio: Path, episode: dict, out_mp4: Path, fps: int
+) -> list[str]:
+    """The node command, with every path absolute.
+
+    The engine resolves its target against the working directory, and the working
+    directory has to be the engine so its imports resolve. Absolute paths keep the
+    two from disagreeing: a relative episode path here means node looks for the
+    scene inside the engine checkout and finds nothing.
+    """
+    renderer = (engine_dir / "core" / "render" / "render-video.mjs").resolve()
+    return [
+        "node",
+        str(renderer),
+        str(scene.resolve()),
+        "--aspect", str(episode["aspect"]),
+        "--fps", str(fps),
+        "--duration", f"{float(episode['duration']):.3f}",
+        "--audio", str(audio.resolve()),
+        "--out", str(out_mp4.resolve()),
+    ]
+
+
 def render(engine_dir: Path, scene: Path, audio: Path, episode: dict, out_mp4: Path, fps: int) -> Path:
-    renderer = engine_dir / "core" / "render" / "render-video.mjs"
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
-    run(
-        [
-            "node",
-            str(renderer),
-            str(scene),
-            "--aspect", str(episode["aspect"]),
-            "--fps", str(fps),
-            "--duration", f"{float(episode['duration']):.3f}",
-            "--audio", str(audio),
-            "--out", str(out_mp4),
-        ],
-        cwd=engine_dir,
-        what="the frame render",
-    )
+    run(render_command(engine_dir, scene, audio, episode, out_mp4, fps), cwd=engine_dir, what="the frame render")
     if not out_mp4.exists() or out_mp4.stat().st_size < 1024:
         raise RenderError(
             f"The renderer reported success but {out_mp4} is missing or empty. "
@@ -517,7 +526,10 @@ def render_episode(
             print(f"    python {engine_dir}/core/audio/tts_align.py --text <each line> --out-wav out/audio/L01.wav ...")
             print(f"    ffmpeg ... amix                            (places the lines at their times)")
             print(f"    python {engine_dir}/core/audio/mix_master.py --duration {episode['duration']} --bgm {episode.get('bgm') or 'docu_drone'} --voice ... --out out/audio/mix.wav")
-        print(f"    node {engine_dir}/core/render/render-video.mjs {scene} --aspect {episode['aspect']} --fps {fps} --duration {episode['duration']} --audio <mix> --out {out_mp4}")
+        command = render_command(
+            engine_dir, scene, out_dir / "audio" / "mix.wav", episode, out_mp4, fps
+        )
+        print("    " + " ".join(command))
         return None
 
     require_tools()
