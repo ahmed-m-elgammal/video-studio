@@ -25,7 +25,7 @@ It opened with two bars of an English folk song.[^wiki-poacher][^conet-format]
 
 ## L05 · 00:21.3
 
-Then a five-digit header, read ten times.[^conet-format][^priyom-frequencies]
+Then a five-digit header, read ten times.[^conet-transcript][^conet-format]
 
 ## L06 · 00:24.6
 

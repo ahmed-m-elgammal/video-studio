@@ -1,6 +1,6 @@
 # Sources: ep005 · The Lincolnshire Poacher
 
-The six sources behind the eleven lines, in the order episode.yaml cites them.
+The seven sources behind the eleven lines, in the order episode.yaml cites them.
 Each entry names the claims it carries, and what it does not support, so a
 reader can check one sentence without reading the whole record.
 
@@ -14,9 +14,17 @@ URL: https://priyom.org/number-stations/english/e03/
 
 ### conet-format
 
-Claim: The E3 format is an interval signal, the header 39715 repeated ten times, six notes on a glockenspiel, and always 200 pairs of five figures, then the notes and the interval signal again.
+Claim: The E3 format is an interval signal, a five-figure header repeated ten times, six notes on a glockenspiel, and always 200 pairs of five figures, then the notes and the interval signal again. The list's worked example uses the header 39715; the header itself changes from message to message, which the transcript below shows.
 
 Source: The Conet Project: Recordings of Shortwave Numbers Stations, Irdial-Discs (1997), booklet, "ENIGMA Formats List", entry E3.
+
+URL: http://signalshed.com/docs/conet_project_booklet.pdf
+
+### conet-transcript
+
+Claim: In a complete transcript of one broadcast, made on 26 September 1996 at 21:00 UTC on 13.375 MHz USB from London, the header 87383 is read ten times, then the message runs twenty rows of five-figure groups, each group read twice, 200 groups in all, and the interval signal closes it.
+
+Source: The Conet Project booklet, "Complete Lincolnshire Poacher transcript", page 72.
 
 URL: http://signalshed.com/docs/conet_project_booklet.pdf
 
