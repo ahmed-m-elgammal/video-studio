@@ -29,23 +29,21 @@
   sub: "Russian military shortwave, on the air since the 1970s"
 
 - id: s04
-  kind: spectrum
+  kind: figure
   start: 17.4
   end: 22.8
+  scene: antenna
   label: "WHEN THE MARKER DROPS"
-  at: 0.5
-  peak: "A LIVE VOICE"
-  axis: "4625 kHz"
 
 - id: s05
-  kind: counter
+  kind: burst
   start: 22.8
   end: 29.0
-  from: 0
-  to: 23
-  settle: 0.6
-  unit: "MESSAGES"
-  sub: "in one day, 9 December 2026"
+  punch: true
+  count: 23
+  columns: 8
+  stagger: 0.05
+  label: "9 DECEMBER 2026"
 
 - id: s06
   kind: card

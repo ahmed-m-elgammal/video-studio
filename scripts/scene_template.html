@@ -146,6 +146,80 @@ function drawHud(t) {
   });
 }
 
+/* ---------- film layers: grain, camera drift, one punch ----------
+
+   Grain moves every frame and is seeded from the frame number, so a frame looks
+   the same however many times it is drawn, and no two frames look the same.
+   The camera drifts on every shot: a slow, few-pixel push, deterministic from the
+   shot's id, applied to the content and never to the HUD or the captions. A shot
+   marked `punch` starts with a hard scale hit that settles in a fifth of a second. */
+
+const grainTile = (function () {
+  const size = 240;
+  const c = document.createElement("canvas");
+  c.width = size;
+  c.height = size;
+  const g = c.getContext("2d");
+  const img = g.createImageData(size, size);
+  let seed = 20261219;
+  const rnd = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+  for (let i = 0; i < img.data.length; i += 4) {
+    const v = 128 + (rnd() - 0.5) * 110;
+    img.data[i] = v;
+    img.data[i + 1] = v;
+    img.data[i + 2] = v;
+    img.data[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  return c;
+})();
+
+function hashString(text) {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
+
+function drawGrain(t) {
+  const frame = Math.round(t * DATA.fps);
+  const ox = (frame * 37) % grainTile.width;
+  const oy = (frame * 61) % grainTile.height;
+  ctx.save();
+  ctx.globalAlpha = 0.035;
+  ctx.globalCompositeOperation = "screen";
+  for (let y = -oy; y < H; y += grainTile.height) {
+    for (let x = -ox; x < W; x += grainTile.width) {
+      ctx.drawImage(grainTile, x, y);
+    }
+  }
+  ctx.restore();
+}
+
+function cameraFor(shot, t) {
+  const span = Math.max(0.001, shot.end - shot.start);
+  const p = (t - shot.start) / span;
+  const seed = hashString(shot.id || "shot");
+  const ampX = 7 + (seed % 5);
+  const ampY = 5 + ((seed >> 3) % 4);
+  const dirX = seed % 2 ? 1 : -1;
+  const dirY = (seed >> 1) % 2 ? 1 : -1;
+  let scale = 1;
+  if (shot.punch) {
+    scale = 1 + 0.1 * (1 - easeOut(p / 0.22));
+  }
+  return {
+    x: (p - 0.5) * 2 * ampX * dirX,
+    y: (p - 0.5) * 2 * ampY * dirY,
+    scale,
+  };
+}
+
 /* Captions.
 
    A cue ends at a full stop wherever the line has one, so a sentence is never cut
@@ -567,6 +641,172 @@ function shotStill(s, p) {
   }));
 }
 
+/* A person in the dark. Three values only: the field, the light, and the shape.
+   The light is the only gradient in the frame; every silhouette edge is hard and
+   nothing is drawn inside a shape. The foreground mass is load-bearing: the
+   figure is small because something in front of it is large. */
+
+function glow(cx, cy, radius, strength) {
+  const grad = ctx.createRadialGradient(cx, cy, radius * 0.05, cx, cy, radius);
+  grad.addColorStop(0, `rgba(233,231,226,${strength})`);
+  grad.addColorStop(0.55, `rgba(233,231,226,${strength * 0.28})`);
+  grad.addColorStop(1, "rgba(233,231,226,0)");
+  ctx.save();
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
+
+function personSeated(x, baseY, height) {
+  /* Head and shoulders from behind, one solid shape, no interior. */
+  const head = height * 0.24;
+  ctx.save();
+  ctx.fillStyle = COL.bg;
+  ctx.beginPath();
+  ctx.arc(x, baseY - height + head, head * 0.52, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(x - height * 0.34, baseY);
+  ctx.lineTo(x - height * 0.20, baseY - height + head * 1.5);
+  ctx.lineTo(x + height * 0.20, baseY - height + head * 1.5);
+  ctx.lineTo(x + height * 0.34, baseY);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function personStanding(x, groundY, height) {
+  /* Head, shoulders, a slight waist, feet. One solid shape, nothing inside it. */
+  const headR = height * 0.078;
+  const top = groundY - height;
+  const shoulder = top + height * 0.245;
+  const waist = top + height * 0.55;
+  const hem = groundY - height * 0.04;
+  ctx.save();
+  ctx.fillStyle = COL.bg;
+  ctx.beginPath();
+  ctx.arc(x, top + headR, headR, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(x - height * 0.052, top + height * 0.15);
+  ctx.lineTo(x - height * 0.145, shoulder);
+  ctx.lineTo(x - height * 0.085, waist);
+  ctx.lineTo(x - height * 0.078, hem);
+  ctx.lineTo(x + height * 0.078, hem);
+  ctx.lineTo(x + height * 0.085, waist);
+  ctx.lineTo(x + height * 0.145, shoulder);
+  ctx.lineTo(x + height * 0.052, top + height * 0.15);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function shotFigure(s, p, t) {
+  const scene = s.scene || "desk";
+
+  if (scene === "antenna") {
+    // Low glow on the horizon: the only gradient.
+    glow(W * 0.52, 980, 900, 0.26);
+    // Ground: a hard edge, the foreground layer that gives the figure its scale.
+    ctx.save();
+    ctx.fillStyle = COL.bg;
+    ctx.fillRect(0, 1300, W, H - 1300);
+    ctx.restore();
+    rule(0, 1300, W, 1300, "rgba(233,231,226,0.20)", 2);
+    // The mast: hard strokes, nothing inside.
+    const mastX = W * 0.52;
+    const topY = 360;
+    rule(mastX, topY, mastX, 1300, COL.bg, 16);
+    rule(mastX - 46, topY + 90, mastX + 46, topY + 90, COL.bg, 9);
+    rule(mastX - 34, topY + 300, mastX + 34, topY + 300, COL.bg, 8);
+    rule(mastX - 26, topY + 520, mastX + 26, topY + 520, COL.bg, 7);
+    // Guy wires, the only diagonals.
+    rule(mastX, topY + 40, mastX - 420, 1300, COL.bg, 3);
+    rule(mastX, topY + 40, mastX + 420, 1300, COL.bg, 3);
+    // The figure, small, at the base. The point of the shot.
+    personStanding(mastX - 150, 1300, 150);
+    if (s.note) {
+      text(s.note, 90, 1420, {
+        size: 28, family: MONO, tracking: 4, color: COL.dim, alpha: appear(p, 0.4),
+      });
+    }
+    return;
+  }
+
+  // A desk in the dark: the printout is the only lit thing, and the person is
+  // between us and it.
+  glow(W * 0.5, 980, 620, 0.13);
+  const deskY = 1330;
+  // The lit page on the desk, a hard-edged quad.
+  ctx.save();
+  ctx.fillStyle = "rgba(233,231,226,0.82)";
+  ctx.beginPath();
+  ctx.moveTo(150, deskY - 120);
+  ctx.lineTo(760, deskY - 160);
+  ctx.lineTo(820, deskY + 40);
+  ctx.lineTo(210, deskY + 70);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+  // The pen, the one accent in the frame.
+  rule(690, deskY - 96, 780, deskY - 34, COL.accent, 7);
+  // The desk edge in front of everything.
+  ctx.save();
+  ctx.fillStyle = COL.bg;
+  ctx.fillRect(0, deskY + 70, W, H - deskY - 70);
+  ctx.restore();
+  rule(0, deskY + 70, W, deskY + 70, "rgba(233,231,226,0.16)", 2);
+  // The person, seated, seen from behind, between us and the page.
+  personSeated(W * 0.5, deskY + 70, 520);
+  if (s.note) {
+    text(s.note, 90, deskY + 190, {
+      size: 28, family: MONO, tracking: 4, color: COL.dim, alpha: appear(p, 0.4),
+    });
+  }
+}
+
+/* One kinetic beat. A cascade that lands fast, and a hard punch on the first
+   frame of the shot. Used once per film, where the story breaks. */
+function shotBurst(s, p, t) {
+  const span = Math.max(0.001, s.end - s.start);
+  const elapsed = p * span;
+  const count = s.count || 23;
+  const columns = s.columns || 8;
+  const rows = Math.ceil(count / columns);
+  const boxW = 780;
+  const cellW = boxW / columns;
+  const cellH = 118;
+  const x0 = 90;
+  const y0 = 700;
+  const stagger = s.stagger || 0.05;
+  const markW = Math.max(10, Math.round(cellW * 0.2));
+  const markH = 68;
+
+  for (let i = 0; i < count; i++) {
+    const at = i * stagger;
+    if (elapsed < at) continue;
+    const grow = easeOut((elapsed - at) / 0.16);
+    const col = i % columns;
+    const row = Math.floor(i / columns);
+    const x = x0 + col * cellW;
+    const y = y0 + row * cellH;
+    ctx.save();
+    ctx.globalAlpha = 0.3 + 0.7 * grow;
+    ctx.fillStyle = i === count - 1 ? COL.accent : COL.ink;
+    ctx.fillRect(x, y + (markH * (1 - grow)) / 2, markW, markH * grow);
+    ctx.restore();
+  }
+
+  // The count lands after the last mark, once.
+  const landed = count * stagger;
+  if (elapsed > landed) {
+    const a = appear((elapsed - landed) / Math.max(0.001, span - landed), 0.05);
+    text(String(count), W - 90, y0 + rows * cellH + 30, {
+      size: 120, weight: "700", family: MONO, color: COL.accent, alpha: a, align: "right",
+    });
+  }
+}
+
 const KINDS = {
   title: shotTitle,
   counter: shotCounter,
@@ -578,6 +818,8 @@ const KINDS = {
   timeline: shotTimeline,
   card: shotCard,
   finale: shotFinale,
+  figure: shotFigure,
+  burst: shotBurst,
   still: shotStill,
 };
 
@@ -593,6 +835,14 @@ function drawFrame(t) {
   if (shot) {
     const span = shot.end - shot.start;
     const p = span > 0 ? (t - shot.start) / span : 0;
+    const cam = cameraFor(shot, t);
+
+    // The content drifts; the chrome does not.
+    ctx.save();
+    ctx.translate(W / 2 + cam.x, H / 2 + cam.y);
+    ctx.scale(cam.scale, cam.scale);
+    ctx.translate(-W / 2, -H / 2);
+
     if (shot.label) {
       text(shot.label.toUpperCase(), 90, 300, {
         size: 26, family: MONO, tracking: 8, color: COL.dim, alpha: appear(p, 0.02),
@@ -600,9 +850,11 @@ function drawFrame(t) {
     }
     const draw = KINDS[shot.kind];
     if (draw) draw(shot, p, t);
+    ctx.restore();
   }
 
   ctx.drawImage(vignette, 0, 0);
+  drawGrain(t);
   drawCaption(t);
   drawHud(t);
   ctx.restore();

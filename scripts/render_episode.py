@@ -56,6 +56,8 @@ SHOT_KINDS = {
     "timeline": "a baseline with `ticks` marks filling in, with end labels",
     "card": "a framed document card: title, authors, venue, date, stamp",
     "finale": "two or three large lines, with an optional small note",
+    "figure": "a person in the dark: `scene` is desk or antenna, the light is the only gradient",
+    "burst": "a fast cascade of `count` marks, with a hard punch on the first frame",
     "still": "a plain paragraph of text",
 }
 
@@ -201,6 +203,21 @@ def validate_shot(path: Path, shot: dict) -> None:
                 f"{path}: shot {shot_id} (record) needs `values` with one number per "
                 f"character; {chars} has {len(chars)} characters."
             )
+    if kind == "figure":
+        scene = str(shot.get("scene") or "desk")
+        if scene not in {"desk", "antenna"}:
+            raise RenderError(
+                f"{path}: shot {shot_id} (figure) has scene {scene!r}. The scenes are desk and antenna; "
+                "add one to scripts/scene_template.html if you need a new one."
+            )
+        shot["scene"] = scene
+    if kind == "burst":
+        try:
+            shot["count"] = int(shot.get("count", 0))
+        except (TypeError, ValueError):
+            raise RenderError(f"{path}: shot {shot_id} (burst) needs `count` as a number.")
+        if shot["count"] < 2:
+            raise RenderError(f"{path}: shot {shot_id} (burst) needs a count of at least 2.")
     if kind == "spectrum" and "at" not in shot:
         raise RenderError(
             f"{path}: shot {shot_id} (spectrum) needs `at`, where the spike sits, 0 to 1."
@@ -210,7 +227,9 @@ def validate_shot(path: Path, shot: dict) -> None:
 # ---------------------------------------------------------------------- scene
 
 
-def build_payload(episode: dict, lines: list[check_sources.ScriptLine], shots: list[dict]) -> dict:
+def build_payload(
+    episode: dict, lines: list[check_sources.ScriptLine], shots: list[dict], fps: int = 30
+) -> dict:
     duration = float(episode["duration"])
     timed = []
     for index, line in enumerate(lines):
@@ -223,6 +242,7 @@ def build_payload(episode: dict, lines: list[check_sources.ScriptLine], shots: l
         "number": int(episode["number"]),
         "title": episode["title"],
         "duration": duration,
+        "fps": int(fps),
         "aspect": str(episode["aspect"]),
         "hud": {
             "left": str(hud.get("left") or f"RECORD {int(episode['number']):03d}"),
@@ -616,7 +636,7 @@ def render_episode(
 
     out_dir = folder / "out"
     out_dir.mkdir(exist_ok=True)
-    scene = write_scene(build_payload(episode, lines, shots), out_dir)
+    scene = write_scene(build_payload(episode, lines, shots, fps), out_dir)
     slug = episode["slug"]
     render_file = out_dir / ".render" / f"{slug}.mp4"
     master = out_dir / f"{slug}-master.mp4"
