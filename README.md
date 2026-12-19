@@ -85,7 +85,7 @@ A shot is a stretch of time and a kind. `shots.yaml` has to cover the episode fr
 | `finale` | Two or three large closing lines. |
 | `still` | A plain paragraph. |
 
-The one person in every film is `assets/listener.svg`: the Listener, seated, three-quarter view from behind, headphones on, one hand up at the dial. It is a single asset, versioned once, and every episode draws that file. An episode may change where the figure stands, how big it is and what is around it; it may never draw a different person. Two films showing two different shapes is a defect, not a variation. The `figure` and `listener` shot kinds take framing only, and the renderer refuses a shot that tries to bring its own shape.
+The one person in every film is the Listener, and the Listener is two files: `assets/listener.svg` is the seated pose, `assets/listener-standing.svg` is the standing one for wide exterior shots. One character, two poses, the same construction. A shot picks a pose the way it picks a framing; it may not draw its own shape, and there is no third pose. An episode may change where the figure stands, how big it is and what is around it. Two films showing two different people is a defect, not a variation. The `figure` and `listener` shot kinds take framing and `pose` only, and the renderer refuses anything else.
 
 Captions are cut from the script, not typed twice. A cue ends at a full stop wherever the line has one, so a sentence is never split on screen; a sentence that cannot fit the three-line caption box is broken at a comma before it is ever broken at a word. The script is the script, and the caption layout adapts to it rather than the other way round.
 
