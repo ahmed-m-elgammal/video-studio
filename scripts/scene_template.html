@@ -809,7 +809,15 @@ function shotFigure(s, p, t) {
     drawPersona(s.pose || "seated", figX, deskY + 96, figH);
   } else {
     glow(W * 0.5, 900, 820, 0.13);
-    drawPersona(s.pose || "seated", figX, s.ground === undefined ? 1440 : s.ground, figH);
+    const base = s.ground === undefined ? 1440 : s.ground;
+    drawPersona(s.pose || "seated", figX, base, figH);
+    // The desk edge runs the width of the frame: he is sitting at something,
+    // not next to something, and an edge that stops mid-frame reads as a mistake.
+    ctx.save();
+    ctx.fillStyle = COL.bg;
+    ctx.fillRect(0, base, W, H - base);
+    ctx.restore();
+    rule(0, base, W, base, "rgba(233,231,226,0.18)", 3);
   }
 
   if (s.spike) {
