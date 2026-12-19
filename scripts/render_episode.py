@@ -60,6 +60,15 @@ SHOT_KINDS = {
 
 REQUIRED_SHOT_KEYS = ("id", "kind", "start", "end")
 
+# What has to be on the machine before a render can finish, and what each one is for.
+REQUIRED_TOOLS = {
+    "git": "clone the engine at its pinned commit",
+    "node": "render the frames",
+    "npm": "install the engine's packages",
+    "ffmpeg": "build the voice track and mux the film",
+    "ffprobe": "check the finished file",
+}
+
 
 class RenderError(Exception):
     """A problem worth stopping for, with a message meant for a person."""
@@ -228,6 +237,19 @@ def run(command: list[str], cwd: Path | None = None, what: str = "") -> None:
             f"    {printable}\n"
             "The output above is the reason. Nothing was written to out/."
         )
+
+
+def require_tools() -> None:
+    """Fail at the top, with the missing tool named, instead of 40 lines into the audio."""
+    missing = [name for name in REQUIRED_TOOLS if shutil.which(name) is None]
+    if not missing:
+        return
+    lines = [f"{name} is not on PATH (needed to {REQUIRED_TOOLS[name]})." for name in missing]
+    raise RenderError(
+        "\n".join(lines)
+        + "\nOn Ubuntu or Debian: sudo apt-get update && sudo apt-get install -y ffmpeg nodejs npm git"
+        + "\nThe Render episode workflow installs all of these before it runs this script."
+    )
 
 
 def engine_ready(engine_dir: Path) -> Path:
@@ -498,6 +520,7 @@ def render_episode(
         print(f"    node {engine_dir}/core/render/render-video.mjs {scene} --aspect {episode['aspect']} --fps {fps} --duration {episode['duration']} --audio <mix> --out {out_mp4}")
         return None
 
+    require_tools()
     started = time.time()
     engine_ready(engine_dir)
 
