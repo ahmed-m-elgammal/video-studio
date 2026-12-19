@@ -37,7 +37,7 @@ It ran from the 1970s to July 2008. Three decades of the same tune.[^mason-sched
 
 ## L08 · 00:40.5
 
-Its twin, Cherry Ripe, kept sending for another year.[^wiki-cherry-ripe]
+Its twin, Cherry Ripe, kept sending into 2009.[^wiki-cherry-ripe]
 
 ## L09 · 00:45.5
 
