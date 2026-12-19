@@ -146,25 +146,93 @@ function drawHud(t) {
   });
 }
 
-/* Captions are cut from the line into cues of a few words, so a long line does
-   not become a wall of text. Each cue gets its share of the line's time. */
+/* Captions.
+
+   A cue ends at a full stop wherever the line has one, so a sentence is never cut
+   in half on screen. Only a sentence that cannot fit the caption box is broken
+   further, and then at a comma before ever at a word. The box is three lines at
+   40px; that is the "space available" the splitter measures against. */
+
+const CAPTION = { size: 40, weight: "600", family: SANS, tracking: 2, maxWidth: 880, maxLines: 3 };
+
+function captionRows(text) {
+  return wrap(String(text).toUpperCase(), CAPTION.maxWidth, CAPTION);
+}
+
+function cueFits(text) {
+  return captionRows(text).length <= CAPTION.maxLines;
+}
+
+function sentences(text) {
+  return (String(text).match(/[^.!?]+[.!?]*/g) || [text]).map((s) => s.trim()).filter(Boolean);
+}
+
+function clauses(sentence) {
+  const parts = sentence.split(/(?<=,)\s+/).map((s) => s.trim()).filter(Boolean);
+  return parts.length > 1 ? parts : [sentence];
+}
+
+/* Pack whole units into cues while they still fit. A unit that does not fit on
+   its own is returned alone, and the caller breaks it further. */
+function packUnits(units) {
+  const cues = [];
+  let current = "";
+  for (const unit of units) {
+    const candidate = current ? current + " " + unit : unit;
+    if (!current || cueFits(candidate)) {
+      current = candidate;
+    } else {
+      cues.push(current);
+      current = unit;
+    }
+  }
+  if (current) cues.push(current);
+  return cues;
+}
+
+function breakWords(text) {
+  const cues = [];
+  let current = "";
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    const candidate = current ? current + " " + word : word;
+    if (!current || cueFits(candidate)) {
+      current = candidate;
+    } else {
+      cues.push(current);
+      current = word;
+    }
+  }
+  if (current) cues.push(current);
+  return cues;
+}
+
+function buildCues(text) {
+  const out = [];
+  for (const cue of packUnits(sentences(text))) {
+    if (cueFits(cue)) {
+      out.push(cue);
+      continue;
+    }
+    for (const clause of packUnits(clauses(cue))) {
+      if (cueFits(clause)) out.push(clause);
+      else out.push.apply(out, breakWords(clause));
+    }
+  }
+  return out;
+}
+
 function cueFor(line, t) {
   if (!line._cues) {
-    const sentences = String(line.text).match(/[^.!?]+[.!?]*/g) || [line.text];
-    const words = [];
-    for (const sentence of sentences) {
-      const parts = sentence.trim().split(/\s+/).filter(Boolean);
-      for (let i = 0; i < parts.length; i += 8) {
-        words.push(parts.slice(i, i + 8).join(" "));
-      }
-    }
-    const total = words.reduce((sum, cue) => sum + cue.split(/\s+/).length, 0) || 1;
-    let acc = 0;
+    const texts = buildCues(line.text);
+    // Each cue gets a share of the line's time in proportion to how much there is
+    // to read, so a long sentence stays up longer than "Nothing."
+    const weights = texts.map((cue) => cue.length);
+    const total = weights.reduce((sum, value) => sum + value, 0) || 1;
     const span = line.end - line.start;
-    line._cues = words.map((cue) => {
-      const count = cue.split(/\s+/).length;
+    let acc = 0;
+    line._cues = texts.map((cue, index) => {
       const from = line.start + (acc / total) * span;
-      acc += count;
+      acc += weights[index];
       return { text: cue, start: from, end: line.start + (acc / total) * span };
     });
   }
@@ -176,10 +244,10 @@ function drawCaption(t) {
   if (!line) return;
   const cue = cueFor(line, t);
   if (!cue) return;
-  let opts = { size: 40, weight: "600", family: SANS, tracking: 2 };
-  let rows = wrap(cue.text.toUpperCase(), 880, opts);
-  if (rows.length > 3) {
-    opts = { size: 34, weight: "600", family: SANS, tracking: 2 };
+  let opts = CAPTION;
+  let rows = captionRows(cue.text);
+  if (rows.length > CAPTION.maxLines) {
+    opts = Object.assign({}, CAPTION, { size: 34 });
     rows = wrap(cue.text.toUpperCase(), 900, opts);
   }
   const lineHeight = Math.round(opts.size * 1.35);

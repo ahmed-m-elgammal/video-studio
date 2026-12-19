@@ -85,6 +85,8 @@ A shot is a stretch of time and a kind. `shots.yaml` has to cover the episode fr
 | `finale` | Two or three large closing lines. |
 | `still` | A plain paragraph. |
 
+Captions are cut from the script, not typed twice. A cue ends at a full stop wherever the line has one, so a sentence is never split on screen; a sentence that cannot fit the three-line caption box is broken at a comma before it is ever broken at a word. The script is the script, and the caption layout adapts to it rather than the other way round.
+
 The look is fixed in `scripts/scene_template.html`: near-black field, off-white type, one red accent, thin rules, a small kicker top-left, the timecode bottom-right, captions in the lower third. Change the template to change the look for every episode; change `shots.yaml` to change one film.
 
 `episode.yaml` also sets `style` (the engine's style name, recorded for reference), `bgm` (one of the engine's procedural beds) and `voice` / `rate`.
