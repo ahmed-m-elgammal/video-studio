@@ -1,0 +1,117 @@
+# ep004 · twelve shots over 60 seconds. Cut points sit on the line starts, so
+# each shot arrives with its sentence.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.8
+  from: 0
+  to: 10
+  settle: 0.55
+  unit: "HERTZ"
+  label: "SIGNAL"
+
+- id: s02
+  kind: title
+  start: 2.8
+  end: 8.3
+  label: "JULY 1976"
+  display: "THE WOODPECKER"
+  sub: "A signal nobody claimed"
+
+- id: s03
+  kind: progress
+  start: 8.3
+  end: 14.8
+  label: "THE TAP"
+  segments: 10
+  caption: "THE SOUND THAT NAMED IT"
+  foot: "Sharp, hollow, and on top of whatever you were listening to"
+
+- id: s04
+  kind: spectrum
+  start: 14.8
+  end: 22.1
+  label: "WHERE IT LANDED"
+  at: 0.5
+  peak: "THE SIGNAL"
+  axis: "SHORTWAVE, 3-30 MHz"
+  band:
+    from: 0.1
+    to: 0.72
+    label: "EVERY SERVICE ON THE BAND"
+
+- id: s05
+  kind: lines
+  start: 22.1
+  end: 27.4
+  label: "THE COMPLAINTS"
+  rows:
+    - "COMPLAINTS TO THE ITU"
+    - "BLANKERS IN RECEIVERS"
+    - "THE TAPS KEPT COMING"
+
+- id: s06
+  kind: stat
+  start: 27.4
+  end: 29.5
+  label: "POWER"
+  value: "TENS"
+  caption: "OF MEGAWATTS, ESTIMATED"
+  bar:
+    value: 1.0
+    note: "1977: monitoring engineers said 20 or 40 MW or more"
+
+- id: s07
+  kind: title
+  start: 29.5
+  end: 36.1
+  label: "IT WAS A RADAR"
+  display: "DUGA"
+  sub: "Over the horizon"
+
+- id: s08
+  kind: stat
+  start: 36.1
+  end: 41.1
+  label: "CHERNOBYL-2"
+  value: "150"
+  caption: "METRES TALL, 700 LONG"
+
+- id: s09
+  kind: lines
+  start: 41.1
+  end: 43.6
+  label: "THE WALL OF STEEL"
+  rows:
+    - "IT RECEIVED"
+    - "IT NEVER TRANSMITTED"
+
+- id: s10
+  kind: lines
+  start: 43.6
+  end: 51.0
+  label: "ONE MACHINE, TWO SITES"
+  rows:
+    - "TRANSMITTER · LIUBECH"
+    - "RECEIVER · CHERNOBYL-2"
+    - "60 KM APART"
+
+- id: s11
+  kind: timeline
+  start: 51.0
+  end: 56.6
+  label: "THE END"
+  ticks: 13
+  from_label: "1976"
+  to_label: "1989"
+  note: "SILENT"
+
+- id: s12
+  kind: finale
+  start: 56.6
+  end: 60.0
+  rows:
+    - "THIRTEEN YEARS OF TAPS"
+    - "EVERY ONE A SEARCHLIGHT"
+  note: "ep004 · every claim in sources.md"
