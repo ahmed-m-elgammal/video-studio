@@ -1,0 +1,62 @@
+# One episode, one folder, one file that describes it.
+#
+# Everything else in this folder is checked against these values, and the
+# publish workflow reads its metadata from here. Nothing about an episode is
+# typed into a form at upload time.
+
+number: 6
+slug: voyager1
+title: "Voyager 1's Carrier"
+
+description: |
+  A transmitter of eighteen watts, still heard from twenty-six billion kilometres away. Voyager 1 crossed one light-day from Earth on 18 November 2026. This is what the record says about the signal that will outlast the people who built it.
+
+tags:
+  - voyager 1
+  - interstellar space
+  - deep space network
+  - nasa
+  - light-day
+  - radio signal
+  - space mystery
+  - science documentary
+
+# Source names from sources.md, in the order they should appear under the video.
+# The source list in the YouTube description is built from these URLs.
+sources:
+  - oneway
+  - lightday
+  - voyager1
+  - transmitter
+  - hga
+  - fives
+  - launch
+  - nov14
+  - dec8
+  - bigbang
+  - stone
+
+# YouTube
+privacy: unlisted          # public | unlisted | private
+publish_at: ""             # ISO 8601 with an offset, e.g. 2026-12-24T18:00:00Z. Empty publishes now.
+made_for_kids: false
+category: "28"             # 28 = Science & Technology
+language: en
+
+# The film
+style: lemmino-noir-dossier
+duration: 60               # seconds
+aspect: "9:16"             # 9:16 vertical, 16:9 landscape
+bgm: docu_drone            # docu_drone | minimal_pad | editorial_pulse | cyber_grid | bento_warm | finance_drive
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"                # edge-tts rate, e.g. "+8%", "-4%"
+
+# The two top corners of every frame. Empty means RECORD <number> and the style name.
+hud:
+  left: "RECORD 006"
+  right: "VOYAGER 1"
+
+# Optional thumbnail, relative to this folder. Custom thumbnails need a
+# phone-verified channel: https://www.youtube.com/verify
+thumbnail: ""

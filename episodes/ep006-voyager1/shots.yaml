@@ -1,0 +1,121 @@
+# ep006 · twelve shots over 60 seconds, one per narration line.
+# Times are the planned line starts in script.md, so a shot changes when the
+# voice does. Re-measure after the first full render.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.0
+  from: 0
+  to: 24
+  settle: 0.5
+  unit: "HOURS EACH WAY"
+
+- id: s02
+  kind: title
+  start: 2.0
+  end: 10.5
+  label: "18 NOVEMBER 2026"
+  display: "ONE DAY AWAY"
+  sub: "24 hours to arrive. 24 hours to answer."
+
+- id: s03
+  kind: stat
+  start: 10.5
+  end: 16.0
+  label: "DISTANCE FROM EARTH"
+  value: "25.9"
+  caption: "BILLION KILOMETRES"
+  bar:
+    value: 1.0
+    note: "One light-day: the distance light covers in 24 hours"
+
+- id: s04
+  kind: timeline
+  start: 16.0
+  end: 21.2
+  label: "THE FURTHEST OBJECT WE HAVE BUILT"
+  ticks: 49
+  from_label: "1977"
+  to_label: "2026"
+  note: "49 YEARS"
+
+- id: s05
+  kind: stat
+  start: 21.2
+  end: 26.3
+  label: "THE TRANSMITTER"
+  value: "18 W"
+  caption: "FROM A DISH 3.7 METRES ACROSS"
+  bar:
+    value: 0.18
+    note: "Radio power at the antenna"
+
+- id: s06
+  kind: lines
+  start: 26.3
+  end: 29.6
+  label: "THE DESIGN"
+  rows:
+    - "BUILT TO LAST FIVE YEARS"
+
+- id: s07
+  kind: counter
+  start: 29.6
+  end: 33.3
+  from: 0
+  to: 49
+  settle: 0.7
+  unit: "YEARS"
+  sub: "Four instruments still on"
+
+- id: s08
+  kind: lines
+  start: 33.3
+  end: 38.1
+  label: "14 NOVEMBER 2026"
+  rows:
+    - "IT WENT QUIET"
+    - "THE DATA STOPPED"
+
+- id: s09
+  kind: spectrum
+  start: 38.1
+  end: 43.2
+  label: "THE CARRIER"
+  at: 0.5
+  peak: "CARRIER"
+  axis: "RECEIVED AT CANBERRA"
+  band:
+    from: 0.42
+    to: 0.58
+    label: "NO DATA. THE SIGNAL."
+
+- id: s10
+  kind: lines
+  start: 43.2
+  end: 46.5
+  label: "8 DECEMBER 2026"
+  rows:
+    - "THE DATA CAME BACK"
+
+- id: s11
+  kind: stat
+  start: 46.5
+  end: 52.7
+  label: "POWER LOST EVERY YEAR"
+  value: "4 W"
+  caption: "OFF THE GENERATORS"
+  bar:
+    value: 0.5
+    note: "September: three devices swapped"
+
+- id: s12
+  kind: finale
+  start: 52.7
+  end: 60.0
+  rows:
+    - "FIFTY YEARS OF SCIENCE"
+    - "ED STONE, 1936-2024"
+    - "THE SIGNAL HAS NOT STOPPED"
+  note: "ep006 · every claim in sources.md"
