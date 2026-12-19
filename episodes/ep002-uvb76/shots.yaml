@@ -1,0 +1,100 @@
+# ep002 · ten shots over 60 seconds, one per narration line.
+# The look comes from scripts/scene_template.html and is not changed here.
+# s07 is the money shot: the frequency itself, one spike on a noise floor.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.6
+  from: 0
+  to: 4625
+  settle: 0.55
+  unit: "KILOHERTZ"
+
+- id: s02
+  kind: progress
+  start: 2.6
+  end: 10.0
+  label: "THE MARKER"
+  segments: 20
+  caption: "A BUZZ, A PAUSE, THE SAME BUZZ"
+  foot: "about twenty times a minute, day and night"
+
+- id: s03
+  kind: title
+  start: 10.0
+  end: 17.4
+  label: "4625 kHz · 64-METRE BAND"
+  display: "THE BUZZER"
+  sub: "Russian military shortwave, on the air since the 1970s"
+
+- id: s04
+  kind: spectrum
+  start: 17.4
+  end: 22.8
+  label: "WHEN THE MARKER DROPS"
+  at: 0.5
+  peak: "A LIVE VOICE"
+  axis: "4625 kHz"
+
+- id: s05
+  kind: counter
+  start: 22.8
+  end: 29.0
+  from: 0
+  to: 23
+  settle: 0.6
+  unit: "MESSAGES"
+  sub: "in one day, 9 December 2026"
+
+- id: s06
+  kind: card
+  start: 29.0
+  end: 37.4
+  label: "THE ADMISSION"
+  title: "This station does have a specific role and a fairly important job."
+  authors: "Andrey Kartapolov"
+  venue: "Parlamentskaya Gazeta"
+  date: "December 2024"
+  stamp: "MILITARY"
+
+- id: s07
+  kind: spectrum
+  start: 37.4
+  end: 45.0
+  label: "THE FREQUENCY"
+  at: 0.5
+  peak: "4625 kHz"
+  axis: "4600 — 4650 kHz"
+  band:
+    from: 0.34
+    to: 0.66
+    label: "64-METRE BAND"
+
+- id: s08
+  kind: lines
+  start: 45.0
+  end: 53.6
+  label: "13 DECEMBER 2026"
+  rows:
+    - "THE CODEBOOK, REBUILT"
+    - "THE DRILL, FORECAST"
+    - "TWO DAYS EARLY"
+
+- id: s09
+  kind: lines
+  start: 53.6
+  end: 57.2
+  label: "THE LISTENERS"
+  rows:
+    - "DECADES OF LOGS"
+    - "NOT CONVINCED"
+
+- id: s10
+  kind: finale
+  start: 57.2
+  end: 60.0
+  rows:
+    - "THE FREQUENCY IS STILL HELD"
+    - "NOBODY HAS TURNED IT OFF"
+  note: "ep002 · every claim in sources.md"

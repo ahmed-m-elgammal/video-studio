@@ -1,0 +1,52 @@
+# ep002: the second episode. Every value here is read by the renderer and the publisher.
+
+number: 2
+slug: uvb76
+title: "UVB-76: The Buzzer"
+
+description: |
+  A Russian shortwave station has buzzed on 4625 kHz since the 1970s and most of the time it says nothing at all. On 9 December 2026 it read twenty-three coded messages in one day. This is what the buzz is for, what the messages are, and why the people who have logged it for decades still will not call it solved.
+
+tags:
+  - uvb-76
+  - the buzzer
+  - numbers station
+  - shortwave radio
+  - russian military
+  - 4625 khz
+  - radio mystery
+  - signals intelligence
+  - science documentary
+
+# Source names from sources.md, in the order they appear under the video.
+sources:
+  - priyom-buzzer
+  - priyom-primer
+  - numbers-stations-marker
+  - wikipedia-uvb76
+  - absatz-23
+  - ria-record
+  - meduza-kannike
+  - kannike-codebook
+
+# YouTube
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+# The film
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 002"
+  right: "UVB-76"
+
+thumbnail: ""
