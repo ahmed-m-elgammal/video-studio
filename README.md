@@ -109,16 +109,17 @@ The one-time Google Cloud setup, and the three repository secrets the publish wo
 
 Honest status, because a studio you cannot trust is worse than a script.
 
-Tested here, end to end:
+Tested, end to end:
 
-- `new_episode.py` scaffolds a folder, numbers it, fills `episode.yaml`, and refuses a bad slug or a missing brief.
+- `new_episode.py` scaffolds a folder, numbers it one past the highest episode, and refuses a bad slug or a missing brief.
 - `check_sources.py` passes ep001, and fails a script with a marker that has no entry, an entry with no URL, a citation `episode.yaml` does not define, out-of-order timings, and a line that starts after the episode ends.
-- `render_episode.py` rendered a six-second test episode through the real engine: each line was voiced, placed at its declared time, mixed with the music bed, and muxed into a 1080x1920 H.264 + AAC file with the audio present (mean -17.8 dB, peak -1.5 dB). The full 60-second ep001 render runs the same code path and the same scene; it is a few minutes of frames and was not finished inside the build's two-minute command window.
-- The scene library was inspected frame by frame across ep001, at least once per shot kind, and the frames were fixed where they were wrong: captions used to be cut off at three lines, the record shot highlighted the wrong row, and the circle overlapped its own label.
+- The full 60-second ep001 render ran on GitHub's runners (run 50510716649, 2m42s): 1800 frames, 1080x1920 H.264 at 30 fps with AAC audio, 60.000s, 3.3 MB. The voice was synthesised line by line, placed at the times in `script.md`, mixed with the music bed, and muxed in.
+- The scene was inspected frame by frame across every shot kind, and the frames were fixed where they were wrong: captions used to be cut off at three lines, the record shot highlighted the wrong row, and the circle overlapped its own label.
 - `upload_youtube.py --dry-run` builds the exact request body from `episode.yaml` and `sources.md` without touching the network.
 
-Not tested here:
+The first two CI runs failed, and both failures were real bugs rather than bad luck. The runner has no `ffmpeg`, so the workflow now installs it and the script checks for its tools before starting. The engine resolves its target against the working directory, so the scene has to be passed as an absolute path. Both are fixed.
 
-- A render on GitHub's runners. The wiring is real (the engine's own CLI, at a pinned commit, plus a Chromium download) but no episode has been rendered by `render.yml` yet. The first run is the test, and it is the one thing most likely to need a fix.
-- A real upload. There is no channel secret in this repo, so the upload path has been exercised only up to the request body.
-- The voice by ear. The audio was measured, not listened to. `edge-tts` also needs network access at render time; if it is blocked the engine falls back to a local voice and the render still completes.
+Not tested:
+
+- A real upload. There is no channel secret in this repo, so the publish path has been exercised only up to the request body. The first real run is the test, and it will need the three secrets from SETUP.md.
+- The voice by ear. The audio was measured (mean -17.6 dB, peak -1.5 dB), not listened to.
