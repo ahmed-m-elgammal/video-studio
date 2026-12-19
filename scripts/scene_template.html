@@ -20,7 +20,8 @@ const W = 1080, H = 1920;
 const COL = {
   bg: "#0a0a0b",
   ink: "#e9e7e2",
-  dim: "#8a8781",
+  dim: "#a8a59e",
+  sub: "#c6c3bb",
   faint: "#34322f",
   accent: "#c0392b",
 };
@@ -103,10 +104,36 @@ function easeOut(p) {
   return 1 - Math.pow(1 - q, 3);
 }
 
-function appear(p, at) {
-  /* 0 before `at`, eased to 1 over 0.4 of the shot after it. */
+function appear(p, at, dur) {
+  /* 0 before `at`, eased to 1 over `dur` (0.4 of the shot by default). */
   if (p <= at) return 0;
-  return easeOut((p - at) / 0.4);
+  return easeOut((p - at) / (dur || 0.4));
+}
+
+/* A sub-line is body text: it clears a contrast floor against the field and it
+   fits inside the margin. Anything meant to be read goes through here. */
+const SUB = { size: 36, family: SANS, maxWidth: 900, maxLines: 2 };
+
+function drawSub(str, x, y, opts) {
+  const base = Object.assign({}, SUB, opts || {});
+  let size = base.size;
+  let rows = wrap(str, base.maxWidth, Object.assign({}, base, { size }));
+  /* Prefer one line: a sub-line that wraps to leave a single word on the second
+     line reads as a mistake. Shrink a little before allowing that. */
+  if (rows.length > 1) {
+    for (let smaller = base.size - 2; smaller >= Math.max(24, base.size - 10); smaller -= 2) {
+      const one = wrap(str, base.maxWidth, Object.assign({}, base, { size: smaller }));
+      if (one.length === 1) { size = smaller; rows = one; break; }
+    }
+  }
+  while (rows.length > base.maxLines && size > 24) {
+    size -= 2;
+    rows = wrap(str, base.maxWidth, Object.assign({}, base, { size }));
+  }
+  rows.forEach((row, i) => text(row, x, y + i * Math.round(size * 1.4), Object.assign({}, base, {
+    size, color: COL.sub,
+  })));
+  return rows.length;
 }
 
 function timecode(seconds) {
@@ -213,7 +240,10 @@ function cameraFor(shot, t) {
   const dirY = (seed >> 1) % 2 ? 1 : -1;
   let scale = 1;
   if (shot.punch) {
-    scale = 1 + 0.1 * (1 - easeOut(p / 0.22));
+    // A hit, measured in seconds, not in a fraction of the shot: 1.16 to 1.0 in 180ms.
+    const span = Math.max(0.001, shot.end - shot.start);
+    const q = Math.min(1, Math.max(0, (p * span) / 0.18));
+    scale = 1 + 0.08 * (1 - (1 - Math.pow(1 - q, 4)));
   }
   return {
     x: (p - 0.5) * 2 * ampX * dirX,
@@ -347,9 +377,10 @@ function shotTitle(s, p) {
     size: size, weight: "700", family: SANS, tracking: 4,
   })) * easeOut(p / 0.5), y + 46, COL.accent, 6);
   if (s.sub) {
-    text(s.sub, 90, y + 120, {
-      size: 36, family: SANS, color: COL.dim, alpha: appear(p, 0.25),
-    });
+    ctx.save();
+    ctx.globalAlpha = appear(p, 0.16, 0.18);
+    drawSub(s.sub, 90, y + 120);
+    ctx.restore();
   }
 }
 
@@ -360,14 +391,14 @@ function shotCounter(s, p) {
   });
   if (s.unit) {
     text(s.unit.toUpperCase(), 96, 900, {
-      size: 44, family: MONO, tracking: 10, color: COL.dim, alpha: appear(p, 0.2),
+      size: 44, family: MONO, tracking: 10, color: COL.sub, alpha: appear(p, 0.2, 0.2),
     });
   }
   if (s.sub) {
-    const rows = wrap(s.sub, 860, { size: 34, family: SANS });
-    rows.forEach((row, i) => text(row, 90, 1000 + i * 46, {
-      size: 34, family: SANS, color: COL.dim, alpha: appear(p, 0.35 + i * 0.06),
-    }));
+    ctx.save();
+    ctx.globalAlpha = appear(p, 0.3, 0.2);
+    drawSub(s.sub, 90, 1000, { size: 34 });
+    ctx.restore();
   }
 }
 
@@ -392,19 +423,20 @@ function shotProgress(s, p) {
     });
   }
   if (s.foot) {
-    text(s.foot, 90, y + h + 60, {
-      size: 30, family: SANS, color: COL.dim, alpha: appear(p, 0.4),
-    });
+    ctx.save();
+    ctx.globalAlpha = appear(p, 0.35, 0.2);
+    drawSub(s.foot, 90, y + h + 60, { size: 30 });
+    ctx.restore();
   }
 }
 
 function shotStat(s, p) {
   const size = fitSize(s.value, 900, 260, { weight: "700", family: MONO });
   text(s.value, 90, 800, { size: size, weight: "700", family: MONO, alpha: appear(p, 0.02) });
-  const rows = wrap(String(s.caption || "").toUpperCase(), 860, { size: 40, family: MONO, tracking: 8 });
-  rows.forEach((row, i) => text(row, 92, 880 + i * 58, {
-    size: 40, family: MONO, tracking: 8, color: COL.dim, alpha: appear(p, 0.2),
-  }));
+  ctx.save();
+  ctx.globalAlpha = appear(p, 0.18, 0.2);
+  drawSub(String(s.caption || "").toUpperCase(), 92, 880, { size: 40, family: MONO, tracking: 8 });
+  ctx.restore();
   if (s.bar) {
     const y = 1080, x0 = 90, x1 = W - 90;
     const w = (x1 - x0) * Math.min(1, (s.bar.value || 1)) * easeOut(p / 0.7);
@@ -422,10 +454,33 @@ function shotStat(s, p) {
 function shotLines(s, p) {
   const rows = s.rows || [];
   const size = 54;
+  const span = Math.max(0.001, s.end - s.start);
+  /* Slow: each row eases up over 0.4 of the shot. Fast (punch): each row whips
+     160ms into place, 50ms after the one above it, and the whole block lands in
+     under half a second. This is the one place in the film where anything moves
+     at speed, and it only happens because the shot is marked `punch`. */
+  const fast = !!s.punch;
   rows.forEach((row, i) => {
+    const y = 720 + i * 150;
+    if (fast) {
+      const at = (i * 0.05) / span;
+      const dur = 0.16 / span;
+      const q = Math.min(1, Math.max(0, (p - at) / dur));
+      if (q <= 0) return;
+      const e = 1 - Math.pow(1 - q, 5);
+      const dy = (1 - e) * 130;
+      const sc = 1 + 0.12 * (1 - e);
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, e * 1.2);
+      ctx.translate(90, y + dy);
+      ctx.scale(sc, sc);
+      rule(0, -74, 640 * e, -74, COL.faint, 2);
+      text(row.toUpperCase(), 0, 0, { size: size, weight: "600", family: SANS, tracking: 3 });
+      ctx.restore();
+      return;
+    }
     const alpha = appear(p, 0.1 + i * 0.18);
     if (alpha <= 0) return;
-    const y = 720 + i * 150;
     ctx.save();
     ctx.globalAlpha = alpha;
     rule(90, y - 74, 90 + 640 * easeOut((p - 0.1 - i * 0.18) / 0.4), y - 74, COL.faint, 2);
@@ -842,7 +897,8 @@ function drawFrame(t) {
 
     if (shot.label) {
       text(shot.label.toUpperCase(), 90, 300, {
-        size: 26, family: MONO, tracking: 8, color: COL.dim, alpha: appear(p, 0.02),
+        size: 26, family: MONO, tracking: 8, color: COL.dim,
+        alpha: shot.punch ? 1 : appear(p, 0.02),
       });
     }
     const draw = KINDS[shot.kind];
