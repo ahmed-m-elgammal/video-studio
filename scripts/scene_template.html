@@ -187,15 +187,17 @@ function hashString(text) {
 }
 
 function drawGrain(t) {
-  const frame = Math.round(t * DATA.fps);
-  const ox = (frame * 37) % grainTile.width;
-  const oy = (frame * 61) % grainTile.height;
+  const frame = Math.round(t * (DATA.fps || 30));
+  const step = 2;                       // one noise pixel covers 2x2 screen pixels
+  const tile = grainTile.width * step;
+  const ox = (frame * 41) % tile;
+  const oy = (frame * 67) % tile;
   ctx.save();
-  ctx.globalAlpha = 0.035;
+  ctx.globalAlpha = 0.04;
   ctx.globalCompositeOperation = "screen";
-  for (let y = -oy; y < H; y += grainTile.height) {
-    for (let x = -ox; x < W; x += grainTile.width) {
-      ctx.drawImage(grainTile, x, y);
+  for (let y = -oy; y < H; y += tile) {
+    for (let x = -ox; x < W; x += tile) {
+      ctx.drawImage(grainTile, x, y, tile, tile);
     }
   }
   ctx.restore();
@@ -657,116 +659,110 @@ function glow(cx, cy, radius, strength) {
   ctx.restore();
 }
 
-function personSeated(x, baseY, height) {
-  /* Head and shoulders from behind, one solid shape, no interior. */
-  const head = height * 0.24;
+function drawPersona(x, baseY, height) {
+  /* The Listener, from assets/listener.svg. One file, every film. */
+  const persona = DATA.persona;
+  if (!persona || !persona.parts || !persona.parts.length) return;
+  const [vx, vy, vw, vh] = persona.viewBox;
+  const scale = height / vh;
   ctx.save();
+  ctx.translate(x - (vw * scale) / 2 - vx * scale, baseY - vh * scale - vy * scale);
+  ctx.scale(scale, scale);
   ctx.fillStyle = COL.bg;
-  ctx.beginPath();
-  ctx.arc(x, baseY - height + head, head * 0.52, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.moveTo(x - height * 0.34, baseY);
-  ctx.lineTo(x - height * 0.20, baseY - height + head * 1.5);
-  ctx.lineTo(x + height * 0.20, baseY - height + head * 1.5);
-  ctx.lineTo(x + height * 0.34, baseY);
-  ctx.closePath();
-  ctx.fill();
+  for (const part of persona.parts) {
+    if (part.t === "e") {
+      ctx.beginPath();
+      ctx.ellipse(part.cx, part.cy, part.rx, part.ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (part.t === "r") {
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(part.x, part.y, part.w, part.h, part.rx);
+      else ctx.rect(part.x, part.y, part.w, part.h);
+      ctx.fill();
+    } else if (part.t === "p") {
+      ctx.fill(new Path2D(part.d));
+    } else if (part.t === "g") {
+      const points = part.pts.split(/\s+/).filter(Boolean).map((pair) => pair.split(",").map(Number));
+      if (points.length < 3) continue;
+      ctx.beginPath();
+      points.forEach(([px, py], index) => (index ? ctx.lineTo(px, py) : ctx.moveTo(px, py)));
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
   ctx.restore();
 }
 
-function personStanding(x, groundY, height) {
-  /* Head, shoulders, a slight waist, feet. One solid shape, nothing inside it. */
-  const headR = height * 0.078;
-  const top = groundY - height;
-  const shoulder = top + height * 0.245;
-  const waist = top + height * 0.55;
-  const hem = groundY - height * 0.04;
-  ctx.save();
-  ctx.fillStyle = COL.bg;
-  ctx.beginPath();
-  ctx.arc(x, top + headR, headR, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.moveTo(x - height * 0.052, top + height * 0.15);
-  ctx.lineTo(x - height * 0.145, shoulder);
-  ctx.lineTo(x - height * 0.085, waist);
-  ctx.lineTo(x - height * 0.078, hem);
-  ctx.lineTo(x + height * 0.078, hem);
-  ctx.lineTo(x + height * 0.085, waist);
-  ctx.lineTo(x + height * 0.145, shoulder);
-  ctx.lineTo(x + height * 0.052, top + height * 0.15);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-}
+/* The Listener in the dark. The light is the only gradient in the frame, every
+   silhouette edge is hard, and the foreground mass is load-bearing: the figure is
+   small because something in front of it is large. The person never changes; the
+   framing, the crop, the light and what surrounds them do. */
 
 function shotFigure(s, p, t) {
-  const scene = s.scene || "desk";
+  const scene = s.scene || "dark";
+  const figX = W * (s.x === undefined ? 0.5 : s.x);
+  const figH = s.height || 320;
 
   if (scene === "antenna") {
-    // Low glow on the horizon: the only gradient.
+    const groundY = s.ground === undefined ? 1300 : s.ground;
     glow(W * 0.52, 980, 900, 0.26);
-    // Ground: a hard edge, the foreground layer that gives the figure its scale.
     ctx.save();
     ctx.fillStyle = COL.bg;
-    ctx.fillRect(0, 1300, W, H - 1300);
+    ctx.fillRect(0, groundY, W, H - groundY);
     ctx.restore();
-    rule(0, 1300, W, 1300, "rgba(233,231,226,0.20)", 2);
-    // The mast: hard strokes, nothing inside.
-    const mastX = W * 0.52;
+    rule(0, groundY, W, groundY, "rgba(233,231,226,0.20)", 2);
+    const mastX = W * 0.58;
     const topY = 360;
-    rule(mastX, topY, mastX, 1300, COL.bg, 16);
+    rule(mastX, topY, mastX, groundY, COL.bg, 16);
     rule(mastX - 46, topY + 90, mastX + 46, topY + 90, COL.bg, 9);
     rule(mastX - 34, topY + 300, mastX + 34, topY + 300, COL.bg, 8);
     rule(mastX - 26, topY + 520, mastX + 26, topY + 520, COL.bg, 7);
-    // Guy wires, the only diagonals.
-    rule(mastX, topY + 40, mastX - 420, 1300, COL.bg, 3);
-    rule(mastX, topY + 40, mastX + 420, 1300, COL.bg, 3);
-    // The figure, small, at the base. The point of the shot.
-    personStanding(mastX - 150, 1300, 150);
-    if (s.note) {
-      text(s.note, 90, 1420, {
-        size: 28, family: MONO, tracking: 4, color: COL.dim, alpha: appear(p, 0.4),
-      });
-    }
-    return;
+    rule(mastX, topY + 40, mastX - 420, groundY, COL.bg, 3);
+    rule(mastX, topY + 40, mastX + 420, groundY, COL.bg, 3);
+    drawPersona(figX, groundY + 6, figH);
+  } else if (scene === "desk") {
+    const deskY = s.ground === undefined ? 1330 : s.ground;
+    glow(W * 0.5, 980, 620, 0.14);
+    ctx.save();
+    ctx.fillStyle = "rgba(233,231,226,0.80)";
+    ctx.beginPath();
+    ctx.moveTo(150, deskY - 120);
+    ctx.lineTo(760, deskY - 160);
+    ctx.lineTo(820, deskY + 40);
+    ctx.lineTo(210, deskY + 70);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+    rule(690, deskY - 96, 780, deskY - 34, COL.accent, 7);
+    ctx.save();
+    ctx.fillStyle = COL.bg;
+    ctx.fillRect(0, deskY + 70, W, H - deskY - 70);
+    ctx.restore();
+    rule(0, deskY + 70, W, deskY + 70, "rgba(233,231,226,0.16)", 2);
+    drawPersona(figX, deskY + 96, figH);
+  } else {
+    glow(W * 0.5, 900, 820, 0.13);
+    drawPersona(figX, s.ground === undefined ? 1440 : s.ground, figH);
   }
 
-  // A desk in the dark: the printout is the only lit thing, and the person is
-  // between us and it.
-  glow(W * 0.5, 980, 620, 0.13);
-  const deskY = 1330;
-  // The lit page on the desk, a hard-edged quad.
-  ctx.save();
-  ctx.fillStyle = "rgba(233,231,226,0.82)";
-  ctx.beginPath();
-  ctx.moveTo(150, deskY - 120);
-  ctx.lineTo(760, deskY - 160);
-  ctx.lineTo(820, deskY + 40);
-  ctx.lineTo(210, deskY + 70);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-  // The pen, the one accent in the frame.
-  rule(690, deskY - 96, 780, deskY - 34, COL.accent, 7);
-  // The desk edge in front of everything.
-  ctx.save();
-  ctx.fillStyle = COL.bg;
-  ctx.fillRect(0, deskY + 70, W, H - deskY - 70);
-  ctx.restore();
-  rule(0, deskY + 70, W, deskY + 70, "rgba(233,231,226,0.16)", 2);
-  // The person, seated, seen from behind, between us and the page.
-  personSeated(W * 0.5, deskY + 70, 520);
-  if (s.note) {
-    text(s.note, 90, deskY + 190, {
-      size: 28, family: MONO, tracking: 4, color: COL.dim, alpha: appear(p, 0.4),
-    });
+  if (s.spike) {
+    // The carrier, still up: the last thing on screen.
+    const sx = W * (s.spike_x === undefined ? 0.8 : s.spike_x);
+    const base = 1440;
+    const height = 300 * easeOut(p / 0.5);
+    rule(90, base, W - 90, base, COL.faint, 2);
+    ctx.save();
+    ctx.fillStyle = COL.ink;
+    ctx.fillRect(sx - 3, base - height, 6, height);
+    ctx.restore();
+    if (s.spike_label) {
+      text(s.spike_label.toUpperCase(), sx, base - height - 34, {
+        size: 28, family: MONO, tracking: 6, color: COL.dim, align: "center", alpha: appear(p, 0.3),
+      });
+    }
   }
 }
 
-/* One kinetic beat. A cascade that lands fast, and a hard punch on the first
-   frame of the shot. Used once per film, where the story breaks. */
 function shotBurst(s, p, t) {
   const span = Math.max(0.001, s.end - s.start);
   const elapsed = p * span;
@@ -819,6 +815,7 @@ const KINDS = {
   card: shotCard,
   finale: shotFinale,
   figure: shotFigure,
+  listener: shotFigure,
   burst: shotBurst,
   still: shotStill,
 };

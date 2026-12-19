@@ -33,16 +33,19 @@
   start: 17.4
   end: 22.8
   scene: antenna
+  x: 0.38
+  ground: 1300
+  height: 300
   label: "WHEN THE MARKER DROPS"
 
 - id: s05
-  kind: burst
+  kind: counter
   start: 22.8
   end: 29.0
-  punch: true
-  count: 23
-  columns: 8
-  stagger: 0.05
+  from: 0
+  to: 23
+  settle: 0.6
+  unit: "MESSAGES"
   label: "9 DECEMBER 2026"
 
 - id: s06
@@ -73,6 +76,7 @@
   kind: lines
   start: 45.0
   end: 53.6
+  punch: true
   label: "13 DECEMBER 2026"
   rows:
     - "THE CODEBOOK, REBUILT"
@@ -89,10 +93,13 @@
     - "NOT CONVINCED"
 
 - id: s10
-  kind: finale
+  kind: listener
   start: 57.2
   end: 60.0
-  rows:
-    - "THE FREQUENCY IS STILL HELD"
-    - "NOBODY HAS TURNED IT OFF"
-  note: "ep002 · every claim in sources.md"
+  scene: dark
+  x: 0.33
+  ground: 1440
+  height: 520
+  spike: true
+  spike_x: 0.78
+  spike_label: "4625 kHz"

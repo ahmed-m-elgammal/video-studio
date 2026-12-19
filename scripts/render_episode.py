@@ -38,6 +38,11 @@ import check_sources
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = REPO_ROOT / "scripts" / "scene_template.html"
+
+# The one person in every film. There is exactly one of these, it is versioned
+# here, and every episode draws it. An episode may change where it stands, how
+# big it is and what is around it. It may never draw a different person.
+PERSONA_ASSET = REPO_ROOT / "assets" / "listener.svg"
 PAYLOAD_MARKER = "/*__EPISODE_JSON__*/"
 
 # The engine. Pinned, because a render should not change under you because
@@ -56,7 +61,8 @@ SHOT_KINDS = {
     "timeline": "a baseline with `ticks` marks filling in, with end labels",
     "card": "a framed document card: title, authors, venue, date, stamp",
     "finale": "two or three large lines, with an optional small note",
-    "figure": "a person in the dark: `scene` is desk or antenna, the light is the only gradient",
+    "figure": "the Listener in the dark: `scene` is dark, desk or antenna, with framing and an optional spike",
+    "listener": "the close: the Listener, small, with the carrier still up on screen",
     "burst": "a fast cascade of `count` marks, with a hard punch on the first frame",
     "still": "a plain paragraph of text",
 }
@@ -101,6 +107,71 @@ class RenderError(Exception):
 
 
 # ------------------------------------------------------------------- shots.yaml
+
+
+def load_persona() -> dict:
+    """Read assets/listener.svg into primitives the scene can draw.
+
+    Deliberately a small subset: a silhouette needs filled shapes, nothing else.
+    An unsupported element is an error rather than a silently missing limb.
+    """
+    import xml.etree.ElementTree as ElementTree
+
+    if not PERSONA_ASSET.is_file():
+        raise RenderError(
+            f"{PERSONA_ASSET} is missing. It is the shared Listener asset that every episode draws; "
+            "a render without it would show a film with no person in it."
+        )
+    try:
+        root = ElementTree.parse(PERSONA_ASSET).getroot()
+    except ElementTree.ParseError as error:
+        raise RenderError(f"{PERSONA_ASSET} is not valid XML: {error}") from error
+
+    view_box = [float(value) for value in (root.get("viewBox") or "0 0 400 400").split()]
+    if len(view_box) != 4:
+        raise RenderError(f"{PERSONA_ASSET}: viewBox has to be four numbers, got {root.get('viewBox')!r}.")
+
+    parts: list[dict] = []
+    for element in root.iter():
+        tag = element.tag.split("}")[-1]
+        if tag in {"svg", "g", "title", "desc", "metadata"}:
+            continue
+        if tag == "ellipse":
+            parts.append({
+                "t": "e",
+                "cx": float(element.get("cx", 0)), "cy": float(element.get("cy", 0)),
+                "rx": float(element.get("rx", 0)), "ry": float(element.get("ry", 0)),
+            })
+        elif tag == "circle":
+            radius = float(element.get("r", 0))
+            parts.append({
+                "t": "e",
+                "cx": float(element.get("cx", 0)), "cy": float(element.get("cy", 0)),
+                "rx": radius, "ry": radius,
+            })
+        elif tag == "rect":
+            parts.append({
+                "t": "r",
+                "x": float(element.get("x", 0)), "y": float(element.get("y", 0)),
+                "w": float(element.get("width", 0)), "h": float(element.get("height", 0)),
+                "rx": float(element.get("rx") or 0),
+            })
+        elif tag == "path":
+            path_data = (element.get("d") or "").strip()
+            if not path_data:
+                raise RenderError(f"{PERSONA_ASSET}: a <path> has no d attribute.")
+            parts.append({"t": "p", "d": path_data})
+        elif tag == "polygon":
+            parts.append({"t": "g", "pts": (element.get("points") or "").strip()})
+        else:
+            raise RenderError(
+                f"{PERSONA_ASSET} uses <{tag}>, which the scene cannot draw. "
+                "The asset may only use ellipse, circle, rect, path and polygon: a silhouette is filled shapes."
+            )
+
+    if not parts:
+        raise RenderError(f"{PERSONA_ASSET} has no shapes in it.")
+    return {"viewBox": view_box, "parts": parts}
 
 
 def load_shots(path: Path, duration: float) -> list[dict]:
@@ -203,14 +274,20 @@ def validate_shot(path: Path, shot: dict) -> None:
                 f"{path}: shot {shot_id} (record) needs `values` with one number per "
                 f"character; {chars} has {len(chars)} characters."
             )
-    if kind == "figure":
-        scene = str(shot.get("scene") or "desk")
-        if scene not in {"desk", "antenna"}:
+    if kind in {"figure", "listener"}:
+        scene = str(shot.get("scene") or "dark")
+        if scene not in {"dark", "desk", "antenna"}:
             raise RenderError(
-                f"{path}: shot {shot_id} (figure) has scene {scene!r}. The scenes are desk and antenna; "
+                f"{path}: shot {shot_id} ({kind}) has scene {scene!r}. The scenes are dark, desk and antenna; "
                 "add one to scripts/scene_template.html if you need a new one."
             )
         shot["scene"] = scene
+        if "persona" in shot or "shape" in shot or "svg" in shot:
+            raise RenderError(
+                f"{path}: shot {shot_id} tries to set its own figure. There is one Listener, in "
+                "assets/listener.svg, and every episode draws that file. Change the framing here; "
+                "change the person there, for every film at once."
+            )
     if kind == "burst":
         try:
             shot["count"] = int(shot.get("count", 0))
@@ -249,6 +326,7 @@ def build_payload(
             "right": str(hud.get("right") or str(episode["style"]).upper()),
         },
         "lines": timed,
+        "persona": load_persona(),
         "shots": shots,
     }
 

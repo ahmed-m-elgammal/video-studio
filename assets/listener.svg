@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The Listener. The one person in every Dead Air film.
+
+  Seated, three-quarter view from behind, headphones on, one hand up at the dial,
+  shoulders hunched the way someone sits when they have been listening for hours.
+  No face, no front view, no eyes, ever.
+
+  Rules this drawing obeys, and every change to it must keep obeying:
+  - one solid near-black shape, no interior detail, no shading inside it;
+  - backlit, so every edge is hard and the light never touches it;
+  - the headphones and the raised arm are what make it readable at small size;
+  - it is drawn small. The figure is scale, not subject.
+
+  The scene fills every part with the field colour, so the parts merge into one
+  silhouette. Overlap is deliberate: nothing is stroked, and nothing is drawn
+  inside the shape.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- head, deliberately small against the shoulders -->
+  <ellipse cx="200" cy="100" rx="26" ry="28"/>
+  <!-- headphone band, sitting proud of the head -->
+  <path d="M164 100 A36 40 0 0 1 236 100 L200 104 Z"/>
+  <!-- ear cups: the two bumps that read at thumbnail size -->
+  <ellipse cx="163" cy="112" rx="12" ry="18"/>
+  <ellipse cx="237" cy="112" rx="12" ry="18"/>
+  <!-- neck: narrow and long enough to separate head from shoulders -->
+  <rect x="190" y="124" width="20" height="30"/>
+  <!-- torso: hunched back on the left, flat shoulder on the right, tapering to the seat -->
+  <path d="M190 150 C166 152 146 168 140 190 C136 208 144 224 150 240 C142 268 138 304 142 338 L262 338 C268 304 264 268 254 240 C260 224 268 208 264 190 C258 168 236 152 212 150 Z"/>
+  <!-- raised arm, up and forward to the dial -->
+  <path d="M244 168 C262 162 282 152 296 140 L314 154 C300 170 282 184 260 192 Z"/>
+  <!-- the hand at the dial -->
+  <ellipse cx="308" cy="138" rx="12" ry="10"/>
+</svg>
