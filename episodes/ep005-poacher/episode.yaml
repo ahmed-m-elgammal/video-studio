@@ -1,0 +1,53 @@
+# ep005: the Lincolnshire Poacher. Written from the monitoring record, not memory.
+# Every value here is read by the renderer and the publisher.
+
+number: 5
+slug: poacher
+title: "The Lincolnshire Poacher"
+
+description: |
+  For three decades a shortwave station opened with an English folk tune and then read out groups of five digits, and no government has ever confirmed it existed. This is what the monitors actually logged: seventeen frequencies, two hundred groups a message, and a transmitter fixed by direction finding at a British base on Cyprus.
+
+tags:
+  - numbers station
+  - lincolnshire poacher
+  - shortwave radio
+  - cold war
+  - espionage
+  - signals intelligence
+  - e03
+  - mi6
+  - radio mystery
+  - science documentary
+
+# Source names from sources.md, in the order they appear under the video.
+sources:
+  - priyom-frequencies
+  - conet-format
+  - mason-schedule
+  - georgiou-cyprus
+  - wiki-poacher
+  - wiki-cherry-ripe
+  - wiki-unconfirmed
+
+# YouTube
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+# The film
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 005"
+  right: "THE LINCOLNSHIRE POACHER"
+
+thumbnail: ""

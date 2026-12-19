@@ -1,0 +1,112 @@
+# ep005 · eleven shots over 60 seconds, one per narration line.
+# Times are the cut points. The look is scripts/scene_template.html; nothing here
+# changes it.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.6
+  from: 0
+  to: 17
+  settle: 0.5
+  unit: "FREQUENCIES"
+
+- id: s02
+  kind: title
+  start: 2.6
+  end: 8.3
+  label: "SHORTWAVE · 1970s TO 2008"
+  display: "LINCOLNSHIRE POACHER"
+  sub: "A British numbers station"
+
+- id: s03
+  kind: spectrum
+  start: 8.3
+  end: 16.4
+  label: "SHORTWAVE"
+  at: 0.14
+  peak: "5.422 MHz"
+  axis: "5.4 - 16.5 MHz"
+  band:
+    from: 0.05
+    to: 0.95
+    label: "SEVENTEEN FREQUENCIES, THREE AT A TIME"
+
+- id: s04
+  kind: lines
+  start: 16.4
+  end: 21.3
+  label: "INTERVAL SIGNAL"
+  rows:
+    - "AN ENGLISH FOLK SONG"
+    - "SIX NOTES, GLOCKENSPIEL"
+
+- id: s05
+  kind: record
+  start: 21.3
+  end: 30.0
+  label: "THE HEADER"
+  chars: "39715"
+  values: [3, 9, 7, 1, 5]
+  highlight: false
+  axis: "READ TEN TIMES"
+  foot: "then two hundred groups of five"
+
+- id: s06
+  kind: stat
+  start: 30.0
+  end: 34.0
+  label: "THE MESSAGE"
+  value: "200×5"
+  caption: "GROUPS OF FIVE DIGITS"
+  bar:
+    value: 1.0
+    note: "then silence until the next hour"
+
+- id: s07
+  kind: timeline
+  start: 34.0
+  end: 40.5
+  label: "ON AIR"
+  ticks: 34
+  from_label: "1970s"
+  to_label: "JULY 2008"
+  note: "THREE DECADES, EVERY HOUR"
+
+- id: s08
+  kind: lines
+  start: 40.5
+  end: 45.5
+  label: "THE TWIN"
+  rows:
+    - "CHERRY RIPE"
+    - "SAME FORMAT, ASIA"
+    - "LAST HEARD 2009"
+
+- id: s09
+  kind: card
+  start: 45.5
+  end: 51.0
+  label: "A CYPRUS JOURNAL, 2011"
+  title: "British Bases in Cyprus and Signals Intelligence"
+  authors: "Giorgos Georgiou"
+  venue: "Hellenic Studies 19(2)"
+  date: "Autumn 2011"
+
+- id: s10
+  kind: lines
+  start: 51.0
+  end: 54.4
+  label: "THE RECORD"
+  rows:
+    - "NEVER CONFIRMED"
+    - "NEVER NAMED"
+
+- id: s11
+  kind: finale
+  start: 54.4
+  end: 60.0
+  rows:
+    - "THE TUNE STOPPED"
+    - "NOBODY SAID WHO"
+  note: "ep005 · every claim in sources.md"
