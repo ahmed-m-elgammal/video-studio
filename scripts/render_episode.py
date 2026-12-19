@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render one episode to out/<slug>.mp4.
+"""Render one episode to a master and a review copy.
 
     python scripts/render_episode.py episodes/ep001-wow-signal
     python scripts/render_episode.py episodes/ep001-wow-signal --dry-run
@@ -12,7 +12,8 @@ The episode is the input; nothing about the film is typed here. The script:
   3. writes out/scene/index.html, a page that draws every shot from shots.yaml;
   4. synthesises each narration line at its declared time, mixes the voice with
      the episode's music, and masters it;
-  5. renders the frames with the explainer-video engine and muxes the audio.
+  5. renders the frames with the explainer-video engine, muxes the audio, and
+     encodes two files: the master to publish, and a small review copy.
 
 The engine is pinned to a commit and cloned into .engine/ on first use, so a
 render on your laptop and a render in Actions use the same code. --dry-run stops
@@ -59,6 +60,29 @@ SHOT_KINDS = {
 }
 
 REQUIRED_SHOT_KEYS = ("id", "kind", "start", "end")
+
+# Two files come out of one render.
+#
+# The master is the one that gets published: H.264 High, a high quality ceiling and
+# a bitrate ceiling high enough that YouTube's re-encoder is never handed a thin
+# source. The review copy is small enough to download and watch on a phone while
+# deciding whether the cut is right. They are never interchangeable, so their names
+# say which is which.
+# The master does not re-encode the picture at all. The renderer already encodes
+# the frames at CRF 18 from its own lossless frame pipe, and encoding that again at
+# a higher setting cannot put back what the first pass removed; it only adds a
+# generation. So the master keeps the picture bit for bit and takes the audio
+# straight from the 48 kHz mix at 256 kbps, which is the one place a copy can
+# actually gain something. A bitrate floor on this content would be theatre: a
+# CRF 16 pass over a near-black film with static type comes out around 0.5 Mbps
+# because there is almost nothing in it to spend bits on.
+MASTER_AUDIO = "256k"
+REVIEW_ENCODE = {
+    "scale": "720:1280",
+    "crf": "30",
+    "preset": "veryfast",
+    "audio": "96k",
+}
 
 # What has to be on the machine before a render can finish, and what each one is for.
 REQUIRED_TOOLS = {
@@ -410,6 +434,84 @@ def silent_track(duration: float, out_path: Path) -> Path:
 # --------------------------------------------------------------------- render
 
 
+def make_master(render_file: Path, mix_wav: Path, target: Path) -> Path:
+    """The publish file: the renderer's picture untouched, the mix as 256k AAC."""
+    # The mix runs a fraction of a second past the picture. Cutting to the
+    # picture's own duration keeps the master exactly as long as the render,
+    # rather than trimming the last syllable with -shortest.
+    duration = float((probe_json(render_file).get("format") or {}).get("duration") or 0)
+    run(
+        [
+            "ffmpeg", "-y", "-v", "error",
+            "-i", str(render_file),
+            "-i", str(mix_wav),
+            "-map", "0:v:0", "-map", "1:a:0",
+            "-c:v", "copy",
+            "-c:a", "aac", "-b:a", MASTER_AUDIO,
+            "-t", f"{duration:.3f}",
+            "-movflags", "+faststart",
+            str(target),
+        ],
+        what="the master",
+    )
+    if not target.exists() or target.stat().st_size < 1024:
+        raise RenderError(f"The master produced no usable file at {target}.")
+    return target
+
+
+def make_review(render_file: Path, target: Path) -> Path:
+    """The small copy: same cut, 720x1280, lean enough to send to a phone."""
+    run(
+        [
+            "ffmpeg", "-y", "-v", "error",
+            "-i", str(render_file),
+            "-vf", f"scale={REVIEW_ENCODE['scale']}",
+            "-c:v", "libx264",
+            "-preset", REVIEW_ENCODE["preset"],
+            "-crf", REVIEW_ENCODE["crf"],
+            "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", REVIEW_ENCODE["audio"],
+            "-movflags", "+faststart",
+            str(target),
+        ],
+        what="the review encode",
+    )
+    if not target.exists() or target.stat().st_size < 1024:
+        raise RenderError(f"The review copy produced no usable file at {target}.")
+    return target
+
+
+def bitrate_mbps(path: Path) -> str:
+    """The file's own average bitrate, from the file, not from the settings."""
+    info = probe_json(path)
+    duration = float((info.get("format") or {}).get("duration") or 0)
+    size = float((info.get("format") or {}).get("size") or 0)
+    if duration <= 0:
+        return "unknown"
+    return f"{size * 8 / duration / 1_000_000:.1f} Mbps"
+
+
+def probe_json(path: Path) -> dict:
+    try:
+        result = subprocess.run(
+            [
+                "ffprobe", "-v", "error",
+                "-show_entries", "format=duration,size:stream=codec_name,width,height,r_frame_rate",
+                "-of", "json", str(path),
+            ],
+            capture_output=True,
+            text=True,
+        )
+    except FileNotFoundError:
+        return {}
+    if result.returncode != 0:
+        return {}
+    try:
+        return json.loads(result.stdout)
+    except ValueError:
+        return {}
+
+
 def render_command(
     engine_dir: Path, scene: Path, audio: Path, episode: dict, out_mp4: Path, fps: int
 ) -> list[str]:
@@ -515,7 +617,10 @@ def render_episode(
     out_dir = folder / "out"
     out_dir.mkdir(exist_ok=True)
     scene = write_scene(build_payload(episode, lines, shots), out_dir)
-    out_mp4 = out_dir / f"{episode['slug']}.mp4"
+    slug = episode["slug"]
+    render_file = out_dir / ".render" / f"{slug}.mp4"
+    master = out_dir / f"{slug}-master.mp4"
+    review = out_dir / f"{slug}-review.mp4"
     print(f"  {len(shots)} shots over {float(episode['duration']):.1f}s -> {display_path(scene)}")
 
     if dry_run:
@@ -527,9 +632,11 @@ def render_episode(
             print(f"    ffmpeg ... amix                            (places the lines at their times)")
             print(f"    python {engine_dir}/core/audio/mix_master.py --duration {episode['duration']} --bgm {episode.get('bgm') or 'docu_drone'} --voice ... --out out/audio/mix.wav")
         command = render_command(
-            engine_dir, scene, out_dir / "audio" / "mix.wav", episode, out_mp4, fps
+            engine_dir, scene, out_dir / "audio" / "mix.wav", episode, render_file, fps
         )
         print("    " + " ".join(command))
+        print(f"    ffmpeg ... -> {display_path(master)}   (master: picture copied, audio {MASTER_AUDIO})")
+        print(f"    ffmpeg ... -> {display_path(review)}   (review, {REVIEW_ENCODE['scale']}, CRF {REVIEW_ENCODE['crf']})")
         return None
 
     require_tools()
@@ -546,20 +653,28 @@ def render_episode(
         silent = silent_track(float(episode["duration"]), audio_dir / "silence.wav")
         final_audio = mix(engine_dir, silent, episode, audio_dir / "mix.wav")
 
-    render(engine_dir, scene, final_audio, episode, out_mp4, fps)
+    render(engine_dir, scene, final_audio, episode, render_file, fps)
+
+    print("  writing the master")
+    make_master(render_file, final_audio, master)
+    print("  encoding the review copy")
+    make_review(render_file, review)
 
     if not keep_audio:
         shutil.rmtree(audio_dir, ignore_errors=True)
+    shutil.rmtree(render_file.parent, ignore_errors=True)
 
     elapsed = time.time() - started
     print("")
-    print(f"Rendered {display_path(out_mp4)} in {elapsed / 60:.1f} minutes")
-    print(f"  {probe(out_mp4)}")
-    return out_mp4
+    print(f"Rendered {slug} in {elapsed / 60:.1f} minutes")
+    print(f"  master {display_path(master)}: {probe(master)} ({bitrate_mbps(master)})")
+    print(f"  review {display_path(review)}: {probe(review)} ({bitrate_mbps(review)})")
+    print("  The master is the file to publish. The review copy is for looking at.")
+    return master
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Render one episode to out/<slug>.mp4.")
+    parser = argparse.ArgumentParser(description="Render one episode to out/<slug>-master.mp4 and out/<slug>-review.mp4.")
     parser.add_argument("episode", help="Episode folder, e.g. episodes/ep001-wow-signal")
     parser.add_argument(
         "--engine-dir",

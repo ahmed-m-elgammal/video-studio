@@ -36,12 +36,12 @@ The script marks claims with a footnote: `...for 72 seconds.[^bigear-72s]`. The 
 python scripts/render_episode.py episodes/ep001-wow-signal
 ```
 
-This runs the source check, writes `out/scene/index.html` from `shots.yaml`, synthesises each line at its declared time, mixes voice and music, and renders `out/wow-signal.mp4` with the pinned engine. `--dry-run` writes the scene and prints the commands without spending ten minutes on frames.
+This runs the source check, writes `out/scene/index.html` from `shots.yaml`, synthesises each line at its declared time, mixes voice and music, and renders two files with the pinned engine: `out/wow-signal-master.mp4` to publish and `out/wow-signal-review.mp4` to look at. `--dry-run` writes the scene and prints the commands without spending ten minutes on frames.
 
 **4. Publish it.** Actions → *Publish episode*, or:
 
 ```bash
-python scripts/upload_youtube.py --episode episodes/ep001-wow-signal --video episodes/ep001-wow-signal/out/wow-signal.mp4
+python scripts/upload_youtube.py --episode episodes/ep001-wow-signal --video episodes/ep001-wow-signal/out/wow-signal-master.mp4
 ```
 
 The title, description, tags, privacy and schedule come from `episode.yaml`. The source list at the bottom of the description is built from `sources.md`. There is no title flag, on purpose: the words that go on YouTube are the words in the repo.
@@ -65,7 +65,7 @@ python scripts/check_sources.py episodes/*/
 | `shots.yaml` | The shot list the renderer consumes. |
 | `sources.md` | Every factual claim in the script, each with a URL. |
 | `README.md` | What it is, what state it is in. |
-| `out/` | Renders land here. Git-ignored. |
+| `out/` | Renders land here as `<slug>-master.mp4` and `<slug>-review.mp4`. Git-ignored. |
 
 ## Shots
 
@@ -98,7 +98,7 @@ All `workflow_dispatch`, all in `.github/workflows/`.
 | Workflow | Inputs | What it does |
 | --- | --- | --- |
 | `new-episode.yml` | brief, slug, title, tags | Scaffolds the folder and commits it back. |
-| `render.yml` | episode, fps | Renders and keeps the mp4 as the `episode-mp4` artifact for 30 days. |
+| `render.yml` | episode, fps | Renders and keeps two artifacts: `episode-master` (publish this) and `episode-review` (small, for looking at). |
 | `publish.yml` | episode, video path or render run, privacy, publish_at, dry_run | Uploads with metadata from `episode.yaml`. |
 
 ## What runs where

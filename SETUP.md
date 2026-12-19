@@ -130,7 +130,7 @@ them.
 
 ## 7. First run
 
-1. Render something first: **Actions > Render episode**, episode `episodes/ep001-wow-signal`. It ends with the `episode-mp4` artifact on the run.
+1. Render something first: **Actions > Render episode**, episode `episodes/ep001-wow-signal`. It ends with two artifacts on the run: `episode-master`, which is the file to publish, and `episode-review`, a small copy to look at first.
 2. **Actions > Publish episode**. Set the episode folder, leave `video_path` and `render_run_id` empty so it takes the newest successful render, and set `privacy` to `unlisted` for a first test. Leave `dry_run` on for the very first pass if you want to read the request body before it goes anywhere.
 3. Open the run. The last step writes a summary with the watch URL. If anything failed, the log names the API call and quotes Google's own error message.
 
@@ -181,7 +181,7 @@ an older model.
 
 The publish workflow has two routes, and neither commits a render:
 
-1. **From a render run.** Leave `video_path` empty. The workflow downloads the `episode-mp4` artifact from the newest successful *Render episode* run, or from the run id you pass in `render_run_id`. This is the normal route.
+1. **From a render run.** Leave `video_path` empty. The workflow downloads the `episode-master` artifact from the newest successful *Render episode* run, or from the run id you pass in `render_run_id`. This is the normal route, and it is always the master, never the review copy.
 2. **From the checkout.** Set `video_path` to a file in the repo. Useful for a one-off re-upload of something small, but GitHub blocks any single file over 100 MiB and warns above 50 MiB, so a real render does not belong in git.
 
 ## Troubleshooting

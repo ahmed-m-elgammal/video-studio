@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Publish one episode to YouTube, reading everything from the episode folder.
 
-    python scripts/upload_youtube.py --episode episodes/ep001-wow-signal --video episodes/ep001-wow-signal/out/wow-signal.mp4
+    python scripts/upload_youtube.py --episode episodes/ep001-wow-signal --video episodes/ep001-wow-signal/out/wow-signal-master.mp4
     python scripts/upload_youtube.py --episode episodes/ep001-wow-signal --video /tmp/wow-signal.mp4 --dry-run
 
 There is no title flag and no description flag. The title, description, tags,

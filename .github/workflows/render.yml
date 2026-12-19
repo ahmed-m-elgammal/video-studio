@@ -1,7 +1,11 @@
 name: Render episode
 
-# Renders one episode to out/<slug>.mp4 and keeps the file as a build artifact
-# for 30 days. Actions tab -> "Render episode" -> Run workflow.
+# Renders one episode and keeps two files from that one render:
+#
+#   episode-master  out/<slug>-master.mp4  the file that gets published
+#   episode-review  out/<slug>-review.mp4  a small copy for looking at
+#
+# Actions tab -> "Render episode" -> Run workflow.
 #
 # The engine is cloned at a pinned commit by scripts/render_episode.py, so this
 # workflow and a laptop run the same code. First run takes about ten minutes:
@@ -76,11 +80,22 @@ jobs:
           set -euo pipefail
           python scripts/render_episode.py "$EPISODE" --fps "$FPS"
 
-      - name: Keep the render
+      # The master is what publish.yml downloads. Ninety days, because it is the
+      # thing you would have to re-render to get back.
+      - name: Keep the master
         uses: actions/upload-artifact@v7
         with:
-          name: episode-mp4
-          path: episodes/*/out/*.mp4
+          name: episode-master
+          path: episodes/*/out/*-master.mp4
+          if-no-files-found: error
+          retention-days: 90
+
+      # The review copy is disposable: same cut, a quarter of the size.
+      - name: Keep the review copy
+        uses: actions/upload-artifact@v7
+        with:
+          name: episode-review
+          path: episodes/*/out/*-review.mp4
           if-no-files-found: error
           retention-days: 30
 
@@ -97,7 +112,11 @@ jobs:
             echo "- Episode: \`${EPISODE}\`"
             echo "- Result: \`${OUTCOME}\`"
             echo ""
-            echo "If it succeeded, the mp4 is in the \`episode-mp4\` artifact on this run."
+            echo "If it succeeded, this run has two artifacts:"
+            echo ""
+            echo "- \`episode-master\`: the file to publish (out/<slug>-master.mp4)"
+            echo "- \`episode-review\`: a small copy for looking at (out/<slug>-review.mp4)"
+            echo ""
             echo "Publish it with **Publish episode** and this run's id, or leave the"
-            echo "artifact run empty to use the newest successful render."
+            echo "run id empty to use the newest successful render."
           } >> "$GITHUB_STEP_SUMMARY"

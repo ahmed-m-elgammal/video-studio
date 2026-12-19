@@ -15,12 +15,12 @@ on:
         default: "episodes/ep001-wow-signal"
         type: string
       video_path:
-        description: "Path to the mp4 in this checkout. Leave empty to download the newest render."
+        description: "Path to the master mp4 in this checkout. Leave empty to download the newest render's master."
         required: false
         default: ""
         type: string
       render_run_id:
-        description: "Run id of a Render episode run to take the mp4 from. Empty = the newest successful one."
+        description: "Run id of a Render episode run to take the master from. Empty = the newest successful one."
         required: false
         default: ""
         type: string
@@ -125,15 +125,12 @@ jobs:
           fi
           echo "Downloading the artifact from run ${run_id}"
           rm -rf .render && mkdir -p .render
-          gh run download "$run_id" --name episode-mp4 --dir .render
+          gh run download "$run_id" --name episode-master --dir .render
 
           slug=$(python -c "import sys, yaml; print(yaml.safe_load(open(sys.argv[1] + '/episode.yaml'))['slug'])" "$EPISODE")
-          found=$(find .render -name "${slug}.mp4" -type f | head -1)
+          found=$(find .render -name "${slug}-master.mp4" -type f | head -1)
           if [ -z "$found" ]; then
-            found=$(find .render -name '*.mp4' -type f | head -1)
-          fi
-          if [ -z "$found" ]; then
-            echo "::error::The artifact from run ${run_id} contains no mp4."
+            echo "::error::The episode-master artifact from run ${run_id} has no ${slug}-master.mp4. Check that the render finished and that you are not pointing at a review artifact."
             exit 1
           fi
           echo "Using ${found}"
