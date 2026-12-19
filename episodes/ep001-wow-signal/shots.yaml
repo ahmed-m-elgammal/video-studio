@@ -1,0 +1,114 @@
+# ep001 · eleven shots over 60 seconds, one per narration line.
+# Times are the cut points of the finished film.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.6
+  from: 0
+  to: 72
+  settle: 0.55
+  unit: "SECONDS"
+
+- id: s02
+  kind: title
+  start: 2.6
+  end: 8.3
+  label: "AUGUST 15, 1977"
+  display: "BIG EAR"
+  sub: "Ohio State University Radio Observatory"
+
+- id: s03
+  kind: progress
+  start: 8.3
+  end: 16.4
+  label: "ONE POINT OF SKY"
+  segments: 6
+  caption: "THE ONLY WINDOW BIG EAR HAD"
+  foot: "72 seconds: six rows of the printout, twelve seconds each"
+
+- id: s04
+  kind: record
+  start: 16.4
+  end: 21.3
+  label: "CHANNEL 2"
+  chars: "6EQUJ5"
+  values: [6, 14, 26, 30, 19, 5]
+  axis: "INTENSITY, ONE ROW EVERY 12 SECONDS"
+  foot: "0-9 then A-U: U is 30 times a value of 1"
+
+- id: s05
+  kind: spectrum
+  start: 21.3
+  end: 29.8
+  label: "FREQUENCY"
+  at: 0.5
+  peak: "1420 MHz"
+  axis: "1400-1427 MHz"
+  band:
+    from: 0.34
+    to: 0.66
+    label: "RADIO ASTRONOMY BAND"
+
+- id: s06
+  kind: stat
+  start: 29.8
+  end: 31.9
+  label: "SIGNAL TO NOISE"
+  value: "×30"
+  caption: "THE BACKGROUND NOISE"
+  bar:
+    value: 1.0
+    note: "U, the peak value, is 30 to 31 times the noise"
+
+- id: s07
+  kind: record
+  start: 31.9
+  end: 36.6
+  label: "THE MARGIN"
+  chars: "6EQUJ5"
+  values: [6, 14, 26, 30, 19, 5]
+  reveal: 0
+  circle: true
+  margin_note: "Wow!"
+  axis: "JERRY EHMAN, A FEW DAYS LATER"
+
+- id: s08
+  kind: timeline
+  start: 36.6
+  end: 42.7
+  label: "RE-OBSERVATIONS"
+  ticks: 100
+  from_label: "1977"
+  to_label: "2026"
+  note: "NOTHING"
+
+- id: s09
+  kind: card
+  start: 42.7
+  end: 50.3
+  label: "FIVE DAYS AGO"
+  title: "Arecibo Wow! I. An Astrophysical Explanation for the Wow! Signal"
+  authors: "A. Méndez · K. N. Ortiz Ceballos · J. I. Zuluaga"
+  venue: "The Astrophysical Journal 1013, 187"
+  date: "14 December 2026"
+  stamp: "NATURAL"
+
+- id: s10
+  kind: lines
+  start: 50.3
+  end: 56.6
+  label: "WHAT THE PAPER DOES NOT CLAIM"
+  rows:
+    - "THE CASE IS NOT CLOSED"
+    - "NEVER SEEN IN SPACE"
+    - "NO CLOUD NAMED"
+
+- id: s11
+  kind: finale
+  start: 56.6
+  end: 60.0
+  rows:
+    - "THE RECORD STANDS"
+    - "THE SIGNAL DOES NOT"
+  note: "ep001 · every claim in sources.md"

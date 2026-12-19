@@ -1,0 +1,16 @@
+# YouTube publishing. Versions verified against PyPI on 2026-12-19.
+google-api-python-client>=2.180.0,<3
+google-auth>=2.40.0,<3
+google-auth-oauthlib>=1.2.0,<2
+google-auth-httplib2>=0.2.0,<1
+python-dotenv>=1.0.0,<2
+
+# Episode files.
+pyyaml>=6.0,<7
+
+# Rendering only. The engine's audio pipeline needs numpy and scipy, and its
+# narration is synthesised with edge-tts. Publishing does not need these, but
+# one requirements file is simpler than two and they are small.
+numpy>=1.26,<3
+scipy>=1.11,<2
+edge-tts>=7.0,<8

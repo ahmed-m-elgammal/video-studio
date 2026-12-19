@@ -1,0 +1,108 @@
+name: New episode
+
+# The "any story" button: Actions tab -> "New episode" -> Run workflow.
+# It scaffolds episodes/epNNN-slug/ from episodes/_template, numbers it as
+# max+1, and commits it back to the branch you ran it from.
+
+on:
+  workflow_dispatch:
+    inputs:
+      brief:
+        description: "The story in a sentence or two. Becomes the description and the first script line."
+        required: true
+        type: string
+      slug:
+        description: "Folder slug, lowercase with hyphens, e.g. wow-signal"
+        required: true
+        type: string
+      title:
+        description: "Episode title, as it will appear on YouTube"
+        required: true
+        type: string
+      tags:
+        description: "Comma-separated YouTube tags (optional)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+# Two scaffolds at once could pick the same episode number.
+concurrency:
+  group: new-episode
+  cancel-in-progress: false
+
+jobs:
+  scaffold:
+    name: Scaffold the episode folder
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install the one dependency this needs
+        run: pip install "pyyaml>=6.0,<7"
+
+      # Inputs go in as environment variables, so a title with quotes or a $
+      # in it cannot break the shell.
+      - name: Scaffold the folder
+        id: scaffold
+        env:
+          BRIEF: ${{ inputs.brief }}
+          SLUG: ${{ inputs.slug }}
+          TITLE: ${{ inputs.title }}
+          TAGS: ${{ inputs.tags }}
+        run: |
+          set -euo pipefail
+          python scripts/new_episode.py \
+            --title "$TITLE" \
+            --slug "$SLUG" \
+            --brief "$BRIEF" \
+            --tags "$TAGS"
+
+      - name: Commit and push
+        env:
+          FOLDER: ${{ steps.scaffold.outputs.folder }}
+          TITLE: ${{ inputs.title }}
+        run: |
+          set -euo pipefail
+          if [ -z "${FOLDER:-}" ]; then
+            echo "::error::The scaffold step did not report a folder, so there is nothing to commit."
+            exit 1
+          fi
+          git config user.name "video-studio"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$FOLDER"
+          git commit -m "New episode: $TITLE ($FOLDER)"
+          git push
+
+      - name: Write the run summary
+        if: always()
+        env:
+          FOLDER: ${{ steps.scaffold.outputs.folder }}
+          TITLE: ${{ inputs.title }}
+          OUTCOME: ${{ steps.scaffold.outcome }}
+        run: |
+          set -uo pipefail
+          {
+            echo "## New episode"
+            echo ""
+            if [ -n "${FOLDER:-}" ]; then
+              echo "Created \`${FOLDER}\`."
+              echo ""
+              echo "Next, in this order:"
+              echo "1. \`${FOLDER}/script.md\`: the lines, with a time for each"
+              echo "2. \`${FOLDER}/sources.md\`: a URL for every claim, marked \`[^name]\` in the script"
+              echo "3. \`${FOLDER}/shots.yaml\`: one shot per stretch of narration"
+              echo "4. Run **Render episode** with \`${FOLDER}\`"
+            else
+              echo "No folder was created (the step ended as \`${OUTCOME}\`). Read its log."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

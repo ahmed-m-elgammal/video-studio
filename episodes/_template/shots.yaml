@@ -1,0 +1,32 @@
+# One shot per stretch of the episode.
+#
+# Times are seconds from the start. The shots have to cover 0 to the episode
+# duration with no gap and no overlap, and render_episode.py refuses the render
+# if they do not.
+#
+# Kinds, and the fields each one reads:
+#
+#   title     label, display, sub                 one large line with an underline
+#   counter   label, from, to, unit, sub          a number counting up
+#   progress  label, segments, caption, foot      a bar filling across the shot
+#   stat      label, value, label, bar{value,note} one large figure
+#   lines     label, rows[]                       rows appearing one by one
+#   record    label, chars, values[], circle, margin_note, axis, foot
+#                                                 a column of characters with value bars
+#   spectrum  label, at, axis, band{from,to,label}
+#                                                 a noise floor with one spike
+#   timeline  label, ticks, from_label, to_label, note
+#                                                 a baseline of ticks filling in
+#   card      label, title, authors, venue, date, stamp
+#                                                 a framed document card
+#   finale    rows[], note                        two or three large closing lines
+#   still     label, text                         a plain paragraph
+#
+# Every kind also takes label, which prints small and dim above the content.
+
+- id: s01
+  kind: still
+  start: 0.0
+  end: 60.0
+  label: "DRAFT"
+  text: "{{brief}}"

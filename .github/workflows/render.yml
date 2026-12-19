@@ -1,0 +1,94 @@
+name: Render episode
+
+# Renders one episode to out/<slug>.mp4 and keeps the file as a build artifact
+# for 30 days. Actions tab -> "Render episode" -> Run workflow.
+#
+# The engine is cloned at a pinned commit by scripts/render_episode.py, so this
+# workflow and a laptop run the same code. First run takes about ten minutes:
+# npm install plus a Chromium download, then the frames.
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode folder"
+        required: true
+        default: "episodes/ep001-wow-signal"
+        type: string
+      fps:
+        description: "Frame rate"
+        required: true
+        default: "30"
+        type: choice
+        options:
+          - "30"
+          - "24"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ inputs.episode }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render ${{ inputs.episode }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Render
+        env:
+          EPISODE: ${{ inputs.episode }}
+          FPS: ${{ inputs.fps }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -euo pipefail
+          python scripts/render_episode.py "$EPISODE" --fps "$FPS"
+
+      - name: Keep the render
+        uses: actions/upload-artifact@v7
+        with:
+          name: episode-mp4
+          path: episodes/*/out/*.mp4
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Write the run summary
+        if: always()
+        env:
+          EPISODE: ${{ inputs.episode }}
+          OUTCOME: ${{ job.status }}
+        run: |
+          set -uo pipefail
+          {
+            echo "## Render"
+            echo ""
+            echo "- Episode: \`${EPISODE}\`"
+            echo "- Result: \`${OUTCOME}\`"
+            echo ""
+            echo "If it succeeded, the mp4 is in the \`episode-mp4\` artifact on this run."
+            echo "Publish it with **Publish episode** and this run's id, or leave the"
+            echo "artifact run empty to use the newest successful render."
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,53 @@
+# ep001: the first real episode. Filled in from the finished 60-second film.
+# Every value here is read by the renderer and the publisher.
+
+number: 1
+slug: wow-signal
+title: "The Wow! Signal"
+
+description: |
+  On 15 August 1977 a radio telescope in Ohio heard something for 72 seconds and never heard it again. This is what the printout actually recorded, and what a new paper does and does not claim about it.
+
+tags:
+  - wow signal
+  - seti
+  - radio astronomy
+  - big ear
+  - 6equj5
+  - jerry ehman
+  - astrophysics
+  - space mystery
+  - science documentary
+
+# Source names from sources.md, in the order they appear under the video.
+sources:
+  - bigear-detection
+  - bigear-72s
+  - bigear-6equj5
+  - wikipedia-wow
+  - bigear-30x
+  - seti-wow
+  - paper-arecibo-wow
+  - paper-doi
+
+# YouTube
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+# The film
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 001"
+  right: "THE WOW! SIGNAL"
+
+thumbnail: ""

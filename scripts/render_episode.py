@@ -1,0 +1,568 @@
+#!/usr/bin/env python3
+"""Render one episode to out/<slug>.mp4.
+
+    python scripts/render_episode.py episodes/ep001-wow-signal
+    python scripts/render_episode.py episodes/ep001-wow-signal --dry-run
+
+The episode is the input; nothing about the film is typed here. The script:
+
+  1. runs check_sources.py, so an unsourced claim stops the render;
+  2. reads episode.yaml, script.md and shots.yaml, and checks that the shots
+     cover the whole episode with no gap and no overlap;
+  3. writes out/scene/index.html, a page that draws every shot from shots.yaml;
+  4. synthesises each narration line at its declared time, mixes the voice with
+     the episode's music, and masters it;
+  5. renders the frames with the explainer-video engine and muxes the audio.
+
+The engine is pinned to a commit and cloned into .engine/ on first use, so a
+render on your laptop and a render in Actions use the same code. --dry-run stops
+after step 3 and prints the commands it would run, which is the fast way to
+check an episode's timing before spending ten minutes on frames.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import yaml
+
+import check_sources
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+TEMPLATE = REPO_ROOT / "scripts" / "scene_template.html"
+PAYLOAD_MARKER = "/*__EPISODE_JSON__*/"
+
+# The engine. Pinned, because a render should not change under you because
+# someone pushed to main.
+ENGINE_REPO = "https://github.com/doorlessai/explainer-video"
+ENGINE_PIN = "47369c4ae24036b039a5edf14ee260b03a516355"
+
+SHOT_KINDS = {
+    "title": "a kicker, one display line, an underline and an optional sub-line",
+    "counter": "a number counting from `from` to `to`, with a unit and optional sub-line",
+    "progress": "a bar filling to full over the shot, split into `segments` cells",
+    "stat": "one large value, a label, and an optional bar",
+    "lines": "rows of text appearing one after another",
+    "record": "a column of characters with a value bar beside each, optionally circled",
+    "spectrum": "a noise floor with one spike, an axis label and an optional band bracket",
+    "timeline": "a baseline with `ticks` marks filling in, with end labels",
+    "card": "a framed document card: title, authors, venue, date, stamp",
+    "finale": "two or three large lines, with an optional small note",
+    "still": "a plain paragraph of text",
+}
+
+REQUIRED_SHOT_KEYS = ("id", "kind", "start", "end")
+
+
+class RenderError(Exception):
+    """A problem worth stopping for, with a message meant for a person."""
+
+
+# ------------------------------------------------------------------- shots.yaml
+
+
+def load_shots(path: Path, duration: float) -> list[dict]:
+    if not path.is_file():
+        raise RenderError(f"{path} is missing. Every episode needs a shot list.")
+
+    try:
+        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except yaml.YAMLError as error:
+        raise RenderError(f"{path} is not valid YAML:\n{error}") from error
+
+    if isinstance(raw, dict) and "shots" in raw:
+        raw = raw["shots"]
+    if not isinstance(raw, list) or not raw:
+        raise RenderError(f"{path} has to be a list of shots, one per stretch of narration.")
+
+    shots: list[dict] = []
+    seen: set[str] = set()
+    for index, shot in enumerate(raw, start=1):
+        if not isinstance(shot, dict):
+            raise RenderError(f"{path}: shot {index} is not a mapping.")
+        missing = [key for key in REQUIRED_SHOT_KEYS if key not in shot]
+        if missing:
+            raise RenderError(f"{path}: shot {index} is missing {', '.join(missing)}.")
+        shot_id = str(shot["id"])
+        if shot_id in seen:
+            raise RenderError(f"{path}: shot id {shot_id!r} is used twice.")
+        seen.add(shot_id)
+        kind = str(shot["kind"])
+        if kind not in SHOT_KINDS:
+            raise RenderError(
+                f"{path}: shot {shot_id} has kind {kind!r}. The kinds are: "
+                + ", ".join(sorted(SHOT_KINDS))
+                + ". Add one to scripts/scene_template.html if you need a new look."
+            )
+        try:
+            start = float(shot["start"])
+            end = float(shot["end"])
+        except (TypeError, ValueError):
+            raise RenderError(f"{path}: shot {shot_id} has a start or end that is not a number.")
+        if end <= start:
+            raise RenderError(f"{path}: shot {shot_id} ends at {end}s, at or before its start {start}s.")
+        shot["id"] = shot_id
+        shot["kind"] = kind
+        shot["start"] = round(start, 3)
+        shot["end"] = round(end, 3)
+        validate_shot(path, shot)
+        shots.append(shot)
+
+    shots.sort(key=lambda item: item["start"])
+
+    # Coverage: a gap is a black frame nobody planned, an overlap is two shots
+    # fighting over the same second.
+    if abs(shots[0]["start"]) > 0.02:
+        raise RenderError(
+            f"{path}: the first shot starts at {shots[0]['start']}s, not 0. "
+            "The episode has to be covered from the first frame."
+        )
+    for previous, following in zip(shots, shots[1:]):
+        if following["start"] - previous["end"] > 0.02:
+            raise RenderError(
+                f"{path}: {previous['end']}s to {following['start']}s is a gap between "
+                f"shot {previous['id']} and shot {following['id']}. Nothing would be drawn there."
+            )
+        if previous["end"] - following["start"] > 0.02:
+            raise RenderError(
+                f"{path}: shot {previous['id']} ends at {previous['end']}s but shot "
+                f"{following['id']} starts at {following['start']}s. Shots cannot overlap."
+            )
+    if abs(shots[-1]["end"] - duration) > 0.02:
+        raise RenderError(
+            f"{path}: the last shot ends at {shots[-1]['end']}s but the episode is "
+            f"{duration}s long. Change the shot or the duration; they have to agree."
+        )
+    return shots
+
+
+def validate_shot(path: Path, shot: dict) -> None:
+    """Per-kind checks, so a missing field fails here and not inside the browser."""
+    kind = shot["kind"]
+    shot_id = shot["id"]
+    if kind in {"title", "card"} and not shot.get("display") and not shot.get("title"):
+        raise RenderError(f"{path}: shot {shot_id} ({kind}) needs `display` or `title`.")
+    if kind == "counter":
+        if "from" not in shot or "to" not in shot:
+            raise RenderError(f"{path}: shot {shot_id} (counter) needs `from` and `to`.")
+    if kind == "stat" and not shot.get("value"):
+        raise RenderError(f"{path}: shot {shot_id} (stat) needs `value`.")
+    if kind == "still" and not shot.get("text"):
+        raise RenderError(f"{path}: shot {shot_id} (still) needs `text`.")
+    if kind in {"lines", "finale"} and not shot.get("rows"):
+        raise RenderError(f"{path}: shot {shot_id} ({kind}) needs `rows`.")
+    if kind == "record":
+        chars = shot.get("chars")
+        values = shot.get("values")
+        if not isinstance(chars, str) or not chars:
+            raise RenderError(f"{path}: shot {shot_id} (record) needs a `chars` string.")
+        if not isinstance(values, list) or len(values) != len(chars):
+            raise RenderError(
+                f"{path}: shot {shot_id} (record) needs `values` with one number per "
+                f"character; {chars} has {len(chars)} characters."
+            )
+    if kind == "spectrum" and "at" not in shot:
+        raise RenderError(
+            f"{path}: shot {shot_id} (spectrum) needs `at`, where the spike sits, 0 to 1."
+        )
+
+
+# ---------------------------------------------------------------------- scene
+
+
+def build_payload(episode: dict, lines: list[check_sources.ScriptLine], shots: list[dict]) -> dict:
+    duration = float(episode["duration"])
+    timed = []
+    for index, line in enumerate(lines):
+        end = lines[index + 1].start if index + 1 < len(lines) else duration
+        timed.append({"start": round(line.start, 3), "end": round(end, 3), "text": line.text})
+
+    hud = episode.get("hud") or {}
+    return {
+        "slug": episode["slug"],
+        "number": int(episode["number"]),
+        "title": episode["title"],
+        "duration": duration,
+        "aspect": str(episode["aspect"]),
+        "hud": {
+            "left": str(hud.get("left") or f"RECORD {int(episode['number']):03d}"),
+            "right": str(hud.get("right") or str(episode["style"]).upper()),
+        },
+        "lines": timed,
+        "shots": shots,
+    }
+
+
+def write_scene(payload: dict, out_dir: Path) -> Path:
+    template = TEMPLATE.read_text(encoding="utf-8")
+    if PAYLOAD_MARKER not in template:
+        raise RenderError(
+            f"{TEMPLATE} has no {PAYLOAD_MARKER} marker, so the episode data cannot be injected."
+        )
+    data = json.dumps(payload, ensure_ascii=False, indent=1).replace("</", "<\\/")
+    scene_dir = out_dir / "scene"
+    scene_dir.mkdir(parents=True, exist_ok=True)
+    scene = scene_dir / "index.html"
+    scene.write_text(template.replace(PAYLOAD_MARKER, data), encoding="utf-8")
+    return scene
+
+
+# --------------------------------------------------------------------- engine
+
+
+def run(command: list[str], cwd: Path | None = None, what: str = "") -> None:
+    """Run a command, streaming its output, and stop with a useful message on failure."""
+    printable = " ".join(command)
+    print(f"  $ {printable}")
+    result = subprocess.run(command, cwd=str(cwd) if cwd else None)
+    if result.returncode != 0:
+        raise RenderError(
+            f"{what or command[0]} failed with exit code {result.returncode}. The command was:\n"
+            f"    {printable}\n"
+            "The output above is the reason. Nothing was written to out/."
+        )
+
+
+def engine_ready(engine_dir: Path) -> Path:
+    """Clone the pinned engine if needed and make sure it can run."""
+    if not (engine_dir / "core" / "render" / "render-video.mjs").is_file():
+        if engine_dir.exists() and any(engine_dir.iterdir()):
+            raise RenderError(
+                f"{engine_dir} exists but is not the explainer-video engine (no "
+                "core/render/render-video.mjs). Delete it, or pass --engine-dir somewhere else."
+            )
+        print(f"Cloning the engine into {engine_dir} (first run only)")
+        run(["git", "clone", "--quiet", ENGINE_REPO, str(engine_dir)], what="git clone")
+    run(["git", "-C", str(engine_dir), "checkout", "--quiet", ENGINE_PIN], what="git checkout")
+
+    if not (engine_dir / "node_modules").is_dir():
+        print("Installing the engine's node packages (first run only, about a minute)")
+        run(["npm", "install", "--no-audit", "--no-fund", "--loglevel", "error"], cwd=engine_dir, what="npm install")
+
+    if not chromium_available():
+        print("No Chrome found, so installing the engine's headless Chromium")
+        run(
+            ["npx", "--yes", "playwright-core", "install", "chromium"],
+            cwd=engine_dir,
+            what="playwright-core install chromium",
+        )
+    return engine_dir
+
+
+def chromium_available() -> bool:
+    if os.environ.get("CHROME_PATH") and Path(os.environ["CHROME_PATH"]).exists():
+        return True
+    for candidate in (
+        "/usr/bin/google-chrome",
+        "/usr/bin/google-chrome-stable",
+        "/usr/bin/chromium",
+        "/usr/bin/chromium-browser",
+        "/snap/bin/chromium",
+    ):
+        if Path(candidate).exists():
+            return True
+    cache = Path.home() / ".cache" / "ms-playwright"
+    if cache.is_dir() and any(cache.glob("chromium-*")):
+        return True
+    return False
+
+
+# ---------------------------------------------------------------------- audio
+
+
+def synthesize(engine_dir: Path, lines: list[check_sources.ScriptLine], episode: dict, audio_dir: Path) -> list[Path]:
+    """One wav per line, so every line lands at the time script.md declares."""
+    audio_dir.mkdir(parents=True, exist_ok=True)
+    tts = engine_dir / "core" / "audio" / "tts_align.py"
+    if not tts.is_file():
+        raise RenderError(f"{tts} is missing from the engine, so the narration cannot be voiced.")
+
+    voice = str(episode.get("voice") or "en-US-AndrewMultilingualNeural")
+    rate = str(episode.get("rate") or "+0%")
+    python = shutil.which("python3") or sys.executable
+
+    wavs: list[Path] = []
+    for line in lines:
+        out_wav = audio_dir / f"{line.line_id}.wav"
+        if out_wav.exists() and out_wav.stat().st_size > 0:
+            print(f"  {line.line_id}: reusing {out_wav.name}")
+            wavs.append(out_wav)
+            continue
+        print(f"  {line.line_id}: {len(line.text)} characters -> {voice} {rate}")
+        run(
+            [
+                python,
+                str(tts),
+                "--text",
+                line.text,
+                "--voice",
+                voice,
+                "--rate",
+                rate,
+                "--out-wav",
+                str(out_wav),
+            ],
+            what=f"narration for {line.line_id}",
+        )
+        if not out_wav.exists() or out_wav.stat().st_size == 0:
+            raise RenderError(
+                f"The voice for {line.line_id} produced no audio. The engine's TTS falls back to a "
+                "local voice when edge-tts is unreachable; if this is a CI run, check that the "
+                "job has network access and that edge-tts installed from requirements.txt."
+            )
+        wavs.append(out_wav)
+    return wavs
+
+
+def build_voice_track(wavs: list[Path], lines: list[check_sources.ScriptLine], duration: float, out_path: Path) -> Path:
+    """Place every line's audio at its declared start time on one 48k stereo track."""
+    if not wavs:
+        raise RenderError("There is no narration to place.")
+    inputs: list[str] = []
+    filters: list[str] = []
+    for index, (wav, line) in enumerate(zip(wavs, lines)):
+        inputs += ["-i", str(wav)]
+        delay_ms = int(round(line.start * 1000))
+        filters.append(f"[{index}:a]adelay={delay_ms}|{delay_ms}[a{index}]")
+    mix_inputs = "".join(f"[a{index}]" for index in range(len(wavs)))
+    filter_complex = ";".join(filters) + (
+        f";{mix_inputs}amix=inputs={len(wavs)}:normalize=0:dropout_transition=0[out]"
+    )
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    run(
+        [
+            "ffmpeg", "-y", "-v", "error",
+            *inputs,
+            "-filter_complex", filter_complex,
+            "-map", "[out]",
+            "-ar", "48000", "-ac", "2",
+            "-t", f"{duration:.3f}",
+            str(out_path),
+        ],
+        what="placing the narration on the timeline",
+    )
+    return out_path
+
+
+def mix(engine_dir: Path, voice_track: Path, episode: dict, out_path: Path) -> Path:
+    """Voice plus the episode's music, mastered to -14 LUFS."""
+    mixer = engine_dir / "core" / "audio" / "mix_master.py"
+    if not mixer.is_file():
+        raise RenderError(f"{mixer} is missing from the engine, so the audio cannot be mixed.")
+    python = shutil.which("python3") or sys.executable
+    command = [
+        python,
+        str(mixer),
+        "--duration", f"{float(episode['duration']):.3f}",
+        "--bgm", str(episode.get("bgm") or "docu_drone"),
+        "--voice", str(voice_track),
+        "--out", str(out_path),
+    ]
+    if episode.get("bgm_gain") is not None:
+        command += ["--bgm-gain", str(episode["bgm_gain"])]
+    run(command, what="the audio mix")
+    if not out_path.exists() or out_path.stat().st_size == 0:
+        raise RenderError(f"The mix produced no file at {out_path}.")
+    return out_path
+
+
+def silent_track(duration: float, out_path: Path) -> Path:
+    run(
+        [
+            "ffmpeg", "-y", "-v", "error",
+            "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000",
+            "-t", f"{duration:.3f}", str(out_path),
+        ],
+        what="building a silent audio track",
+    )
+    return out_path
+
+
+# --------------------------------------------------------------------- render
+
+
+def render(engine_dir: Path, scene: Path, audio: Path, episode: dict, out_mp4: Path, fps: int) -> Path:
+    renderer = engine_dir / "core" / "render" / "render-video.mjs"
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    run(
+        [
+            "node",
+            str(renderer),
+            str(scene),
+            "--aspect", str(episode["aspect"]),
+            "--fps", str(fps),
+            "--duration", f"{float(episode['duration']):.3f}",
+            "--audio", str(audio),
+            "--out", str(out_mp4),
+        ],
+        cwd=engine_dir,
+        what="the frame render",
+    )
+    if not out_mp4.exists() or out_mp4.stat().st_size < 1024:
+        raise RenderError(
+            f"The renderer reported success but {out_mp4} is missing or empty. "
+            "Read the renderer output above; the usual cause is a scene that threw before "
+            "window.READY was set."
+        )
+    return out_mp4
+
+
+def display_path(path: Path) -> str:
+    """A path relative to the repo when it is inside it, absolute when it is not."""
+    try:
+        return str(path.relative_to(REPO_ROOT))
+    except ValueError:
+        return str(path)
+
+
+def probe(path: Path) -> str:
+    """Ask ffprobe what the file actually is, rather than trusting the renderer."""
+    try:
+        result = subprocess.run(
+            [
+                "ffprobe", "-v", "error",
+                "-show_entries", "format=duration,size:stream=codec_name,width,height,r_frame_rate",
+                "-of", "json", str(path),
+            ],
+            capture_output=True,
+            text=True,
+        )
+    except FileNotFoundError:
+        return "ffprobe not found, so the file was not inspected."
+    if result.returncode != 0:
+        return f"ffprobe could not read {path}: {result.stderr.strip()[:300]}"
+    try:
+        data = json.loads(result.stdout)
+    except ValueError:
+        return "ffprobe returned something unreadable."
+    streams = data.get("streams") or []
+    video = next((s for s in streams if s.get("width")), {})
+    audio = next((s for s in streams if s.get("codec_name") and not s.get("width")), {})
+    duration = float((data.get("format") or {}).get("duration") or 0)
+    size_mb = float((data.get("format") or {}).get("size") or 0) / 1024 / 1024
+    return (
+        f"{video.get('width')}x{video.get('height')} {video.get('codec_name')} "
+        f"{video.get('r_frame_rate')} fps, audio {audio.get('codec_name') or 'none'}, "
+        f"{duration:.2f}s, {size_mb:.1f} MB"
+    )
+
+
+# ----------------------------------------------------------------------- main
+
+
+def render_episode(
+    folder: Path,
+    engine_dir: Path,
+    fps: int,
+    voice: bool,
+    dry_run: bool,
+    keep_audio: bool,
+) -> Path | None:
+    problems, warnings, stats = check_sources.check(folder)
+    for warning in warnings:
+        print(f"  warning: {warning}")
+    if problems:
+        for problem in problems:
+            print(f"  FAIL: {problem}", file=sys.stderr)
+        raise RenderError(
+            f"{folder.name} did not pass the source check, so it was not rendered. "
+            "Run python scripts/check_sources.py to see the same list on its own."
+        )
+    print(f"  {stats['lines']} lines, {stats['claims']} marked claims, {stats['sources']} sources")
+
+    episode = check_sources.load_episode(folder)
+    lines = check_sources.parse_script(folder / "script.md")
+    shots = load_shots(folder / "shots.yaml", float(episode["duration"]))
+
+    out_dir = folder / "out"
+    out_dir.mkdir(exist_ok=True)
+    scene = write_scene(build_payload(episode, lines, shots), out_dir)
+    out_mp4 = out_dir / f"{episode['slug']}.mp4"
+    print(f"  {len(shots)} shots over {float(episode['duration']):.1f}s -> {display_path(scene)}")
+
+    if dry_run:
+        print("")
+        print("Dry run: the scene is written and nothing was rendered. The commands would be:")
+        print(f"    npm install                                (in {engine_dir})")
+        if voice:
+            print(f"    python {engine_dir}/core/audio/tts_align.py --text <each line> --out-wav out/audio/L01.wav ...")
+            print(f"    ffmpeg ... amix                            (places the lines at their times)")
+            print(f"    python {engine_dir}/core/audio/mix_master.py --duration {episode['duration']} --bgm {episode.get('bgm') or 'docu_drone'} --voice ... --out out/audio/mix.wav")
+        print(f"    node {engine_dir}/core/render/render-video.mjs {scene} --aspect {episode['aspect']} --fps {fps} --duration {episode['duration']} --audio <mix> --out {out_mp4}")
+        return None
+
+    started = time.time()
+    engine_ready(engine_dir)
+
+    audio_dir = out_dir / "audio"
+    if voice:
+        wavs = synthesize(engine_dir, lines, episode, audio_dir)
+        track = build_voice_track(wavs, lines, float(episode["duration"]), audio_dir / "voice.wav")
+        final_audio = mix(engine_dir, track, episode, audio_dir / "mix.wav")
+    else:
+        print("  --no-voice: rendering the music bed only")
+        silent = silent_track(float(episode["duration"]), audio_dir / "silence.wav")
+        final_audio = mix(engine_dir, silent, episode, audio_dir / "mix.wav")
+
+    render(engine_dir, scene, final_audio, episode, out_mp4, fps)
+
+    if not keep_audio:
+        shutil.rmtree(audio_dir, ignore_errors=True)
+
+    elapsed = time.time() - started
+    print("")
+    print(f"Rendered {display_path(out_mp4)} in {elapsed / 60:.1f} minutes")
+    print(f"  {probe(out_mp4)}")
+    return out_mp4
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Render one episode to out/<slug>.mp4.")
+    parser.add_argument("episode", help="Episode folder, e.g. episodes/ep001-wow-signal")
+    parser.add_argument(
+        "--engine-dir",
+        default=str(REPO_ROOT / ".engine"),
+        help="Where the pinned explainer-video checkout lives (default: .engine in the repo root).",
+    )
+    parser.add_argument("--fps", type=int, default=30, help="Frame rate (default: 30).")
+    parser.add_argument("--no-voice", action="store_true", help="Skip the narration, keep the music.")
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Write the scene and print the commands, but render nothing.",
+    )
+    parser.add_argument("--keep-audio", action="store_true", help="Keep the intermediate wavs in out/audio.")
+    args = parser.parse_args(argv)
+
+    folder = Path(args.episode.rstrip("/"))
+    if not folder.is_dir():
+        print(f"ERROR: {folder} is not a folder.", file=sys.stderr)
+        return 1
+
+    print(f"Rendering {folder.name}")
+    try:
+        render_episode(
+            folder=folder,
+            engine_dir=Path(args.engine_dir).expanduser().resolve(),
+            fps=args.fps,
+            voice=not args.no_voice,
+            dry_run=args.dry_run,
+            keep_audio=args.keep_audio,
+        )
+    except RenderError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            print(f"::error::{str(error).splitlines()[0]}", flush=True)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

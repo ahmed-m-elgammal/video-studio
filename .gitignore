@@ -1,0 +1,16 @@
+# Secrets and local credentials
+.env
+client_secret*.json
+token.json
+
+# Episode renders and the generated scene: they are build output, not source.
+episodes/*/out/
+
+# The pinned engine checkout that render_episode.py clones.
+.engine/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

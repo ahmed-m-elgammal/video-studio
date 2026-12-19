@@ -1,0 +1,196 @@
+name: Publish episode
+
+# Uploads a rendered episode to YouTube, with the title, description, tags,
+# privacy and schedule taken from episode.yaml. No title is typed here: the
+# words that go on YouTube are the words in the repo.
+#
+# Actions tab -> "Publish episode" -> Run workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode folder"
+        required: true
+        default: "episodes/ep001-wow-signal"
+        type: string
+      video_path:
+        description: "Path to the mp4 in this checkout. Leave empty to download the newest render."
+        required: false
+        default: ""
+        type: string
+      render_run_id:
+        description: "Run id of a Render episode run to take the mp4 from. Empty = the newest successful one."
+        required: false
+        default: ""
+        type: string
+      privacy:
+        description: "Override privacy from episode.yaml (unlisted is the safe choice for a first upload)"
+        required: false
+        default: ""
+        type: choice
+        options:
+          - ""
+          - unlisted
+          - public
+          - private
+      publish_at:
+        description: "Override publish_at from episode.yaml, ISO 8601 with an offset"
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: "Print the request body and stop before uploading"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  actions: read
+
+# One upload at a time. Two runs at once would both spend upload quota and can
+# race on the same channel.
+concurrency:
+  group: youtube-upload
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish ${{ inputs.episode }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # The secrets are checked before anything expensive happens. They are
+      # never printed.
+      - name: Check that the YouTube secrets are set
+        if: ${{ !inputs.dry_run }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          set -uo pipefail
+          missing=()
+          for name in YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN; do
+            if [ -z "${!name:-}" ]; then
+              missing+=("$name")
+            fi
+          done
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error::Missing repository secret(s): ${missing[*]}. Add them under Settings > Secrets and variables > Actions. See SETUP.md step 6."
+            exit 1
+          fi
+          echo "All three YouTube secrets are present."
+
+      - name: Find the video
+        id: video
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VIDEO_PATH: ${{ inputs.video_path }}
+          RUN_ID: ${{ inputs.render_run_id }}
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          set -euo pipefail
+          if [ -n "${VIDEO_PATH:-}" ]; then
+            echo "Using the file at ${VIDEO_PATH}"
+            echo "path=${VIDEO_PATH}" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          run_id="${RUN_ID:-}"
+          if [ -z "$run_id" ]; then
+            run_id=$(gh run list --workflow=render.yml --status success --limit 1 \
+              --json databaseId --jq '.[0].databaseId')
+          fi
+          if [ -z "$run_id" ] || [ "$run_id" = "null" ]; then
+            echo "::error::No successful Render episode run was found. Run Render episode first, or pass video_path."
+            exit 1
+          fi
+          echo "Downloading the artifact from run ${run_id}"
+          rm -rf .render && mkdir -p .render
+          gh run download "$run_id" --name episode-mp4 --dir .render
+
+          slug=$(python -c "import sys, yaml; print(yaml.safe_load(open(sys.argv[1] + '/episode.yaml'))['slug'])" "$EPISODE")
+          found=$(find .render -name "${slug}.mp4" -type f | head -1)
+          if [ -z "$found" ]; then
+            found=$(find .render -name '*.mp4' -type f | head -1)
+          fi
+          if [ -z "$found" ]; then
+            echo "::error::The artifact from run ${run_id} contains no mp4."
+            exit 1
+          fi
+          echo "Using ${found}"
+          echo "path=${found}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload
+        id: upload
+        env:
+          PYTHONUNBUFFERED: "1"
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          EPISODE: ${{ inputs.episode }}
+          VIDEO: ${{ steps.video.outputs.path }}
+          PRIVACY: ${{ inputs.privacy }}
+          PUBLISH_AT: ${{ inputs.publish_at }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=(--episode "$EPISODE" --video "$VIDEO")
+          if [ -n "${PRIVACY:-}" ]; then args+=(--privacy "$PRIVACY"); fi
+          if [ -n "${PUBLISH_AT:-}" ]; then args+=(--publish-at "$PUBLISH_AT"); fi
+          if [ "${DRY_RUN}" = "true" ]; then args+=(--dry-run); fi
+          python scripts/upload_youtube.py "${args[@]}"
+
+      # Runs even when the upload failed, so a failure still surfaces the watch
+      # URL if the upload itself got that far.
+      - name: Write the run summary
+        if: always()
+        env:
+          EPISODE: ${{ inputs.episode }}
+          VIDEO_URL: ${{ steps.upload.outputs.video_url }}
+          VIDEO_ID: ${{ steps.upload.outputs.video_id }}
+          WATCH_URL: ${{ steps.upload.outputs.watch_url }}
+          SCHEDULED_FOR: ${{ steps.upload.outputs.publish_at }}
+          OUTCOME: ${{ steps.upload.outcome }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -uo pipefail
+          {
+            echo "## Publish"
+            echo ""
+            echo "- Episode: \`${EPISODE}\`"
+            if [ "${DRY_RUN}" = "true" ]; then
+              echo "- Dry run: nothing was uploaded. The request body is in the Upload step's log."
+            elif [ -n "${VIDEO_URL:-}" ]; then
+              echo "- Watch URL: ${VIDEO_URL}"
+              echo "- Video ID: \`${VIDEO_ID}\`"
+              echo "- Studio: ${WATCH_URL}"
+              if [ -n "${SCHEDULED_FOR:-}" ]; then
+                echo "- Scheduled to publish at ${SCHEDULED_FOR} (private until then)"
+              fi
+              if [ "${OUTCOME}" != "success" ]; then
+                echo ""
+                echo "The upload step ended as \`${OUTCOME}\`, so something after the upload failed. Read the log above."
+              fi
+            else
+              echo "- No video was uploaded. The step ended as \`${OUTCOME}\`; read its log for the API error."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
