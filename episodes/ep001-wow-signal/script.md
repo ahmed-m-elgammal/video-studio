@@ -42,7 +42,7 @@ Never heard again. A hundred re-observations. Forty-nine years. Not weaker. Noth
 
 ## L09 · 00:42.7
 
-Five days ago, the Astrophysical Journal published a natural explanation. A superradiance flare in a cold hydrogen cloud.[^paper-arecibo-wow][^paper-doi]
+On 14 December, the Astrophysical Journal published a natural explanation. A superradiance flare in a cold hydrogen cloud.[^paper-arecibo-wow][^paper-doi]
 
 ## L10 · 00:50.3
 
