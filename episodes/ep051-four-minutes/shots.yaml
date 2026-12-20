@@ -77,8 +77,8 @@
   kind: still
   start: 34.0
   end: 42.4
-  label: "1985, A MEMORANDUM FROM THE SHIPS"
-  text: "There is no indication on the bridge as to whether the bow or stern doors are closed. Indicator lights on the mimic panel could enable the bridge team to monitor it."
+  label: "1985, A MEMORANDUM FROM THE SHIP"
+  text: "A memorandum from the ship: there is no indication on the bridge whether the bow or stern doors are closed, and indicator lights on the mimic panel would let the bridge team watch it."
 
 - id: s10
   kind: lines
@@ -86,8 +86,8 @@
   end: 45.8
   label: "THE REPLY FROM THE OFFICE"
   rows:
-    - "NICE, BUT DON'T WE ALREADY PAY SOMEONE"
-    - "ASSUME HE TELLS THE BRIDGE"
+    - "NICE BUT DON'T WE ALREADY PAY SOMEONE"
+    - "ASSUME THE GUY TELLS THE BRIDGE"
 
 - id: s11
   kind: still
