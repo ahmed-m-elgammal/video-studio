@@ -1,0 +1,112 @@
+# ep006 · twelve shots over 60 seconds, one per narration line.
+# Times are the cut points of the finished film.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.6
+  from: 0
+  to: 60
+  settle: 0.55
+  unit: "SECONDS OBSERVED"
+
+- id: s02
+  kind: stat
+  start: 2.6
+  end: 7.5
+  label: "THE RECORD"
+  value: "3"
+  caption: "DETECTIONS, ABOUT A MINUTE IN TOTAL"
+  bar:
+    value: 1.0
+    note: "three occasions, about a minute in total"
+
+- id: s03
+  kind: title
+  start: 7.5
+  end: 12.5
+  label: "FEBRUARY 2003"
+  display: "ARECIBO"
+  sub: "Two hundred patches of sky, re-observed"
+
+- id: s04
+  kind: lines
+  start: 12.5
+  end: 18.0
+  label: "WHAT HAPPENED"
+  rows:
+    - "EVERY CANDIDATE FADED"
+    - "THIS ONE GOT STRONGER"
+
+- id: s05
+  kind: spectrum
+  start: 18.0
+  end: 24.0
+  label: "FREQUENCY"
+  at: 0.5
+  peak: "1420 MHz"
+  axis: "THE WATERHOLE"
+
+- id: s06
+  kind: stat
+  start: 24.0
+  end: 30.5
+  label: "THE DRIFT"
+  value: "8-37"
+  caption: "HERTZ PER SECOND"
+
+- id: s07
+  kind: stat
+  start: 30.5
+  end: 36.0
+  label: "IF IT WAS A PLANET"
+  value: "×40"
+  caption: "FASTER THAN EARTH'S SPIN"
+
+- id: s08
+  kind: lines
+  start: 36.0
+  end: 42.0
+  label: "THE DIRECTION"
+  rows:
+    - "NO STARS"
+    - "FOR 1,000 LIGHT YEARS"
+
+- id: s09
+  kind: card
+  start: 42.0
+  end: 47.5
+  label: "SEPTEMBER 2004"
+  title: "Mysterious signals from light years away"
+  authors: "Eugenie Samuel"
+  venue: "New Scientist"
+  date: "1 September 2004"
+  stamp: "BEST CANDIDATE"
+
+- id: s10
+  kind: lines
+  start: 47.5
+  end: 52.0
+  label: "THE ANSWER"
+  rows:
+    - "NOT EXTRATERRESTRIAL"
+    - "ALL HYPE AND NOISE"
+
+- id: s11
+  kind: lines
+  start: 52.0
+  end: 56.0
+  label: "WHAT IS LEFT"
+  rows:
+    - "CHANCE"
+    - "TELESCOPE NOISE"
+    - "A FAULT IN THE INSTRUMENT"
+
+- id: s12
+  kind: finale
+  start: 56.0
+  end: 60.0
+  rows:
+    - "THE CANDIDATE STANDS"
+    - "THE CLAIM DOES NOT"
+  note: "ep006 · every claim in sources.md"

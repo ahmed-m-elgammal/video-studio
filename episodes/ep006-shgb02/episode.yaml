@@ -1,0 +1,54 @@
+# ep006: SHGb02+14a. Every value here is read by the renderer and the
+# publisher; nothing about the film is typed at upload time.
+
+number: 6
+slug: shgb02
+title: "SHGb02+14a"
+
+description: |
+  The best candidate SETI@home ever produced: one minute of telescope time, three detections at the waterhole frequency, in a direction with no stars in it. Twenty years on it is still on the books and still unexplained. This is what the record holds, and what the project's own scientists said about it.
+
+tags:
+  - seti
+  - seti home
+  - arecibo
+  - radio astronomy
+  - 1420 mhz
+  - waterhole
+  - unexplained signal
+  - astrophysics
+  - science documentary
+
+# Source names from sources.md, in the order they appear under the video.
+sources:
+  - wiki-observation
+  - ns-survey
+  - wiki-frequency
+  - wiki-drift
+  - wiki-stars
+  - ns-candidate
+  - bbc-denial
+  - ps-denial
+  - wiki-explanations
+
+# YouTube
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+# The film
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 006"
+  right: "SHGB02+14A"
+
+thumbnail: ""
