@@ -1,22 +1,51 @@
 # ep045 · ten shots over 60 seconds, one per narration line.
 # The number that carries the film is 85 seconds: the length of the signal.
+#
+# The hook is the interval: a sound on the twelfth of March and four cables gone
+# on the fourteenth. The film opens on those two days with a playhead running
+# between them, so the thing the film has to explain is the two-day gap.
 
 - id: s01
-  kind: counter
+  kind: timeline
   start: 0.0
   end: 3.2
-  from: 0
-  to: 85
-  settle: 0.55
-  unit: "SECONDS"
+  label: "12 MARCH 2024"
+  ticks: 2
+  head: true
+  from_label: "12 MARCH"
+  to_label: "14 MARCH"
+  note: "FOUR CABLES BROKEN"
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s02
   kind: title
   start: 3.2
   end: 10.0
-  label: "12 MARCH 2024"
+  label: "THE SOUTH ATLANTIC"
   display: "ASCENSION ISLAND"
   sub: "Two hydrophone triads, listening for nuclear tests"
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  env:
+    light:
+      x: 0.5
+      y: 0.58
+      r: 0.7
+      strength: 0.09
+    horizon:
+      y: 0.62
+      alpha: 0.12
+    mass:
+      y: 0.82
+      edge: 0.14
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.4
 
 - id: s03
   kind: stat
@@ -25,6 +54,10 @@
   label: "THE SIGNAL"
   value: "85 s / 45 s"
   caption: "NORTH TRIAD, THEN SOUTH"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.02
 
 - id: s04
   kind: stat
@@ -33,32 +66,59 @@
   label: "THE BEARING"
   value: "38.8°"
   caption: "TOWARD THE IVORY COAST, 1,809 KILOMETRES AWAY"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s05
-  kind: timeline
+  kind: lines
   start: 23.6
   end: 30.8
   label: "TWO DAYS LATER"
-  ticks: 2
-  from_label: "12 MARCH"
-  to_label: "14 MARCH"
-  note: "FOUR CABLES BROKEN"
+  rows:
+    - "FOUR CABLES BROKEN"
+    - "107 KM OFFSHORE FROM ABIDJAN"
+    - "WIDESPREAD OUTAGES"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s06
-  kind: still
+  kind: lines
   start: 30.8
   end: 37.6
   label: "THE CANYON"
-  text: "Trou Sans Fond, 107 kilometres offshore from Abidjan. Over 300 metres deep, about a kilometre wide, with slopes of 25 to 35 degrees."
+  rows:
+    - "OVER 300 METRES DEEP"
+    - "A KILOMETRE WIDE"
+    - "SLOPES OF 25 TO 35 DEGREES"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s07
-  kind: lines
+  kind: figure
   start: 37.6
   end: 44.8
-  label: "WHAT THE LAND HEARD"
-  rows:
-    - "GHANA · NOTHING"
-    - "IVORY COAST · NOTHING"
+  # The one human presence: the seismometers on land were watched, and they
+  # stayed flat at the hour the sound should have arrived.
+  label: "NOTHING ON LAND"
+  scene: dark
+  pose: seated
+  x: 0.62
+  height: 420
+  ground: 1440
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.3
 
 - id: s08
   kind: progress
@@ -68,6 +128,9 @@
   segments: 17
   caption: "NOTHING IN THE EIGHT DAYS EITHER SIDE"
   foot: "Template matching across the whole recording period"
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s09
   kind: card
@@ -79,6 +142,22 @@
   venue: "Seismological Research Letters 96 (4)"
   date: "26 March 2025"
   stamp: "LIKELY"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: pull
+    amount: 0.02
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.46
+      r: 0.6
+      strength: 0.07
 
 - id: s10
   kind: finale
@@ -88,3 +167,12 @@
     - "THE SIGNAL FITS A LANDSLIDE"
     - "THE SLIDE WAS NEVER SEEN"
   note: "ep045 · SRL 96, 2025"
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

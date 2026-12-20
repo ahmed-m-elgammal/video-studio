@@ -1,33 +1,59 @@
 # ep042 · eleven shots over 60 seconds, one per narration line.
 # The number that carries the film is 31 percent.
+#
+# The hook is the line itself. Forty-five years of the same song, drawn as the
+# two measured ends of it and the straight fit the paper reports between them:
+# the film opens on that descent and the drop arrives as its explanation.
 
 - id: s01
-  kind: counter
+  kind: trace
   start: 0.0
   end: 3.2
-  from: 0
-  to: 31
-  settle: 0.55
-  unit: "PERCENT LOWER"
+  label: "BLUE WHALE"
+  # 21.9 Hz in 1963, 15.2 Hz in 2008. Two measured ends, joined by the straight
+  # line the paper fits at 0.4 Hz a year. Nothing between them is invented.
+  points: [21.9, 15.2]
+  axis: "1963 → 2008"
+  caption: "THE FUNDAMENTAL, OFF CALIFORNIA"
+  baseline: 1120
+  height: 360
+  draw: 0.8
+  env:
+    light:
+      x: 0.5
+      y: 0.44
+      r: 0.72
+      strength: 0.06
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.4
 
 - id: s02
-  kind: title
+  kind: stat
   start: 3.2
   end: 9.6
-  label: "THE SAME SONG, 45 YEARS APART"
-  display: "BLUE WHALE"
-  sub: "Northeast Pacific, 1963 to 2008"
+  label: "THE DROP"
+  value: "31%"
+  caption: "LOWER THAN IN 1963"
+  resolve: true
+  camera:
+    move: drift
+    amount: 0.015
 
 - id: s03
   kind: stat
   start: 9.6
   end: 15.6
   label: "THE FUNDAMENTAL"
-  value: "21.9 to 15.2"
+  value: "21.9 → 15.2"
   caption: "HERTZ, OFF CALIFORNIA, 1963 TO 2008"
   bar:
     value: 0.69
     note: "At the third harmonic: 65.7 Hz down to 45.5 Hz"
+  camera:
+    move: push
+    amount: 0.02
 
 - id: s04
   kind: stat
@@ -36,16 +62,27 @@
   label: "THE RATE"
   value: "0.4 Hz/yr"
   caption: "A CORRELATION OF MINUS 0.99 WITH A STRAIGHT LINE"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.02
 
 - id: s05
-  kind: timeline
+  kind: figure
   start: 21.8
   end: 27.6
+  # The one human presence: the archive, and the person going through forty
+  # five years of somebody else's recordings.
   label: "THE ARCHIVE"
-  ticks: 45
-  from_label: "1960s"
-  to_label: "2008"
-  note: "HYDROPHONES · SEISMOMETERS · SURVEYS"
+  scene: desk
+  pose: seated
+  x: 0.5
+  height: 380
+  ground: 1330
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.3
 
 - id: s06
   kind: lines
@@ -53,9 +90,15 @@
   end: 33.4
   label: "SEVEN SONG TYPES"
   rows:
-    - "ALL SHIFTING DOWN"
+    - "ALL OF THEM FALLING"
     - "AT DIFFERENT RATES"
     - "NOT ONE RISING"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s07
   kind: stat
@@ -64,6 +107,8 @@
   label: "WITHIN ONE SEASON"
   value: "3%"
   caption: "HOW CLOSELY SINGERS MATCH EACH OTHER"
+  camera:
+    move: hold
 
 - id: s08
   kind: progress
@@ -73,13 +118,25 @@
   segments: 6
   caption: "SEXUAL SELECTION · NOISE · SIZE · WARMING"
   foot: "Also interference from other species, and recovery from whaling"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s09
-  kind: still
+  kind: lines
   start: 45.2
   end: 50.4
   label: "WHAT THE PAPER CONCLUDES"
-  text: "None of the commonly suggested hypotheses provides a full explanation. The paper's own favourite is testable, not proven."
+  rows:
+    - "NONE OF THEM COVERS IT"
+    - "ITS OWN IDEA IS TESTABLE"
+    - "NOT PROVEN"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s10
   kind: card
@@ -91,6 +148,22 @@
   venue: "Endangered Species Research 9, 13-21"
   date: "Published online 23 October 2009"
   stamp: "UNEXPLAINED"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: pull
+    amount: 0.025
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.46
+      r: 0.6
+      strength: 0.07
 
 - id: s11
   kind: finale
@@ -100,3 +173,12 @@
     - "THE DROP IS IN THE RECORDINGS"
     - "THE REASON IS NOT"
   note: "ep042 · Endangered Species Research 9, 2009"
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02
