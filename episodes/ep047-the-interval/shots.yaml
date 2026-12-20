@@ -24,6 +24,7 @@
   peak: "2,550"
   caption: "FLIGHT HOURS BETWEEN GREASINGS"
   axis: "1987 TO 1996"
+  foot: "The five intervals as the report lists them."
   transition:
     in: dissolve
     dur: 0.4

@@ -108,6 +108,7 @@
   peak: "DOUBLE FLASH"
   caption: "ONE BHANGMETER, OVER THE SOUTH ATLANTIC"
   axis: "THE LIGHT CURVE"
+  foot: "A diagram of the shape, not the recording itself."
   transition:
     in: dissolve
     dur: 0.4
