@@ -106,10 +106,10 @@
   label: "WHAT WAS LEFT OUT"
   value: "90%"
   caption: "OF THE RELEVANT INTERCEPTS"
-  resolve: true
+  resolve: false
   bar:
     value: 0.9
-    note: "The withheld information constituted nearly 90 percent of all available SIGINT"
+    note: "Nearly 90 percent of all available SIGINT"
   camera:
     move: hold
 

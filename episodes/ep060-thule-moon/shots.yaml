@@ -46,7 +46,7 @@
   label: "THE COVERAGE"
   value: "160°"
   caption: "FOUR SECTORS OF AZIMUTH"
-  resolve: true
+  resolve: false
   bar:
     value: 0.44
     note: "Four sections, a total azimuth scan of 160 degrees"

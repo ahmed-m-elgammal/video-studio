@@ -56,7 +56,7 @@
   label: "THE ROCK"
   value: "40M yd³"
   caption: "INTO GILBERT INLET"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.03
@@ -68,7 +68,7 @@
   label: "THE FALL"
   value: "3,000 ft"
   caption: "THE WALL IT CAME OFF"
-  resolve: true
+  resolve: false
   camera:
     move: drift
     amount: 0.016
@@ -80,7 +80,7 @@
   label: "THE SURGE"
   value: "1,740 ft"
   caption: "OVER THE OPPOSITE WALL"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.035

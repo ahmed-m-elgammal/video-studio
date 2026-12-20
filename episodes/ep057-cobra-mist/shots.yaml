@@ -26,7 +26,7 @@
   label: "COBRA MIST"
   value: "£1.4m"
   caption: "BRITAIN'S CAPITAL CONTRIBUTION"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.04
