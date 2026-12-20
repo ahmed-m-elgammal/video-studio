@@ -197,7 +197,9 @@
   end: 49.6
   from: 2550
   to: 650
-  settle: 1.4
+  # settle is a fraction of the shot, so anything above about 0.8 means the count
+  # never reaches its target before the cut.
+  settle: 0.8
   unit: "FLIGHT HOURS"
   label: "AFTER THE ACCIDENT"
   camera:
