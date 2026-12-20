@@ -1,0 +1,93 @@
+# ep028 · ten shots over 60 seconds, one per narration line.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.5
+  from: 0
+  to: 4
+  settle: 0.5
+  unit: "YEARS"
+
+- id: s02
+  kind: timeline
+  start: 2.5
+  end: 8.0
+  label: "THE INDICTMENT"
+  ticks: 4
+  from_label: "JANUARY 1995"
+  to_label: "NOVEMBER 1998"
+  note: "FOUR YEARS OF BROADCASTS"
+
+- id: s03
+  kind: lines
+  start: 8.0
+  end: 15.8
+  label: "THE STATION"
+  rows:
+    - "A SHIP, THE HATZVI"
+    - "SITES ON THE WEST BANK"
+    - "POWERFUL TRANSMITTERS"
+
+- id: s04
+  kind: stat
+  start: 15.8
+  end: 21.4
+  label: "THE REACH"
+  value: "NATIONAL"
+  caption: "EVERY DAY EXCEPT THE SABBATH"
+
+- id: s05
+  kind: lines
+  start: 21.4
+  end: 29.9
+  label: "THE SEARCHES"
+  rows:
+    - "BEIT EL"
+    - "PSAGOT"
+    - "HAR BRACHA"
+
+- id: s06
+  kind: stat
+  start: 29.9
+  end: 36.6
+  label: "THE FINDING"
+  value: "ON LAND"
+  caption: "AND INSIDE THE COASTAL WATERS"
+
+- id: s07
+  kind: stat
+  start: 36.6
+  end: 40.3
+  label: "20 OCTOBER 2003"
+  value: "TEN"
+  caption: "CONVICTED IN JERUSALEM"
+
+- id: s08
+  kind: lines
+  start: 40.3
+  end: 48.1
+  label: "THE JUDGE"
+  rows:
+    - "ENFORCEMENT: DISMAL"
+    - "CHANNEL SEVEN: SCOT-FREE"
+
+- id: s09
+  kind: stat
+  start: 48.1
+  end: 55.9
+  label: "THE SENTENCE"
+  value: "$200,000"
+  caption: "IN FINES, ALMOST"
+  bar:
+    value: 1.0
+    note: "Four community service terms; a 2006 pardon for four convictions"
+
+- id: s10
+  kind: finale
+  start: 55.9
+  end: 60.0
+  rows:
+    - "THE SHIP WAS THE ARGUMENT"
+    - "THE LAND WAS THE EVIDENCE"
+  note: "ep028 · Jerusalem Magistrates Court, 2003"

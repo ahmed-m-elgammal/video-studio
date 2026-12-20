@@ -1,0 +1,93 @@
+# ep023 · ten shots over 60 seconds, one per narration line.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.4
+  from: 0
+  to: 4
+  settle: 0.5
+  unit: "MINUTES"
+
+- id: s02
+  kind: title
+  start: 2.4
+  end: 6.1
+  label: "14 SEPTEMBER 1985"
+  display: "TORUŃ"
+  sub: "Northern Poland"
+
+- id: s03
+  kind: lines
+  start: 6.1
+  end: 14.2
+  label: "THE ROOM"
+  rows:
+    - "TWO ASTRONOMERS"
+    - "A MATHEMATICIAN"
+    - "ONE SPECTRUM COMPUTER"
+
+- id: s04
+  kind: lines
+  start: 14.2
+  end: 23.4
+  label: "THE DEVICE"
+  rows:
+    - "EIGHT PARTS"
+    - "A SMALL TELEVISION"
+    - "A LONG AERIAL"
+
+- id: s05
+  kind: still
+  start: 23.4
+  end: 30.5
+  label: "WHAT WENT ON SCREEN"
+  text: "Dość podwyżek cen, kłamstw i represji. Solidarność Toruń."
+
+- id: s06
+  kind: spectrum
+  start: 30.5
+  end: 36.4
+  label: "THE SIGNAL"
+  at: 0.42
+  peak: "TORUŃ"
+  axis: "ONE TRANSMITTER'S FOOTPRINT"
+  band:
+    from: 0.1
+    to: 0.78
+    label: "OLD TOWN, BARRACKS, SECURITY POLICE"
+
+- id: s07
+  kind: timeline
+  start: 36.4
+  end: 44.5
+  label: "TWO EMISSIONS"
+  ticks: 2
+  from_label: "14 SEPTEMBER"
+  to_label: "26 SEPTEMBER"
+  note: "ARRESTED THE SAME NIGHT"
+
+- id: s08
+  kind: stat
+  start: 44.5
+  end: 51.9
+  label: "THE SENTENCE"
+  value: "1-1.5 YEARS"
+  caption: "ALL SUSPENDED"
+
+- id: s09
+  kind: stat
+  start: 51.9
+  end: 56.3
+  label: "22 JULY 1986"
+  value: "AMNESTY"
+  caption: "THE CASE WAS DISCONTINUED"
+
+- id: s10
+  kind: finale
+  start: 56.3
+  end: 60.0
+  rows:
+    - "THE CONVICTION WAS ERASED"
+    - "THE FOUR MINUTES WERE NOT"
+  note: "ep023 · Encyklopedia Solidarności"

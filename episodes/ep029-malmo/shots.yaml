@@ -1,0 +1,90 @@
+# ep029 · ten shots over 60 seconds, one per narration line.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.2
+  from: 0
+  to: 30
+  settle: 0.55
+  unit: "MINUTES"
+
+- id: s02
+  kind: title
+  start: 2.2
+  end: 7.1
+  label: "10 NOVEMBER 2017"
+  display: "MALMÖ"
+  sub: "Half past nine in the morning"
+
+- id: s03
+  kind: still
+  start: 7.1
+  end: 14.2
+  label: "WHAT WAS PLAYING"
+  text: "A recruitment song for the Islamic State, on a commercial music station's frequency."
+
+- id: s04
+  kind: stat
+  start: 14.2
+  end: 17.3
+  label: "WHO HEARD IT"
+  value: "MALMÖ"
+  caption: "ONLY"
+
+- id: s05
+  kind: card
+  start: 17.3
+  end: 27.0
+  label: "THE OWNER'S STATEMENT"
+  title: "Kapad sändning på Mix Megapol"
+  authors: "Bauer Media"
+  venue: "Press release"
+  date: "10 November 2017"
+  stamp: "PIRATE"
+
+- id: s06
+  kind: spectrum
+  start: 27.0
+  end: 36.0
+  label: "THE DISTANCE"
+  at: 0.25
+  peak: "PIRATE"
+  axis: "HUNDREDS OF METRES TO KILOMETRES"
+  band:
+    from: 0.05
+    to: 0.5
+    label: "CLOSE ENOUGH TO WIN"
+
+- id: s07
+  kind: still
+  start: 36.0
+  end: 40.9
+  label: "THE AGENCY"
+  text: "Afterwards, the chance of finding it is not great. The transmitter has to be found while it is running."
+
+- id: s08
+  kind: stat
+  start: 40.9
+  end: 48.4
+  label: "POST- OCH TELESTYRELSEN"
+  value: "20 YEARS"
+  caption: "THE FIRST CASE OF ITS KIND"
+
+- id: s09
+  kind: lines
+  start: 48.4
+  end: 55.9
+  label: "THE SECURITY SERVICE"
+  rows:
+    - "WE KNOW WHAT HAPPENED"
+    - "WE CANNOT SAY HOW WE ARE HANDLING IT"
+
+- id: s10
+  kind: finale
+  start: 55.9
+  end: 60.0
+  rows:
+    - "THE SONG IS ON THE RECORD"
+    - "THE TRANSMITTER IS NOT"
+  note: "ep029 · Sveriges Television, 10 November 2017"

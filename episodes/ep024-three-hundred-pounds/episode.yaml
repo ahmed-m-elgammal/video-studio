@@ -1,0 +1,46 @@
+# ep024: Telstar TV, Birmingham, 1984, and the Government's answer in the Lords.
+# Every value here is read by the renderer and the publisher.
+
+number: 24
+slug: three-hundred-pounds
+title: "Three Hundred Pounds"
+
+description: |
+  In 1984 a pirate television station broadcast into Birmingham on the BBC's own second channel, after closedown, from an unattended transmitter that cost three hundred pounds. When a peer asked the House of Lords whether any foolproof method existed to trace pirate television, the Government gave the answer that still holds: direction-finding works, but only while the station is on the air.
+
+tags:
+  - pirate television
+  - birmingham
+  - 1984
+  - telstar tv
+  - bbc two
+  - broadcast intrusion
+  - hansard
+  - house of lords
+  - pirate radio
+  - science documentary
+
+sources:
+  - tx-1985
+  - hansard-1984
+  - tx-1987
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 024"
+  right: "THREE HUNDRED POUNDS"
+
+thumbnail: ""
