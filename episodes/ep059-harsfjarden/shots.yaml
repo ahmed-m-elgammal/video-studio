@@ -1,0 +1,92 @@
+# ep059 · ten shots over 60 seconds, cut at the narration lines.
+# Times are the cut points of the film.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.2
+  from: 0
+  to: 227
+  settle: 0.55
+  unit: "SECONDS"
+
+- id: s02
+  kind: title
+  start: 3.2
+  end: 10.5
+  label: "MÄLSTEN, 12 OCTOBER 1982"
+  display: "3:47"
+  sub: "One recording, from a hydrophone chain"
+
+- id: s03
+  kind: stat
+  start: 10.5
+  end: 17.5
+  label: "THE CHAIN"
+  value: "FIVE"
+  caption: "HYDROPHONES, 100-150 M APART"
+  bar:
+    value: 0.4
+    note: "Laid at the exit from the Muskö naval base"
+
+- id: s04
+  kind: still
+  start: 17.5
+  end: 24.5
+  label: "WHAT IT WAS CALLED"
+  text: "Presented in Moscow in the early 1990s as evidence of a Soviet submarine."
+
+- id: s05
+  kind: card
+  start: 24.5
+  end: 31.5
+  label: "THE RE-ANALYSIS"
+  title: "Resultat av Analysuppdrag HKV 23"
+  authors: "E. Sangfelt, G. Sundin, R. Lennartsson"
+  venue: "FOI-R--2509--SE, Swedish Defence Research Agency"
+  date: "May 2008"
+  stamp: "REOPENED"
+
+- id: s06
+  kind: stat
+  start: 31.5
+  end: 38.5
+  label: "IN THE AREA THAT AFTERNOON"
+  value: "AMALIA"
+  caption: "A TAXI BOAT"
+
+- id: s07
+  kind: lines
+  start: 38.5
+  end: 45.0
+  label: "THE REPORT'S FINDING"
+  rows:
+    - "CAVITATION NOISE"
+    - "AMALIA'S PROPELLER"
+    - "ONE BLADE FAULTED"
+
+- id: s08
+  kind: still
+  start: 45.0
+  end: 51.5
+  label: "WHAT IT COULD NOT SETTLE"
+  text: "The number of blades on that propeller had been hard to determine since 1982."
+
+- id: s09
+  kind: lines
+  start: 51.5
+  end: 56.6
+  label: "THE PING, 11 OCTOBER 1982"
+  rows:
+    - "THE NAVY'S OWN SONAR 204"
+    - "OR A FOREIGN SONAR"
+    - "NEITHER RULED OUT"
+
+- id: s10
+  kind: finale
+  start: 56.6
+  end: 60.0
+  rows:
+    - "THE PROPELLER HAS A NAME"
+    - "THE PING DOES NOT"
+  note: "ep059 · FOI-R--2509--SE, 2008"
