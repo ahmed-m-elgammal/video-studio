@@ -115,14 +115,16 @@
     parallax: 0.3
 
 - id: s07
-  kind: burst
+  kind: lines
   start: 33.3
   end: 38.2
   label: "19:12 · THE LAST SOUND"
-  count: 24
-  columns: 8
-  stagger: 0.05
-  grain: 0.03
+  rows:
+    - "… METALLIC, SCRAPING …"
+  note: "The transcript's words for it. Then nothing."
+  grain: 0.02
+  type:
+    enter: settle
   camera:
     move: hold
 

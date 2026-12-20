@@ -71,16 +71,17 @@
       alpha: 0.12
 
 - id: s04
-  kind: spectrum
+  kind: lines
   start: 13.6
   end: 19.6
   label: "THE SIGNALS"
-  at: 0.5
-  peak: "VLP"
-  axis: "LONG DURATION, VERY LOW FREQUENCY"
-  reveal: true
-  reveal_at: 0.4
-  bins: 240
+  rows:
+    - "LONG AND SLOW"
+    - "VERY LONG PERIOD"
+    - "PICKED UP AROUND THE WORLD"
+  type:
+    enter: rise
+    stagger: 0.16
   camera:
     move: drift
     amount: 0.018
@@ -167,7 +168,7 @@
   label: "SIZE"
   rows:
     - "5 KM³ OF ROCK"
-    - "THE LARGEST SUBMARINE ERUPTION DOCUMENTED"
+    - "THE LARGEST ACTIVE SUBMARINE ERUPTION DOCUMENTED"
   type:
     enter: rise
     stagger: 0.18

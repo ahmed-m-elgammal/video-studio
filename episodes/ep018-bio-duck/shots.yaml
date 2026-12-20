@@ -81,20 +81,17 @@
     amount: 0.035
 
 - id: s05
-  kind: spectrum
+  kind: lines
   start: 13.6
   end: 19.6
   label: "WHAT IT IS MADE OF"
-  at: 0.3
-  peak: "50-300 Hz"
-  axis: "HARMONICS TO 1 kHz"
-  reveal: true
-  reveal_at: 0.4
-  bins: 240
-  band:
-    from: 0.2
-    to: 0.42
-    label: "PULSE BAND"
+  rows:
+    - "DOWNSWEEPING PULSES"
+    - "50 TO 300 HERTZ"
+    - "HARMONICS TO 1 kHz"
+  type:
+    enter: rise
+    stagger: 0.16
   camera:
     move: drift
     amount: 0.018

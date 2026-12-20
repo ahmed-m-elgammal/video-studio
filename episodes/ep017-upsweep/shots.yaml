@@ -6,17 +6,20 @@
 # times speed, which is the only human act in the story.
 
 - id: s01
-  kind: spectrum
+  kind: trace
   start: 0.0
   end: 3.0
-  label: "AUGUST 1991"
-  at: 0.54
-  peak: "THE UPSWEEP"
-  axis: "THE DEEP PACIFIC"
-  reveal: true
-  reveal_at: 0.45
-  bins: 240
-  grain: 0.026
+  label: "AUGUST 1991 · THE FIRST TAPES"
+  # A train of elements, each sweeping up, a few seconds each.
+  points:
+    [0.06, 1, 0.06, 1, 0.06, 1, 0.06, 1, 0.06, 1, 0.06, 1, 0.06, 1]
+  divisions: 6
+  draw: 0.62
+  baseline: 1100
+  height: 300
+  caption: "EACH ELEMENT SWEEPS UPWARD"
+  axis: "A FEW SECONDS EACH"
+  grain: 0.022
   camera:
     move: hold
 
@@ -50,26 +53,20 @@
     amount: 0.016
 
 - id: s04
-  kind: trace
+  kind: still
   start: 12.6
   end: 18.6
-  label: "ONE TRAIN"
-  # A train of elements, each sweeping up, a few seconds each.
-  points:
-    [0.06, 1, 0.06, 1, 0.06, 1, 0.06, 1, 0.06, 1, 0.06, 1, 0.06, 1]
-  divisions: 6
-  draw: 0.6
-  baseline: 1140
-  height: 340
-  caption: "EACH ELEMENT SWEEPS UPWARD"
-  axis: "A FEW SECONDS EACH"
+  label: "NOT ONE CALL"
+  text: "A long train of them, each sweeping upward, a few seconds long."
+  type:
+    enter: mask
+    stagger: 0.1
   transition:
     in: dissolve
     dur: 0.35
   camera:
-    move: drift
-    amount: 0.02
-    parallax: 0.4
+    move: push
+    amount: 0.025
   env:
     light:
       x: 0.5

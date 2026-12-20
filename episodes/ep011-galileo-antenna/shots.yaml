@@ -33,9 +33,6 @@
   value: "134,400"
   caption: "BITS PER SECOND"
   resolve: true
-  bar:
-    value: 1.0
-    note: "what the high-gain antenna was built to do"
   camera:
     move: push
     amount: 0.05
@@ -99,13 +96,17 @@
       strength: 0.07
 
 - id: s05
-  kind: progress
+  kind: lines
   start: 17.5
   end: 22.5
   label: "11 APRIL 1991 · THE DEPLOYMENT"
-  segments: 18
-  caption: "THE MOTORS RAN. THE RIBS STOPPED PART WAY."
-  foot: "The sequence was meant to take under three minutes"
+  rows:
+    - "THE MOTORS RAN"
+    - "THE RIBS STOPPED PART WAY"
+  note: "The sequence was meant to take under three minutes"
+  type:
+    enter: rise
+    stagger: 0.18
   camera:
     move: hold
 
@@ -228,11 +229,8 @@
   end: 54.1
   label: "ONE IMAGE"
   value: "9 h"
-  caption: "UNCOMPRESSED"
+  caption: "160 BITS PER SECOND, AFTER THE SOFTWARE UPDATES"
   resolve: true
-  bar:
-    value: 1.0
-    note: "160 bits per second at best, after the software updates"
   camera:
     move: push
     amount: 0.035

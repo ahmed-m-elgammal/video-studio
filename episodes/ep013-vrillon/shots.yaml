@@ -123,34 +123,33 @@
       strength: 0.07
 
 - id: s07
-  kind: progress
+  kind: lines
   start: 28.9
   end: 34.8
   label: "THE MAST"
-  segments: 2
-  caption: "ROW RIDGE TO HANNINGTON, OFF AIR"
-  foot: "No landline. One aerial listening to another."
+  rows:
+    - "ROWRIDGE, ON THE ISLE OF WIGHT"
+    - "HANNINGTON, LISTENING OFF AIR"
+    - "NO LANDLINE"
+  type:
+    enter: rise
+    stagger: 0.16
   camera:
-    move: hold
+    move: drift
+    amount: 0.016
 
 - id: s08
-  kind: spectrum
+  kind: still
   start: 34.8
   end: 40.0
   label: "THE LOOPHOLE"
-  at: 0.22
-  peak: "LOCAL TRANSMITTER"
-  axis: "THE MAST'S OWN FREQUENCY"
-  reveal: true
-  reveal_at: 0.4
-  bins: 240
-  band:
-    from: 0.05
-    to: 0.95
-    label: "TWO SIGNALS, ONE RECEIVER"
+  text: "A transmitter close enough to be louder could take the mast, and the county with it."
+  type:
+    enter: mask
+    stagger: 0.1
   camera:
-    move: drift
-    amount: 0.018
+    move: push
+    amount: 0.025
 
 - id: s09
   kind: stat
