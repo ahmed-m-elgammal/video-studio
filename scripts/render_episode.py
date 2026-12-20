@@ -81,7 +81,7 @@ ENV_PARTS = {"light", "horizon", "ticks", "mass"}
 TRACE_SHAPES = {"rise-fall", "rise", "decay", "noise", "pulse"}
 MOTION_TEXTURES = {"off", "film"}
 MOTION_FLAGS = (
-    "resolve", "head", "paper", "draw_on", "land", "grow",
+    "resolve", "head", "paper", "draw_on", "land", "grow", "steps",
 )
 
 REQUIRED_SHOT_KEYS = ("id", "kind", "start", "end")
@@ -345,6 +345,23 @@ def validate_shot(path: Path, shot: dict) -> None:
             raise RenderError(f"{path}: shot {shot_id} (burst) needs `count` as a number.")
         if shot["count"] < 2:
             raise RenderError(f"{path}: shot {shot_id} (burst) needs a count of at least 2.")
+    if "grain" in shot:
+        try:
+            grain = float(shot["grain"])
+        except (TypeError, ValueError):
+            raise RenderError(f"{path}: shot {shot_id} has `grain` that is not a number.")
+        if not 0.0 <= grain <= 0.2:
+            raise RenderError(
+                f"{path}: shot {shot_id} has grain {grain}; it is an alpha, 0 to 0.2. "
+                "Lower it on shots that are mostly empty field."
+            )
+    if "bins" in shot:
+        try:
+            bins = int(shot["bins"])
+        except (TypeError, ValueError):
+            raise RenderError(f"{path}: shot {shot_id} has `bins` that is not a number.")
+        if not 8 <= bins <= 600:
+            raise RenderError(f"{path}: shot {shot_id} has bins {bins}; it is 8 to 600.")
     if kind == "spectrum" and "at" not in shot:
         raise RenderError(
             f"{path}: shot {shot_id} (spectrum) needs `at`, where the spike sits, 0 to 1."

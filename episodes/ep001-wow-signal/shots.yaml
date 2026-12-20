@@ -16,6 +16,8 @@
   to: 72
   settle: 0.55
   unit: "SECONDS"
+  # A nearly empty field: the same amplitude as a full frame reads as a wash.
+  grain: 0.018
   # Out of the field and into the number. The film opens on black and the first
   # thing in it is the measurement.
   transition:
@@ -56,7 +58,10 @@
   start: 8.3
   end: 16.4
   label: "ONE POINT OF SKY"
-  shape: rise-fall
+  # The six recorded values, held for their twelve seconds each. This is the
+  # measurement, not a curve fitted through it.
+  points: [6, 14, 26, 30, 19, 5]
+  steps: true
   divisions: 6
   draw: 0.62
   baseline: 1150
@@ -103,6 +108,7 @@
   axis: "1400-1427 MHz"
   reveal: true
   reveal_at: 0.4
+  bins: 240
   band:
     from: 0.34
     to: 0.66
@@ -222,6 +228,7 @@
     - "THE RECORD STANDS"
     - "THE SIGNAL DOES NOT"
   note: "ep001 · ApJ 1013, 2026"
+  grain: 0.018
   type:
     enter: settle
     stagger: 0.22

@@ -468,12 +468,17 @@ function drawGrainFine(t, amplitude) {
   ctx.restore();
 }
 
-function drawFilm(t) {
+function drawFilm(t, shot) {
   if (motionSetting("texture", "off") !== "film") {
     drawGrain(t);
     return;
   }
-  drawGrainFine(t, Number(motionSetting("grain", 0.05)) || 0);
+  /* Grain is per shot when a shot says so, because a nearly empty field takes
+     the same amplitude as a full frame and reads as a wash. The default is the
+     episode's. */
+  const fallback = Number(motionSetting("grain", 0.035)) || 0;
+  const amplitude = shot && shot.grain !== undefined ? Number(shot.grain) : fallback;
+  drawGrainFine(t, amplitude);
 }
 
 /* The original per-shot drift, frozen. Any episode that does not ask for the
@@ -917,7 +922,11 @@ function shotRecord(s, p) {
 function shotSpectrum(s, p) {
   const x0 = 90, x1 = W - 90, base = 1120, height = 420;
   const spikeX = x0 + (x1 - x0) * (s.at || 0.5);
-  const bars = 96;
+  const bars = s.bins === undefined ? 96 : Math.max(8, Math.round(Number(s.bins)));
+  /* A dense measurement has many adjacent bins with small differences, not a
+     handful of spaced bars of different heights. `bins` is how a shot asks for
+     a floor that looks recorded rather than drawn. */
+  const gap = bars > 150 ? 1 : 3;
   /* `reveal`: the floor sweeps in from the left and the spike rises as the
      sweep reaches it, so the frame is a scan rather than a graph that was
      already there. */
@@ -934,7 +943,7 @@ function shotSpectrum(s, p) {
       ? height * (s.reveal ? easeOut(clamp01((sweep - u) * 6)) : easeOut(p / 0.6))
       : noise;
     ctx.fillStyle = isSpike ? COL.accent : COL.faint;
-    ctx.fillRect(x, base - h, (x1 - x0) / bars - 3, h);
+    ctx.fillRect(x, base - h, Math.max(1, (x1 - x0) / bars - gap), h);
   }
   ctx.restore();
   rule(x0, base, x1, base, COL.dim, 2);
@@ -1487,10 +1496,18 @@ function traceShape(shape, n) {
   return pts;
 }
 
-function resampleTrace(points, n) {
+function resampleTrace(points, n, steps) {
   const src = points.map((v) => Math.max(0, Number(v) || 0));
   const out = [];
   for (let i = 0; i < n; i++) {
+    if (steps) {
+      /* Held, not interpolated: each recorded value stays up until the next one.
+         Six samples across the frame are six flat segments, which is what the
+         printout actually is. A curve drawn through them is a model of the
+         beam, not the record. */
+      out.push(src[Math.min(src.length - 1, Math.floor((i / n) * src.length))]);
+      continue;
+    }
     const u = (i / (n - 1)) * (src.length - 1);
     const a = Math.floor(u);
     const b = Math.min(src.length - 1, a + 1);
@@ -1506,7 +1523,7 @@ function shotTrace(s, p) {
   const height = s.height === undefined ? 380 : Number(s.height);
   const n = 240;
   const pts = Array.isArray(s.points) && s.points.length > 1
-    ? resampleTrace(s.points, n)
+    ? resampleTrace(s.points, n, !!s.steps)
     : traceShape(s.shape || "rise-fall", n);
   const maxV = Math.max.apply(null, pts.concat([0.0001]));
   const draw = clamp01(p / (s.draw === undefined ? 0.62 : Number(s.draw)));
@@ -1769,7 +1786,7 @@ function drawFrame(t) {
   }
 
   ctx.drawImage(vignette, 0, 0);
-  drawFilm(t);
+  drawFilm(t, shot);
   drawCaption(t);
   drawHud(t);
   ctx.restore();
