@@ -1,0 +1,110 @@
+# ep078 · twelve shots over 60 seconds, one per narration line.
+# The number that carries the film is 0.596 seconds: the median length of the call.
+
+- id: s01
+  kind: stat
+  start: 0.0
+  end: 3.6
+  label: "THE CALL"
+  value: "0.596 s"
+  caption: "MEDIAN DURATION"
+
+- id: s02
+  kind: stat
+  start: 3.6
+  end: 12.8
+  label: "WHERE IT SITS"
+  value: "500 Hz"
+  caption: "MEDIAN 473 TO 554 HERTZ"
+  bar:
+    value: 0.5
+    note: "A low, narrow band, and nothing above it"
+
+- id: s03
+  kind: title
+  start: 12.8
+  end: 18.8
+  label: "2018 AND 2021"
+  display: "MARIANA"
+  sub: "Drifting recorders across the archipelago"
+
+- id: s04
+  kind: timeline
+  start: 18.8
+  end: 22.2
+  label: "THE NIGHT"
+  ticks: 12
+  from_label: "DUSK"
+  to_label: "DAWN"
+  note: "NOTHING BY DAY"
+
+- id: s05
+  kind: lines
+  start: 22.2
+  end: 25.4
+  label: "THE SHAPE"
+  rows:
+    - "TONAL"
+    - "STEREOTYPED"
+
+- id: s06
+  kind: stat
+  start: 25.4
+  end: 28.6
+  label: "HOW THEY ARRIVE"
+  value: "NO CHORUS"
+  caption: "ONE CALL AT A TIME"
+
+- id: s07
+  kind: stat
+  start: 28.6
+  end: 32.4
+  label: "ANYWHERE ELSE"
+  value: "NOWHERE"
+  caption: "NOT DETECTED OUTSIDE THE ARCHIPELAGO"
+
+- id: s08
+  kind: lines
+  start: 32.4
+  end: 37.6
+  label: "WHAT IT WAS CHECKED AGAINST"
+  rows:
+    - "WHALES"
+    - "TURTLES"
+    - "FISH"
+
+- id: s09
+  kind: progress
+  start: 37.6
+  end: 42.8
+  label: "THE SAME RECORDINGS"
+  segments: 4
+  caption: "BRYDE'S WHALE CALLS, SAME SEASON"
+  foot: "Time of year and where the calls fell pointed the same way"
+
+- id: s10
+  kind: card
+  start: 42.8
+  end: 48.4
+  label: "THE PAPER"
+  title: "An unknown nocturnal call type in the Mariana Archipelago"
+  authors: "A. R. Szesciorka · J. L. K. McCullough · E. M. Oleson"
+  venue: "JASA Express Letters 3 (1)"
+  date: "2023"
+  stamp: "HYPOTHESIS"
+
+- id: s11
+  kind: still
+  start: 48.4
+  end: 53.0
+  label: "WHAT THE PAPER SAYS"
+  text: "We hypothesize this 500-Hz pulsed call is produced by Bryde's whales."
+
+- id: s12
+  kind: finale
+  start: 53.0
+  end: 60.0
+  rows:
+    - "THE CALL IS RECORDED"
+    - "THE WHALE IS A HYPOTHESIS"
+  note: "ep078 · JASA Express Letters 3 (1), 2023"

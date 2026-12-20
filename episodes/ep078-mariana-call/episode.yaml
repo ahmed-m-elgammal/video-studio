@@ -1,0 +1,44 @@
+# ep078: the unknown nocturnal call in the Mariana Archipelago. A call recorded
+# right across the archipelago, and a whale named as a hypothesis.
+
+number: 78
+slug: mariana-call
+title: "Half a Second"
+
+description: |
+  Drifting recorders in the Mariana Archipelago caught a call that had not been catalogued: tonal, stereotypic, a little over half a second long, sitting between 473 and 554 hertz, and heard only at night. It appears across the whole archipelago and nowhere else. The 2023 paper compares it with the known sounds of whales, turtles and fish, notes that Bryde's whale calls were in the same recordings, and names Bryde's whale as a hypothesis rather than a finding.
+
+tags:
+  - mariana archipelago
+  - whale call
+  - bioacoustics
+  - passive acoustic monitoring
+  - brydes whale
+  - noaa fisheries
+  - unexplained sounds
+  - marine biology
+  - science documentary
+
+sources:
+  - szesciorka-2023
+  - asa-late-night
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 078"
+  right: "HALF A SECOND"
+
+thumbnail: ""

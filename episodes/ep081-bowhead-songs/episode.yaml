@@ -1,0 +1,43 @@
+# ep081: the Spitsbergen bowhead songbook. 184 song types in three years, and
+# no explanation that survives the shifting.
+
+number: 81
+slug: bowhead-songs
+title: "One Hundred and Eighty-Four"
+
+description: |
+  Two baleen whales sing songs that change every year: the humpback, and the bowhead. A hydrophone in Fram Strait listened on and off for three years and caught the Spitsbergen bowheads singing 184 different songs. Each one lasted at most a few months before it was replaced. The 2018 paper offers explanations and then shows that the obvious ones do not cover what the recordings actually do.
+
+tags:
+  - bowhead whale
+  - whale song
+  - fram strait
+  - svalbard
+  - bioacoustics
+  - arctic
+  - marine biology
+  - unexplained sounds
+  - science documentary
+
+sources:
+  - stafford-2018
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 081"
+  right: "ONE HUNDRED AND EIGHTY-FOUR"
+
+thumbnail: ""
