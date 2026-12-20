@@ -1,0 +1,43 @@
+# One episode, one folder, one file that describes it.
+
+number: 10
+slug: arcade-excess
+title: Fifty Millikelvin
+description: 'In 2006 a balloon carried a cryogenic radiometer above most of the atmosphere and measured
+  the absolute brightness of the sky at 3, 8, 10, 30 and 90 GHz. At 3.3 GHz the sky is 50 millikelvin
+  brighter than the cosmic microwave background allows. Two papers in the Astrophysical Journal report
+  the excess and list what might explain it.
+
+
+  Sources are listed below. Every factual claim in the narration is sourced.'
+tags:
+- arcade 2
+- cosmic microwave background
+- radio astronomy
+- balloon experiment
+- cosmology
+- radio background
+- science documentary
+- space mystery
+sources:
+- arcade-excess
+- arcade-instrument
+- arcade-cmb
+- arcade-powerlaw
+- arcade-interpretation
+privacy: unlisted
+publish_at: ''
+made_for_kids: false
+category: '28'
+language: en
+style: lemmino-noir-dossier
+duration: 60
+aspect: '9:16'
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: +8%
+hud:
+  left: RECORD 010
+  right: ARCADE 2
+thumbnail: ''

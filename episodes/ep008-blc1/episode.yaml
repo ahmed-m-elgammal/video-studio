@@ -1,0 +1,47 @@
+# One episode, one folder, one file that describes it.
+
+number: 8
+slug: blc1
+title: The Signal at 982 MHz
+description: 'In April 2019 the Parkes telescope listened to Proxima Centauri, the nearest star to the
+  Sun, and found a narrowband signal at 982.002 MHz that appeared only when the telescope was pointed
+  at the star. Two papers in Nature Astronomy in 2021 explain what it was.
+
+
+  Sources are listed below. Every factual claim in the narration is sourced.'
+tags:
+- seti
+- breakthrough listen
+- proxima centauri
+- radio astronomy
+- technosignature
+- parkes
+- science documentary
+- space mystery
+sources:
+- blc1-frequency
+- blc1-search
+- blc1-drift
+- blc1-five-hours
+- blc1-offsource
+- blc1-band
+- blc1-reobs
+- blc1-oscillators
+- blc1-verdict
+- blc1-sensitive
+privacy: unlisted
+publish_at: ''
+made_for_kids: false
+category: '28'
+language: en
+style: lemmino-noir-dossier
+duration: 60
+aspect: '9:16'
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: +8%
+hud:
+  left: RECORD 008
+  right: 982 MHz
+thumbnail: ''

@@ -1,0 +1,46 @@
+# One episode, one folder, one file that describes it.
+
+number: 7
+slug: microwave-at-parkes
+title: The Microwave at Parkes
+description: 'Forty-six pulses were recorded at the Parkes radio telescope between 1998 and 2015 that
+  passed the first test for a signal from deep space. They failed the second. This is what the 2015 paper
+  in Monthly Notices says they were, and what its author wrote about the coverage that followed.
+
+
+  Sources are listed below. Every factual claim in the narration is sourced.'
+tags:
+- perytons
+- parkes radio telescope
+- fast radio bursts
+- radio astronomy
+- microwave oven
+- rfi
+- science documentary
+- space mystery
+sources:
+- peryton-46
+- peryton-shape
+- peryton-beams
+- peryton-1998
+- peryton-2015
+- peryton-test
+- peryton-frb
+- petroff-media
+- parkes
+privacy: unlisted
+publish_at: ''
+made_for_kids: false
+category: '28'
+language: en
+style: lemmino-noir-dossier
+duration: 60
+aspect: '9:16'
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: +8%
+hud:
+  left: RECORD 007
+  right: THE PERYTONS
+thumbnail: ''

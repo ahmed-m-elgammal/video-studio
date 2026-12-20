@@ -1,0 +1,128 @@
+# ep008 · 12 shots over 60 seconds, one per narration line.
+# A shot changes when the voice does; the times are the line starts in script.md.
+# The look is scripts/scene_template.html; nothing here changes it.
+
+- id: s01
+  kind: stat
+  start: 0.0
+  end: 2.9
+  label: THE FREQUENCY
+  value: '982'
+  caption: MEGAHERTZ
+  bar:
+    value: 0.982
+    note: 982.002 MHz, to the kilohertz
+- id: s02
+  kind: title
+  start: 2.9
+  end: 8.1
+  label: 29 APRIL 2019
+  display: PROXIMA CENTAURI
+  sub: The nearest star to the Sun. 1.295 parsecs.
+- id: s03
+  kind: spectrum
+  start: 8.1
+  end: 13.3
+  label: ONE NARROW CHANNEL
+  at: 0.5
+  peak: 982.002 MHz
+  axis: 960 - 1087 MHz
+  band:
+    from: 0.42
+    to: 0.58
+    label: A TENTH OF A HERTZ PER SECOND
+- id: s04
+  kind: counter
+  start: 13.3
+  end: 17.4
+  from: 0
+  to: 5
+  settle: 0.8
+  unit: HOURS
+  label: ON TARGET
+  sub: Present in every observation of the star
+- id: s05
+  kind: record
+  start: 17.4
+  end: 21.2
+  label: NINE OFF-SOURCE OBSERVATIONS
+  chars: '--------+'
+  values:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 2
+  axis: 'EIGHT BLANK. THE NINTH: FAINT, AND NOT DRIFTING.'
+- id: s06
+  kind: lines
+  start: 21.2
+  end: 25.3
+  label: THE TEST
+  rows:
+  - 'ON TARGET: PRESENT'
+  - 'OFF TARGET: ABSENT'
+  - NO TRANSMITTER ON THE GROUND DOES BOTH
+- id: s07
+  kind: lines
+  start: 25.3
+  end: 29.8
+  label: THE BAND AT 982 MHz
+  rows:
+  - RESERVED FOR AIRCRAFT
+  - NO TRANSMITTER REGISTERED IN AUSTRALIA
+  - NO INTERFERENCE CATALOGUED AT PARKES
+- id: s08
+  kind: timeline
+  start: 29.8
+  end: 35.3
+  label: RE-OBSERVATIONS
+  ticks: 5
+  from_label: NOV 2020
+  to_label: MAY 2021
+  note: NOTHING
+- id: s09
+  kind: spectrum
+  start: 35.3
+  end: 41.3
+  label: THE COMB
+  at: 0.5
+  peak: 80.1 Hz
+  axis: FREQUENCY
+  band:
+    from: 0.05
+    to: 0.95
+    label: INTERFERENCE ACROSS THE WHOLE BAND
+- id: s10
+  kind: card
+  start: 41.3
+  end: 45.8
+  label: THE PAPER
+  title: Analysis of the Breakthrough Listen signal of interest blc1 with a technosignature verification
+    framework
+  authors: S. Z. Sheikh, S. Smith, D. C. Price and others
+  venue: Nature Astronomy 5, 1153
+  date: 25 October 2021
+  stamp: LOCAL
+- id: s11
+  kind: stat
+  start: 45.8
+  end: 51.8
+  label: THE SEARCH
+  value: '1'
+  caption: STAR, AT FULL SENSITIVITY
+  bar:
+    value: 1.0
+    note: the most sensitive search ever made of a stellar target
+- id: s12
+  kind: finale
+  start: 51.8
+  end: 60.0
+  rows:
+  - THE SIGNAL WAS OURS
+  - THE SEARCH WAS NOT WASTED
+  note: ep008 - every claim in sources.md

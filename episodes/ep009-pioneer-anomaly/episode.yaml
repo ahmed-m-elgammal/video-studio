@@ -1,0 +1,43 @@
+# One episode, one folder, one file that describes it.
+
+number: 9
+slug: pioneer-anomaly
+title: The Pioneer Anomaly
+description: 'Pioneer 10 and Pioneer 11 were tracked for decades and slowed by a tiny, constant, sunward
+  acceleration that no orbit model contained. In 2012 a team rebuilt both spacecraft as thermal models
+  and found the push in their own waste heat.
+
+
+  Sources are listed below. Every factual claim in the narration is sourced.'
+tags:
+- pioneer anomaly
+- pioneer 10
+- deep space network
+- doppler
+- nasa
+- physics
+- science documentary
+- space mystery
+sources:
+- pioneer-value
+- pioneer-gravity
+- pioneer-suspects
+- pioneer-model
+- pioneer-fit
+- pioneer-verdict
+privacy: unlisted
+publish_at: ''
+made_for_kids: false
+category: '28'
+language: en
+style: lemmino-noir-dossier
+duration: 60
+aspect: '9:16'
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: +8%
+hud:
+  left: RECORD 009
+  right: PIONEER 10 / 11
+thumbnail: ''
