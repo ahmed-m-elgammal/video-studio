@@ -27,7 +27,7 @@
   label: "14 SEPTEMBER 1985"
   value: "4 MINUTES"
   caption: "ON STATE TELEVISION"
-  resolve: true
+  resolve: false
   transition:
     in: dissolve
     dur: 0.35
@@ -118,7 +118,7 @@
   label: "THE SENTENCE"
   value: "1-1.5 YEARS"
   caption: "ALL SUSPENDED"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.025

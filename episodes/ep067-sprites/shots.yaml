@@ -35,7 +35,7 @@
   label: "CAMERA TO STORM"
   value: "250 km"
   caption: "6 JULY 1989"
-  resolve: true
+  resolve: false
   transition:
     in: dissolve
     dur: 0.4
@@ -131,7 +131,7 @@
   label: "AFTER THE FIRST FRAME"
   value: "17"
   caption: "MORE EXAMPLES, FROM SHUTTLE VIDEO"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.035

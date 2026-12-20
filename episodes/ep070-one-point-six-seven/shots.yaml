@@ -77,7 +77,7 @@
   label: "EVERY INTRUSION"
   value: "1.67 s"
   caption: "OF FUZZ, BEFORE FULL POWER"
-  resolve: true
+  resolve: false
   # The figure the conviction rested on, as a reading being taken.
   camera:
     move: push

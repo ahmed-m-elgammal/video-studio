@@ -26,7 +26,7 @@
   label: "ONE NIGHT, ONE PATCH OF OCEAN"
   value: "15,400"
   caption: "SQUARE KILOMETRES, 25 JANUARY 1995"
-  resolve: true
+  resolve: false
   # The area arrives as the explanation of the zero.
   transition:
     in: dissolve
@@ -73,7 +73,7 @@
   label: "THE LOGBOOKS"
   value: "235"
   caption: "CASES REPORTED SINCE 1915"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.03
@@ -116,7 +116,7 @@
   label: "THE SECOND NIGHT"
   value: "17,700 km²"
   caption: "LARGER THAN THE FIRST"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.035

@@ -27,7 +27,7 @@
   label: "THE PRIVATE RELAY"
   value: "10 YEARS"
   caption: "CARRYING RTP INTO BRAGANÇA"
-  resolve: true
+  resolve: false
   transition:
     in: dissolve
     dur: 0.35

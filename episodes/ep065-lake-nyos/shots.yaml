@@ -31,7 +31,7 @@
   label: "WHAT THE CALCULATION GAVE"
   value: "1 km³"
   caption: "OF CARBON DIOXIDE, RELEASED"
-  resolve: true
+  resolve: false
   # The number is the explanation of the pairing, so it follows it in.
   transition:
     in: dissolve
@@ -83,7 +83,7 @@
   label: "THE SOUND"
   value: "15-20 s"
   caption: "OF RUMBLING, THEN A WARM SMELL"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.03

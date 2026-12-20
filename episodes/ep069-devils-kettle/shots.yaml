@@ -72,7 +72,7 @@
   label: "THE DIFFERENCE"
   value: "2"
   caption: "WITHIN THE TOLERANCE OF THE GAUGES"
-  resolve: true
+  resolve: false
   # The number the case turned on: held, not pushed.
   camera:
     move: hold

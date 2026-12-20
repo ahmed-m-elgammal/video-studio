@@ -68,7 +68,7 @@
   label: "THE STRIKE"
   value: "900 m"
   caption: "FROM THE SPECTROMETERS"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.03
@@ -85,7 +85,7 @@
   label: "THE BALL"
   value: "5 m"
   caption: "THE GLOW, AS RECORDED"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.035
@@ -131,7 +131,7 @@
   label: "FIRST OF ITS KIND"
   value: "1"
   caption: "EMISSION SPECTRUM OF BALL LIGHTNING"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.025
