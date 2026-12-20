@@ -198,8 +198,8 @@
   start: 56.6
   end: 60.0
   rows:
-    - "STILL DETECTED"
-    - "STILL UNEXPLAINED"
+    - "STILL IN THE WATER"
+    - "STILL NO SOURCE"
   note: "ep017 · pmel.noaa.gov/acoustics"
   grain: 0.018
   type:
