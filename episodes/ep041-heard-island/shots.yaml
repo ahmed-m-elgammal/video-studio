@@ -1,0 +1,107 @@
+# ep041 · eleven shots over 60 seconds, one per narration line.
+# The number that carries the film is 57 hertz.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.0
+  from: 0
+  to: 57
+  settle: 0.5
+  unit: "HERTZ"
+
+- id: s02
+  kind: title
+  start: 3.0
+  end: 9.6
+  label: "JANUARY 1991"
+  display: "HEARD ISLAND"
+  sub: "Southern Indian Ocean, 50 km from the source array"
+
+- id: s03
+  kind: stat
+  start: 9.6
+  end: 16.4
+  label: "THE SOURCE"
+  value: "221 dB"
+  caption: "AT ONE METRE, FIVE SOURCES AT A TIME"
+  bar:
+    value: 1.0
+    note: "Ten sources on the array; five fired together"
+
+- id: s04
+  kind: spectrum
+  start: 16.4
+  end: 22.4
+  label: "THE FREQUENCY"
+  at: 0.44
+  peak: "57 Hz"
+  axis: "CHOSEN TO MISS 50 AND 60 HZ MAINS HUM"
+  band:
+    from: 0.38
+    to: 0.5
+    label: "THE TONE"
+
+- id: s05
+  kind: progress
+  start: 22.4
+  end: 28.8
+  label: "SIXTEEN SITES"
+  segments: 16
+  caption: "ATLANTIC · PACIFIC · INDIAN · SOUTHERN"
+  foot: "Set up by scientists in six countries, alongside US Navy stations"
+
+- id: s06
+  kind: stat
+  start: 28.8
+  end: 35.6
+  label: "TRAVEL TIME"
+  value: "3.5 h"
+  caption: "BERMUDA AND WHIDBEY ISLAND, BOTH AT 18 MM"
+
+- id: s07
+  kind: timeline
+  start: 35.6
+  end: 41.6
+  label: "THE RANGE"
+  ticks: 18
+  from_label: "HEARD ISLAND"
+  to_label: "18,000 km"
+  note: "NEARLY HALFWAY ROUND"
+
+- id: s08
+  kind: lines
+  start: 41.6
+  end: 47.4
+  label: "THE END OF THE TEST"
+  rows:
+    - "35 TRANSMISSIONS"
+    - "10-METRE SEAS"
+    - "ARRAY LOST"
+
+- id: s09
+  kind: card
+  start: 47.4
+  end: 52.4
+  label: "THE DOCUMENT"
+  title: "The Heard Island Feasibility Test"
+  authors: "Munk · Spindel · Baggeroer · Birdsall"
+  venue: "Journal of the Acoustical Society of America 96 (4), 2330-2342"
+  date: "October 1994"
+  stamp: "FEASIBLE"
+
+- id: s10
+  kind: still
+  start: 52.4
+  end: 57.2
+  label: "WHAT FOLLOWED"
+  text: "Acoustic Thermometry of Ocean Climate ran from 1996. The transmissions formally ended in 2006, when the marine mammal permits that allowed them expired."
+
+- id: s11
+  kind: finale
+  start: 57.2
+  end: 60.0
+  rows:
+    - "THE SOUND CROSSED THE PLANET"
+    - "THE THERMOMETER STOPPED IN 2006"
+  note: "ep041 · JASA 96, 1994 · ATOC 1996-2006"

@@ -1,0 +1,108 @@
+# ep038 · eleven shots over 60 seconds, one per narration line.
+# The number that carries the film is 52 hertz.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.0
+  from: 0
+  to: 52
+  settle: 0.55
+  unit: "HERTZ"
+
+- id: s02
+  kind: title
+  start: 3.0
+  end: 9.2
+  label: "1989"
+  display: "THE NORTH PACIFIC"
+  sub: "One call, above the band every other whale used"
+
+- id: s03
+  kind: spectrum
+  start: 9.2
+  end: 15.4
+  label: "WHERE IT SAT"
+  at: 0.74
+  peak: "52 Hz"
+  axis: "PITCH, HERTZ"
+  band:
+    from: 0.12
+    to: 0.3
+    label: "BLUE AND FIN WHALE BAND"
+
+- id: s04
+  kind: title
+  start: 15.4
+  end: 22.2
+  label: "AFTER THE COLD WAR"
+  display: "SOSUS"
+  sub: "A submarine array, opened to biologists"
+
+- id: s05
+  kind: progress
+  start: 22.2
+  end: 27.6
+  label: "THE TRACK"
+  segments: 12
+  caption: "TWELVE YEARS, ONE SOURCE"
+  foot: "Only one series of calls recorded at a time, with no overlap"
+
+- id: s06
+  kind: stat
+  start: 27.6
+  end: 33.6
+  label: "ONE SEASON'S TRACK"
+  value: "11,062 km"
+  caption: "THE LONGEST OF THE TWELVE"
+  bar:
+    value: 1.0
+    note: "The shortest was 708 km"
+
+- id: s07
+  kind: timeline
+  start: 33.6
+  end: 38.8
+  label: "WHEN IT CALLED"
+  ticks: 7
+  from_label: "AUGUST"
+  to_label: "FEBRUARY"
+  note: "MOST IN DECEMBER AND JANUARY"
+
+- id: s08
+  kind: stat
+  start: 38.8
+  end: 44.6
+  label: "SEARCHED FOR"
+  value: "NONE"
+  caption: "NO SECOND CALL IN ANY NORTH PACIFIC ARRAY"
+
+- id: s09
+  kind: card
+  start: 44.6
+  end: 51.2
+  label: "THE DOCUMENT"
+  title: "Twelve years of tracking 52-Hz whale calls from a unique source in the North Pacific"
+  authors: "Watkins · Daher · George · Rodriguez"
+  venue: "Deep-Sea Research I 51, 1889-1901"
+  date: "2004"
+  stamp: "SPECIES UNKNOWN"
+
+- id: s10
+  kind: lines
+  start: 51.2
+  end: 56.4
+  label: "WHAT THE PAPER OFFERS"
+  rows:
+    - "A MALFORMATION"
+    - "OR A HYBRID"
+    - "NO ANIMAL SEEN"
+
+- id: s11
+  kind: finale
+  start: 56.4
+  end: 60.0
+  rows:
+    - "THE TRACK IS REAL"
+    - "THE WHALE IS NOT IDENTIFIED"
+  note: "ep038 · Deep-Sea Research I 51, 2004"
