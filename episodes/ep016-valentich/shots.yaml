@@ -1,85 +1,192 @@
-# ep016 · eleven shots over 60 seconds, one per narration line.
+# ep016 · eleven lines, eleven shots over 60 seconds, cut to script.md.
+#
+# The hook is the report that refuses to decide, opened on its own stamp: a
+# twenty-year-old pilot, and an official finding that says only that it does not
+# know. The film then goes back to the six minutes of radio. The human presence
+# is the pilot in the cockpit at 19:11, before the sound that ends the record.
 
 - id: s01
-  kind: counter
+  kind: card
   start: 0.0
   end: 3.4
-  from: 0
-  to: 20
-  settle: 0.5
-  unit: YEARS OLD
+  label: "TWENTY YEARS OLD"
+  title: "Aircraft Accident Investigation Summary Report, VH-DSJ"
+  authors: "Commonwealth of Australia, Department of Transport"
+  venue: "V116/783/1047"
+  date: "27 April 1982"
+  stamp: "UNDETERMINED"
+  paper: true
+  type:
+    enter: cut
+  grain: 0.022
+  camera:
+    move: hold
+
 - id: s02
   kind: title
   start: 3.4
   end: 11.4
-  label: 21 OCTOBER 1978
-  display: VH-DSJ
-  sub: Moorabbin to King Island, Bass Strait
+  label: "21 OCTOBER 1978"
+  display: "VH-DSJ"
+  sub: "Moorabbin to King Island, Bass Strait"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: push
+    amount: 0.045
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.7
+      alpha: 0.12
+
 - id: s03
   kind: stat
   start: 11.4
   end: 16.2
-  label: THE PILOT
-  value: 150 HRS
-  caption: FREDERICK VALENTICH
+  label: "THE PILOT"
+  value: "150 HRS"
+  caption: "FREDERICK VALENTICH"
+  camera:
+    move: push
+    amount: 0.03
+
 - id: s04
   kind: still
   start: 16.2
   end: 23.5
-  label: 19:06 · MELBOURNE FLIGHT SERVICE
-  text: Is there any known traffic below five thousand?
+  label: "19:06 · MELBOURNE FLIGHT SERVICE"
+  text: "Is there any known traffic below five thousand?"
+  type:
+    enter: mask
+    stagger: 0.12
+  camera:
+    move: push
+    amount: 0.025
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.7
+      strength: 0.07
+
 - id: s05
   kind: lines
   start: 23.5
   end: 29.2
-  label: THE REPLY
+  label: "THE REPLY"
   rows:
-  - NO KNOWN TRAFFIC
-  - A LARGE AIRCRAFT
-  - FOUR BRIGHT LIGHTS
+    - "NO KNOWN TRAFFIC"
+    - "A LARGE AIRCRAFT"
+    - "FOUR BRIGHT LIGHTS"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.016
+
 - id: s06
-  kind: still
+  kind: figure
   start: 29.2
   end: 33.3
-  label: '19:11'
-  text: It's not an aircraft.
+  label: "19:11"
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 400
+  ground: 1420
+  grain: 0.022
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
+
 - id: s07
-  kind: burst
+  kind: lines
   start: 33.3
   end: 38.2
-  label: THE LAST SOUND
-  count: 40
+  label: "19:12 · THE LAST SOUND"
+  rows:
+    - "… METALLIC, SCRAPING …"
+  note: "The transcript's words for it. Then nothing."
+  grain: 0.02
+  type:
+    enter: settle
+  camera:
+    move: hold
+
 - id: s08
   kind: stat
   start: 38.2
   end: 44.6
-  label: THE SEARCH
-  value: 1,000 SQ MI
-  caption: ENDED 25 OCTOBER
+  label: "THE SEARCH"
+  value: "1,000 SQ MI"
+  caption: "ENDED 25 OCTOBER, NOTHING FOUND"
+  camera:
+    move: push
+    amount: 0.035
+
 - id: s09
-  kind: card
+  kind: lines
   start: 44.6
   end: 50.0
-  label: THE REPORT
-  title: Aircraft Accident Investigation Summary Report, VH-DSJ
-  authors: Commonwealth of Australia, Department of Transport
-  venue: V116/783/1047
-  date: 27 April 1982
-  stamp: UNDETERMINED
+  label: "1982 · THE SUMMARY REPORT"
+  rows:
+    - "THE REASON"
+    - "HAS NOT BEEN DETERMINED"
+  type:
+    enter: rise
+    stagger: 0.18
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: drift
+    amount: 0.014
+
 - id: s10
   kind: lines
   start: 50.0
   end: 55.7
-  label: THE OFFICIAL READING
+  label: "THE OFFICIAL READING"
   rows:
-  - DISORIENTATED
-  - HIS OWN LIGHTS IN THE WATER
-  - FLYING UPSIDE DOWN
+    - "DISORIENTATED"
+    - "HIS OWN LIGHTS IN THE WATER"
+    - "FLYING UPSIDE DOWN"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.016
+
 - id: s11
   kind: finale
   start: 55.7
   end: 60.0
   rows:
-  - THE RECORD IS A TRANSCRIPT
-  - THE WATER GAVE NOTHING BACK
+    - "ALL THAT IS LEFT"
+    - "IS WHAT WAS SAID"
   note: "ep016 · Department of Transport, 1982"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02
