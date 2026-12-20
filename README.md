@@ -18,6 +18,32 @@ That split is the format. The middle of the film spends its time taking a popula
 
 Every story has to clear one test before it gets written: **would a channel in this niche already have made this, the same way?** If yes, it is not ours to make. Find the one that is adjacent to the obvious one and take that instead.
 
+## The records
+
+Twenty-one films, sixty seconds each. Each opens on one number and closes on the split between what was recorded and what was claimed about it.
+
+- **ep001 · The Wow! Signal** — opens on *72 seconds.* — closes on *The record stands. The signal does not.*
+- **ep002 · UVB-76: The Buzzer** — opens on *4625 kilohertz.* — closes on *The buzz continues. The doomsday story does not.*
+- **ep003 · The Space Roar** — opens on *Six times.* — closes on *The measurement stands. The source does not.*
+- **ep004 · The Russian Woodpecker** — opens on *Ten taps a second.* — closes on *Thirteen years of taps. Every one a searchlight.*
+- **ep005 · The Lincolnshire Poacher** — opens on *Seventeen frequencies.* — closes on *The tune stopped. Nobody ever said who was listening.*
+- **ep006 · SHGb02+14a** — opens on *One minute.* — closes on *The candidate stands. The claim does not.*
+- **ep007 · The Microwave at Parkes** — opens on *Forty-six times, the dish heard something that was not from the sky.* — closes on *The sky was a kitchen. The burst was not.*
+- **ep008 · The Signal at 982 MHz** — opens on *Nine hundred and eighty-two megahertz.* — closes on *It found what it was built to find, then took it apart.*
+- **ep009 · The Pioneer Anomaly** — opens on *Eight point seven four, times ten to the minus ten.* — closes on *With the recoil accounted for, no anomalous acceleration remains.*
+- **ep010 · Fifty Millikelvin** — opens on *Fifty millikelvin.* — closes on *The excess is real. What makes it is not known.*
+- **ep011 · Ten Bits per Second** — opens on *Ten bits per second.* — closes on *Seventy percent of the mission's objectives, met this way.*
+- **ep012 · STENDEC** — opens on *Seven letters.* — closes on *The aircraft was found. The word was not.*
+- **ep013 · Vrillon** — opens on *Two hundred pounds.* — closes on *The loophole closed. The voice was never named.*
+- **ep014 · Thresher** — opens on *One hundred and twenty-nine.* — closes on *The inquiry named the joint. Nobody ever saw it fail.*
+- **ep015 · Holding Our Own** — opens on *Twenty-nine men.* — closes on *Three findings. One ship.*
+- **ep016 · It's Not an Aircraft** — opens on *Twenty years old.* — closes on *The record is a transcript. The water gave nothing back.*
+- **ep017 · The Upsweep** — opens on *Nineteen ninety-one.* — closes on *Still detected on the equatorial arrays. Still unexplained.*
+- **ep018 · The Bio-Duck** — opens on *Three point one seconds.* — closes on *The paper names the animal. It does not say what the sound is for.*
+- **ep019 · The Volcano That Was Not There** — opens on *Eight hundred and twenty metres.* — closes on *One point three cubic kilometres of it drained out of a reservoir twenty-five to thirty-five kilometres down.*
+- **ep020 · The Windsor Hum** — opens on *Thirty-five hertz.* — closes on *Ninety-nine percent, the lead researcher said. He considers it solved.*
+- **ep021 · The Seneca Drums** — opens on *One hundred and seventy-six years.* — closes on *None of the researchers heard the gun.*
+
 The unit is an episode. An episode is a folder. Everything about it lives in that folder and nothing about any other episode does: the narration, the timings, the shot list, the sources, the render. To make the next film you copy the shape of the last one and change the story. Nothing else in the repo moves.
 
 ```
