@@ -1,0 +1,135 @@
+# ep028 · fifteen shots over 60 seconds.
+# The carrying number is eight: times the operator asked for the name.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.6
+  from: 0
+  to: 8
+  settle: 0.5
+  unit: "TIMES"
+
+- id: s02
+  kind: still
+  start: 2.6
+  end: 7.2
+  label: "THE QUESTION"
+  text: "The operator asked for the vessel's name eight times. It never came."
+
+- id: s03
+  kind: stat
+  start: 7.2
+  end: 9.8
+  label: "THE ANSWER"
+  value: "0"
+  caption: "NAMES GIVEN"
+
+- id: s04
+  kind: title
+  start: 9.8
+  end: 14.6
+  label: "25 AUGUST"
+  display: "WELLINGTON"
+  sub: "Just after ten at night"
+
+- id: s05
+  kind: spectrum
+  start: 14.6
+  end: 19.8
+  label: "THE CHANNEL"
+  at: 0.16
+  peak: "CH 14"
+  axis: "MARINE VHF"
+  band:
+    from: 0.1
+    to: 0.22
+    label: "THE HARBOUR STATION"
+
+- id: s06
+  kind: still
+  start: 19.8
+  end: 24.0
+  label: "THE CALL"
+  text: "A boat being swamped, the caller says. The fuel tanks are gone."
+
+- id: s07
+  kind: lines
+  start: 24.0
+  end: 28.8
+  label: "WHAT THE CALLER SAID"
+  rows:
+    - "THE FUEL TANKS ARE GONE"
+    - "TWO PEOPLE ABOARD"
+
+- id: s08
+  kind: stat
+  start: 28.8
+  end: 33.4
+  label: "AFTER THE FIRST REQUEST"
+  value: "12 s"
+  caption: "OF SILENCE"
+
+- id: s09
+  kind: stat
+  start: 33.4
+  end: 37.4
+  label: "THE POSITION GIVEN"
+  value: "3 nm"
+  caption: "FROM KARORI ROCK"
+
+- id: s10
+  kind: lines
+  start: 37.4
+  end: 42.0
+  label: "WHO WENT"
+  rows:
+    - "POLICE"
+    - "COASTGUARD"
+    - "THE AIRPORT FIRE SERVICE"
+    - "AN INTERISLANDER FERRY"
+
+- id: s11
+  kind: timeline
+  start: 42.0
+  end: 46.2
+  label: "THE SEARCH"
+  ticks: 6
+  from_label: "AFTERNOON"
+  to_label: "NIGHT"
+  note: "THE STRAIT, SEARCHED"
+
+- id: s12
+  kind: lines
+  start: 46.2
+  end: 51.0
+  label: "WHAT THEY FOUND"
+  rows:
+    - "NO DEBRIS"
+    - "NO CHILLY BIN"
+    - "NO EMPTY TRAILER"
+
+- id: s13
+  kind: stat
+  start: 51.0
+  end: 54.6
+  label: "REPORTED MISSING"
+  value: "0"
+  caption: "NOBODY"
+
+- id: s14
+  kind: title
+  start: 54.6
+  end: 57.6
+  label: "THE NEXT AFTERNOON"
+  display: "SUSPENDED"
+  sub: "The search was called off"
+
+- id: s15
+  kind: finale
+  start: 57.6
+  end: 60.0
+  rows:
+    - "THE CALL IS ON THE TAPE"
+    - "THE BOAT IS NOT"
+  note: "ep028 · RNZ, 2025"

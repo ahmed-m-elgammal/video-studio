@@ -1,0 +1,120 @@
+# ep029 · fourteen shots over 60 seconds.
+# The carrying number is three: the days it was on the air.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.6
+  from: 0
+  to: 3
+  settle: 0.5
+  unit: "DAYS"
+
+- id: s02
+  kind: title
+  start: 2.6
+  end: 6.6
+  label: "6 JULY 2004"
+  display: "8625 kHz"
+  sub: "A pulsing carrier"
+
+- id: s03
+  kind: stat
+  start: 6.6
+  end: 10.8
+  label: "THE RATE"
+  value: "2 / s"
+  caption: "PULSES, ABOUT TWICE A SECOND"
+
+- id: s04
+  kind: title
+  start: 10.8
+  end: 15.2
+  label: "BEHIND IT"
+  display: "GYU"
+  sub: "A Royal Navy station in Gibraltar"
+
+- id: s05
+  kind: spectrum
+  start: 15.2
+  end: 20.0
+  label: "THE NEIGHBOUR"
+  at: 0.62
+  peak: "8625.5"
+  axis: "kHz"
+  band:
+    from: 0.58
+    to: 0.66
+    label: "GYU, TELETYPE, ALL DAY"
+
+- id: s06
+  kind: still
+  start: 20.0
+  end: 24.8
+  label: "THE DIFFERENCE"
+  text: "GYU was there all day. This was gone by eight that night, half a kilohertz away."
+
+- id: s07
+  kind: title
+  start: 24.8
+  end: 29.0
+  label: "DAY TWO"
+  display: "SLOWER"
+  sub: "Same strength, pulse rate falling"
+
+- id: s08
+  kind: stat
+  start: 29.0
+  end: 33.4
+  label: "THE RATE, DAY TWO"
+  value: "1 / 2-3 s"
+  caption: "ONE PULSE EVERY TWO OR THREE SECONDS"
+
+- id: s09
+  kind: lines
+  start: 33.4
+  end: 38.0
+  label: "WHO HEARD IT"
+  rows:
+    - "SOUTH LONDON"
+    - "BRISTOL"
+    - "GERMANY"
+
+- id: s10
+  kind: title
+  start: 38.0
+  end: 42.4
+  label: "DAY THREE"
+  display: "BACK TO TWO"
+  sub: "Then slower again by evening"
+
+- id: s11
+  kind: stat
+  start: 42.4
+  end: 46.4
+  label: "8 JULY 2004"
+  value: "18:30"
+  caption: "IT STOPPED"
+
+- id: s12
+  kind: still
+  start: 46.4
+  end: 51.4
+  label: "THE ANALYSIS"
+  text: "Two pulses, joined at the edge: the tap noise is where they meet."
+
+- id: s13
+  kind: still
+  start: 51.4
+  end: 55.6
+  label: "THE VERDICT"
+  text: "The analyst who studied it said he found them a real mystery."
+
+- id: s14
+  kind: finale
+  start: 55.6
+  end: 60.0
+  rows:
+    - "THE PULSES STOPPED"
+    - "THE CARRIER CAME BACK EMPTY"
+  note: "ep029 · ENIGMA log, July 2004"

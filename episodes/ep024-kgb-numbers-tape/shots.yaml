@@ -1,0 +1,128 @@
+# ep024 · fifteen shots over 60 seconds.
+# The carrying number is 73: the groups in the example message.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.0
+  from: 0
+  to: 73
+  settle: 0.5
+  unit: "GROUPS"
+
+- id: s02
+  kind: progress
+  start: 3.0
+  end: 7.2
+  label: "ONE MESSAGE"
+  segments: 5
+  caption: "GROUPS OF FIVE DIGITS"
+  foot: "read twice, then signed off"
+
+- id: s03
+  kind: still
+  start: 7.2
+  end: 11.0
+  label: "THE EXAMPLE"
+  text: "Played on a training tape, as a model of what a one-way broadcast sounds like."
+
+- id: s04
+  kind: title
+  start: 11.0
+  end: 14.6
+  label: "RIGA"
+  display: "CASE 51"
+  sub: "A KGB counterintelligence file"
+
+- id: s05
+  kind: stat
+  start: 14.6
+  end: 18.4
+  label: "THE ARCHIVE NUMBER"
+  value: "1 · 2 · 51"
+  caption: "FUND, LIST, CASE"
+
+- id: s06
+  kind: still
+  start: 18.4
+  end: 22.6
+  label: "THE PHOTOGRAPH"
+  text: "A picture of a magnetic tape, filed inside the case. The tape itself was kept elsewhere."
+
+- id: s07
+  kind: stat
+  start: 22.6
+  end: 27.2
+  label: "DIGITISED"
+  value: "12 min"
+  caption: "ALMOST TWELVE MINUTES OF INSTRUCTION"
+  bar:
+    value: 1.0
+    note: "two voices: the instructor, and the station"
+
+- id: s08
+  kind: title
+  start: 27.2
+  end: 31.4
+  label: "THE INSTRUCTOR"
+  display: "RUSSIAN"
+  sub: "Explaining one-way broadcasts"
+
+- id: s09
+  kind: title
+  start: 31.4
+  end: 35.4
+  label: "THE VOICE"
+  display: "GERMAN"
+  sub: "A woman, reading the numbers"
+
+- id: s10
+  kind: stat
+  start: 35.4
+  end: 39.4
+  label: "BEFORE THE GROUPS"
+  value: "10 tones"
+  caption: "THE SIGNAL FOR ATTENTION"
+
+- id: s11
+  kind: record
+  start: 39.4
+  end: 44.0
+  label: "THE WORD BEFORE THE REPEAT"
+  chars: "WIEDERHOLLEN"
+  values: [3, 3, 4, 5, 4, 6, 5, 6, 4, 5, 3, 4]
+  axis: "THEN THE GROUPS AGAIN, AND ENDE"
+
+- id: s12
+  kind: stat
+  start: 44.0
+  end: 47.8
+  label: "THE TAPE"
+  value: "12.03.1987"
+  caption: "THE DATE ON THE INSTRUCTION"
+
+- id: s13
+  kind: lines
+  start: 47.8
+  end: 52.0
+  label: "WHO THE FILE NAMES"
+  rows:
+    - "THE CIA"
+    - "THE DIA"
+    - "THE WEST GERMAN BND"
+
+- id: s14
+  kind: still
+  start: 52.0
+  end: 55.6
+  label: "THE ONE ATTRIBUTION"
+  text: "One of the examples, the transcript says, is likely G16. Likely is the article's word, not the archive's."
+
+- id: s15
+  kind: finale
+  start: 55.6
+  end: 60.0
+  rows:
+    - "THE FORMAT IS ON TAPE"
+    - "THE SENDER IS AN INFERENCE"
+  note: "ep024 · LNA LVA 1. F. 2.apr. 51. L. 176.a"

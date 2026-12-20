@@ -1,0 +1,136 @@
+# ep022 · fifteen shots over 60 seconds, one per narration line.
+# Times are the cut points. The look is scripts/scene_template.html.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.4
+  from: 0
+  to: 3
+  settle: 0.5
+  unit: "SECONDS"
+
+- id: s02
+  kind: title
+  start: 2.4
+  end: 5.8
+  label: "SUMMER 1927"
+  display: "JØRGEN HALS"
+  sub: "Bygdø, Oslo"
+
+- id: s03
+  kind: title
+  start: 5.8
+  end: 10.2
+  label: "THE TRANSMITTER"
+  display: "PCJJ"
+  sub: "A Dutch short-wave station"
+
+- id: s04
+  kind: progress
+  start: 10.2
+  end: 14.2
+  label: "ONE SIGNAL, TWO ECHOES"
+  segments: 2
+  caption: "THE SECOND ONE LATE"
+  foot: "the usual echo arrives in about a seventh of a second"
+
+- id: s05
+  kind: stat
+  start: 14.2
+  end: 19.2
+  label: "THE LATE ECHO"
+  value: "3 s"
+  caption: "AFTER THE MAIN SIGNAL"
+  bar:
+    value: 0.15
+    note: "a tenth to a twentieth of its strength"
+
+- id: s06
+  kind: card
+  start: 19.2
+  end: 23.2
+  label: "THE LETTER"
+  title: "Short Wave Echoes and the Aurora Borealis"
+  authors: "Carl Størmer"
+  venue: "Nature 122, 681"
+  date: "3 November 1928"
+  stamp: "ONE OBSERVER"
+
+- id: s07
+  kind: stat
+  start: 23.2
+  end: 27.6
+  label: "NOVEMBER 1928"
+  value: "122 · 681"
+  caption: "VOLUME AND PAGE"
+
+- id: s08
+  kind: title
+  start: 27.6
+  end: 31.2
+  label: "OCTOBER 1928"
+  display: "TWO CITIES"
+  sub: "Oslo and Eindhoven, the same delays"
+
+- id: s09
+  kind: timeline
+  start: 31.2
+  end: 35.6
+  label: "ONE PATH"
+  ticks: 2
+  from_label: "OSLO"
+  to_label: "EINDHOVEN"
+  note: "BOTH ENDS HEARD IT"
+
+- id: s10
+  kind: title
+  start: 35.6
+  end: 39.6
+  label: "1973"
+  display: "A MAP"
+  sub: "The delays, read as distances"
+
+- id: s11
+  kind: still
+  start: 39.6
+  end: 43.8
+  label: "THE CLAIM"
+  text: "A spaceprobe parked at the Earth-Moon trailing point, repeating our own signals back to us."
+
+- id: s12
+  kind: stat
+  start: 43.8
+  end: 48.0
+  label: "WHAT THE PATTERN NEEDED"
+  value: "13 s"
+  caption: "INSTEAD OF 3"
+  bar:
+    value: 0.23
+    note: "one delay moved, so the picture would appear"
+
+- id: s13
+  kind: lines
+  start: 48.0
+  end: 52.2
+  label: "WHAT THE FIT TOOK"
+  rows:
+    - "A DELAY MOVED FROM 3 TO 13"
+    - "THE DELAYS ARE WHOLE SECONDS"
+    - "THE CLOCKS WERE STOPWATCHES"
+
+- id: s14
+  kind: still
+  start: 52.2
+  end: 55.6
+  label: "THE DATA"
+  text: "The delays are integers. The timing was improvised. One point was moved to make the picture."
+
+- id: s15
+  kind: finale
+  start: 55.6
+  end: 60.0
+  rows:
+    - "THE ECHO IS IN THE LOG"
+    - "THE PROBE IS NOT"
+  note: "ep022 · Nature 122, 681, 1928"

@@ -1,0 +1,135 @@
+# ep023 · fifteen shots over 60 seconds.
+# The carrying number is 150: the altitude of the echo.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.4
+  from: 0
+  to: 150
+  settle: 0.6
+  unit: "KILOMETRES"
+
+- id: s02
+  kind: title
+  start: 3.4
+  end: 7.6
+  label: "1962"
+  display: "JICAMARCA"
+  sub: "A radar near Lima, Peru"
+
+- id: s03
+  kind: title
+  start: 7.6
+  end: 11.4
+  label: "THE FIRST DAY"
+  display: "SWITCHED ON"
+  sub: "The antenna looks straight up"
+
+- id: s04
+  kind: spectrum
+  start: 11.4
+  end: 14.8
+  label: "AN ANSWER"
+  at: 0.5
+  peak: "150 km"
+  axis: "ALTITUDE"
+
+- id: s05
+  kind: progress
+  start: 14.8
+  end: 18.2
+  label: "DAYLIGHT ONLY"
+  segments: 12
+  caption: "FROM DAWN TO DUSK"
+  foot: "at night the echo is not there"
+
+- id: s06
+  kind: stat
+  start: 18.2
+  end: 22.4
+  label: "WHERE IT SITS"
+  value: "130-170 km"
+  caption: "THE LAYER IT COMES FROM"
+  bar:
+    value: 0.62
+    note: "lowest at noon, higher morning and evening"
+
+- id: s07
+  kind: still
+  start: 22.4
+  end: 26.6
+  label: "THE SHAPE"
+  text: "Layered, and drawn as a necklace: high at dawn, low at noon, high again by dusk."
+
+- id: s08
+  kind: stat
+  start: 26.6
+  end: 31.0
+  label: "SIGNAL"
+  value: "40 dB"
+  caption: "STRONGER THAN INCOHERENT SCATTER"
+  bar:
+    value: 0.85
+    note: "a few orders of magnitude above a quiet plasma"
+
+- id: s09
+  kind: lines
+  start: 31.0
+  end: 35.8
+  label: "WHERE IT HAPPENS"
+  rows:
+    - "ONLY NEAR THE MAGNETIC EQUATOR"
+    - "ONLY AT 30 TO 60 MHz"
+    - "NEVER AT MIDDLE LATITUDES"
+
+- id: s10
+  kind: still
+  start: 35.8
+  end: 40.2
+  label: "THE ROCKETS"
+  text: "Sounding rockets went up through the layer with antennas and particle detectors. They saw almost nothing."
+
+- id: s11
+  kind: title
+  start: 40.2
+  end: 44.6
+  label: "2016"
+  display: "SOLVED"
+  sub: "That is what the headlines said"
+
+- id: s12
+  kind: still
+  start: 44.6
+  end: 49.0
+  label: "THE MECHANISM"
+  text: "Photoelectrons from sunlight, driving an upper hybrid instability in the plasma above the equator."
+
+- id: s13
+  kind: counter
+  start: 49.0
+  end: 52.6
+  from: 0
+  to: 27
+  settle: 0.5
+  unit: "RIDDLES"
+
+- id: s14
+  kind: stat
+  start: 52.6
+  end: 55.8
+  label: "THE REVIEW'S OWN COUNT"
+  value: "18/27"
+  caption: "SOLVED"
+  bar:
+    value: 0.67
+    note: "nine remain open"
+
+- id: s15
+  kind: finale
+  start: 55.8
+  end: 60.0
+  rows:
+    - "THE CAUSE IS NAMED"
+    - "THE RIDDLE IS NOT CLOSED"
+  note: "ep023 · Frontiers, 2023"
