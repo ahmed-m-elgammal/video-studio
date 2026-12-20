@@ -3,89 +3,80 @@
 - id: s01
   kind: counter
   start: 0.0
-  end: 3.0
+  end: 3.2
   from: 0
   to: 29
   settle: 0.5
-  unit: "ABOARD"
-
+  unit: ABOARD
 - id: s02
   kind: title
-  start: 3.0
-  end: 8.4
-  label: "10 NOVEMBER 1975"
-  display: "EDMUND FITZGERALD"
-  sub: "Lake Superior, 17 miles from Whitefish Bay"
-
+  start: 3.2
+  end: 10.6
+  label: 10 NOVEMBER 1975
+  display: EDMUND FITZGERALD
+  sub: Lake Superior, 17 miles from Whitefish Bay
 - id: s03
   kind: lines
-  start: 8.4
-  end: 16.8
-  label: "BY LATE AFTERNOON"
+  start: 10.6
+  end: 19.2
+  label: BY LATE AFTERNOON
   rows:
-    - "TWO VENT COVERS GONE"
-    - "A FENCE RAIL GONE"
-    - "BOTH RADARS GONE"
-    - "A STARBOARD LIST"
-
+  - TWO VENT COVERS GONE
+  - A FENCE RAIL GONE
+  - BOTH RADARS GONE
+  - A STARBOARD LIST
 - id: s04
   kind: still
-  start: 16.8
-  end: 22.6
-  label: "THE LAST EXCHANGE · 19:10"
-  text: "How are you making out with your problems? — We are holding our own."
-
+  start: 19.2
+  end: 25.9
+  label: THE LAST EXCHANGE · 19:10
+  text: How are you making out with your problems? — We are holding our own.
 - id: s05
   kind: stat
-  start: 22.6
-  end: 29.8
-  label: "THE LAST WORDS"
-  value: "HOLDING OUR OWN"
-  caption: "CAPTAIN ERNEST McSORLEY"
-
+  start: 25.9
+  end: 32.3
+  label: THE LAST WORDS
+  value: HOLDING OUR OWN
+  caption: CAPTAIN ERNEST McSORLEY
 - id: s06
   kind: lines
-  start: 29.8
-  end: 35.6
-  label: "WHAT DID NOT HAPPEN"
+  start: 32.3
+  end: 37.3
+  label: WHAT DID NOT HAPPEN
   rows:
-    - "NO DISTRESS CALL"
-    - "NO ANSWER"
-    - "NO BODIES RECOVERED"
-
+  - NO DISTRESS CALL
+  - NO ANSWER
+  - NO BODIES RECOVERED
 - id: s07
   kind: timeline
-  start: 35.6
-  end: 42.4
-  label: "TEN MINUTES"
+  start: 37.3
+  end: 42.9
+  label: TEN MINUTES
   ticks: 10
-  from_label: "19:10"
-  to_label: "19:20"
-  note: "RADIO AND RADAR CONTACT LOST"
-
+  from_label: '19:10'
+  to_label: '19:20'
+  note: RADIO AND RADAR CONTACT LOST
 - id: s08
   kind: stat
-  start: 42.4
-  end: 49.0
-  label: "THE WRECK"
-  value: "530 FT"
-  caption: "TWO PIECES, FOUND 14 NOVEMBER"
-
+  start: 42.9
+  end: 49.2
+  label: THE WRECK
+  value: 530 FT
+  caption: TWO PIECES, FOUND 14 NOVEMBER
 - id: s09
   kind: lines
-  start: 49.0
-  end: 56.6
-  label: "THREE FINDINGS"
+  start: 49.2
+  end: 56.7
+  label: THREE FINDINGS
   rows:
-    - "COAST GUARD: HATCH CLOSURES"
-    - "SAFETY BOARD: COVERS COLLAPSED"
-    - "OPERATORS: A SHOAL"
-
+  - 'COAST GUARD: HATCH CLOSURES'
+  - 'SAFETY BOARD: COVERS COLLAPSED'
+  - 'OPERATORS: A SHOAL'
 - id: s10
   kind: finale
-  start: 56.6
+  start: 56.7
   end: 60.0
   rows:
-    - "THREE FINDINGS"
-    - "ONE SHIP"
-  note: "ep015 · every claim in sources.md"
+  - THREE FINDINGS
+  - ONE SHIP
+  note: ep015 · every claim in sources.md
