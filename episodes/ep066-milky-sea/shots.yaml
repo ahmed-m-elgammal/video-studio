@@ -13,7 +13,7 @@
   label: "MILKY SEAS, PHOTOGRAPHED FROM ABOVE"
   value: "0"
   caption: "OBSERVATIONS, BEFORE 2005"
-  resolve: true
+  resolve: false
   # Nothing moves: the film opens on an absence and holds on it.
   camera:
     move: hold

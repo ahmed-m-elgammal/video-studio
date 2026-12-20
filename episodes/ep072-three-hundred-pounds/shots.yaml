@@ -12,7 +12,7 @@
   label: "A TELEVISION TRANSMITTER, 1984"
   value: "£300"
   caption: "AND A STATION ON THE AIR"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.035
