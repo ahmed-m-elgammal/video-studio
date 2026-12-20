@@ -1,14 +1,30 @@
 # ep052 · twelve shots over 60 seconds.
+#
+# The hook is the recorder's own span: a scale of hours with a playhead running
+# along it, so the first thing the film shows is a machine keeping time it had no
+# business keeping. The timestamp where the audio stops comes third, as the
+# thing the span was measuring.
+#
+# The Listener is not in this film. The recording is the only voice in it and
+# the film does not quote it; a figure in the dark would be a dramatisation of
+# thirty-three deaths.
 
 - id: s01
-  kind: counter
+  kind: timeline
   start: 0.0
   end: 2.6
-  from: 0
-  to: 26
-  settle: 0.6
-  unit: "HOURS"
-  label: "ON THE RECORDER"
+  label: "THE RECORDING"
+  ticks: 26
+  head: true
+  from_label: "30 SEPTEMBER"
+  to_label: "1 OCTOBER 0739"
+  note: "TWENTY-SIX HOURS"
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s02
   kind: still
@@ -16,6 +32,11 @@
   end: 6.4
   label: "THE VOYAGE DATA RECORDER"
   text: "More than twenty-six hours of parametric data and audio were recovered from the capsule."
+  type:
+    enter: rise
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s03
   kind: stat
@@ -27,6 +48,9 @@
   bar:
     value: 1.0
     note: "The last frame of bridge audio recovered"
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s04
   kind: counter
@@ -34,8 +58,11 @@
   end: 14.2
   from: 0
   to: 33
-  settle: 0.4
+  settle: 0.5
   unit: "ABOARD"
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s05
   kind: title
@@ -44,6 +71,23 @@
   label: "BUILT 1975"
   display: "EL FARO"
   sub: "U.S. cargo ship, Jacksonville to San Juan"
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.78
+      strength: 0.08
+    horizon:
+      y: 0.72
+      alpha: 0.12
 
 - id: s06
   kind: stat
@@ -55,6 +99,9 @@
   bar:
     value: 0.5
     note: "The Board found he did not use the most current information"
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s07
   kind: lines
@@ -67,6 +114,12 @@
     - "A SUSTAINED LIST"
     - "LOW LUBE OIL PRESSURE"
     - "NO PROPULSION"
+  type:
+    enter: rise
+    stagger: 0.15
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s08
   kind: lines
@@ -75,6 +128,10 @@
   label: "AND THEN"
   rows:
     - "VENTILATION CLOSURES NOT SECURED"
+  type:
+    enter: settle
+  camera:
+    move: hold
 
 - id: s09
   kind: still
@@ -82,6 +139,11 @@
   end: 44.2
   label: "NO DAMAGE CONTROL PLAN"
   text: "The Board found the lack of an approved damage control plan contributed to the loss of the vessel."
+  type:
+    enter: rise
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s10
   kind: counter
@@ -92,6 +154,9 @@
   settle: 1.0
   unit: "FEET"
   label: "THE CAPSULE"
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s11
   kind: stat
@@ -103,6 +168,8 @@
   bar:
     value: 1.0
     note: "With the company's oversight and safety management also contributing"
+  camera:
+    move: hold
 
 - id: s12
   kind: finale
@@ -112,3 +179,13 @@
     - "THE RECORDING SURVIVED"
     - "THE SHIP DID NOT"
   note: "ep052 · NTSB/MAR-17/01"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

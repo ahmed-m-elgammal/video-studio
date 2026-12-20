@@ -1,5 +1,17 @@
 # ep055 · ten shots over 60 seconds, cut at the narration lines.
-# Times are the cut points of the film.
+#
+# The hook is a statistic that refuses to be a number. The panel's own count is
+# "several hundred", so the first frame says exactly that, in the place a figure
+# would normally go, and the film spends the rest of its time on what a count
+# like that costs.
+#
+# The flash itself is drawn as a trace with two peaks, because it was a double
+# flash and a single spike would be the wrong shape for the one thing the panel
+# could describe.
+#
+# The Listener is not in this film. Nobody in it is a witness; the people in the
+# story are a panel of physicists and a satellite, and a silhouette would be
+# decoration.
 
 - id: s01
   kind: stat
@@ -8,6 +20,12 @@
   label: "THE COUNT"
   value: "SEVERAL HUNDRED"
   caption: "SIGNALS OF UNKNOWN ORIGIN"
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s02
   kind: title
@@ -16,6 +34,23 @@
   label: "VELA, 1980"
   display: "THE ZOO"
   sub: "What the bhangmeters could not place"
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.78
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
 
 - id: s03
   kind: stat
@@ -27,6 +62,9 @@
   bar:
     value: 0.2
     note: "One more sensitive, one less, so a wide range of brightness is recorded"
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s04
   kind: progress
@@ -35,7 +73,10 @@
   label: "EVERY TRIGGER"
   segments: 8
   caption: "LIGHTNING, COSMIC RAYS, LAMPS, SUNLIGHT"
-  foot: "hundreds of thousands recorded"
+  foot: "Hundreds of thousands recorded"
+  camera:
+    move: drift
+    amount: 0.018
 
 - id: s05
   kind: lines
@@ -46,19 +87,33 @@
     - "ZOO EVENTS"
     - "OF UNKNOWN ORIGIN"
     - "NOT SATISFACTORILY UNDERSTOOD"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s06
-  kind: spectrum
+  kind: trace
   start: 31.0
   end: 38.5
   label: "22 SEPTEMBER 1979"
-  at: 0.5
+  # Two peaks, close together, then the tail: the double flash as the instrument
+  # recorded it, not a single spike.
+  points: [0.03, 0.05, 0.12, 0.86, 0.30, 0.24, 0.58, 0.14, 0.06, 0.03]
+  draw: 0.6
+  baseline: 1150
+  height: 350
   peak: "DOUBLE FLASH"
-  axis: "SOUTH ATLANTIC"
-  band:
-    from: 0.34
-    to: 0.66
-    label: "ONE BHANGMETER"
+  caption: "ONE BHANGMETER, OVER THE SOUTH ATLANTIC"
+  axis: "THE LIGHT CURVE"
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s07
   kind: card
@@ -70,6 +125,22 @@
   venue: "Executive Office of the President"
   date: "17 July 1980"
   stamp: "THREE MEETINGS"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: pull
+    amount: 0.018
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.45
+      r: 0.6
+      strength: 0.07
 
 - id: s08
   kind: stat
@@ -78,6 +149,8 @@
   label: "THE FINDING"
   value: "PROBABLY NOT"
   caption: "A NUCLEAR EXPLOSION"
+  camera:
+    move: hold
 
 - id: s09
   kind: lines
@@ -88,6 +161,12 @@
     - "ORIGIN CLOSE TO THE SATELLITE"
     - "NOT NEAR THE GROUND"
     - "POSSIBLY A METEOROID STRIKE"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s10
   kind: finale
@@ -97,3 +176,13 @@
     - "THE FLASH GOT A VERDICT"
     - "THE ZOO NEVER DID"
   note: "ep055 · OSTP Ad Hoc Panel Report, 1980"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02

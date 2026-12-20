@@ -1,33 +1,69 @@
 # ep054 · ten shots over 60 seconds, cut at the narration lines.
-# Times are the cut points of the film.
+#
+# The hook is the Listener: the film opens on a man sitting in the dark inside
+# the building the beam was aimed at, and only then does the number arrive. Every
+# other episode in this group opens on a document, a record or a count; this one
+# opens on the person the instrument was pointed at, because that is what the
+# story is. It is also the only appearance he makes in the film.
+#
+# The evidence stays paper: the CIA's own review of the strengthened signal, and
+# the panel that tested whether it changed anybody's behaviour.
 
 - id: s01
-  kind: counter
+  kind: figure
   start: 0.0
   end: 3.0
-  from: 0
-  to: 13
-  settle: 0.55
-  unit: "MICROWATTS / CM²"
+  label: "MOSCOW"
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 420
+  ground: 1430
+  transition:
+    in: dissolve
+    dur: 0.45
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.3
 
 - id: s02
-  kind: title
+  kind: counter
   start: 3.0
   end: 9.5
+  from: 0
+  to: 13
+  settle: 0.8
+  unit: "MICROWATTS / CM²"
+  label: "THE BEAM AT THE AMERICAN EMBASSY"
+  camera:
+    move: push
+    amount: 0.03
+
+- id: s03
+  kind: title
+  start: 9.5
+  end: 16.0
   label: "MOSCOW, 1953"
   display: "THE CHANCERY"
   sub: "A beam from a building across the street"
-
-- id: s03
-  kind: stat
-  start: 9.5
-  end: 16.0
-  label: "FIRST DETECTED"
-  value: "1953"
-  caption: "BY THE EMBASSY'S OWN RADIO OPERATORS"
-  bar:
-    value: 0.18
-    note: "The year the U.S. occupied the Chancery building"
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.78
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
 
 - id: s04
   kind: stat
@@ -39,6 +75,9 @@
   bar:
     value: 0.58
     note: "Signal 3A, codenamed MUTS, up to fourteen hours a day"
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s05
   kind: timeline
@@ -46,20 +85,29 @@
   end: 29.0
   label: "THE COMPLAINTS"
   ticks: 9
+  head: true
   from_label: "1967"
   to_label: "1976"
   note: "THE BEAM STAYED ON"
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s06
-  kind: card
+  kind: lines
   start: 29.0
   end: 36.0
-  label: "THE CALL"
-  title: "Kissinger to Dobrynin"
-  authors: "Telephone transcript"
-  venue: "9 December 1975"
-  date: "1975"
-  stamp: "ASKED"
+  label: "1975"
+  rows:
+    - "A STRONGER BEAM APPEARED IN MAY"
+    - "KISSINGER TELEPHONED DOBRYNIN IN DECEMBER"
+    - "THE DEPARTMENT ASKED FOR IT OFF"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s07
   kind: lines
@@ -70,17 +118,39 @@
     - "SOME FLOORS ABOVE THE SOVIET STANDARD"
     - "POWER REDUCED AFTER MAY 1975"
     - "THE DEPARTMENT WANTED IT OFF"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s08
   kind: card
   start: 43.0
   end: 49.5
   label: "THE STUDY"
-  title: "Project PANDORA"
+  title: "Project PANDORA tested whether the beam changed behaviour"
   authors: "Central Intelligence Agency"
-  venue: "Effects of the beam on behaviour"
+  venue: "Moscow Signal Activity, 10 February 1976"
   date: "1970s"
   stamp: "NOTHING FOUND"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: pull
+    amount: 0.018
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.45
+      r: 0.6
+      strength: 0.07
 
 - id: s09
   kind: lines
@@ -91,6 +161,12 @@
     - "MIND CONTROL: DISCREDITED"
     - "JAMMING OUR LISTENING: POSSIBLE"
     - "POWERING THEIR BUGS: POSSIBLE"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s10
   kind: finale
@@ -100,3 +176,13 @@
     - "THE EXPOSURE IS IN THE RECORD"
     - "THE PURPOSE IS NOT"
   note: "ep054 · State Department Fact Sheet, Signal 3A"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02

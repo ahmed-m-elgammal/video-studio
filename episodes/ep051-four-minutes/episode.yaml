@@ -41,6 +41,12 @@ bgm_gain: 0.28
 voice: en-US-AndrewMultilingualNeural
 rate: "+8%"
 
+# The film's texture: finer grain than the original look, cycled over three
+# tiles so the pattern does not repeat on a visible period, plus a gate weave
+# under a pixel.
+motion:
+  texture: film
+
 hud:
   left: "RECORD 051"
   right: "HERALD OF FREE ENTERPRISE"

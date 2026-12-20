@@ -1,4 +1,11 @@
 # ep048 · fourteen shots over 60 seconds.
+#
+# The hook is a number that goes the wrong way: the travel the manual asks for,
+# falling to the travel the aeroplane had. Everything after it is the chain that
+# made the fall possible: a work card, a manifest, a weight table.
+#
+# The Listener appears once, at the inspector who signed the aeroplane off. That
+# is where the film stops being about travel figures.
 
 - id: s01
   kind: counter
@@ -7,17 +14,33 @@
   from: 14
   to: 7
   settle: 0.7
-  unit: "DEGREES OF TRAVEL"
-  label: "DOWN ELEVATOR"
+  unit: "DEGREES OF DOWN TRAVEL"
+  label: "THE ELEVATOR ON FLIGHT 5481"
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s02
   kind: progress
   start: 2.6
   end: 7.0
-  label: "THE ELEVATOR"
+  label: "THE RIGGING PROCEDURE"
   segments: 14
-  caption: "SEVEN CELLS OF FOURTEEN"
-  foot: "The manual: down travel 14 degrees, plus one, minus zero"
+  caption: "FOURTEEN DEGREES OF DOWN TRAVEL"
+  foot: "Plus one, minus zero. The aeroplane had about seven."
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.4
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.72
+      strength: 0.07
 
 - id: s03
   kind: stat
@@ -25,10 +48,12 @@
   end: 10.6
   label: "WHAT THE TAKEOFF NEEDED"
   value: "9°"
-  caption: "TO HOLD A CONTROLLED CLIMB AT THAT WEIGHT"
+  caption: "A CONTROLLED CLIMB AT THAT WEIGHT"
   bar:
     value: 0.64
-    note: "Seven degrees available, nine to ten needed"
+    note: "Nine to ten degrees, against seven available"
+  camera:
+    move: hold
 
 - id: s04
   kind: title
@@ -37,6 +62,13 @@
   label: "8 JANUARY 2003"
   display: "CHARLOTTE"
   sub: "Air Midwest 5481, Beech 1900D"
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.035
 
 - id: s05
   kind: counter
@@ -44,8 +76,11 @@
   end: 16.2
   from: 0
   to: 21
-  settle: 0.4
+  settle: 0.5
   unit: "PEOPLE ABOARD"
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s06
   kind: title
@@ -54,29 +89,83 @@
   label: "THE NIGHT BEFORE"
   display: "HUNTINGTON"
   sub: "West Virginia, Air Midwest maintenance station"
+  type:
+    enter: rise
+    label_enter: track
+    stagger: 0.16
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.3
+  env:
+    light:
+      x: 0.44
+      y: 0.42
+      r: 0.7
+      strength: 0.08
 
 - id: s07
   kind: lines
   start: 21.0
-  end: 28.6
+  end: 24.6
   label: "THE WORK CARD"
   rows:
     - "CHECK THE CABLE TENSION"
     - "SEVERAL RIGGING STEPS BYPASSED"
     - "THE INSPECTOR DISCUSSED WHICH"
     - "THE AEROPLANE FLEW NINE LEGS"
+  type:
+    enter: rise
+    stagger: 0.18
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s08
-  kind: record
+  kind: figure
+  start: 24.6
+  end: 28.6
+  label: "THE INSPECTOR"
+  # The one human presence in the film, where the story turns from a procedure
+  # to a man who was told which steps were being skipped and signed anyway.
+  scene: dark
+  pose: standing
+  x: 0.5
+  height: 430
+  ground: 1420
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
+
+- id: s09
+  kind: card
   start: 28.6
   end: 33.0
   label: "THE MANIFEST"
-  chars: "3708"
-  values: [37, 8, 20, 30]
-  axis: "37.8 PERCENT MAC, 17,028 POUNDS"
-  foot: "As calculated by the operator's weight and balance program"
+  title: "Load manifest, Air Midwest flight 5481"
+  authors: "Calculated takeoff weight 17,028 pounds"
+  venue: "Calculated centre of gravity 37.8 percent MAC"
+  date: "8 January 2003"
+  stamp: "CALCULATED"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: push
+    amount: 0.025
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.46
+      r: 0.6
+      strength: 0.07
 
-- id: s09
+- id: s10
   kind: stat
   start: 33.0
   end: 37.8
@@ -86,15 +175,28 @@
   bar:
     value: 1.0
     note: "About 17,700 pounds, against a limit of 17,120"
+  camera:
+    move: push
+    amount: 0.03
 
-- id: s10
-  kind: still
+- id: s11
+  kind: card
   start: 37.8
   end: 42.6
   label: "THE REGULATOR'S TABLE"
-  text: "180 pounds per adult in spring and summer, 185 in autumn and winter, twenty of it for carry-on."
+  title: "Average passenger weights, as the advisory circular allowed them"
+  authors: "180 pounds in spring and summer, 185 in autumn and winter"
+  venue: "Twenty of that for carry-on baggage"
+  stamp: "FAULTED"
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: pull
+    amount: 0.02
+    parallax: 0.25
 
-- id: s11
+- id: s12
   kind: lines
   start: 42.6
   end: 47.0
@@ -102,17 +204,23 @@
   rows:
     - "PITCH CONTROL LOST"
     - "RIGGING, PLUS AN AFT BALANCE"
+  type:
+    enter: rise
+    stagger: 0.22
+  camera:
+    move: drift
+    amount: 0.012
 
-- id: s12
+- id: s13
   kind: counter
   start: 47.0
   end: 49.4
   from: 0
   to: 21
-  settle: 0.3
+  settle: 0.4
   unit: "KILLED"
 
-- id: s13
+- id: s14
   kind: finale
   start: 49.4
   end: 60.0
@@ -120,3 +228,13 @@
     - "SEVEN DEGREES OF ELEVATOR"
     - "NINE DEGREES NEEDED"
   note: "ep048 · NTSB/AAR-04/01"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

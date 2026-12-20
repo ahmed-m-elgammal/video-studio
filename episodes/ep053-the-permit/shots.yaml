@@ -1,4 +1,13 @@
-# ep053 · twelve shots over 60 seconds.
+# ep053 · thirteen shots over 60 seconds.
+#
+# The hook is the headcount going down: two hundred and twenty-six, then sixty-
+# one, before anything about a valve is explained. The film's whole shape is in
+# those two numbers, so it shows them first and spends the rest of the minute on
+# how the drop happened.
+#
+# The Listener is not in this film. The inquiry's finding is that the fault lay
+# with a system of permits and a management that did not check it; a single
+# silhouette would put a face on a failure that the report says had none.
 
 - id: s01
   kind: counter
@@ -9,6 +18,12 @@
   settle: 0.8
   unit: "ON THE PLATFORM"
   label: "6 JULY 1988"
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s02
   kind: title
@@ -17,6 +32,23 @@
   label: "THE NORTH SEA"
   display: "PIPER ALPHA"
   sub: "Oil and gas production platform"
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.78
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
 
 - id: s03
   kind: counter
@@ -25,7 +57,7 @@
   from: 226
   to: 61
   settle: 0.9
-  unit: "SURVIVORS"
+  unit: "CAME HOME"
 
 - id: s04
   kind: timeline
@@ -33,9 +65,13 @@
   end: 14.6
   label: "THE EVENING"
   ticks: 6
+  head: true
   from_label: "21.45 PUMP TRIPS"
   to_label: "22.00"
   note: "FIRST EXPLOSION"
+  camera:
+    move: drift
+    amount: 0.018
 
 - id: s05
   kind: lines
@@ -47,69 +83,136 @@
     - "ITS RELIEF VALVE, REMOVED"
     - "A BLANK FLANGE, NOT LEAK-TIGHT"
     - "A SHIFT HANDOVER THAT DID NOT SAY SO"
+  type:
+    enter: rise
+    stagger: 0.17
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s06
   kind: stat
   start: 26.2
   end: 30.0
-  label: "THE PERMIT"
-  value: "NOT OPERATED"
-  caption: "AS THE PROCEDURE REQUIRED"
+  label: "THE MEN WHO RESTARTED IT"
+  value: "NOT TOLD"
+  caption: "THE VALVE WAS GONE"
   bar:
     value: 1.0
-    note: "The court found this was not an isolated mistake"
+    note: "Unknown to them, the relief line had been opened for maintenance"
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s07
   kind: lines
   start: 30.0
   end: 34.4
-  label: "THE RESPONSE"
+  label: "THE SYSTEM THAT SHOULD HAVE TOLD THEM"
   rows:
-    - "DIESEL FIRE PUMPS ON MANUAL"
-    - "DELUGE SYSTEM INOPERATIVE"
+    - "THE PERMIT TO WORK WAS NOT OPERATED"
+    - "THE HANDOVER DID NOT CARRY IT"
+  type:
+    enter: rise
+    stagger: 0.24
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s08
-  kind: timeline
+  kind: stat
   start: 34.4
   end: 38.4
+  label: "THE FIRE PUMPS"
+  value: "ON MANUAL"
+  caption: "THEY NEVER STARTED"
+  bar:
+    value: 1.0
+    note: "The explosion put the control room and the fire-water system out of action"
+  camera:
+    move: hold
+
+- id: s09
+  kind: timeline
+  start: 38.4
+  end: 43.0
   label: "22.20"
   ticks: 3
+  head: true
   from_label: "FIRST EXPLOSION"
   to_label: "TARTAN RISER"
   note: "SECOND EXPLOSION"
+  camera:
+    move: drift
+    amount: 0.014
 
-- id: s09
+- id: s10
   kind: counter
-  start: 38.4
-  end: 43.0
+  start: 43.0
+  end: 47.4
   from: 0
   to: 165
   settle: 0.8
   unit: "DIED ON PIPER"
+  camera:
+    move: push
+    amount: 0.025
 
-- id: s10
+- id: s11
   kind: stat
-  start: 43.0
-  end: 47.4
+  start: 47.4
+  end: 50.8
   label: "AND"
   value: "+2"
   caption: "THE CREW OF THE FAST RESCUE CRAFT"
   bar:
     value: 0.02
     note: "167 in all"
-
-- id: s11
-  kind: still
-  start: 47.4
-  end: 50.8
-  label: "THE INQUIRY"
-  text: "Management were too easily satisfied that the permit to work system was being operated correctly, and failed to provide the training required to operate it."
+  camera:
+    move: hold
 
 - id: s12
-  kind: finale
+  kind: card
   start: 50.8
+  end: 55.4
+  label: "THE INQUIRY"
+  title: "Management were too easily satisfied that the permit to work system was being operated correctly."
+  authors: "And failed to provide the training required to operate it"
+  venue: "Public Inquiry into the Piper Alpha Disaster, Volume 1"
+  date: "1990"
+  stamp: "NOT ISOLATED"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: pull
+    amount: 0.018
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.45
+      r: 0.6
+      strength: 0.07
+
+- id: s13
+  kind: finale
+  start: 55.4
   end: 60.0
   rows:
     - "A VALVE WAS MISSING"
     - "A PERMIT WAS SIGNED"
   note: "ep053 · Public Inquiry, Volume 1, 1990"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

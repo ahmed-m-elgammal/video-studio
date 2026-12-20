@@ -1,48 +1,101 @@
 # ep047 · fourteen shots over 60 seconds.
+#
+# The hook is the schedule itself: the lubrication interval climbing, drawn as a
+# record that steps up, so the film opens on the thing that changed rather than
+# on a number in the middle of the frame. The number then lands second, as the
+# reading on the top of that climb.
+#
+# The Listener is not in this film. The only people in it are the eighty-eight
+# who were aboard; a silhouette standing in for them would be a costume, not a
+# presence.
 
 - id: s01
-  kind: counter
+  kind: trace
   start: 0.0
   end: 3.2
-  from: 0
-  to: 2550
-  settle: 0.6
-  unit: "FLIGHT HOURS"
-  label: "THE LUBRICATION INTERVAL"
+  label: "THE INTERVAL"
+  # Five recorded intervals, held rather than interpolated: the schedule did not
+  # glide up, it was extended five times.
+  points: [500, 1000, 1200, 1600, 2550]
+  steps: true
+  draw: 0.5
+  baseline: 1180
+  height: 360
+  peak: "2,550"
+  caption: "FLIGHT HOURS BETWEEN GREASINGS"
+  axis: "1987 TO 1996"
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s02
   kind: title
   start: 3.2
   end: 8.6
-  label: "THE SCHEDULE"
+  label: "THE PART"
   display: "ONE SCREW"
   sub: "The horizontal stabilizer jackscrew, MD-80"
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.73
+      alpha: 0.12
 
 - id: s03
   kind: counter
   start: 8.6
   end: 11.6
-  from: 500
+  from: 0
   to: 500
-  settle: 0.4
+  settle: 0.5
   unit: "FLIGHT HOURS"
   label: "1987"
+  camera:
+    move: drift
+    amount: 0.02
 
 - id: s04
-  kind: progress
+  kind: lines
   start: 11.6
   end: 18.4
-  label: "1996"
-  segments: 8
-  caption: "EIGHT MONTHS, NO FLIGHT-HOUR LIMIT"
-  foot: "At that year's utilization, eight months was about 2,550 flight hours"
+  label: "THE SCHEDULE"
+  rows:
+    - "1988 · 1,000 HOURS"
+    - "1991 · 1,200 HOURS"
+    - "1994 · 1,600 HOURS"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s05
   kind: still
   start: 18.4
   end: 21.6
-  label: "WHAT THE SCREW DOES"
+  label: "THE JACKSCREW"
   text: "It raises and lowers the leading edge of the horizontal stabilizer, and the nose with it."
+  type:
+    enter: rise
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s06
   kind: title
@@ -51,6 +104,13 @@
   label: "31 JANUARY 2000"
   display: "FLIGHT 261"
   sub: "McDonnell Douglas MD-83, N963AS"
+  type:
+    enter: settle
+    label_enter: track
+    stagger: 0.16
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s07
   kind: counter
@@ -71,27 +131,66 @@
   bar:
     value: 1.0
     note: "The failure the report describes as total thread loss"
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s09
-  kind: lines
+  kind: card
   start: 32.2
+  end: 36.0
+  label: "THE REPORT"
+  title: "Loss of Control and Impact with Pacific Ocean, Alaska Airlines Flight 261, MD-83, N963AS"
+  authors: "National Transportation Safety Board"
+  venue: "NTSB/AAR-02/01"
+  stamp: "PROBABLE CAUSE"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: pull
+    amount: 0.02
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.46
+      r: 0.6
+      strength: 0.07
+
+- id: s10
+  kind: lines
+  start: 36.0
   end: 40.2
-  label: "WHAT THE BOARD NAMED"
+  label: "WHAT IT NAMED"
   rows:
-    - "THE MISSED LUBRICATION"
     - "THE EXTENDED INTERVAL"
     - "THE FAA'S APPROVAL OF IT"
     - "THE END PLAY CHECK INTERVAL"
+    - "THE MISSED LUBRICATION"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.012
 
-- id: s10
+- id: s11
   kind: lines
   start: 40.2
   end: 44.8
   label: "AND"
   rows:
     - "NO FAIL-SAFE FOR TOTAL THREAD LOSS"
+  type:
+    enter: settle
+  camera:
+    move: hold
 
-- id: s11
+- id: s12
   kind: counter
   start: 44.8
   end: 49.6
@@ -100,8 +199,11 @@
   settle: 1.4
   unit: "FLIGHT HOURS"
   label: "AFTER THE ACCIDENT"
+  camera:
+    move: push
+    amount: 0.03
 
-- id: s12
+- id: s13
   kind: stat
   start: 49.6
   end: 53.6
@@ -111,8 +213,10 @@
   bar:
     value: 1.0
     note: "That a missed lubrication would wear the threads to failure"
+  camera:
+    move: hold
 
-- id: s13
+- id: s14
   kind: finale
   start: 53.6
   end: 60.0
@@ -120,3 +224,13 @@
     - "ONE MISSED GREASE"
     - "AN INTERVAL THAT MADE IT FATAL"
   note: "ep047 · NTSB/AAR-02/01"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

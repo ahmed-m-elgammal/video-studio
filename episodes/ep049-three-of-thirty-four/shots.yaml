@@ -1,22 +1,49 @@
-# ep049 · fourteen shots over 60 seconds.
+# ep049 · thirteen shots over 60 seconds.
+#
+# The hook is a tally: thirty-four marks land on the frame, and only then does
+# the count appear under them. The film is about a number of men, so the first
+# thing on screen is the men as marks rather than the number as a title.
+#
+# The Listener appears once, at the master on the bridge, waiting. He is the one
+# person in this story whose decision the Board defended, and the film gives him
+# the frame it gives nobody else.
 
 - id: s01
-  kind: counter
+  kind: burst
   start: 0.0
   end: 2.2
-  from: 0
-  to: 34
-  settle: 0.4
-  unit: "ABOARD"
-  label: "12 FEBRUARY 1983"
+  label: "ABOARD"
+  count: 34
+  columns: 6
+  stagger: 0.02
+  transition:
+    in: dissolve
+    dur: 0.35
 
 - id: s02
   kind: title
   start: 2.2
   end: 6.6
-  label: "OFF CHINCOTEAGUE, VIRGINIA"
+  label: "12 FEBRUARY 1983"
   display: "MARINE ELECTRIC"
-  sub: "U.S. bulk carrier, coal laden"
+  sub: "A converted tanker, loaded with coal, off Virginia"
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.71
+      alpha: 0.12
 
 - id: s03
   kind: lines
@@ -27,6 +54,12 @@
     - "BUILT 1944, AS A T-2 TANKSHIP"
     - "CONVERTED 1961"
     - "THIRTY-NINE YEARS OLD"
+  type:
+    enter: rise
+    stagger: 0.22
+  camera:
+    move: drift
+    amount: 0.018
 
 - id: s04
   kind: stat
@@ -38,49 +71,70 @@
   bar:
     value: 0.55
     note: "Six or seven feet of water over the forward deck"
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s05
-  kind: still
+  kind: lines
   start: 19.0
   end: 23.8
-  label: "THE DECK"
-  text: "Water was flooding the deck near the No. 1 hatch cover, and the ship was losing her freeboard forward."
+  label: "THE HATCH COVERS"
+  rows:
+    - "DESIGNED FOR EIGHT FEET OF WATER"
+    - "NOT GAUGED IN 1980"
+    - "NOT GAUGED IN 1982"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s06
-  kind: stat
+  kind: card
   start: 23.8
-  end: 28.2
+  end: 31.0
   label: "THE BEACON"
-  value: "EB-2BW"
-  caption: "MARTECH WHALER, ON THE PORT BRIDGE WING"
-  bar:
-    value: 0.0
-    note: "No signal was heard from it by rescue personnel"
+  title: "Emergency position indicating radiobeacon, MARTECH Whaler EB-2BW"
+  authors: "Port bridge wing, Marine Electric"
+  venue: "Inspected by the FCC, 17 June 1982"
+  stamp: "NOT HEARD"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: push
+    amount: 0.02
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.44
+      r: 0.62
+      strength: 0.07
 
 - id: s07
-  kind: spectrum
-  start: 28.2
-  end: 31.0
-  label: "THE DISTRESS BAND"
-  at: 0.5
-  peak: "NOTHING HEARD"
-  axis: "THE DISTRESS FREQUENCY"
-  band:
-    from: 0.4
-    to: 0.6
-    label: "WHERE IT SHOULD HAVE BEEN"
-
-- id: s08
-  kind: timeline
+  kind: figure
   start: 31.0
   end: 35.8
-  label: "THE LAST MINUTES"
-  ticks: 5
-  from_label: "ABANDON"
-  to_label: "CAPSIZE"
-  note: "FIVE MINUTES"
+  label: "THE MASTER"
+  # The master waited, and the Board found he was right to. One man on a bridge
+  # with the water coming up the deck is the whole film in one frame.
+  scene: dark
+  pose: standing
+  x: 0.46
+  height: 400
+  ground: 1430
+  camera:
+    move: drift
+    amount: 0.016
+    parallax: 0.3
 
-- id: s09
+- id: s08
   kind: stat
   start: 35.8
   end: 40.2
@@ -90,33 +144,59 @@
   bar:
     value: 0.15
     note: "Twenty of the men died of hypothermia"
+  camera:
+    move: hold
 
-- id: s10
+- id: s09
   kind: counter
   start: 40.2
   end: 43.4
+  from: 0
+  to: 20
+  settle: 0.5
+  unit: "DIED OF HYPOTHERMIA"
+  camera:
+    move: drift
+    amount: 0.012
+
+- id: s10
+  kind: counter
+  start: 43.4
+  end: 45.4
   from: 34
   to: 3
-  settle: 1.0
-  unit: "SURVIVORS"
+  settle: 0.6
+  unit: "PULLED OUT"
 
 - id: s11
   kind: still
-  start: 43.4
+  start: 45.4
   end: 49.4
   label: "THE FINDING"
-  text: "The Board could not determine what opened the hull. Its probable cause was flooding of several forward compartments from an undetermined structural failure."
+  text: "The Board could not determine what opened the hull."
+  type:
+    enter: rise
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s12
-  kind: stat
+  kind: title
   start: 49.4
   end: 53.4
-  label: "THE HATCH COVERS"
-  value: "8 FT"
-  caption: "THE STATIC HEAD THEY WERE DESIGNED FOR"
-  bar:
-    value: 1.0
-    note: "Not gauged at the 1980 or 1982 surveys"
+  label: "PROBABLE CAUSE"
+  display: "UNDETERMINED"
+  sub: "Flooding of several forward compartments, from an undetermined structural failure"
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.16
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s13
   kind: finale
@@ -126,3 +206,13 @@
     - "THIRTY-FOUR ABOARD"
     - "THREE CAME HOME"
   note: "ep049 · NTSB/MAR-84/01"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02
