@@ -23,8 +23,8 @@
   top: 600
   cell: 92
   paper: true
-  axis: "EIGHT REQUESTS FOR A NAME"
-  foot: "the answer never came"
+  axis: "EIGHT REQUESTS, NOT ONE ANSWER"
+  foot: "a diagram of the call, not the transcript"
   camera:
     move: hold
 

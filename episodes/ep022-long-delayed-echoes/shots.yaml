@@ -27,7 +27,7 @@
   height: 360
   caption: "WHAT HALS HEARD IN 1927"
   axis: "ONE TRANSMISSION"
-  foot: "Drawn from the letter: the signal, then the same signal back, a tenth to a twentieth as strong, three seconds late."
+  foot: "A diagram of what the letter describes, not a recording: the signal, then the same signal back, a tenth to a twentieth as strong, three seconds late."
   camera:
     move: hold
 
