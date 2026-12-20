@@ -8,19 +8,18 @@
 # finding the source.
 
 - id: s01
-  kind: stat
+  kind: still
   start: 0.0
   end: 2.6
-  # The number is the hook in this film and the brief allows that when it is
-  # genuinely the strongest thing: six times the radio background anyone had
-  # predicted is the whole story in four characters. The digits lock in turn, so
-  # it reads as a measurement being taken.
-  label: "WHAT IT FOUND"
-  value: "×6"
-  caption: "LOUDER THAN PREDICTED"
-  resolve: true
+  # The record is the quote, not a drawn hiss: this is what the team leader said
+  # when the data came down.
+  label: "ALAN KOGUT · NASA GODDARD"
+  text: "Instead of the faint signal we hoped to find, here was this booming noise six times louder than anyone had predicted."
+  type:
+    enter: mask
   camera:
-    move: hold
+    move: push
+    amount: 0.025
 
 - id: s02
   kind: title
@@ -75,18 +74,15 @@
     amount: 0.03
 
 - id: s05
-  kind: still
+  kind: stat
   start: 18.0
   end: 24.0
-  # The record is the quote, not a drawn hiss: this is what the team leader said
-  # when the data came down.
-  label: "ALAN KOGUT · NASA GODDARD"
-  text: "Instead of the faint signal we hoped to find, here was this booming noise six times louder than anyone had predicted."
-  type:
-    enter: mask
+  label: "WHAT IT FOUND"
+  value: "×6"
+  caption: "LOUDER THAN PREDICTED"
+  resolve: true
   camera:
-    move: push
-    amount: 0.025
+    move: hold
 
 - id: s06
   kind: stat

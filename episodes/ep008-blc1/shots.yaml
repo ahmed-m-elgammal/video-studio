@@ -1,24 +1,27 @@
 # ep008 · 12 shots over 60 seconds, one per narration line.
 # A shot changes when the voice does; the times are the line starts in script.md.
 #
-# The hook is the test, on paper: nine off-source observations, eight of them
-# blank. That column is the whole argument of the film, so it opens the film and
-# comes back at 17.4 when the voice reaches it. The Listener is at 45.8, on the
-# line about the most sensitive search ever made of a star: one person at a
-# console, who found their own equipment.
+# The hook is the signal's place in the band: one narrow channel, in a band that
+# should have been quiet. It is a diagram and the frame says so, because the
+# paper publishes a frequency and a drift rate, not a picture of the noise floor.
+# The Listener is at 45.8, on the line about the most sensitive search ever made
+# of a star: one person at a console, who found the building.
 
 - id: s01
-  kind: record
+  kind: spectrum
   start: 0.0
   end: 2.9
-  label: "982.002 MEGAHERTZ"
-  chars: '--------+'
-  values: [0, 0, 0, 0, 0, 0, 0, 0, 1]
-  top: 620
-  cell: 104
-  paper: true
-  reveal: 0
-  axis: 'A MARK IS A DETECTION. EIGHT OF NINE BLANK.'
+  label: "DIAGRAM, NOT A RECORDING"
+  at: 0.5
+  peak: 982.002 MHz
+  axis: 960 - 1087 MHz
+  reveal: true
+  reveal_at: 0.45
+  bins: 240
+  band:
+    from: 0.42
+    to: 0.58
+    label: ONE NARROW CHANNEL
   camera:
     move: push
     amount: 0.03
@@ -50,23 +53,18 @@
       alpha: 0.12
 
 - id: s03
-  kind: spectrum
+  kind: lines
   start: 8.1
   end: 13.3
-  label: "DIAGRAM, NOT A RECORDING"
-  at: 0.5
-  peak: 982.002 MHz
-  axis: 960 - 1087 MHz
-  reveal: true
-  reveal_at: 0.45
-  bins: 240
-  band:
-    from: 0.42
-    to: 0.58
-    label: A TENTH OF A HERTZ PER SECOND
+  label: ONE NARROW CHANNEL
+  rows:
+  - 982.002 MEGAHERTZ
+  - DRIFTING A TENTH OF A HERTZ PER SECOND
+  type:
+    enter: rise
+    stagger: 0.18
   camera:
-    move: drift
-    amount: 0.016
+    move: hold
 
 - id: s04
   kind: counter
@@ -82,34 +80,19 @@
     move: hold
 
 - id: s05
-  kind: record
+  kind: timeline
   start: 17.4
   end: 21.2
-  # The same column again, this time circled on the ninth row: the one
-  # observation that was not blank, and the one that made the test inconclusive.
+  # Nine observations, of which eight came back empty. A count of looks, not a
+  # measurement of anything.
   label: NINE OFF-SOURCE OBSERVATIONS
-  chars: '--------+'
-  values: [0, 0, 0, 0, 0, 0, 0, 0, 1]
-  top: 620
-  cell: 104
-  paper: true
-  reveal: 0
-  circle: true
-  draw_on: true
-  circle_at: 0.28
-  land: true
-  note_at: 0.62
-  note_x: 0.6
-  margin_note: "9"
-  axis: 'A MARK IS A DETECTION. EIGHT OF NINE BLANK.'
-  type:
-    label_enter: track
+  ticks: 9
+  head: true
+  from_label: "1"
+  to_label: "9"
+  note: EIGHT BLANK. THE NINTH FAINT, AND NOT DRIFTING.
   camera:
-    keys:
-      - [0.0, 0, 0, 1.0]
-      - [0.55, 0, 168, 1.08]
-      - [1.0, 0, 168, 1.08]
-    ease: smooth
+    move: hold
 
 - id: s06
   kind: lines
@@ -117,9 +100,9 @@
   end: 25.3
   label: THE TEST
   rows:
-    - 'ON TARGET: PRESENT'
-    - 'OFF TARGET: ABSENT'
-    - ONE OF THEM IS REAL
+  - 'ON TARGET: PRESENT'
+  - 'OFF TARGET: ABSENT'
+  - ONE OF THEM IS REAL
   type:
     enter: rise
     stagger: 0.14
@@ -132,9 +115,9 @@
   end: 29.8
   label: THE BAND AT 982 MHz
   rows:
-    - RESERVED FOR AIRCRAFT
-    - NONE REGISTERED IN AUSTRALIA
-    - NONE IN THE LOG
+  - RESERVED FOR AIRCRAFT
+  - NONE REGISTERED IN AUSTRALIA
+  - NONE IN THE LOG
   type:
     enter: rise
     stagger: 0.14
@@ -160,9 +143,9 @@
   kind: lines
   start: 35.3
   end: 41.3
-  # No spectrum here. The paper's finding is dozens of signals at harmonics of
+  # No spectrum here: the paper's finding is dozens of signals at harmonics of
   # clock oscillators, not one spike, so the shot says that instead of drawing a
-  # single peak that would be a signal nobody recorded.
+  # single peak that nobody recorded.
   label: THE COMB
   rows:
   - DOZENS, THE SAME SHAPE
