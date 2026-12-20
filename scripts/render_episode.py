@@ -316,6 +316,20 @@ def validate_shot(path: Path, shot: dict) -> None:
                 f"{path}: shot {shot_id} (record) needs `values` with one number per "
                 f"character; {chars} has {len(chars)} characters."
             )
+        for name, low, high in (("top", -200.0, 1600.0), ("cell", 60.0, 220.0), ("note_size", 40.0, 220.0)):
+            if name in shot:
+                try:
+                    value = float(shot[name])
+                except (TypeError, ValueError):
+                    raise RenderError(f"{path}: shot {shot_id} (record) has `{name}` that is not a number.")
+                if not low <= value <= high:
+                    raise RenderError(
+                        f"{path}: shot {shot_id} (record) has {name} {value}; it is {low:g} to {high:g}."
+                    )
+        if "note_color" in shot and not isinstance(shot["note_color"], str):
+            raise RenderError(
+                f"{path}: shot {shot_id} (record) has `note_color` that is not a colour string."
+            )
     if kind in {"figure", "listener"}:
         scene = str(shot.get("scene") or "dark")
         if scene not in {"dark", "desk", "antenna"}:

@@ -1,30 +1,38 @@
 # ep001 · eleven shots over 60 seconds, one per narration line.
-# Times are the cut points of the finished film.
+# Times are the cut points of the finished film. The narration is fixed; the
+# pictures are cut to it.
 #
-# The motion on each shot is chosen from docs/motion-system.md, and the rule for
-# all of it is that a documentary editor would recognise the job. The camera
-# leans in where the argument tightens, holds where the content is the event,
-# and racks to the row the film is pointing at. Two shots carry a veil or a
-# dissolve; the rest cut, because most of the time the next thing simply
-# follows. Nothing here is on a fixed interval: every shot is cut to its line.
+# The opening is the sheet. The printout is the most arresting thing in this
+# story, so it is the first frame a thumb lands on, and the number arrives
+# second as the explanation of it rather than as a title card. The sheet then
+# comes back twice: read properly at 16.4, and marked up at 31.9.
 
 - id: s01
-  kind: counter
+  kind: record
   start: 0.0
   end: 2.6
-  from: 0
-  to: 72
-  settle: 0.55
-  unit: "SECONDS"
-  # A nearly empty field: the same amplitude as a full frame reads as a wash.
-  grain: 0.018
-  # Out of the field and into the number. The film opens on black and the first
-  # thing in it is the measurement.
+  chars: "6EQUJ5"
+  values: [6, 14, 26, 30, 19, 5]
+  top: 560
+  cell: 108
+  paper: true
+  reveal: 0
+  # The number lands on the sheet, in the hand's place, as the explanation.
+  land: true
+  note_at: 0.34
+  note_x: 0.26
+  note_size: 170
+  note_color: "#e9e7e2"
+  # The number only: the caption underneath already says the sentence, and the
+  # same two words twice in one frame is sloppy.
+  margin_note: "72"
+  # Out of the field and into the sheet, then a slow lean in.
   transition:
     in: dissolve
     dur: 0.45
   camera:
-    move: hold
+    move: push
+    amount: 0.04
 
 - id: s02
   kind: title
@@ -38,7 +46,6 @@
     enter: mask
     label_enter: track
     stagger: 0.14
-  # The frame leans in on the name of the instrument.
   camera:
     move: push
     amount: 0.045
@@ -69,7 +76,6 @@
   caption: "THE ONLY WINDOW BIG EAR HAD"
   axis: "72 SECONDS"
   foot: "Six rows of the printout, twelve seconds each. The record stops when the telescope stops looking."
-  # The signal draws itself across the 72-second window and then holds, empty.
   camera:
     move: drift
     amount: 0.022
@@ -86,10 +92,11 @@
   start: 16.4
   end: 21.3
   label: "CHANNEL 2"
-  # Lifted from 660 so the foot line clears the caption box below it.
-  top: 600
   chars: "6EQUJ5"
   values: [6, 14, 26, 30, 19, 5]
+  top: 560
+  cell: 108
+  paper: true
   axis: "INTENSITY, ONE ROW EVERY 12 SECONDS"
   foot: "0-9 then A-U: U is 30 times a value of 1"
   type:
@@ -128,7 +135,6 @@
   bar:
     value: 1.0
     note: "U, the peak value, is 30 to 31 times the noise"
-  # Under two seconds: nothing moves, the figure resolves and that is the event.
   camera:
     move: hold
 
@@ -139,40 +145,44 @@
   label: "THE MARGIN"
   chars: "6EQUJ5"
   values: [6, 14, 26, 30, 19, 5]
+  top: 560
+  cell: 108
+  paper: true
   reveal: 0
   circle: true
   draw_on: true
   circle_at: 0.3
   land: true
   note_at: 0.66
-  # In from the right edge, so the rack below does not push the note off frame.
   note_x: 0.58
   margin_note: "Wow!"
-  axis: "JERRY EHMAN, A FEW DAYS LATER"
   type:
     label_enter: track
-  # The camera racks from the page to the row Ehman circled: a magnification
-  # that moves to a detail rather than a zoom that happens to be in the frame.
+  # The camera racks into the column Ehman marked: a magnification to the
+  # detail, not a caption that describes it.
   camera:
     keys:
       - [0.0, 0, 0, 1.0]
-      - [0.55, 0, -90, 1.08]
-      - [1.0, 0, -90, 1.08]
+      - [0.55, 0, 172, 1.08]
+      - [1.0, 0, 172, 1.08]
     ease: smooth
 
 - id: s08
-  kind: timeline
+  kind: figure
   start: 36.6
   end: 42.7
-  label: "RE-OBSERVATIONS"
-  ticks: 100
-  head: true
-  from_label: "1977"
-  to_label: "2026"
-  note: "NOTHING"
+  # The one human presence in the film, where it is earned: after the signal is
+  # gone, somebody is still sitting at the desk listening.
+  label: "1977 — 2026"
+  scene: dark
+  pose: seated
+  x: 0.46
+  height: 430
+  ground: 1400
   camera:
     move: drift
-    amount: 0.016
+    amount: 0.02
+    parallax: 0.3
 
 - id: s09
   kind: card
@@ -187,9 +197,6 @@
   paper: true
   type:
     enter: rise
-  # The document is the evidence, so the camera steps back to look at it rather
-  # than pushing into it, and it comes up out of the previous frame rather than
-  # cutting in.
   transition:
     in: dissolve
     dur: 0.4
@@ -232,8 +239,7 @@
   type:
     enter: settle
     stagger: 0.22
-  # The breath before the last line. This is the strongest move in the system
-  # and the film earns it once, here.
+  # The breath before the last line.
   transition:
     in: veil
     dur: 0.5

@@ -846,9 +846,36 @@ function shotRecord(s, p) {
   const chars = s.chars.split("");
   const values = s.values;
   const max = Math.max.apply(null, values);
-  const cell = 126;
+  const cell = s.cell === undefined ? 126 : Number(s.cell);
   const top = s.top === undefined ? 660 : Number(s.top);
   const x = 150;
+
+  /* Paper. The record is a sheet someone handled, so it is drawn on one: a
+     lifted plate, a hairline edge, a corner mark, and a fifth of a degree of
+     skew that the column shares because the column is on the paper. */
+  const paper = !!s.paper;
+  if (paper) {
+    const plateTop = top - 96;
+    const plateBottom = top + (chars.length - 1) * cell + 96;
+    const cx = W / 2;
+    const cy = (plateTop + plateBottom) / 2;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-0.004);
+    ctx.translate(-cx, -cy);
+    const plateAlpha = arrival(p, 0.02, 0.3, "cut").a;
+    if (plateAlpha > 0) {
+      ctx.save();
+      ctx.globalAlpha = plateAlpha;
+      ctx.fillStyle = "rgba(233,231,226,0.045)";
+      ctx.fillRect(90, plateTop, W - 180, plateBottom - plateTop);
+      ctx.strokeStyle = "rgba(233,231,226,0.18)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(90, plateTop, W - 180, plateBottom - plateTop);
+      rule(90, plateBottom - 26, 116, plateBottom, "rgba(233,231,226,0.22)", 2);
+      ctx.restore();
+    }
+  }
   const revealed = s.reveal === 0
     ? chars.length
     : Math.floor(easeOut(p / 0.55) * chars.length + 0.0001);
@@ -913,10 +940,16 @@ function shotRecord(s, p) {
       ctx.translate(W * (s.note_x === undefined ? 0.694 : Number(s.note_x)), top + chars.length * cell + 40);
       ctx.rotate(-0.1);
       ctx.scale(impact, impact);
-      text(s.margin_note, 0, 0, { size: 88, weight: "700", family: SANS, color: COL.accent });
+      text(s.margin_note, 0, 0, {
+        size: s.note_size === undefined ? 88 : Number(s.note_size),
+        weight: "700",
+        family: SANS,
+        color: s.note_color || COL.accent,
+      });
       ctx.restore();
     }
   }
+  if (paper) ctx.restore();
 }
 
 function shotSpectrum(s, p) {
