@@ -1,92 +1,210 @@
-# ep013 · eleven shots over 60 seconds, one per narration line.
+# ep013 · eleven lines, twelve shots over 60 seconds, cut to script.md.
+#
+# The hook is the sentence itself. A voice interrupts an ordinary Saturday
+# evening and tells Britain to destroy its weapons, and the whole weight of the
+# British state answers with a two-hundred-pound fine. Quote first, fine second,
+# because the gap between the two is the film. The human presence is the viewer
+# sitting in the dark in front of a set that is no longer entirely theirs.
 
 - id: s01
-  kind: counter
+  kind: finale
   start: 0.0
   end: 2.9
-  from: 0
-  to: 200
-  settle: 0.5
-  unit: POUNDS
+  label: "THE INTERRUPTION · 17:10"
+  rows:
+    - "ALL YOUR WEAPONS OF EVIL"
+    - "MUST BE DESTROYED"
+  grain: 0.022
+  type:
+    enter: mask
+    stagger: 0.2
+  camera:
+    move: hold
+
 - id: s02
   kind: stat
   start: 2.9
   end: 8.3
-  label: MAXIMUM FINE, 1977
-  value: £200
-  caption: WIRELESS TELEGRAPHY ACT 1949
+  label: "THE LARGEST FINE AVAILABLE, 1977"
+  value: "£200"
+  caption: "WIRELESS TELEGRAPHY ACT 1949"
+  resolve: true
   bar:
     value: 1.0
-    note: the whole penalty available
+    note: "the whole penalty for seizing a British transmitter"
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: push
+    amount: 0.045
+  env:
+    light:
+      x: 0.5
+      y: 0.42
+      r: 0.75
+      strength: 0.09
+
 - id: s03
   kind: title
   start: 8.3
   end: 15.4
-  label: 26 NOVEMBER 1977
-  display: HANNINGTON
-  sub: Southern Television, north Hampshire
+  label: "26 NOVEMBER 1977"
+  display: "HANNINGTON"
+  sub: "Southern Television, north Hampshire"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
+
 - id: s04
-  kind: lines
+  kind: figure
   start: 15.4
-  end: 23.8
-  label: THE INTRUSION
-  rows:
-  - THE NEWSREADER STOPS
-  - A BUZZ
-  - A SLOW VOICE
+  end: 19.2
+  label: "TEN PAST FIVE"
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 380
+  ground: 1400
+  grain: 0.022
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.3
+
 - id: s05
+  kind: lines
+  start: 19.2
+  end: 23.8
+  label: "THE NEWSREADER"
+  rows:
+    - "STOPS"
+    - "A BUZZ"
+    - "A SLOW VOICE"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.016
+
+- id: s06
   kind: still
   start: 23.8
   end: 28.9
-  label: WHAT IT SAID
-  text: All your weapons of evil must be destroyed. You have only a short time to learn to live together in peace.
-- id: s06
+  label: "WHAT IT ASKED FOR"
+  text: "You have only a short time to learn to live together in peace."
+  type:
+    enter: mask
+    stagger: 0.12
+  camera:
+    move: push
+    amount: 0.025
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.7
+      strength: 0.07
+
+- id: s07
   kind: progress
   start: 28.9
   end: 34.8
-  label: THE MAST
+  label: "THE MAST"
   segments: 2
-  caption: ROWRIDGE TO HANNINGTON, OFF AIR
-  foot: No landline. One aerial listening to another.
-- id: s07
+  caption: "ROW RIDGE TO HANNINGTON, OFF AIR"
+  foot: "No landline. One aerial listening to another."
+  camera:
+    move: hold
+
+- id: s08
   kind: spectrum
   start: 34.8
   end: 40.0
-  label: THE LOOPHOLE
+  label: "THE LOOPHOLE"
   at: 0.22
-  peak: LOCAL TRANSMITTER
-  axis: THE MAST'S OWN FREQUENCY
+  peak: "LOCAL TRANSMITTER"
+  axis: "THE MAST'S OWN FREQUENCY"
+  reveal: true
+  reveal_at: 0.4
+  bins: 240
   band:
     from: 0.05
     to: 0.95
-    label: TWO SIGNALS, ONE RECEIVER
-- id: s08
+    label: "TWO SIGNALS, ONE RECEIVER"
+  camera:
+    move: drift
+    amount: 0.018
+
+- id: s09
   kind: stat
   start: 40.0
   end: 45.9
-  label: THE INDEPENDENT BROADCASTING AUTHORITY
-  value: FIRST
-  caption: OF ITS KIND IN BRITAIN
-- id: s09
+  label: "THE INDEPENDENT BROADCASTING AUTHORITY"
+  value: "FIRST"
+  caption: "OF ITS KIND IN BRITAIN"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.035
+
+- id: s10
   kind: timeline
   start: 45.9
   end: 53.0
-  label: THE INVESTIGATION
+  label: "THE INVESTIGATION"
   ticks: 5
-  from_label: 26 NOVEMBER
-  to_label: DECEMBER 1977
-  note: COMPLETE, NOBODY CHARGED
-- id: s10
+  from_label: "26 NOVEMBER"
+  to_label: "DECEMBER 1977"
+  head: true
+  note: "COMPLETE, NOBODY CHARGED"
+  camera:
+    move: drift
+    amount: 0.014
+
+- id: s11
   kind: still
   start: 53.0
   end: 56.1
-  label: THE REGULATOR'S FILES
-  text: NO TAPE HELD
-- id: s11
+  label: "THE REGULATOR'S FILES"
+  text: "No tape held."
+  grain: 0.022
+  type:
+    enter: cut
+  transition:
+    in: veil
+    dur: 0.4
+  camera:
+    move: hold
+
+- id: s12
   kind: finale
   start: 56.1
   end: 60.0
   rows:
-  - THE LOOPHOLE CLOSED
-  - THE VOICE WAS NEVER NAMED
-  note: "ep013 · Reading Evening Post, 30 Nov 1977"
+    - "THE LOOPHOLE CLOSED"
+    - "THE VOICE WAS NEVER NAMED"
+  note: "ep013 · Reading Evening Post, 30 November 1977"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  camera:
+    move: pull
+    amount: 0.02

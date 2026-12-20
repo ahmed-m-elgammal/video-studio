@@ -1,90 +1,225 @@
-# ep012 · eleven shots over 60 seconds, one per narration line.
+# ep012 · eleven lines, twelve shots over 60 seconds, cut to script.md.
+#
+# The hook is the message itself: the Morse of STENDEC keying itself across the
+# frame before anything explains what it is. Seven letters, sent three times, and
+# the film never learns what they meant. The one human presence is the climbers
+# on the glacier in 1998, which is where the story stops being about a radio.
 
 - id: s01
-  kind: counter
+  kind: trace
   start: 0.0
   end: 2.6
-  from: 0
-  to: 7
-  settle: 0.5
-  unit: LETTERS
+  label: "THE LAST TRANSMISSION · 17:41"
+  # The word as it was keyed: S ... T - E . N -. D -.. E . C -.-.
+  # One value per Morse unit; a gap between letters is three.
+  points:
+    [1, 0, 1, 0, 1, 0, 0, 0,
+     1, 1, 1, 0, 0, 0,
+     1, 0, 0, 0,
+     1, 1, 1, 0, 1, 0, 0, 0,
+     1, 1, 1, 0, 1, 0, 1, 0, 0, 0,
+     1, 0, 0, 0,
+     1, 1, 1, 0, 1, 0, 1, 1, 1]
+  steps: true
+  draw: 0.62
+  baseline: 1080
+  height: 280
+  caption: "SEVEN LETTERS"
+  axis: "2 AUGUST 1947"
+  grain: 0.022
+  camera:
+    move: hold
+
 - id: s02
   kind: title
   start: 2.6
   end: 9.4
-  label: 2 AUGUST 1947
-  display: STAR DUST
-  sub: Buenos Aires to Santiago, eleven aboard
+  label: "2 AUGUST 1947"
+  display: "STAR DUST"
+  sub: "Buenos Aires to Santiago, eleven aboard"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: push
+    amount: 0.045
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
+
 - id: s03
-  kind: still
+  kind: lines
   start: 9.4
   end: 17.4
-  label: THE LAST TRANSMISSION · 17:41
-  text: ETA SANTIAGO 17.45 HRS STENDEC
+  label: "THE LAST TRANSMISSION · 17:41"
+  rows:
+    - "ETA SANTIAGO 17.45 HRS"
+    - "STENDEC"
+  note: "The operator on the ground asks again"
+  type:
+    enter: mask
+    stagger: 0.18
+  camera:
+    move: push
+    amount: 0.03
+  env:
+    light:
+      x: 0.48
+      y: 0.36
+      r: 0.7
+      strength: 0.07
+
 - id: s04
   kind: lines
   start: 17.4
   end: 22.7
-  label: THE REPLY
+  label: "THE REPLY"
   rows:
-  - NOT UNDERSTOOD
-  - SENT TWICE MORE
-  - THEN SILENCE
+    - "NOT UNDERSTOOD"
+    - "SENT TWICE MORE"
+    - "THEN SILENCE"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.018
+
 - id: s05
   kind: card
   start: 22.7
   end: 29.7
-  label: THE 1947 REPORT
-  title: Report on the accident to Lancastrian III G-AGWH in the Andes Mountains
-  authors: Vernon Brown, Chief Inspector of Accidents
-  venue: Ministry of Civil Aviation, C.A. 106
-  date: 22 December 1947
-  stamp: OBSCURE
+  label: "THE 1947 REPORT"
+  title: "Report on the accident to Lancastrian III G-AGWH in the Andes Mountains"
+  authors: "Vernon Brown, Chief Inspector of Accidents"
+  venue: "Ministry of Civil Aviation, C.A. 106"
+  date: "22 December 1947"
+  stamp: "OBSCURE"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: pull
+    amount: 0.025
+    parallax: 0.25
+
 - id: s06
   kind: timeline
   start: 29.7
   end: 34.3
-  label: MISSING
+  label: "MISSING"
   ticks: 51
-  from_label: '1947'
-  to_label: '1998'
-  note: NO TRACE
+  from_label: "1947"
+  to_label: "1998"
+  head: true
+  note: "NO WRECK, NO BODIES"
+  camera:
+    move: drift
+    amount: 0.014
+
 - id: s07
-  kind: stat
+  kind: figure
   start: 34.3
-  end: 41.1
-  label: THE GLACIER
-  value: 15,000 FT
-  caption: MOUNT TUPUNGATO, 1998
+  end: 38.0
+  label: "1998 · TUPUNGATO"
+  scene: dark
+  pose: standing
+  x: 0.44
+  height: 430
+  ground: 1430
+  grain: 0.022
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.3
+
 - id: s08
+  kind: stat
+  start: 38.0
+  end: 41.1
+  label: "THE GLACIER"
+  value: "15,000 FT"
+  caption: "TWO CLIMBERS, AN ENGINE IN THE ICE"
+  resolve: true
+  grain: 0.02
+  camera:
+    move: push
+    amount: 0.03
+
+- id: s09
   kind: lines
   start: 41.1
   end: 47.0
-  label: WHAT THE WRECKAGE SHOWED
+  label: "WHAT THE WRECKAGE SHOWED"
   rows:
-  - PROPELLER AT CRUISE SPEED
-  - WHEELS STILL RETRACTED
-  - NO EXPLOSION
-- id: s09
+    - "PROPELLER AT CRUISE SPEED"
+    - "WHEELS STILL RETRACTED"
+    - "INTO THE MOUNTAIN"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.018
+
+- id: s10
   kind: lines
   start: 47.0
   end: 54.6
-  label: 2000 · ARGENTINE AIR FORCE
+  label: "2000 · ARGENTINE AIR FORCE"
   rows:
-  - SNOWSTORM
-  - CLOUD
-  - POSITION NOT CORRECTED
-- id: s10
-  kind: still
+    - "SNOWSTORM"
+    - "CLOUD"
+    - "POSITION NOT CORRECTED"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.016
+
+- id: s11
+  kind: title
   start: 54.6
   end: 56.6
-  label: THE WORD
-  text: STENDEC
-- id: s11
+  label: "THE WORD"
+  display: "STENDEC"
+  type:
+    enter: cut
+  transition:
+    in: veil
+    dur: 0.45
+  grain: 0.02
+  camera:
+    move: hold
+
+- id: s12
   kind: finale
   start: 56.6
   end: 60.0
   rows:
-  - THE AIRCRAFT WAS FOUND
-  - THE WORD WAS NOT
+    - "THE AIRCRAFT WAS FOUND"
+    - "THE WORD WAS NOT"
   note: "ep012 · Ministry of Civil Aviation, 1947"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  camera:
+    move: pull
+    amount: 0.02

@@ -35,6 +35,13 @@ bgm_gain: 0.28
 voice: en-US-AndrewMultilingualNeural
 rate: "+8%"
 
+# The film's texture, the same values EP001 ships with: fine grain cycled over
+# three tiles, and a gate weave under a pixel.
+motion:
+  texture: film
+  grain: 0.035
+  weave: 0.5
+
 hud:
   left: "RECORD 018"
   right: "THE BIO-DUCK"

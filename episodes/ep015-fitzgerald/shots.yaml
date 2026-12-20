@@ -1,4 +1,10 @@
-# ep015 · ten shots over 60 seconds, one per narration line.
+# ep015 · ten lines, twelve shots over 60 seconds, cut to script.md.
+#
+# The hook is the lake at night and a number: twenty-nine men. The film's centre
+# is five words from a man who thought he was fine, so the exchange is read as an
+# exchange, then the man saying it, then the sentence alone. The paper is the
+# Coast Guard's report, because the film ends with three authorities disagreeing
+# and the report is the first of the three.
 
 - id: s01
   kind: counter
@@ -6,77 +12,214 @@
   end: 3.2
   from: 0
   to: 29
-  settle: 0.5
-  unit: ABOARD
+  settle: 0.6
+  unit: "ABOARD"
+  label: "10 NOVEMBER 1975"
+  grain: 0.022
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.75
+      strength: 0.08
+    horizon:
+      y: 0.58
+      alpha: 0.12
+    mass:
+      y: 0.74
+      edge: 0.16
+  camera:
+    move: pull
+    amount: 0.03
+
 - id: s02
   kind: title
   start: 3.2
   end: 10.6
-  label: 10 NOVEMBER 1975
-  display: EDMUND FITZGERALD
-  sub: Lake Superior, 17 miles from Whitefish Bay
+  label: "LAKE SUPERIOR"
+  display: "EDMUND FITZGERALD"
+  sub: "17 miles from the entrance to Whitefish Bay"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: push
+    amount: 0.045
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
+
 - id: s03
   kind: lines
   start: 10.6
   end: 19.2
-  label: BY LATE AFTERNOON
+  label: "BY LATE AFTERNOON"
   rows:
-  - TWO VENT COVERS GONE
-  - A FENCE RAIL GONE
-  - BOTH RADARS GONE
-  - A STARBOARD LIST
+    - "TWO VENT COVERS GONE"
+    - "A FENCE RAIL GONE"
+    - "BOTH RADARS GONE"
+    - "A STARBOARD LIST"
+  punch: true
+  grain: 0.03
+  camera:
+    move: hold
+
 - id: s04
-  kind: still
+  kind: lines
   start: 19.2
   end: 25.9
-  label: THE LAST EXCHANGE · 19:10
-  text: How are you making out with your problems? — We are holding our own.
+  label: "THE LAST EXCHANGE · 19:10"
+  rows:
+    - "HOW ARE YOU MAKING OUT?"
+    - "WE ARE HOLDING OUR OWN"
+  note: "Arthur M. Anderson, asking"
+  type:
+    enter: mask
+    stagger: 0.18
+  camera:
+    move: push
+    amount: 0.025
+  env:
+    light:
+      x: 0.48
+      y: 0.38
+      r: 0.7
+      strength: 0.07
+
 - id: s05
-  kind: stat
+  kind: figure
   start: 25.9
-  end: 32.3
-  label: THE LAST WORDS
-  value: HOLDING OUR OWN
-  caption: CAPTAIN ERNEST McSORLEY
+  end: 29.0
+  label: "McSORLEY"
+  scene: desk
+  pose: seated
+  x: 0.44
+  height: 400
+  ground: 1340
+  grain: 0.022
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
+
 - id: s06
+  kind: stat
+  start: 29.0
+  end: 32.3
+  label: "THE LAST WORDS ANYONE HEARD"
+  value: "HOLDING OUR OWN"
+  caption: "CAPTAIN ERNEST McSORLEY"
+  resolve: true
+  grain: 0.022
+  camera:
+    move: hold
+
+- id: s07
   kind: lines
   start: 32.3
   end: 37.3
-  label: WHAT DID NOT HAPPEN
+  label: "WHAT DID NOT HAPPEN"
   rows:
-  - NO DISTRESS CALL
-  - NO ANSWER
-  - NO BODIES RECOVERED
-- id: s07
+    - "NO DISTRESS CALL"
+    - "NO ANSWER"
+    - "NO BODIES RECOVERED"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.016
+
+- id: s08
   kind: timeline
   start: 37.3
   end: 42.9
-  label: TEN MINUTES
+  label: "TEN MINUTES"
   ticks: 10
-  from_label: '19:10'
-  to_label: '19:20'
-  note: RADIO AND RADAR CONTACT LOST
-- id: s08
-  kind: stat
-  start: 42.9
-  end: 49.2
-  label: THE WRECK
-  value: 530 FT
-  caption: TWO PIECES, FOUND 14 NOVEMBER
+  from_label: "19:10"
+  to_label: "19:20"
+  head: true
+  note: "RADIO AND RADAR CONTACT LOST"
+  camera:
+    move: hold
+
 - id: s09
+  kind: card
+  start: 42.9
+  end: 46.2
+  label: "THE MARINE BOARD"
+  title: "Marine Board of Investigation report, SS Edmund Fitzgerald"
+  authors: "U.S. Coast Guard"
+  venue: "Report 16732/64216"
+  date: "26 July 1977"
+  stamp: "HATCH CLOSURES"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: pull
+    amount: 0.025
+    parallax: 0.25
+
+- id: s10
+  kind: stat
+  start: 46.2
+  end: 49.2
+  label: "THE WRECK"
+  value: "530 FT"
+  caption: "TWO PIECES, FOUND 14 NOVEMBER"
+  resolve: true
+  grain: 0.022
+  camera:
+    move: push
+    amount: 0.03
+
+- id: s11
   kind: lines
   start: 49.2
   end: 56.7
-  label: THREE FINDINGS
+  label: "THREE FINDINGS"
   rows:
-  - 'COAST GUARD: HATCH CLOSURES'
-  - 'SAFETY BOARD: COVERS COLLAPSED'
-  - 'OPERATORS: A SHOAL'
-- id: s10
+    - "COAST GUARD: HATCH CLOSURES"
+    - "SAFETY BOARD: COVERS COLLAPSED"
+    - "OPERATORS: A SHOAL"
+  type:
+    enter: rise
+    stagger: 0.18
+  camera:
+    move: drift
+    amount: 0.014
+
+- id: s12
   kind: finale
   start: 56.7
   end: 60.0
   rows:
-  - THREE FINDINGS
-  - ONE SHIP
+    - "THREE FINDINGS"
+    - "ONE SHIP"
   note: "ep015 · USCG Marine Board report, 1977"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.4
+  camera:
+    move: pull
+    amount: 0.02

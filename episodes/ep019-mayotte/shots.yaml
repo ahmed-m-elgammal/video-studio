@@ -1,23 +1,48 @@
-# ep019 · thirteen shots over 60 seconds.
-# The number that carries the film is 820 metres, and it arrives twice: at the
-# top as the question, and at 41 s as the answer.
+# ep019 · twelve lines, thirteen shots over 60 seconds, cut to script.md.
+#
+# The hook is the contradiction in two lines: no edifice in 2018, a mountain in
+# 2019. Then the height counts up as the voice says it. The film is about
+# something that happened with no instrument watching, so the one human presence
+# is on the island whose ground moved. The paper is the survey that found the
+# mountain, arriving at the moment the ship comes back.
 
 - id: s01
-  kind: counter
+  kind: lines
   start: 0.0
   end: 3.4
+  label: "EAST OF MAYOTTE"
+  rows:
+    - "2018 · NO EDIFICE"
+    - "2019 · 820 METRES"
+  note: "The same patch of seafloor, one year apart"
+  grain: 0.02
+  type:
+    enter: settle
+    stagger: 0.18
+  camera:
+    move: hold
+
+- id: s02
+  kind: counter
+  start: 3.4
+  end: 8.4
   from: 0
   to: 820
   settle: 0.6
   unit: "METRES"
-
-- id: s02
-  kind: title
-  start: 3.4
-  end: 8.4
-  label: "2018"
-  display: "NOT THERE"
-  sub: "The height of a volcano that did not exist yet"
+  label: "THE HEIGHT"
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: push
+    amount: 0.04
+  env:
+    light:
+      x: 0.5
+      y: 0.42
+      r: 0.75
+      strength: 0.09
 
 - id: s03
   kind: title
@@ -26,6 +51,24 @@
   label: "10 MAY 2018"
   display: "MAYOTTE"
   sub: "North Mozambique Channel, Indian Ocean"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
 
 - id: s04
   kind: spectrum
@@ -35,6 +78,12 @@
   at: 0.5
   peak: "VLP"
   axis: "LONG DURATION, VERY LOW FREQUENCY"
+  reveal: true
+  reveal_at: 0.4
+  bins: 240
+  camera:
+    move: drift
+    amount: 0.018
 
 - id: s05
   kind: stat
@@ -42,15 +91,27 @@
   end: 26.6
   label: "IN ONE YEAR"
   value: "7,000"
-  caption: "EARTHQUAKES · 407 SLOW SIGNALS"
+  caption: "EARTHQUAKES, AND 407 SLOW SIGNALS"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.035
 
 - id: s06
-  kind: stat
+  kind: figure
   start: 26.6
   end: 31.6
-  label: "THE ISLAND"
-  value: "SINKING"
-  caption: "MEASURED BY SATELLITE"
+  label: "THE GROUND, MEASURED BY SATELLITE"
+  scene: dark
+  pose: standing
+  x: 0.48
+  height: 420
+  ground: 1440
+  grain: 0.022
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.3
 
 - id: s07
   kind: lines
@@ -60,14 +121,32 @@
   rows:
     - "RECORDED FROM A DISTANCE"
     - "GLOBAL NETWORKS, NOT LOCAL ONES"
+  type:
+    enter: rise
+    stagger: 0.18
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s08
-  kind: title
+  kind: card
   start: 37.0
   end: 41.0
-  label: "MAY 2019"
-  display: "THE SURVEY"
-  sub: "A ship maps the seafloor"
+  label: "MAY 2019 · THE SURVEY"
+  title: "Birth of a large volcanic edifice offshore Mayotte via lithosphere-scale dyke intrusion"
+  authors: "Feuillet et al."
+  venue: "Nature Geoscience 14, 787-795"
+  date: "26 August 2021"
+  stamp: "NEW EDIFICE"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
+  grain: 0.026
+  camera:
+    move: hold
 
 - id: s09
   kind: stat
@@ -76,14 +155,25 @@
   label: "ON THE BOTTOM"
   value: "820 m"
   caption: "A NEW EDIFICE"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.035
 
 - id: s10
-  kind: stat
+  kind: lines
   start: 45.4
   end: 50.6
   label: "SIZE"
-  value: "5 km³"
-  caption: "THE LARGEST SUBMARINE ERUPTION EVER DOCUMENTED"
+  rows:
+    - "5 KM³ OF ROCK"
+    - "THE LARGEST SUBMARINE ERUPTION DOCUMENTED"
+  type:
+    enter: rise
+    stagger: 0.18
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s11
   kind: stat
@@ -92,6 +182,10 @@
   label: "DEPTH"
   value: ">55 km"
   caption: "WHERE THE MAGMA STARTED"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s12
   kind: stat
@@ -100,6 +194,10 @@
   label: "DRAINED"
   value: "1.3 km³"
   caption: "FROM A RESERVOIR 25-35 KM DOWN"
+  resolve: true
+  grain: 0.022
+  camera:
+    move: hold
 
 - id: s13
   kind: finale
@@ -109,3 +207,13 @@
     - "THE SIGNAL WAS THE BIRTH"
     - "IT TOOK A YEAR TO SEE IT"
   note: "ep019 · Nature Geoscience, 2020 and 2021"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.2
+  transition:
+    in: veil
+    dur: 0.4
+  camera:
+    move: pull
+    amount: 0.02

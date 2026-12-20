@@ -1,13 +1,24 @@
-# ep017 · thirteen shots over 60 seconds.
-# The number that carries the film is 35: years in the catalogue, August 1991 to now.
+# ep017 · twelve lines, thirteen shots over 60 seconds, cut to script.md.
+#
+# The hook is the instrument's own image: a spectrogram sweeping in and finding a
+# spike that was already in the first tapes. Then the sound itself draws as a
+# train of upsweeps. The human presence is the person listening to it at twenty
+# times speed, which is the only human act in the story.
 
 - id: s01
-  kind: title
+  kind: spectrum
   start: 0.0
   end: 3.0
   label: "AUGUST 1991"
-  display: "THE UPSWEEP"
-  sub: "NOAA Pacific Marine Environmental Laboratory"
+  at: 0.54
+  peak: "THE UPSWEEP"
+  axis: "THE DEEP PACIFIC"
+  reveal: true
+  reveal_at: 0.45
+  bins: 240
+  grain: 0.026
+  camera:
+    move: hold
 
 - id: s02
   kind: timeline
@@ -17,24 +28,54 @@
   ticks: 35
   from_label: "AUG 1991"
   to_label: "NOW"
+  head: true
   note: "STILL RECORDING"
+  camera:
+    move: hold
 
 - id: s03
-  kind: spectrum
+  kind: lines
   start: 8.0
   end: 12.6
   label: "IN THE WATER ALREADY"
-  at: 0.54
-  axis: "TIME · FREQUENCY"
+  rows:
+    - "THE FIRST TAPES CARRY IT"
+    - "NOBODY PUT IT THERE"
+    - "IT IS IN THE CATALOGUE"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s04
-  kind: progress
+  kind: trace
   start: 12.6
   end: 18.6
   label: "ONE TRAIN"
-  segments: 9
+  # A train of elements, each sweeping up, a few seconds each.
+  points:
+    [0.06, 1, 0.06, 1, 0.06, 1, 0.06, 1, 0.06, 1, 0.06, 1, 0.06, 1]
+  divisions: 6
+  draw: 0.6
+  baseline: 1140
+  height: 340
   caption: "EACH ELEMENT SWEEPS UPWARD"
-  foot: "Several seconds each, one after another"
+  axis: "A FEW SECONDS EACH"
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.4
+  env:
+    light:
+      x: 0.5
+      y: 0.34
+      r: 0.72
+      strength: 0.07
 
 - id: s05
   kind: stat
@@ -43,16 +84,26 @@
   label: "REACH"
   value: "PACIFIC"
   caption: "RECORDED ACROSS THE WHOLE OCEAN"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s06
-  kind: timeline
+  kind: lines
   start: 22.6
   end: 26.6
   label: "SEASONAL"
-  ticks: 24
-  from_label: "SPRING"
-  to_label: "AUTUMN"
-  note: "A PEAK AT BOTH ENDS"
+  rows:
+    - "IT RETURNS EVERY SPRING"
+    - "IT RETURNS EVERY AUTUMN"
+  note: "A peak at both ends of the year"
+  type:
+    enter: rise
+    stagger: 0.18
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s07
   kind: stat
@@ -61,6 +112,10 @@
   label: "ROUGHLY LOCATED"
   value: "54°S 140°W"
   caption: "SOUTHERN PACIFIC"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s08
   kind: still
@@ -68,14 +123,28 @@
   end: 35.6
   label: "THE SEAFLOOR"
   text: "Near the location of inferred volcanic seismicity. The catalogue does not claim that is the source."
+  type:
+    enter: mask
+    stagger: 0.1
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s09
-  kind: stat
+  kind: figure
   start: 35.6
   end: 40.0
-  label: "TO LISTEN"
-  value: "×20"
-  caption: "THE RECORDING, SPED UP"
+  label: "THE RECORDING, SPED UP 20×"
+  scene: desk
+  pose: seated
+  x: 0.46
+  height: 400
+  ground: 1340
+  grain: 0.022
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
 
 - id: s10
   kind: card
@@ -87,6 +156,16 @@
   venue: "PMEL Acoustics Program"
   date: "Catalogue entry"
   stamp: "UNRESOLVED"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: pull
+    amount: 0.025
+    parallax: 0.25
 
 - id: s11
   kind: lines
@@ -96,19 +175,41 @@
   rows:
     - "SOURCE LEVEL DECLINING"
     - "NEVER ABSENT"
+  type:
+    enter: rise
+    stagger: 0.18
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s12
   kind: still
   start: 52.4
   end: 56.6
   label: "TODAY"
-  text: "Detected on NOAA's equatorial autonomous hydrophone arrays. The origin of the sound is unresolved."
+  text: "Detected on NOAA's equatorial autonomous hydrophone arrays."
+  type:
+    enter: rise
+    stagger: 0.1
+  camera:
+    move: pull
+    amount: 0.02
 
 - id: s13
   kind: finale
   start: 56.6
   end: 60.0
   rows:
-    - "EVERY SPRING, EVERY AUTUMN"
-    - "NOBODY KNOWS WHY"
+    - "STILL DETECTED"
+    - "STILL UNEXPLAINED"
   note: "ep017 · pmel.noaa.gov/acoustics"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

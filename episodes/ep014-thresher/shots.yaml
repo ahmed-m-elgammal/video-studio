@@ -1,80 +1,204 @@
-# ep014 · ten shots over 60 seconds, one per narration line.
+# ep014 · ten lines, eleven shots over 60 seconds, cut to script.md.
+#
+# The hook is a fragment: the last thing Skylark heard, with the rest of the
+# sentence missing. Everything after it is reconstruction, which is the film's
+# argument. The human presence comes at the end of the failure, at the crew with
+# no way up, and the boat is named on the way in.
 
 - id: s01
-  kind: counter
+  kind: lines
   start: 0.0
   end: 3.1
-  from: 0
-  to: 129
-  settle: 0.5
-  unit: ABOARD
+  label: "09:17 · THE LAST THING HEARD"
+  rows:
+    - "… TEST DEPTH …"
+  note: "129 ABOARD"
+  grain: 0.018
+  type:
+    enter: settle
+  camera:
+    move: hold
+
 - id: s02
   kind: title
   start: 3.1
   end: 11.6
-  label: 10 APRIL 1963
-  display: THRESHER
-  sub: USS SSN-593, 220 miles east of Cape Cod
+  label: "10 APRIL 1963"
+  display: "THRESHER"
+  sub: "USS SSN-593, 220 miles east of Cape Cod"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: push
+    amount: 0.045
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.36
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.7
+      alpha: 0.12
+
 - id: s03
   kind: still
   start: 11.6
   end: 20.1
-  label: 09:13 · UNDERWATER TELEPHONE
-  text: Experiencing minor difficulties. Have positive up angle. Attempting to blow.
+  label: "09:13 · UNDERWATER TELEPHONE"
+  text: "Experiencing minor difficulties. Have positive up angle. Attempting to blow."
+  type:
+    enter: mask
+    stagger: 0.12
+  camera:
+    move: push
+    amount: 0.03
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.7
+      strength: 0.07
+
 - id: s04
   kind: lines
   start: 20.1
   end: 26.5
-  label: 09:15
+  label: "09:15"
   rows:
-  - UNINTELLIGIBLE
-  - ARE YOU IN CONTROL
-  - NO ANSWER
+    - "UNINTELLIGIBLE"
+    - "ARE YOU IN CONTROL"
+    - "NO ANSWER"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.016
+
 - id: s05
-  kind: still
+  kind: lines
   start: 26.5
   end: 32.3
-  label: 09:17 · THE LAST TRANSMISSION
-  text: … TEST DEPTH …
+  label: "09:17"
+  rows:
+    - "ONE MORE, GARBLED"
+    - "TWO WORDS CAME THROUGH"
+    - "TEST DEPTH"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.016
+
 - id: s06
   kind: stat
   start: 32.3
   end: 37.1
-  label: THE WRECK
-  value: 8,400 FT
-  caption: PHOTOGRAPHED BY TRIESTE II
+  label: "THE WRECK"
+  value: "8,400 FT"
+  caption: "PHOTOGRAPHED BY TRIESTE II"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.035
+
 - id: s07
   kind: lines
   start: 37.1
   end: 44.5
-  label: THE COURT OF INQUIRY
+  label: "THE COURT OF INQUIRY"
   rows:
-  - SEAWATER PIPING
-  - SILVER-BRAZED, NOT WELDED
-  - NEVER PROPERLY TESTED
+    - "SEAWATER PIPING"
+    - "SILVER-BRAZED, NOT WELDED"
+    - "NEVER PROPERLY TESTED"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.018
+
 - id: s08
-  kind: lines
+  kind: figure
   start: 44.5
-  end: 50.4
-  label: AND NO WAY UP
-  rows:
-  - BALLAST BLOW NEVER TRIED AT DEPTH
-  - NO REMOTE FLOOD CONTROL
-  - ICE IN THE AIR LINES
+  end: 47.6
+  label: "NO WAY UP"
+  scene: dark
+  pose: seated
+  x: 0.46
+  height: 400
+  ground: 1410
+  grain: 0.022
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.3
+
 - id: s09
   kind: lines
+  start: 47.6
+  end: 50.4
+  label: "THE AIR SYSTEM"
+  rows:
+    - "NEVER TRIED AT DEPTH"
+    - "NO REMOTE FLOOD CONTROL"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
+
+- id: s10
+  kind: title
   start: 50.4
   end: 55.3
-  label: WHAT CHANGED
-  rows:
-  - WELDED JOINTS
-  - EMERGENCY BLOW AT ALL DEPTHS
-  - REMOTE FLOOD CONTROL
-- id: s10
+  label: "WHAT CHANGED"
+  display: "SUBSAFE"
+  sub: "Welded joints, emergency blow at all depths, remote flood control"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.16
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.7
+      strength: 0.08
+
+- id: s11
   kind: finale
   start: 55.3
   end: 60.0
   rows:
-  - THE INQUIRY NAMED THE JOINT
-  - NOBODY SAW IT FAIL
+    - "THE INQUIRY NAMED THE JOINT"
+    - "NOBODY SAW IT FAIL"
   note: "ep014 · Naval Court of Inquiry, 1963"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

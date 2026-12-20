@@ -1,5 +1,9 @@
-# ep018 · twelve shots over 60 seconds.
-# The number that carries the film is 3.1 seconds: the interval between series.
+# ep018 · eleven lines, thirteen shots over 60 seconds, cut to script.md.
+#
+# The hook is the interval: 3.1 seconds, the one number that makes the sound
+# recognisable in a tape fifty years old, and the reason a whale could hide in it
+# for five decades. The sound draws itself next, then the men who named it. The
+# human presence is the submarine crew who heard a duck under the ice.
 
 - id: s01
   kind: stat
@@ -8,25 +12,75 @@
   label: "THE SIGNATURE"
   value: "3.1 s"
   caption: "ONE SERIES TO THE NEXT"
+  resolve: true
+  grain: 0.02
+  camera:
+    move: hold
 
 - id: s02
-  kind: progress
+  kind: trace
   start: 3.4
   end: 8.4
-  label: "A SERIES"
-  segments: 7
+  label: "ONE SERIES"
+  # Each pulse sweeps down, then the series repeats.
+  points:
+    [1, 0.08, 1, 0.08, 1, 0.08, 1, 0.08, 1, 0.08, 1, 0.08, 1, 0.08]
+  divisions: 7
+  draw: 0.55
+  baseline: 1140
+  height: 340
   caption: "FIVE TO TWELVE PULSES"
-  foot: "Each pulse sweeps downward, then the series repeats"
+  axis: "50-300 Hz"
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.4
+  env:
+    light:
+      x: 0.5
+      y: 0.34
+      r: 0.72
+      strength: 0.07
 
 - id: s03
-  kind: title
+  kind: figure
   start: 8.4
-  end: 13.6
+  end: 11.2
   label: "THE 1960s"
-  display: "BIO-DUCK"
-  sub: "Named by submarine crews who heard it on sonar"
+  scene: desk
+  pose: seated
+  x: 0.46
+  height: 400
+  ground: 1340
+  grain: 0.022
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
 
 - id: s04
+  kind: title
+  start: 11.2
+  end: 13.6
+  label: "A DUCK ON SONAR"
+  display: "BIO-DUCK"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.16
+  transition:
+    in: dissolve
+    dur: 0.35
+  grain: 0.024
+  camera:
+    move: push
+    amount: 0.035
+
+- id: s05
   kind: spectrum
   start: 13.6
   end: 19.6
@@ -34,20 +88,30 @@
   at: 0.3
   peak: "50-300 Hz"
   axis: "HARMONICS TO 1 kHz"
+  reveal: true
+  reveal_at: 0.4
+  bins: 240
   band:
     from: 0.2
     to: 0.42
     label: "PULSE BAND"
+  camera:
+    move: drift
+    amount: 0.018
 
-- id: s05
+- id: s06
   kind: stat
   start: 19.6
   end: 25.0
   label: "THE SAME WINTER"
   value: "2 SEAS"
   caption: "WEDDELL SEA AND WESTERN AUSTRALIA"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.03
 
-- id: s06
+- id: s07
   kind: timeline
   start: 25.0
   end: 29.6
@@ -55,17 +119,38 @@
   ticks: 50
   from_label: "1960s"
   to_label: "2014"
-  note: "NO SOURCE"
+  head: true
+  note: "NO ANIMAL ATTACHED"
+  camera:
+    move: hold
 
-- id: s07
+- id: s08
   kind: title
   start: 29.6
   end: 34.6
   label: "FEBRUARY 2013"
   display: "WILHELMINA BAY"
   sub: "Two Antarctic minke whales, tagged"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
 
-- id: s08
+- id: s09
   kind: lines
   start: 34.6
   end: 39.6
@@ -73,8 +158,14 @@
   rows:
     - "SIX SERIES"
     - "JUST BEFORE A FEEDING DIVE"
+  type:
+    enter: rise
+    stagger: 0.18
+  camera:
+    move: drift
+    amount: 0.016
 
-- id: s09
+- id: s10
   kind: card
   start: 39.6
   end: 46.6
@@ -84,8 +175,18 @@
   venue: "Biology Letters 10 (4) 20140175"
   date: "30 April 2014"
   stamp: "CONFIRMED"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: pull
+    amount: 0.025
+    parallax: 0.25
 
-- id: s10
+- id: s11
   kind: lines
   start: 46.6
   end: 52.6
@@ -93,15 +194,27 @@
   rows:
     - "RECORDED SINCE THE 1960s"
     - "IDENTIFIED IN 2014"
+  type:
+    enter: rise
+    stagger: 0.18
+  camera:
+    move: drift
+    amount: 0.014
 
-- id: s11
+- id: s12
   kind: still
   start: 52.6
   end: 56.6
   label: "WHAT THE PAPER DOES NOT SAY"
   text: "It names the animal. It does not say what the call is for."
+  type:
+    enter: mask
+    stagger: 0.1
+  camera:
+    move: push
+    amount: 0.022
 
-- id: s12
+- id: s13
   kind: finale
   start: 56.6
   end: 60.0
@@ -109,3 +222,13 @@
     - "FIFTY YEARS OF TAPE"
     - "ONE ANIMAL"
   note: "ep018 · Biology Letters 10 (4), 2014"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02
