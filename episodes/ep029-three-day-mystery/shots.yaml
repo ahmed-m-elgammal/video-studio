@@ -97,7 +97,8 @@
   label: "THE NEIGHBOUR"
   at: 0.62
   peak: "8625.5"
-  axis: "kHz · NOT A RECORDING"
+  axis: "kHz"
+  foot: "A diagram of the band, not a recording of it"
   bins: 240
   reveal: true
   reveal_at: 0.45

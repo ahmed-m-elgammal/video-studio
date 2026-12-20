@@ -14,7 +14,8 @@
   label: "THE DETECTION"
   at: 0.54
   peak: "PHOSPHINE"
-  axis: "MILLIMETRE WAVELENGTH · NOT A RECORDING"
+  axis: "MILLIMETRE WAVELENGTH"
+  foot: "A diagram of the line, not a recording of it"
   bins: 260
   reveal: true
   reveal_at: 0.12
