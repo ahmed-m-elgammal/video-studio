@@ -1,76 +1,177 @@
-# ep083 · ten shots over 60 seconds, one per narration line.
-# The number that carries the film is 1937, and the question left open after it.
+# ep083 · ten shots over 60 seconds, cut to the narration.
+#
+# The hook is the sentence, not the year. A doctor in 1937 wrote down what he
+# heard in a chest, in words, before there was any way to keep the sound: that
+# page is the most arresting thing in this story, so it is the first frame a
+# thumb lands on and the year arrives second, as the explanation of it. The
+# number is never a title card here; it is what the sentence turned out to be.
+#
+# The film then goes where the sound went: two places in the body, the cases
+# that came before Hamman, why it is barely on tape, the teenager with a phone,
+# the click itself, the paper whose title is a question, and the four words
+# medicine has used for one noise. The Listener appears once, at 32.4, because
+# that is the line where the film stops being about a sound and becomes about a
+# nineteen-year-old holding a phone against his own chest.
 
 - id: s01
-  kind: counter
+  kind: title
   start: 0.0
   end: 4.2
-  from: 1900
-  to: 1937
-  settle: 0.7
-  unit: "THE DESCRIPTION"
+  label: "THE DESCRIPTION"
+  display: "CRACKLES, BUBBLES, CHURNING"
+  sub: "Peculiar sounds, over the lower portion of the sternum"
+  grow: true
+  type:
+    enter: cut
+  camera:
+    move: push
+    amount: 0.05
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.8
+      strength: 0.08
+    mass:
+      y: 0.74
+      edge: 0.14
 
 - id: s02
-  kind: title
+  kind: stat
   start: 4.2
   end: 11.0
   label: "LOUIS HAMMAN"
-  display: "THE SIGN"
-  sub: "A noise in the chest, in time with the heart"
+  # The number, second, as the explanation of the words: the year those three
+  # sounds were written down. It resolves digit by digit, like a reading.
+  value: "1937"
+  caption: "THE NOISE THE SIGN IS NAMED AFTER"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.045
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
 
 - id: s03
-  kind: still
+  kind: lines
   start: 11.0
   end: 18.4
-  label: "WHAT HE DESCRIBED"
-  text: "Peculiar sounds that consist of crackles, bubbles or churning sounds, over the lower portion of the sternum and to the left of it."
+  label: "WHERE HE HEARD IT"
+  rows:
+    - "AIR IN THE MEDIASTINUM"
+    - "A COLLAPSED LEFT LUNG"
+  note: "The same noise, from two different places."
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.018
 
 - id: s04
   kind: timeline
   start: 18.4
   end: 26.0
-  label: "IN THE LITERATURE"
+  label: "BEFORE HIM"
   ticks: 22
   from_label: "1918"
   to_label: "1937"
+  # The ticks fill towards the year the sign is named after, which is not the
+  # year the sound was first written down.
   note: "GUNSHOT WOUNDS, THEN A COLLAPSED LUNG"
+  camera:
+    move: push
+    amount: 0.025
+    parallax: 0.25
 
 - id: s05
-  kind: lines
+  kind: stat
   start: 26.0
   end: 32.4
-  label: "WHY IT IS BARELY ON TAPE"
-  rows:
-    - "RARE"
-    - "TRANSIENT"
-    - "ONLY RARELY RECORDED"
+  label: "THE SIGN"
+  value: "RARE"
+  caption: "IT PASSES. IT IS BARELY EVER RECORDED."
+  # Nothing moves: the emptiness is the point of the line.
+  camera:
+    move: hold
 
 - id: s06
-  kind: title
+  kind: figure
   start: 32.4
   end: 38.2
+  # The one human presence in the film, where it is earned: a nineteen-year-old
+  # alone in the dark with a phone held against his own chest.
   label: "2020"
-  display: "A PHONE"
-  sub: "A nineteen-year-old, recording his own chest"
+  scene: dark
+  pose: seated
+  x: 0.44
+  height: 440
+  ground: 1400
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
 
 - id: s07
-  kind: stat
+  kind: trace
   start: 38.2
   end: 43.4
   label: "THE RECORDING"
-  value: "ONE CLICK"
-  caption: "WITH EVERY HEARTBEAT"
+  shape: pulse
+  draw: 0.45
+  baseline: 1150
+  height: 360
+  caption: "ONE HEARTBEAT"
+  axis: "ONE SECOND"
+  peak: "ONE CLICK"
+  foot: "A phone held against his chest, 2020."
+  # The camera racks into the peak as it lands: a magnification of the detail,
+  # not a caption describing it.
+  camera:
+    keys:
+      - [0.0, 0, 0, 1.0]
+      - [0.62, 0, 64, 1.16]
+      - [1.0, 0, 64, 1.16]
+    ease: smooth
 
 - id: s08
   kind: card
   start: 43.4
   end: 51.0
   label: "THE PAPER"
-  title: "The clicking chest: what exactly did Hamman hear?"
+  title: "The clicking chest: what exactly did Hamman hear? A case report of a left-sided pneumothorax"
   authors: "N. Jimidar · P. Lauwers · E. Govaerts · M. Claeys"
-  venue: "European Heart Journal - Case Reports 4 (6)"
+  venue: "European Heart Journal - Case Reports"
   date: "12 November 2020"
+  # A published paper whose title is a question. The stamp is the only thing on
+  # the card that is not the document itself.
   stamp: "A QUESTION"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.4
+  # The page leans in. A rack on a card that already fills the frame only
+  # pushes its own title off the left edge, which is what it did first.
+  camera:
+    move: push
+    amount: 0.03
+  env:
+    light:
+      x: 0.5
+      y: 0.46
+      r: 0.6
+      strength: 0.07
 
 - id: s09
   kind: lines
@@ -82,6 +183,12 @@
     - "RASPING"
     - "CLICKING"
     - "WHOOPING"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s10
   kind: finale
@@ -91,3 +198,13 @@
     - "THE CLICK IS ON TAPE"
     - "WHAT IT WAS, THE TITLE STILL ASKS"
   note: "ep083 · EHJ Case Reports 4 (6), 2020"
+  type:
+    enter: settle
+    stagger: 0.2
+  # The breath before the last line.
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

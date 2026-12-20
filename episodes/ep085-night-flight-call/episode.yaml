@@ -30,6 +30,13 @@ language: en
 style: lemmino-noir-dossier
 duration: 60
 aspect: "9:16"
+
+# The film texture, as EP001 sets it: fine grain over three tiles plus a
+# sub-pixel gate weave. Without this block the film renders with the old grain.
+motion:
+  texture: film
+  grain: 0.035
+  weave: 0.5
 bgm: docu_drone
 bgm_gain: 0.28
 voice: en-US-AndrewMultilingualNeural
