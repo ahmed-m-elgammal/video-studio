@@ -1,0 +1,118 @@
+# ep022 · twelve shots over 60 seconds, one per narration line.
+# A shot changes when the voice does; the times are the line starts in script.md.
+# The look is scripts/scene_template.html; nothing here changes it.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 4.0
+  from: 0
+  to: 3.92
+  settle: 0.55
+  unit: "MILLIMETRES PER SECOND"
+  label: "THE CHANGE IN SPEED"
+
+- id: s02
+  kind: title
+  start: 4.0
+  end: 9.5
+  label: "8 DECEMBER 1990"
+  display: "GALILEO"
+  sub: "A flyby of Earth, 960 kilometres above it"
+
+- id: s03
+  kind: lines
+  start: 9.5
+  end: 15.0
+  label: "RULED OUT"
+  rows:
+    - "EARTH'S SHAPE"
+    - "THE MOON"
+    - "THE SUN"
+
+- id: s04
+  kind: timeline
+  start: 15.0
+  end: 19.5
+  label: "SIX FLYBYS"
+  ticks: 6
+  from_label: "1990"
+  to_label: "2005"
+  note: "EACH ONE OFF BY MILLIMETRES"
+
+- id: s05
+  kind: lines
+  start: 19.5
+  end: 25.5
+  label: "THE SPACECRAFT"
+  rows:
+    - "NEAR"
+    - "GALILEO, TWICE"
+    - "CASSINI"
+    - "ROSETTA"
+    - "MESSENGER"
+
+- id: s06
+  kind: card
+  start: 25.5
+  end: 30.5
+  label: "THE PAPER"
+  title: "Anomalous Orbital-Energy Changes Observed during Spacecraft Flybys of Earth"
+  authors: "J. D. Anderson · J. K. Campbell · J. E. Ekelund · J. Ellis · J. F. Jordan"
+  venue: "Physical Review Letters 100, 091102"
+  date: "3 March 2008"
+  stamp: "SIX FOR SIX"
+
+- id: s07
+  kind: still
+  start: 30.5
+  end: 35.5
+  label: "THE FORMULA"
+  text: "The change in speed, divided by the speed, equals a constant times the difference between two cosines: the incoming and the outgoing directions, measured against Earth's axis."
+
+- id: s08
+  kind: stat
+  start: 35.5
+  end: 39.5
+  label: "THE CONSTANT"
+  value: "2ωR/c"
+  caption: "3.099 x 10^-6"
+  bar:
+    value: 1.0
+    note: "Earth's spin, Earth's radius, the speed of light"
+
+- id: s09
+  kind: lines
+  start: 39.5
+  end: 44.0
+  label: "AFTER 2005"
+  rows:
+    - "ROSETTA, TWICE MORE"
+    - "NO CHANGE"
+
+- id: s10
+  kind: stat
+  start: 44.0
+  end: 48.0
+  label: "JUNO, OCTOBER 2013"
+  value: "NONE"
+  caption: "DETECTED, MILLIMETRES PER SECOND"
+  bar:
+    value: 0.0
+    note: "the formula had nothing to say"
+
+- id: s11
+  kind: still
+  start: 48.0
+  end: 52.5
+  label: "WHAT IS LEFT"
+  text: "Six flybys changed speed, in a pattern that fit. Three later flybys did not change speed at all. The pattern was a fit, not a mechanism."
+
+- id: s12
+  kind: finale
+  start: 52.5
+  end: 60.0
+  rows:
+    - "THE SIX MEASUREMENTS STAND"
+    - "THE RULE DOES NOT"
+  note: "ep022 · Physical Review Letters, 2008"

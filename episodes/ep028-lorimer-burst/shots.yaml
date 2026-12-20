@@ -1,0 +1,136 @@
+# ep028 · fourteen shots over 60 seconds, one per narration line.
+# A shot changes when the voice does; the times are the line starts in script.md.
+# The look is scripts/scene_template.html; nothing here changes it.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.0
+  from: 0
+  to: 30
+  settle: 0.5
+  unit: "JANSKYS"
+  label: "THE BURST"
+
+- id: s02
+  kind: title
+  start: 3.0
+  end: 7.5
+  label: "2007"
+  display: "PARKES"
+  sub: "A 210-foot dish in Australia"
+
+- id: s03
+  kind: stat
+  start: 7.5
+  end: 10.0
+  label: "THE DURATION"
+  value: "< 5"
+  caption: "MILLISECONDS"
+  bar:
+    value: 0.05
+    note: "shorter than the receiver's own window"
+
+- id: s04
+  kind: stat
+  start: 10.0
+  end: 14.5
+  label: "THE SURVEY"
+  value: "480"
+  caption: "HOURS OF OBSERVATIONS"
+  bar:
+    value: 1.0
+    note: "searched again, for bursts"
+
+- id: s05
+  kind: lines
+  start: 14.5
+  end: 18.5
+  label: "THE ARCHIVE"
+  rows:
+    - "NOBODY SAW IT HAPPEN"
+    - "IT WAS FOUND AFTERWARDS"
+
+- id: s06
+  kind: spectrum
+  start: 18.5
+  end: 22.0
+  label: "THE SMEAR"
+  at: 0.5
+  peak: "DISPERSED"
+  axis: "HIGH FREQUENCY TO LOW"
+  band:
+    from: 0.3
+    to: 0.7
+    label: "LOW FREQUENCIES ARRIVE LAST"
+
+- id: s07
+  kind: still
+  start: 22.0
+  end: 25.0
+  label: "WHY THE SMEAR MATTERS"
+  text: "Free electrons in space slow low frequencies more than high ones. The size of the delay measures how much gas the burst passed through."
+
+- id: s08
+  kind: stat
+  start: 25.0
+  end: 30.0
+  label: "THE DISTANCE"
+  value: "< 1"
+  caption: "GIGAPARSEC"
+  bar:
+    value: 0.9
+    note: "three degrees from the Small Magellanic Cloud"
+
+- id: s09
+  kind: stat
+  start: 30.0
+  end: 34.0
+  label: "THE FOLLOW-UP"
+  value: "90"
+  caption: "HOURS, NO SECOND BURST"
+  bar:
+    value: 0.0
+    note: "no further bursts seen"
+
+- id: s10
+  kind: still
+  start: 34.0
+  end: 37.0
+  label: "THE CLAIM"
+  text: "A singular event, the paper said: a supernova, or the coalescence of relativistic objects."
+
+- id: s11
+  kind: timeline
+  start: 37.0
+  end: 41.0
+  label: "SIX YEARS UNNAMED"
+  ticks: 6
+  from_label: "2007"
+  to_label: "2013"
+  note: "THEN A NAME"
+
+- id: s12
+  kind: lines
+  start: 41.0
+  end: 45.5
+  label: "WHAT CAME AFTER"
+  rows:
+    - "MORE BURSTS"
+    - "THEN REPEATERS"
+
+- id: s13
+  kind: still
+  start: 45.5
+  end: 52.0
+  label: "WHAT A REPEATER MEANS"
+  text: "A source that fires again, years apart, cannot be a single catastrophe. Whatever makes these bursts must be able to do it more than once."
+
+- id: s14
+  kind: finale
+  start: 52.0
+  end: 60.0
+  rows:
+    - "THE BURST WAS REAL"
+    - "THE ONE-OFF WAS NOT"
+  note: "ep028 · Science 318, 2007"

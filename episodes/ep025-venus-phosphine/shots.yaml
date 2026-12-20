@@ -1,0 +1,123 @@
+# ep025 · thirteen shots over 60 seconds, one per narration line.
+# A shot changes when the voice does; the times are the line starts in script.md.
+# The look is scripts/scene_template.html; nothing here changes it.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.5
+  from: 0
+  to: 20
+  settle: 0.6
+  unit: "PARTS PER BILLION"
+  label: "THE CLAIM"
+
+- id: s02
+  kind: title
+  start: 3.5
+  end: 8.0
+  label: "SEPTEMBER 2020"
+  display: "VENUS"
+  sub: "A line in the millimetre band, above the clouds"
+
+- id: s03
+  kind: stat
+  start: 8.0
+  end: 13.0
+  label: "THE DETECTION"
+  value: "15σ"
+  caption: "AT BEST"
+  bar:
+    value: 1.0
+    note: "one spectral line, two telescopes"
+
+- id: s04
+  kind: lines
+  start: 13.0
+  end: 18.0
+  label: "WHY IT MATTERED"
+  rows:
+    - "ON EARTH, MADE BY MICROBES"
+    - "VENUS SHOULD NOT MAKE IT"
+
+- id: s05
+  kind: still
+  start: 18.0
+  end: 23.0
+  label: "THE PAPER"
+  text: "Phosphine could come from unknown chemistry, or, by analogy with Earth, from life. The authors wrote it as one possibility among several."
+
+- id: s06
+  kind: title
+  start: 23.0
+  end: 25.5
+  label: "THE HEADLINES"
+  display: "LIFE"
+  sub: "One word, taken out of the sentence"
+
+- id: s07
+  kind: card
+  start: 25.5
+  end: 30.5
+  label: "THE CORRECTION"
+  title: "Addendum: Phosphine gas in the cloud deck of Venus"
+  authors: "J. S. Greaves and others"
+  venue: "Nature Astronomy"
+  date: "16 July 2021"
+  stamp: "RECALIBRATED"
+
+- id: s08
+  kind: lines
+  start: 30.5
+  end: 34.0
+  label: "THE CALIBRATION"
+  rows:
+    - "STANDARD ALMA PROCEDURE"
+    - "UNSUITED TO A TARGET THIS BRIGHT"
+
+- id: s09
+  kind: lines
+  start: 34.0
+  end: 38.5
+  label: "THE INDEPENDENT ANALYSIS"
+  rows:
+    - "SAME DATA, RE-EXTRACTED"
+    - "UPPER LIMITS ONLY"
+
+- id: s10
+  kind: stat
+  start: 38.5
+  end: 43.0
+  label: "THE UPPER LIMITS"
+  value: "NONE"
+  caption: "DETECTED ABOVE THE CLOUDS"
+  bar:
+    value: 0.0
+    note: "discrepant with the reported detection"
+
+- id: s11
+  kind: stat
+  start: 43.0
+  end: 48.0
+  label: "THE AUTHORS' REPLY"
+  value: "5σ"
+  caption: "THE OTHER TELESCOPE'S LINE"
+  bar:
+    value: 0.5
+    note: "the JCMT feature, against its own baseline"
+
+- id: s12
+  kind: still
+  start: 48.0
+  end: 52.5
+  label: "THE SPLIT"
+  text: "The feature is still in the JCMT data. The twenty parts per billion came from an instrument whose calibration had to be revised."
+
+- id: s13
+  kind: finale
+  start: 52.5
+  end: 60.0
+  rows:
+    - "THE LINE SURVIVED"
+    - "THE QUANTITY DID NOT"
+  note: "ep025 · Nature Astronomy, 2021"

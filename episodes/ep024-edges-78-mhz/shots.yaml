@@ -1,0 +1,128 @@
+# ep024 · thirteen shots over 60 seconds, one per narration line.
+# A shot changes when the voice does; the times are the line starts in script.md.
+# The look is scripts/scene_template.html; nothing here changes it.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.5
+  from: 0
+  to: 78
+  settle: 0.6
+  unit: "MEGAHERTZ"
+  label: "THE FREQUENCY"
+
+- id: s02
+  kind: title
+  start: 3.5
+  end: 8.0
+  label: "2018"
+  display: "EDGES"
+  sub: "A table-sized antenna in Western Australia"
+
+- id: s03
+  kind: stat
+  start: 8.0
+  end: 11.5
+  label: "THE PROFILE"
+  value: "0.5 K"
+  caption: "DEEP, 19 MEGAHERTZ WIDE"
+  bar:
+    value: 0.5
+    note: "a flattened absorption profile"
+
+- id: s04
+  kind: spectrum
+  start: 11.5
+  end: 16.5
+  label: "THE SPECTRUM"
+  at: 0.42
+  peak: "78 MHz"
+  axis: "50 - 100 MHz"
+  band:
+    from: 0.34
+    to: 0.5
+    label: "THE DIP"
+
+- id: s05
+  kind: stat
+  start: 16.5
+  end: 21.5
+  label: "AGAINST THE MODELS"
+  value: "x2"
+  caption: "DEEPER THAN ANY PREDICTION"
+  bar:
+    value: 1.0
+    note: "the largest prediction, doubled"
+
+- id: s06
+  kind: lines
+  start: 21.5
+  end: 26.0
+  label: "WHAT WOULD EXPLAIN IT"
+  rows:
+    - "GAS COLDER THAN EXPECTED"
+    - "DARK MATTER, COOLING IT"
+
+- id: s07
+  kind: title
+  start: 26.0
+  end: 30.5
+  label: "2022"
+  display: "SARAS 3"
+  sub: "A second radiometer, the same sky"
+
+- id: s08
+  kind: progress
+  start: 30.5
+  end: 35.5
+  label: "THE BAND"
+  segments: 6
+  caption: "55 TO 85 MEGAHERTZ"
+  foot: "the same range, measured again"
+
+- id: s09
+  kind: lines
+  start: 35.5
+  end: 39.5
+  label: "WHAT IT SAW"
+  rows:
+    - "NO DIP"
+    - "NOT A SHALLOWER ONE"
+    - "NONE"
+
+- id: s10
+  kind: stat
+  start: 39.5
+  end: 44.0
+  label: "THE VERDICT"
+  value: "95.3%"
+  caption: "CONFIDENCE THE PROFILE IS NOT THE SKY"
+  bar:
+    value: 0.953
+    note: "the EDGES best fit, rejected"
+
+- id: s11
+  kind: still
+  start: 44.0
+  end: 48.0
+  label: "THE ARGUMENT"
+  text: "Two instruments, both built to find the same hydrogen, 180 million years after the Big Bang. One found a dip. The other found nothing."
+
+- id: s12
+  kind: lines
+  start: 48.0
+  end: 52.5
+  label: "WHAT REMAINS"
+  rows:
+    - "THE FIRST STARS ARE STILL OUT THERE"
+    - "THEIR DIP IS NOT CONFIRMED"
+
+- id: s13
+  kind: finale
+  start: 52.5
+  end: 60.0
+  rows:
+    - "A DIP WAS RECORDED"
+    - "THE FIRST STARS WERE NOT IN IT"
+  note: "ep024 · Nature, 2018 / Nature Astronomy, 2022"

@@ -1,0 +1,117 @@
+# ep023 · thirteen shots over 60 seconds, one per narration line.
+# A shot changes when the voice does; the times are the line starts in script.md.
+# The look is scripts/scene_template.html; nothing here changes it.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 4.0
+  from: 0
+  to: 390
+  settle: 0.8
+  unit: "LIGHT-YEARS"
+  label: "THE HIPPARCOS DISTANCE"
+
+- id: s02
+  kind: title
+  start: 4.0
+  end: 9.8
+  label: "1989 · EUROPEAN SPACE AGENCY"
+  display: "HIPPARCOS"
+  sub: "A satellite built to measure the distance to the stars"
+
+- id: s03
+  kind: stat
+  start: 9.8
+  end: 13.2
+  label: "EVERY OTHER METHOD"
+  value: "430"
+  caption: "LIGHT-YEARS"
+  bar:
+    value: 0.9
+    note: "the consensus before the satellite"
+
+- id: s04
+  kind: stat
+  start: 13.2
+  end: 17.5
+  label: "THE DISAGREEMENT"
+  value: "10%"
+  caption: "OF THE DISTANCE"
+  bar:
+    value: 0.1
+    note: "and the models could not absorb it"
+
+- id: s05
+  kind: lines
+  start: 17.5
+  end: 22.0
+  label: "TO FIT THE SATELLITE"
+  rows:
+    - "REWRITE STAR FORMATION"
+    - "OR INVENT NEW PHYSICS"
+
+- id: s06
+  kind: progress
+  start: 22.0
+  end: 31.0
+  label: "THE NETWORK"
+  segments: 10
+  caption: "TEN DISHES, HAWAII TO GERMANY"
+  foot: "the VLBA, Green Bank, Arecibo, Effelsberg"
+
+- id: s07
+  kind: title
+  start: 31.0
+  end: 35.0
+  label: "THE BASELINE"
+  display: "THE EARTH"
+  sub: "Used as one telescope"
+
+- id: s08
+  kind: still
+  start: 35.0
+  end: 40.5
+  label: "THE MEASUREMENT"
+  text: "Parallax: the same star, measured against the background six months apart. The team put the precision at the thickness of a coin in Los Angeles, seen from New York."
+
+- id: s09
+  kind: stat
+  start: 40.5
+  end: 45.0
+  label: "THE ANSWER"
+  value: "443"
+  caption: "LIGHT-YEARS, TO ONE PER CENT"
+  bar:
+    value: 0.97
+    note: "agreement with the pre-satellite value"
+
+- id: s10
+  kind: stat
+  start: 45.0
+  end: 49.0
+  label: "HIPPARCOS"
+  value: "118,000"
+  caption: "STARS IN FOUR YEARS"
+  bar:
+    value: 1.0
+    note: "one cluster came out wrong"
+
+- id: s11
+  kind: lines
+  start: 49.0
+  end: 53.5
+  label: "THE CROSS-CHECK"
+  rows:
+    - "ONE SATELLITE"
+    - "ONE CLUSTER"
+    - "ONE WRONG NUMBER"
+
+- id: s12
+  kind: finale
+  start: 53.5
+  end: 60.0
+  rows:
+    - "THE CLUSTER IS 443 LIGHT-YEARS AWAY"
+    - "THE SATELLITE'S 390 WAS WRONG"
+  note: "ep023 · Science 345, 2014"
