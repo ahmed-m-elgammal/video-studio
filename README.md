@@ -86,10 +86,10 @@ Eighty-four films, sixty seconds each. Each opens on one number and closes on th
 - **ep062 · Seven Passages** — opens on *Seven times.* — closes on *No microphone existed. The sound is testimony. The wave is a record.*
 - **ep063 · The Trimline** — opens on *One thousand seven hundred and twenty feet.* — closes on *The trimline is surveyed. The wave is inferred.*
 - **ep064 · One Hundred and Fifty Thousand** — opens on *One hundred and fifty thousand.* — closes on *The foreshocks did most of the work.*
-- **ep065 · One Cubic Kilometre** — opens on *One cubic kilometre.* — closes on *What set it off, it could not establish.*
-- **ep066 · The Milky Sea** — opens on *Fifteen thousand four hundred square kilometres.* — closes on *What makes the light is still not known.*
+- **ep065 · One Cubic Kilometre** — opens on *One cubic kilometre.* — closes on *The cubic kilometre is measured, against a shoreline that dropped ninety centimetres. The eruption is the part that never happened.*
+- **ep066 · The Milky Sea** — opens on *Fifteen thousand four hundred square kilometres.* — closes on *Three nights, fifteen thousand square kilometres. The sea sparkle cannot do that.*
 - **ep067 · Above the Storm** — opens on *Two hundred and fifty kilometres.* — closes on *The reports were a century old. The picture is thirty-seven years old.*
-- **ep068 · One Point Three Seconds** — opens on *One point three seconds.* — closes on *One lightning specialist said the data do not say which theory is right.*
+- **ep068 · One Point Three Seconds** — opens on *One point three seconds.* — closes on *The spectrum is the record. The ball of glowing air is not.*
 - **ep069 · The Devil's Kettle** — opens on *One hundred and twenty-three cubic feet per second.* — closes on *It was never run.*
 - **ep070 · 1.67 Seconds** — opens on *One point six seven seconds.* — closes on *The fingerprint was measured. The hand was inferred.*
 - **ep071 · Solidarity Toruń** — opens on *Four minutes.* — closes on *The conviction was erased. The four minutes were not.*
