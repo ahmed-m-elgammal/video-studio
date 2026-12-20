@@ -133,11 +133,11 @@
   start: 35.6
   end: 40.0
   label: "THE RECORDING, SPED UP 20×"
-  scene: desk
+  scene: dark
   pose: seated
   x: 0.46
   height: 400
-  ground: 1340
+  ground: 1420
   grain: 0.022
   camera:
     move: drift

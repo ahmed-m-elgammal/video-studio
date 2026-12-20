@@ -17,7 +17,7 @@
   stamp: "UNDETERMINED"
   paper: true
   type:
-    enter: rise
+    enter: cut
   grain: 0.022
   camera:
     move: hold
