@@ -1,0 +1,57 @@
+# ep003: the space roar. Every value here is read by the renderer and the
+# publisher; nothing about the film is typed at upload time.
+
+number: 3
+slug: space-roar
+title: "The Space Roar"
+
+description: |
+  In July 2006 a balloon built to hear the first stars came back with a hiss six times louder than anything known could make. Twenty years on, the measurement is solid and the source is still unnamed. This is what ARCADE actually recorded, and what it rules out.
+
+tags:
+  - space roar
+  - arcade
+  - radio astronomy
+  - cosmic microwave background
+  - nasa balloon
+  - unsolved mystery
+  - astrophysics
+  - cosmology
+  - science documentary
+
+# Source names from sources.md, in the order they appear under the video.
+sources:
+  - nasa-six
+  - nasa-flight
+  - arcade2-instrument
+  - nasa-plan
+  - nasa-kogut
+  - arcade2-excess
+  - wiki-view
+  - nasa-ruled-out
+  - ucsb-sardines
+  - wiki-name
+  - nasa-mystery
+  - wiki-unsolved
+
+# YouTube
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+# The film
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 003"
+  right: "THE SPACE ROAR"
+
+thumbnail: ""
