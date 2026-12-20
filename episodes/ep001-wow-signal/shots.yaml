@@ -1,5 +1,12 @@
 # ep001 · eleven shots over 60 seconds, one per narration line.
 # Times are the cut points of the finished film.
+#
+# The motion on each shot is chosen from docs/motion-system.md, and the rule for
+# all of it is that a documentary editor would recognise the job. The camera
+# leans in where the argument tightens, holds where the content is the event,
+# and racks to the row the film is pointing at. Two shots carry a veil or a
+# dissolve; the rest cut, because most of the time the next thing simply
+# follows. Nothing here is on a fixed interval: every shot is cut to its line.
 
 - id: s01
   kind: counter
@@ -9,6 +16,13 @@
   to: 72
   settle: 0.55
   unit: "SECONDS"
+  # Out of the field and into the number. The film opens on black and the first
+  # thing in it is the measurement.
+  transition:
+    in: dissolve
+    dur: 0.45
+  camera:
+    move: hold
 
 - id: s02
   kind: title
@@ -17,25 +31,67 @@
   label: "AUGUST 15, 1977"
   display: "BIG EAR"
   sub: "Ohio State University Radio Observatory"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  # The frame leans in on the name of the instrument.
+  camera:
+    move: push
+    amount: 0.045
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.73
+      alpha: 0.12
 
 - id: s03
-  kind: progress
+  kind: trace
   start: 8.3
   end: 16.4
   label: "ONE POINT OF SKY"
-  segments: 6
+  shape: rise-fall
+  divisions: 6
+  draw: 0.62
+  baseline: 1150
+  height: 340
   caption: "THE ONLY WINDOW BIG EAR HAD"
-  foot: "72 seconds: six rows of the printout, twelve seconds each"
+  axis: "72 SECONDS"
+  foot: "Six rows of the printout, twelve seconds each. The record stops when the telescope stops looking."
+  # The signal draws itself across the 72-second window and then holds, empty.
+  camera:
+    move: drift
+    amount: 0.022
+    parallax: 0.45
+  env:
+    light:
+      x: 0.5
+      y: 0.34
+      r: 0.72
+      strength: 0.07
 
 - id: s04
   kind: record
   start: 16.4
   end: 21.3
   label: "CHANNEL 2"
+  # Lifted from 660 so the foot line clears the caption box below it.
+  top: 600
   chars: "6EQUJ5"
   values: [6, 14, 26, 30, 19, 5]
   axis: "INTENSITY, ONE ROW EVERY 12 SECONDS"
   foot: "0-9 then A-U: U is 30 times a value of 1"
+  type:
+    label_enter: track
+  camera:
+    move: push
+    amount: 0.035
 
 - id: s05
   kind: spectrum
@@ -45,10 +101,15 @@
   at: 0.5
   peak: "1420 MHz"
   axis: "1400-1427 MHz"
+  reveal: true
+  reveal_at: 0.4
   band:
     from: 0.34
     to: 0.66
     label: "RADIO ASTRONOMY BAND"
+  camera:
+    move: drift
+    amount: 0.018
 
 - id: s06
   kind: stat
@@ -57,9 +118,13 @@
   label: "SIGNAL TO NOISE"
   value: "×30"
   caption: "THE BACKGROUND NOISE"
+  resolve: true
   bar:
     value: 1.0
     note: "U, the peak value, is 30 to 31 times the noise"
+  # Under two seconds: nothing moves, the figure resolves and that is the event.
+  camera:
+    move: hold
 
 - id: s07
   kind: record
@@ -70,8 +135,24 @@
   values: [6, 14, 26, 30, 19, 5]
   reveal: 0
   circle: true
+  draw_on: true
+  circle_at: 0.3
+  land: true
+  note_at: 0.66
+  # In from the right edge, so the rack below does not push the note off frame.
+  note_x: 0.58
   margin_note: "Wow!"
   axis: "JERRY EHMAN, A FEW DAYS LATER"
+  type:
+    label_enter: track
+  # The camera racks from the page to the row Ehman circled: a magnification
+  # that moves to a detail rather than a zoom that happens to be in the frame.
+  camera:
+    keys:
+      - [0.0, 0, 0, 1.0]
+      - [0.55, 0, -90, 1.08]
+      - [1.0, 0, -90, 1.08]
+    ease: smooth
 
 - id: s08
   kind: timeline
@@ -79,9 +160,13 @@
   end: 42.7
   label: "RE-OBSERVATIONS"
   ticks: 100
+  head: true
   from_label: "1977"
   to_label: "2026"
   note: "NOTHING"
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s09
   kind: card
@@ -93,6 +178,25 @@
   venue: "The Astrophysical Journal 1013, 187"
   date: "14 December 2026"
   stamp: "NATURAL"
+  paper: true
+  type:
+    enter: rise
+  # The document is the evidence, so the camera steps back to look at it rather
+  # than pushing into it, and it comes up out of the previous frame rather than
+  # cutting in.
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: pull
+    amount: 0.025
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.46
+      r: 0.6
+      strength: 0.07
 
 - id: s10
   kind: lines
@@ -103,6 +207,12 @@
     - "THE CASE IS NOT CLOSED"
     - "NEVER SEEN IN SPACE"
     - "NO CLOUD NAMED"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s11
   kind: finale
@@ -112,3 +222,14 @@
     - "THE RECORD STANDS"
     - "THE SIGNAL DOES NOT"
   note: "ep001 · ApJ 1013, 2026"
+  type:
+    enter: settle
+    stagger: 0.22
+  # The breath before the last line. This is the strongest move in the system
+  # and the film earns it once, here.
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

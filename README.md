@@ -188,11 +188,40 @@ A shot is a stretch of time and a kind. `shots.yaml` has to cover the episode fr
 | `timeline` | A baseline of ticks filling in, with end labels. |
 | `card` | A framed document card: title, authors, venue, date, stamp. |
 | `finale` | Two or three large closing lines. |
+| `trace` | A signal that draws itself: an envelope on an axis, with row divisions, a head, and a peak. |
 | `still` | A plain paragraph. |
+
+There are also `figure` and `listener` for the Listener, and `burst`. The full list, with the fields each kind reads, is `SHOT_KINDS` at the top of `scripts/render_episode.py` and the commented header of `episodes/_template/shots.yaml`.
 
 The one person in every film is the Listener, and the Listener is two files: `assets/listener.svg` is the seated pose, `assets/listener-standing.svg` is the standing one for wide exterior shots. One character, two poses, the same construction. A shot picks a pose the way it picks a framing; it may not draw its own shape, and there is no third pose. An episode may change where the figure stands, how big it is and what is around it. Two films showing two different people is a defect, not a variation. The `figure` and `listener` shot kinds take framing and `pose` only, and the renderer refuses anything else.
 
 Captions are cut from the script, not typed twice. A cue ends at a full stop wherever the line has one, so a sentence is never split on screen; a sentence that cannot fit the three-line caption box is broken at a comma before it is ever broken at a word. The script is the script, and the caption layout adapts to it rather than the other way round.
+
+## Motion
+
+A shot can ask for camera movement, an environment behind it, an entrance for its
+type, and a transition in, all from `shots.yaml`. Nothing about it is written in
+JavaScript per film, and a shot that asks for none of it renders exactly as it did
+before the system existed.
+
+```yaml
+- id: s07
+  kind: record
+  camera:
+    keys: [[0.0, 0, 0, 1.0], [0.55, 0, -90, 1.08], [1.0, 0, -90, 1.08]]
+  type:
+    label_enter: track
+  transition:
+    in: veil
+    dur: 0.5
+```
+
+The primitives are a camera rig (push, pull, drift, rack, or explicit keyframes,
+with parallax between the environment and the content), an environment layer (one
+light, a horizon, a measuring rule, a foreground mass), a type system (five
+entrances and a stagger), a signal `trace`, paper behaviour for `card`, a drawn-on
+annotation for `record`, and four transitions. What each one is for, and the budget
+that keeps the film restrained, is in [docs/motion-system.md](docs/motion-system.md).
 
 The look is fixed in `scripts/scene_template.html`: near-black field, off-white type, one red accent, thin rules, a small kicker top-left, the timecode bottom-right, captions in the lower third. Change the template to change the look for every episode; change `shots.yaml` to change one film.
 
@@ -224,6 +253,7 @@ Tested, end to end:
 - `check_sources.py` passes ep001, and fails a script with a marker that has no entry, an entry with no URL, a citation `episode.yaml` does not define, out-of-order timings, and a line that starts after the episode ends.
 - The full 60-second ep001 render ran on GitHub's runners (run 50510716649, 2m42s): 1800 frames, 1080x1920 H.264 at 30 fps with AAC audio, 60.000s, 3.3 MB. The voice was synthesised line by line, placed at the times in `script.md`, mixed with the music bed, and muxed in.
 - The scene was inspected frame by frame across every shot kind, and the frames were fixed where they were wrong: captions used to be cut off at three lines, the record shot highlighted the wrong row, and the circle overlapped its own label.
+- `scripts/check_motion.py` renders the same episode twice in two separate browser launches and compares every frame by SHA-256, so deterministic frame rendering is a check and not a promise. It also renders a finished episode through the scene template as it was before the motion system landed and fails if one pixel differs, so an episode that asks for nothing new keeps rendering exactly as it did. It refuses a scene template that reads a clock or a random number.
 - `upload_youtube.py --dry-run` builds the exact request body from `episode.yaml` and `sources.md` without touching the network.
 
 The first two CI runs failed, and both failures were real bugs rather than bad luck. The runner has no `ffmpeg`, so the workflow now installs it and the script checks for its tools before starting. The engine resolves its target against the working directory, so the scene has to be passed as an absolute path. Both are fixed.

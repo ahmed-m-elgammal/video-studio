@@ -29,7 +29,11 @@ const MONO = '"DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace';
 const SANS = '"DejaVu Sans", "Liberation Sans", "Helvetica Neue", Arial, sans-serif';
 
 const canvas = document.getElementById("stage");
-const ctx = canvas.getContext("2d");
+/* `let`, not `const`: a transition draws one shot into an offscreen buffer and
+   the next onto the stage, and every primitive here draws through this one
+   handle. Swapping it is how a shot is rendered to a buffer without a second
+   copy of the drawing code. */
+let ctx = canvas.getContext("2d");
 
 /* ---------- primitives ---------- */
 
@@ -108,6 +112,164 @@ function appear(p, at, dur) {
   /* 0 before `at`, eased to 1 over `dur` (0.4 of the shot by default). */
   if (p <= at) return 0;
   return easeOut((p - at) / (dur || 0.4));
+}
+
+/* ---------- motion core ----------
+
+   The primitives every shot can ask for. Each one is a pure function of the
+   shot's own progress (p), the shot's configuration and a hash of its id, so
+   the same episode draws the same frame however many times it is rendered.
+   Nothing in this section reads a clock or a random number.
+
+   Everything below is opt-in. A shot that names none of it takes the original
+   code path and renders exactly as it did before this system existed; that is
+   checked by scripts/check_motion.py, not assumed. */
+
+function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+const EASES = {
+  linear: (q) => q,
+  smooth: (q) => q * q * (3 - 2 * q),
+  in: (q) => q * q,
+  out: (q) => 1 - (1 - q) * (1 - q),
+};
+
+function easeNamed(name) {
+  return EASES[name] || EASES.smooth;
+}
+
+/* A stable 0..1 from a shot id and a salt: the only "randomness" a film has,
+   and it is the same number on every render. */
+function seedFor(shot, salt) {
+  return (hashString(String(shot.id || "shot") + ":" + (salt || "")) % 1000) / 1000;
+}
+
+/* An entrance, as a small bundle the draw code applies to anything: alpha, a
+   vertical offset, a scale, extra tracking, and a clip fraction. */
+function arrival(p, at, dur, mode) {
+  const q = clamp01((p - at) / Math.max(0.0001, dur || 0.3));
+  const e = EASES.smooth(q);
+  const out = { a: e, dy: 0, sc: 1, tr: 0, clip: 1, q: q };
+  if (mode === "rise") out.dy = (1 - e) * 26;
+  else if (mode === "settle") out.sc = 1 + 0.03 * (1 - e);
+  else if (mode === "track") out.tr = (1 - e) * 14;
+  else if (mode === "mask") { out.a = 1; out.clip = e; }
+  else if (mode === "cut") out.a = q > 0 ? 1 : 0;
+  return out;
+}
+
+/* Draw a string through an arrival bundle. The clip is measured on the string's
+   own box, so a mask reveals the line and not the empty space beside it. */
+function arriveText(str, x, y, opts, arr) {
+  const o = Object.assign({}, opts || {});
+  const alpha = o.alpha;
+  delete o.alpha;
+  if (!arr) {
+    text(str, x, y, alpha === undefined ? o : Object.assign({}, o, { alpha: alpha }));
+    return;
+  }
+  if (arr.a <= 0.001 && arr.clip <= 0.001) return;
+  const w = measure(str, o);
+  const left = o.align === "center" ? x - w / 2 : o.align === "right" ? x - w : x;
+  const size = o.size || 32;
+  ctx.save();
+  ctx.globalAlpha = alpha === undefined ? arr.a : Math.min(1, alpha * arr.a);
+  if (arr.clip < 0.999) {
+    ctx.beginPath();
+    ctx.rect(left - 6, y - size * 1.3, (w + 12) * arr.clip, size * 2);
+    ctx.clip();
+  }
+  if (arr.sc !== 1) {
+    const cx = left + w / 2;
+    const cy = y - size * 0.34;
+    ctx.translate(cx, cy);
+    ctx.scale(arr.sc, arr.sc);
+    ctx.translate(-cx, -cy);
+  }
+  const inner = Object.assign({}, o);
+  if (arr.tr) inner.tracking = (o.tracking || 0) + arr.tr;
+  text(str, x, y + arr.dy, inner);
+  ctx.restore();
+}
+
+/* ---------- the camera rig ----------
+
+   A shot either carries `camera`, or it does not and takes the original fixed
+   drift below, untouched. The rig samples keyframes [at, dx, dy, scale], so a
+   push, a pull, a rack between two framings and an arbitrary multi-point move
+   are all the same code with different keys. */
+
+function cameraKeysFor(spec, shot) {
+  if (Array.isArray(spec.keys) && spec.keys.length) {
+    return spec.keys.map((k) => [
+      Number(k[0]) || 0, Number(k[1]) || 0, Number(k[2]) || 0,
+      k[3] === undefined || k[3] === null ? 1 : Number(k[3]),
+    ]);
+  }
+  const amount = spec.amount === undefined ? 0.05 : Math.abs(Number(spec.amount));
+  const move = spec.move || "drift";
+  if (move === "push") return [[0, 0, 0, 1], [1, 0, 0, 1 + amount]];
+  if (move === "pull") return [[0, 0, 0, 1 + amount], [1, 0, 0, 1]];
+  if (move === "hold") return [[0, 0, 0, 1], [1, 0, 0, 1]];
+  if (move === "rack") {
+    const from = spec.from || {};
+    const to = spec.to || {};
+    const at = spec.at === undefined ? 0.6 : clamp01(Number(spec.at));
+    const fx = Number(from.x) || 0, fy = Number(from.y) || 0;
+    const tx = Number(to.x) || 0, ty = Number(to.y) || 0;
+    const fs = from.scale === undefined ? 1 : Number(from.scale);
+    const ts = to.scale === undefined ? 1.08 : Number(to.scale);
+    return [[0, fx, fy, fs], [at, tx, ty, ts], [1, tx, ty, ts]];
+  }
+  /* drift: a slow diagonal travel, direction fixed by the shot's own id. */
+  const travel = amount * W;
+  const dirX = seedFor(shot, "dx") > 0.5 ? 1 : -1;
+  const dirY = seedFor(shot, "dy") > 0.5 ? 1 : -1;
+  return [
+    [0, (-dirX * travel) / 2, (-dirY * travel) / 4, 1],
+    [1, (dirX * travel) / 2, (dirY * travel) / 4, 1 + amount / 2],
+  ];
+}
+
+function sampleCamera(keys, p, ease) {
+  if (!keys.length) return { x: 0, y: 0, scale: 1 };
+  if (keys.length === 1) return { x: keys[0][1], y: keys[0][2], scale: keys[0][3] };
+  let i = 0;
+  while (i < keys.length - 2 && p > keys[i + 1][0]) i++;
+  const a = keys[i];
+  const b = keys[i + 1];
+  const span = Math.max(0.0001, b[0] - a[0]);
+  const e = ease(clamp01((p - a[0]) / span));
+  return {
+    x: a[1] + (b[1] - a[1]) * e,
+    y: a[2] + (b[2] - a[2]) * e,
+    scale: a[3] + (b[3] - a[3]) * e,
+  };
+}
+
+function rigCamera(shot, t) {
+  const spec = shot.camera || {};
+  const span = Math.max(0.001, shot.end - shot.start);
+  const p = clamp01((t - shot.start) / span);
+  const keys = cameraKeysFor(spec, shot);
+  const ease = easeNamed(spec.ease || (spec.move === "drift" ? "linear" : "smooth"));
+  const pos = sampleCamera(keys, p, ease);
+  let scale = pos.scale;
+  if (shot.punch) {
+    const q = clamp01((p * span) / 0.18);
+    scale *= 1 + 0.08 * (1 - (1 - Math.pow(1 - q, 4)));
+  }
+  return {
+    x: pos.x,
+    y: pos.y,
+    scale: scale,
+    parallax: spec.parallax === undefined ? 0.35 : Math.max(0, Math.min(1, Number(spec.parallax))),
+  };
+}
+
+function cameraFor(shot, t) {
+  if (!shot.camera) return legacyCamera(shot, t);
+  return rigCamera(shot, t);
 }
 
 /* A sub-line is body text: it clears a contrast floor against the field and it
@@ -230,7 +392,91 @@ function drawGrain(t) {
   ctx.restore();
 }
 
-function cameraFor(shot, t) {
+/* ---------- film texture ----------
+
+   `texture: film` in episode.yaml turns on the finer grain and the gate weave.
+   `off` is the legacy grain above, called exactly as it always was.
+
+   The fine grain is three tiles cycled by frame, so the pattern does not repeat
+   on a period the eye can find. The weave is the frame sitting in a gate that is
+   not perfectly still: under a pixel, and meant to be unfelt. */
+
+const grainTiles = (function () {
+  const size = 256;
+  const tiles = [];
+  let seed = 20261219;
+  const rnd = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+  for (let k = 0; k < 3; k++) {
+    const c = document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    const g = c.getContext("2d");
+    const img = g.createImageData(size, size);
+    for (let i = 0; i < img.data.length; i += 4) {
+      const v = 128 + (rnd() - 0.5) * 120;
+      img.data[i] = v;
+      img.data[i + 1] = v;
+      img.data[i + 2] = v;
+      img.data[i + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    tiles.push(c);
+  }
+  return tiles;
+})();
+
+function motionSetting(name, fallback) {
+  const m = DATA.motion || {};
+  return m[name] === undefined ? fallback : m[name];
+}
+
+function filmWeave(t) {
+  if (motionSetting("texture", "off") !== "film") return { x: 0, y: 0 };
+  const amp = Number(motionSetting("weave", 0.5)) || 0;
+  if (!amp) return { x: 0, y: 0 };
+  const frame = Math.round(t * (DATA.fps || 30));
+  /* Two incommensurate rates, so the gate never settles into a loop. */
+  return {
+    x: amp * 0.6 * Math.sin(frame * 0.211),
+    y: amp * Math.sin(frame * 0.137 + 1.7),
+  };
+}
+
+function drawGrainFine(t, amplitude) {
+  const frame = Math.round(t * (DATA.fps || 30));
+  const tile = grainTiles[frame % grainTiles.length];
+  /* Two screen pixels per noise pixel. At one pixel the grain is finer and the
+     encoder spends everything it has on it: the same film came out forty times
+     larger, which is grain in the bitrate rather than under the picture. */
+  const step = 2;
+  const span = tile.width * step;
+  const ox = (frame * 37) % span;
+  const oy = (frame * 89) % span;
+  ctx.save();
+  ctx.globalAlpha = amplitude;
+  ctx.globalCompositeOperation = "screen";
+  for (let y = -oy; y < H; y += span) {
+    for (let x = -ox; x < W; x += span) {
+      ctx.drawImage(tile, x, y, span, span);
+    }
+  }
+  ctx.restore();
+}
+
+function drawFilm(t) {
+  if (motionSetting("texture", "off") !== "film") {
+    drawGrain(t);
+    return;
+  }
+  drawGrainFine(t, Number(motionSetting("grain", 0.05)) || 0);
+}
+
+/* The original per-shot drift, frozen. Any episode that does not ask for the
+   camera rig renders through exactly this function, at exactly these numbers. */
+function legacyCamera(shot, t) {
   const span = Math.max(0.001, shot.end - shot.start);
   const p = (t - shot.start) / span;
   const seed = hashString(shot.id || "shot");
@@ -367,7 +613,59 @@ function drawCaption(t) {
 
 /* ---------- shot kinds ---------- */
 
+/* Draw a figure that resolves: each digit locks in turn, left to right, rolling
+   the last step into place. A reading being taken, not a number fading in. The
+   font is fixed-width, so the figure never shifts sideways while it settles. */
+function drawResolved(str, x, y, opts, p, at, dur) {
+  const chars = String(str).split("");
+  const o = Object.assign({}, opts);
+  const widths = chars.map((c) => measure(c, o));
+  const n = Math.max(1, chars.length);
+  let cursor = x;
+  chars.forEach((ch, i) => {
+    const w = widths[i];
+    const ti = at + (i / n) * dur;
+    const q = clamp01((p - ti) / 0.16);
+    const e = EASES.out(q);
+    const digit = /[0-9]/.test(ch);
+    const shown = digit && e < 1 ? String((Number(ch) + Math.round((1 - e) * 3)) % 10) : ch;
+    ctx.save();
+    ctx.globalAlpha = digit ? 0.25 + 0.75 * e : e;
+    ctx.translate(0, (1 - e) * 16);
+    text(shown, cursor, y, o);
+    ctx.restore();
+    cursor += w;
+  });
+}
+
+/* A circle drawn on by hand: one pass, a little over a full turn, with a radius
+   that is not perfectly constant. It arrives as an act of pointing rather than
+   as a shape that was always there. */
+function drawCircleOn(cx, cy, rx, ry, e, color, width) {
+  if (e <= 0) return;
+  const steps = 72;
+  const turns = 1.06;
+  const start = -0.5;
+  const upto = Math.max(2, Math.floor(steps * e));
+  ctx.save();
+  ctx.strokeStyle = color || COL.accent;
+  ctx.lineWidth = width || 5;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  for (let i = 0; i <= upto; i++) {
+    const a = start + (turns * Math.PI * 2 * i) / steps;
+    const wobble = 1 + 0.02 * Math.sin(i * 0.9);
+    const px = cx + Math.cos(a) * rx * wobble;
+    const py = cy + Math.sin(a) * ry * wobble;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
 function shotTitle(s, p) {
+  if (s.type) return shotTitleTyped(s, p);
   const y = 760;
   const size = fitSize(s.display, 900, 120, { weight: "700", family: SANS, tracking: 4 });
   text(s.display.toUpperCase(), 90, y, {
@@ -380,6 +678,38 @@ function shotTitle(s, p) {
     ctx.save();
     ctx.globalAlpha = appear(p, 0.16, 0.18);
     drawSub(s.sub, 90, y + 120);
+    ctx.restore();
+  }
+}
+
+/* The typed title. Hierarchy is a ratio, not a set of choices: the kicker is
+   drawn by the shot label above the content, the display line is allowed to
+   grow to the width of the frame, a rule draws under it, and the sub-line
+   follows. In a 9:16 frame a short display line that is stuck at 120px is a
+   line floating in a third of the picture. */
+function shotTitleTyped(s, p) {
+  const t = s.type || {};
+  const mode = t.enter || "settle";
+  const stagger = t.stagger === undefined ? 0.12 : Number(t.stagger);
+  const top = s.y === undefined ? 700 : Number(s.y);
+  const display = s.display.toUpperCase();
+  const maxW = 880;
+  const displayOpts = { weight: "700", family: SANS, tracking: 4 };
+  let size = fitSize(display, maxW, s.grow ? 190 : 120, displayOpts);
+  if (s.grow) {
+    while (size < 190 && measure(display, { size: size + 2, weight: "700", family: SANS, tracking: 4 }) <= maxW) size += 2;
+  }
+  const lineW = measure(display, { size: size, weight: "700", family: SANS, tracking: 4 });
+  arriveText(display, 90, top, { size: size, weight: "700", family: SANS, tracking: 4 }, arrival(p, 0.05, t.dur || 0.3, mode));
+  const ruleP = clamp01((p - (0.05 + stagger)) / 0.35);
+  if (ruleP > 0) {
+    rule(90, top + 46, 90 + Math.min(maxW, lineW) * EASES.out(ruleP), top + 46, COL.accent, 6);
+  }
+  if (s.sub) {
+    const a = arrival(p, 0.05 + stagger * 2, 0.26, "rise");
+    ctx.save();
+    ctx.globalAlpha = a.a;
+    drawSub(s.sub, 90, top + 120 + a.dy * 0.6);
     ctx.restore();
   }
 }
@@ -400,6 +730,9 @@ function shotCounter(s, p) {
     drawSub(s.sub, 90, 1000, { size: 34 });
     ctx.restore();
   }
+  /* The numeral sits on its own baseline and nothing else is added to it. A rule
+     under a figure that already has a label under it is a third line saying the
+     same thing. */
 }
 
 function shotProgress(s, p) {
@@ -433,7 +766,11 @@ function shotProgress(s, p) {
 
 function shotStat(s, p) {
   const size = fitSize(s.value, 900, 260, { weight: "700", family: MONO });
-  text(s.value, 90, 800, { size: size, weight: "700", family: MONO, alpha: appear(p, 0.02) });
+  if (s.resolve) {
+    drawResolved(s.value, 90, 800, { size: size, weight: "700", family: MONO }, p, 0.04, 0.34);
+  } else {
+    text(s.value, 90, 800, { size: size, weight: "700", family: MONO, alpha: appear(p, 0.02) });
+  }
   ctx.save();
   ctx.globalAlpha = appear(p, 0.18, 0.2);
   drawSub(String(s.caption || "").toUpperCase(), 92, 880, { size: 40, family: MONO, tracking: 8 });
@@ -453,6 +790,7 @@ function shotStat(s, p) {
 }
 
 function shotLines(s, p) {
+  if (s.type) return shotLinesTyped(s, p);
   const rows = s.rows || [];
   const size = 54;
   const span = Math.max(0.001, s.end - s.start);
@@ -502,7 +840,7 @@ function shotRecord(s, p) {
   const values = s.values;
   const max = Math.max.apply(null, values);
   const cell = 126;
-  const top = 660;
+  const top = s.top === undefined ? 660 : Number(s.top);
   const x = 150;
   const revealed = s.reveal === 0
     ? chars.length
@@ -539,24 +877,35 @@ function shotRecord(s, p) {
   }
   if (s.circle && revealed >= chars.length) {
     const cy = top + ((chars.length - 1) * cell) / 2 - 30;
-    const grow = easeOut((p - 0.15) / 0.3);
-    ctx.save();
-    ctx.strokeStyle = COL.accent;
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    const halfHeight = (((chars.length - 1) * cell) / 2 + 56) * grow;
-    ctx.ellipse(x + 44, cy, 92 * grow, halfHeight, 0, -0.4, Math.PI * 2 - 0.5);
-    ctx.stroke();
-    ctx.restore();
+    if (s.draw_on) {
+      const e = clamp01((p - (s.circle_at === undefined ? 0.15 : Number(s.circle_at))) / 0.42);
+      drawCircleOn(x + 44, cy, 92, ((chars.length - 1) * cell) / 2 + 56, EASES.out(e), COL.accent, 5);
+    } else {
+      const grow = easeOut((p - 0.15) / 0.3);
+      ctx.save();
+      ctx.strokeStyle = COL.accent;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      const halfHeight = (((chars.length - 1) * cell) / 2 + 56) * grow;
+      ctx.ellipse(x + 44, cy, 92 * grow, halfHeight, 0, -0.4, Math.PI * 2 - 0.5);
+      ctx.stroke();
+      ctx.restore();
+    }
   }
   if (s.margin_note) {
-    const alpha = appear(p, 0.42);
+    const at = s.note_at === undefined ? 0.42 : Number(s.note_at);
+    const alpha = s.land ? arrival(p, at, 0.22, "settle").a : appear(p, at);
     if (alpha > 0) {
+      /* A note in the margin lands: it arrives at its angle and settles, rather
+         than fading up like a caption. */
+      const impact = s.land ? 1 + 0.05 * (1 - clamp01((p - at) / 0.18)) : 1;
       ctx.save();
       ctx.globalAlpha = alpha;
       // The margin note sits under the column, where nothing else is drawn.
-      ctx.translate(x + 600, top + chars.length * cell + 40);
+      // `note_x` moves it in from the right edge for shots that rack in.
+      ctx.translate(W * (s.note_x === undefined ? 0.694 : Number(s.note_x)), top + chars.length * cell + 40);
       ctx.rotate(-0.1);
+      ctx.scale(impact, impact);
       text(s.margin_note, 0, 0, { size: 88, weight: "700", family: SANS, color: COL.accent });
       ctx.restore();
     }
@@ -567,13 +916,21 @@ function shotSpectrum(s, p) {
   const x0 = 90, x1 = W - 90, base = 1120, height = 420;
   const spikeX = x0 + (x1 - x0) * (s.at || 0.5);
   const bars = 96;
+  /* `reveal`: the floor sweeps in from the left and the spike rises as the
+     sweep reaches it, so the frame is a scan rather than a graph that was
+     already there. */
+  const sweep = s.reveal ? clamp01(p / (s.reveal_at === undefined ? 0.55 : Number(s.reveal_at))) : 1;
   ctx.save();
   for (let i = 0; i < bars; i++) {
+    const u = i / bars;
+    if (s.reveal && u > sweep) continue;
     const x = x0 + ((x1 - x0) * i) / bars;
     const seed = Math.sin(i * 12.9898) * 43758.5453;
     const noise = Math.abs(seed - Math.floor(seed)) * 34;
     const isSpike = Math.abs(x - spikeX) < (x1 - x0) / bars / 2;
-    const h = isSpike ? height * easeOut(p / 0.6) : noise;
+    const h = isSpike
+      ? height * (s.reveal ? easeOut(clamp01((sweep - u) * 6)) : easeOut(p / 0.6))
+      : noise;
     ctx.fillStyle = isSpike ? COL.accent : COL.faint;
     ctx.fillRect(x, base - h, (x1 - x0) / bars - 3, h);
   }
@@ -623,6 +980,10 @@ function shotTimeline(s, p) {
     ctx.stroke();
   }
   ctx.restore();
+  if (s.head) {
+    const hx = x0 + (x1 - x0) * EASES.out(clamp01(p / 0.7));
+    rule(hx, y - 44, hx, y + 44, COL.ink, 2);
+  }
   if (s.from_label) {
     text(s.from_label.toUpperCase(), x0, y - 60, { size: 28, family: MONO, tracking: 4, color: COL.dim });
   }
@@ -640,6 +1001,7 @@ function shotTimeline(s, p) {
 }
 
 function shotCard(s, p) {
+  if (s.paper) return shotCardPaper(s, p);
   const x = 90, y = 660, w = W - 180;
   const titleRows = wrap(s.title, w - 112, { size: 44, weight: "600", family: SANS }).slice(0, 4);
   const stampBand = s.stamp ? 160 : 0;
@@ -697,7 +1059,80 @@ function shotCard(s, p) {
   }
 }
 
+/* A document that behaves like a sheet rather than a rectangle: a lifted plate,
+   a hairline edge, a fifth of a degree of skew, the metadata landing line by
+   line, and the stamp arriving last with a short impact. Paper is straight in
+   the reader's mind and slightly off in the world, and that difference is what
+   separates a document from a rectangle. */
+function shotCardPaper(s, p) {
+  const x = 90, y = 660, w = W - 180, pad = 56;
+  const titleOpts = { size: 44, weight: "600", family: SANS };
+  const rows = wrap(s.title, w - pad * 2, titleOpts).slice(0, 4);
+  const stampBand = s.stamp ? 160 : 0;
+  const h = 112 + rows.length * 58 + 56 + (s.authors ? 54 : 0) + (s.venue ? 48 : 0) + (s.date ? 48 : 0) + 60 + stampBand;
+  const enter = (s.type && s.type.enter) || "rise";
+  const cx = x + w / 2, cy = y + h / 2;
+
+  const plate = arrival(p, 0.02, 0.3, "cut").a;
+  if (plate > 0) {
+    ctx.save();
+    ctx.globalAlpha = plate;
+    ctx.translate(cx, cy);
+    ctx.rotate(-0.004);
+    ctx.translate(-cx, -cy);
+    ctx.fillStyle = "rgba(233,231,226,0.045)";
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = "rgba(233,231,226,0.18)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x, y, w, h);
+    /* One corner mark: the way a filed document is registered. */
+    rule(x, y + h - 26, x + 26, y + h, "rgba(233,231,226,0.22)", 2);
+    ctx.restore();
+  }
+
+  rows.forEach((row, k) => {
+    arriveText(row, x + pad, y + pad + 40 + k * 58, titleOpts, arrival(p, 0.07 + k * 0.045, 0.24, enter));
+  });
+  let cursor = y + pad + 40 + rows.length * 58 + 40;
+  const ruleP = clamp01((p - (0.07 + rows.length * 0.045)) / 0.3);
+  if (ruleP > 0) rule(x + pad, cursor, x + pad + (w - pad * 2) * EASES.out(ruleP), cursor, COL.faint, 1);
+  cursor += 56;
+  if (s.authors) {
+    arriveText(s.authors, x + pad, cursor, { size: 30, family: SANS, color: COL.dim }, arrival(p, 0.28, 0.24, "rise"));
+    cursor += 54;
+  }
+  if (s.venue) {
+    arriveText(s.venue.toUpperCase(), x + pad, cursor, { size: 28, family: MONO, tracking: 4, color: COL.dim }, arrival(p, 0.34, 0.24, "rise"));
+    cursor += 48;
+  }
+  if (s.date) {
+    arriveText(s.date.toUpperCase(), x + pad, cursor, { size: 28, family: MONO, tracking: 4, color: COL.dim }, arrival(p, 0.4, 0.24, "rise"));
+  }
+  if (s.stamp) {
+    const q = clamp01((p - 0.58) / 0.18);
+    if (q > 0) {
+      const label = s.stamp.toUpperCase();
+      const boxW = 360, boxH = 112, inner = boxW - 44;
+      const stampSize = fitSize(label, inner, 56, { weight: "700", family: MONO, tracking: 6 });
+      const impact = 1 + 0.06 * (1 - EASES.out(q));
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, q * 1.6);
+      ctx.translate(x + w - boxW / 2 - 40, y + h - stampBand / 2 - 4);
+      ctx.rotate(-0.12);
+      ctx.scale(impact, impact);
+      ctx.strokeStyle = COL.accent;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(-boxW / 2, -boxH / 2, boxW, boxH);
+      text(label, 0, stampSize * 0.36, {
+        size: stampSize, weight: "700", family: MONO, tracking: 6, color: COL.accent, align: "center",
+      });
+      ctx.restore();
+    }
+  }
+}
+
 function shotFinale(s, p) {
+  if (s.type) return shotFinaleTyped(s, p);
   const rows = s.rows || [];
   const blockSize = rows.reduce(
     (smallest, row) => Math.min(smallest, fitSize(row.toUpperCase(), 900, 96, { weight: "700", family: SANS, tracking: 3 })),
@@ -720,10 +1155,69 @@ function shotFinale(s, p) {
 }
 
 function shotStill(s, p) {
+  if (s.type) return shotStillTyped(s, p);
   const rows = wrap(s.text, 880, { size: 44, family: SANS });
   rows.forEach((row, i) => text(row, 90, 720 + i * 64, {
     size: 44, family: SANS, alpha: appear(p, 0.05),
   }));
+}
+
+/* The typed rows. One entrance mode for the whole block, not a different one per
+   row: a block where line one rises and line two masks reads as two blocks. The
+   stagger is clamped so the last row always lands by 0.85 of the shot and the
+   frame has a held moment to be read in. */
+function typedRows(s, p, rows, layout) {
+  const t = s.type || {};
+  const mode = t.enter || "rise";
+  const stagger = t.stagger === undefined ? 0.1 : Number(t.stagger);
+  const per = Math.min(stagger, 0.8 / Math.max(1, rows.length));
+  const size = rows.reduce(
+    (smallest, row) => Math.min(smallest, fitSize(row, layout.maxWidth, layout.size, {
+      weight: layout.weight, family: layout.family || SANS, tracking: layout.tracking,
+    })),
+    layout.size,
+  );
+  rows.forEach((row, i) => {
+    const arr = arrival(p, 0.06 + i * per, layout.dur || 0.3, mode);
+    if (arr.a <= 0.001 && arr.clip <= 0.001) return;
+    arriveText(row, 90, layout.top + i * layout.gap, {
+      size: size, weight: layout.weight, family: layout.family || SANS, tracking: layout.tracking,
+    }, arr);
+    if (layout.rule) {
+      const q = clamp01((p - (0.06 + i * per)) / 0.35);
+      if (q > 0) {
+        rule(90, layout.top + i * layout.gap - 74, 90 + 640 * EASES.out(q), layout.top + i * layout.gap - 74, COL.faint, 2);
+      }
+    }
+  });
+  if (s.note) {
+    arriveText(s.note, 90, layout.top + rows.length * layout.gap + 60, {
+      size: fitSize(s.note, W - 180, 28, { family: MONO, tracking: 2 }), family: MONO, tracking: 2, color: COL.dim,
+    }, arrival(p, 0.06 + rows.length * per + 0.04, 0.28, "rise"));
+  }
+  return size;
+}
+
+function shotLinesTyped(s, p) {
+  typedRows(s, p, (s.rows || []).map((r) => String(r).toUpperCase()), {
+    size: 54, top: 720, gap: 150, weight: "600", tracking: 3, maxWidth: 900, rule: true,
+  });
+}
+
+function shotFinaleTyped(s, p) {
+  typedRows(s, p, (s.rows || []).map((r) => String(r).toUpperCase()), {
+    size: 96, top: 820, gap: 130, weight: "700", tracking: 3, maxWidth: 900,
+  });
+}
+
+function shotStillTyped(s, p) {
+  const t = s.type || {};
+  const rows = wrap(s.text, 880, { size: 44, family: SANS });
+  const per = Math.min(t.stagger === undefined ? 0.06 : Number(t.stagger), 0.8 / Math.max(1, rows.length));
+  rows.forEach((row, i) => {
+    arriveText(row, 90, 720 + i * 64, { size: 44, family: SANS },
+      arrival(p, 0.05 + i * per, 0.3, t.enter || "rise"));
+  });
 }
 
 /* A person in the dark. Three values only: the field, the light, and the shape.
@@ -739,6 +1233,69 @@ function glow(cx, cy, radius, strength) {
   ctx.save();
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
+
+/* ---------- environment ----------
+
+   The layer behind the content, drawn at `parallax` depth so the camera moves
+   the type against it. One light, a horizon, a measuring rule, a foreground
+   mass: the vocabulary is an instrument, not a scene. */
+
+function drawEnvironment(shot, p, t, cam) {
+  const env = shot.env;
+  if (!env) return;
+  const par = cam.parallax === undefined ? 0.35 : cam.parallax;
+  const scale = 1 + (cam.scale - 1) * par;
+  ctx.save();
+  ctx.translate(W / 2 + cam.x * par, H / 2 + cam.y * par);
+  ctx.scale(scale, scale);
+  ctx.translate(-W / 2, -H / 2);
+
+  if (env.light) {
+    const l = env.light;
+    glow(
+      W * (l.x === undefined ? 0.5 : l.x),
+      H * (l.y === undefined ? 0.42 : l.y),
+      H * (l.r === undefined ? 0.75 : l.r),
+      l.strength === undefined ? 0.1 : l.strength
+    );
+  }
+  if (env.horizon) {
+    const h = env.horizon;
+    const y = H * (h.y === undefined ? 0.62 : h.y);
+    rule(0, y, W, y, "rgba(233,231,226," + (h.alpha === undefined ? 0.14 : h.alpha) + ")", 2);
+  }
+  if (env.ticks) {
+    const k = env.ticks;
+    const y = H * (k.y === undefined ? 0.62 : k.y);
+    const count = Math.max(2, Math.round(k.count === undefined ? 36 : k.count));
+    const alpha = k.alpha === undefined ? 0.1 : k.alpha;
+    const height = k.height === undefined ? 18 : k.height;
+    const span = k.span || [0.08, 0.92];
+    ctx.save();
+    ctx.strokeStyle = "rgba(233,231,226," + alpha + ")";
+    ctx.lineWidth = 2;
+    for (let i = 0; i < count; i++) {
+      const x = W * (span[0] + ((span[1] - span[0]) * i) / (count - 1));
+      const long = i % 5 === 0;
+      const arm = long ? height : height * 0.55;
+      ctx.beginPath();
+      ctx.moveTo(x, y - arm);
+      ctx.lineTo(x, y + arm);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  if (env.mass) {
+    const m = env.mass;
+    const y = H * (m.y === undefined ? 0.78 : m.y);
+    ctx.save();
+    ctx.fillStyle = COL.bg;
+    ctx.fillRect(-W, y, W * 3, H * 2);
+    ctx.restore();
+    rule(-W, y, W * 2, y, "rgba(233,231,226," + (m.edge === undefined ? 0.18 : m.edge) + ")", 3);
+  }
   ctx.restore();
 }
 
@@ -906,6 +1463,130 @@ function shotBurst(s, p, t) {
   }
 }
 
+/* ---------- the trace ----------
+
+   A signal that draws itself: the instrument recording, happening. Give it
+   `points` for a measured envelope, or a `shape`. The head rides the end of the
+   line while it is being drawn and is gone when it stops, so the last frame is
+   the finished record and not a cursor. */
+
+function traceShape(shape, n) {
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const u = n > 1 ? i / (n - 1) : 0;
+    let v;
+    if (shape === "rise") v = Math.pow(u, 1.6);
+    else if (shape === "decay") v = Math.pow(1 - u, 1.6);
+    else if (shape === "pulse") v = Math.exp(-Math.pow((u - 0.42) / 0.09, 2));
+    else if (shape === "noise") v = 0.3 + 0.18 * Math.sin(u * 57.3) * Math.sin(u * 13.1);
+    else v = Math.exp(-Math.pow((u - 0.5) / 0.26, 2));
+    pts.push(Math.max(0, v));
+  }
+  return pts;
+}
+
+function resampleTrace(points, n) {
+  const src = points.map((v) => Math.max(0, Number(v) || 0));
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const u = (i / (n - 1)) * (src.length - 1);
+    const a = Math.floor(u);
+    const b = Math.min(src.length - 1, a + 1);
+    const f = u - a;
+    out.push(src[a] + (src[b] - src[a]) * f);
+  }
+  return out;
+}
+
+function shotTrace(s, p) {
+  const x0 = 90, x1 = W - 90;
+  const base = s.baseline === undefined ? 1160 : Number(s.baseline);
+  const height = s.height === undefined ? 380 : Number(s.height);
+  const n = 240;
+  const pts = Array.isArray(s.points) && s.points.length > 1
+    ? resampleTrace(s.points, n)
+    : traceShape(s.shape || "rise-fall", n);
+  const maxV = Math.max.apply(null, pts.concat([0.0001]));
+  const draw = clamp01(p / (s.draw === undefined ? 0.62 : Number(s.draw)));
+  const plot = (i) => x0 + ((x1 - x0) * i) / (n - 1);
+  const yOf = (v) => base - (v / maxV) * height;
+  const head = Math.max(1, Math.floor(n * draw));
+
+  rule(x0, base, x1, base, COL.faint, 2);
+  const divisions = s.divisions === undefined ? 0 : Math.round(Number(s.divisions));
+  if (divisions > 1) {
+    const shown = Math.ceil(divisions * clamp01(p / 0.35));
+    for (let d = 1; d <= shown; d++) {
+      const dx = x0 + ((x1 - x0) * d) / divisions;
+      rule(dx, base - height - 16, dx, base + 16, "rgba(233,231,226,0.10)", 2);
+    }
+  }
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(plot(0), base);
+  for (let i = 0; i < head; i++) ctx.lineTo(plot(i), yOf(pts[i]));
+  ctx.lineTo(plot(head - 1), base);
+  ctx.closePath();
+  ctx.fillStyle = "rgba(233,231,226,0.045)";
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.strokeStyle = COL.ink;
+  ctx.lineWidth = 4;
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  for (let i = 0; i < head; i++) {
+    if (i === 0) ctx.moveTo(plot(i), yOf(pts[i]));
+    else ctx.lineTo(plot(i), yOf(pts[i]));
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  if (draw < 1) {
+    ctx.save();
+    ctx.fillStyle = COL.ink;
+    ctx.beginPath();
+    ctx.arc(plot(head - 1), yOf(pts[head - 1]), 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  if (s.peak) {
+    let peak = 0;
+    for (let i = 1; i < n; i++) if (pts[i] > pts[peak]) peak = i;
+    const a = clamp01((draw * n - peak) / 12);
+    if (a > 0) {
+      const px = plot(peak);
+      const py = yOf(pts[peak]);
+      const half = measure(s.peak, { size: 34, weight: "700", family: MONO }) / 2;
+      const lx = Math.min(W - 40 - half, Math.max(40 + half, px));
+      ctx.save();
+      ctx.globalAlpha = a;
+      rule(px, py - 10, px, py - 34, COL.accent, 2);
+      text(s.peak, lx, py - 48, { size: 34, weight: "700", family: MONO, align: "center", color: COL.ink });
+      ctx.restore();
+    }
+  }
+  if (s.caption) {
+    text(s.caption.toUpperCase(), 90, base - height - 110, {
+      size: fitSize(s.caption.toUpperCase(), 900, 28, { family: MONO, tracking: 6 }),
+      family: MONO, tracking: 6, color: COL.dim, alpha: appear(p, 0.08),
+    });
+  }
+  if (s.axis) {
+    text(s.axis.toUpperCase(), x0, base + 64, { size: 28, family: MONO, tracking: 4, color: COL.dim });
+  }
+  if (s.foot) {
+    ctx.save();
+    ctx.globalAlpha = appear(p, 0.5, 0.2);
+    drawSub(s.foot, 90, base + 150, { size: 30 });
+    ctx.restore();
+  }
+}
+
 const KINDS = {
   title: shotTitle,
   counter: shotCounter,
@@ -921,41 +1602,172 @@ const KINDS = {
   listener: shotFigure,
   burst: shotBurst,
   still: shotStill,
+  trace: shotTrace,
 };
 
-/* ---------- frame ---------- */
+/* ---------- transitions, the shot layer, and the frame ----------
+
+   A shot is drawn by drawShotContent: the environment at parallax depth, then
+   the content under the camera. A transition draws the outgoing shot into a
+   buffer and the incoming one onto the stage, so type never lands on type. The
+   chrome is drawn once, after all of it, and never takes part in a move. */
+
+function shotIndexAt(t) {
+  const i = DATA.shots.findIndex((s) => t >= s.start && t < s.end);
+  return i >= 0 ? i : DATA.shots.length - 1;
+}
+
+const shotBuffers = {};
+
+function shotBuffer(name) {
+  if (!shotBuffers[name]) {
+    const c = document.createElement("canvas");
+    c.width = W;
+    c.height = H;
+    shotBuffers[name] = c;
+  }
+  return shotBuffers[name];
+}
+
+function renderShotToBuffer(shot, t, name) {
+  const buf = shotBuffer(name);
+  const main = ctx;
+  ctx = buf.getContext("2d");
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = COL.bg;
+  ctx.fillRect(0, 0, W, H);
+  drawShotContent(shot, t);
+  ctx = main;
+  return buf;
+}
+
+function drawShotLabel(shot, p) {
+  if (!shot.label) return;
+  if (shot.type) {
+    /* The kicker is part of the type system, so it arrives with the shot's
+       chosen entrance rather than on its own fade. */
+    arriveText(shot.label.toUpperCase(), 90, 300, {
+      size: 26, family: MONO, tracking: 8, color: COL.dim,
+    }, arrival(p, 0.02, 0.24, shot.type.label_enter || "track"));
+    return;
+  }
+  text(shot.label.toUpperCase(), 90, 300, {
+    size: 26, family: MONO, tracking: 8, color: COL.dim,
+    alpha: shot.punch ? 1 : appear(p, 0.02),
+  });
+}
+
+function drawShotContent(shot, t) {
+  const span = shot.end - shot.start;
+  const p = span > 0 ? (t - shot.start) / span : 0;
+  const cam = cameraFor(shot, t);
+  const weave = filmWeave(t);
+
+  if (shot.env) drawEnvironment(shot, p, t, cam);
+
+  /* With a camera rig the kicker is furniture and stays where it is: a rack that
+     magnifies the evidence must not drag the label up into the HUD. A shot with
+     no rig keeps the original behaviour, where the label drifts with the content. */
+  const labelOutside = !!shot.camera;
+  if (labelOutside) drawShotLabel(shot, p);
+
+  // The content drifts; the chrome does not.
+  ctx.save();
+  ctx.translate(W / 2 + cam.x + weave.x, H / 2 + cam.y + weave.y);
+  ctx.scale(cam.scale, cam.scale);
+  ctx.translate(-W / 2, -H / 2);
+
+  if (!labelOutside) drawShotLabel(shot, p);
+  const draw = KINDS[shot.kind];
+  if (draw) draw(shot, p, t);
+  ctx.restore();
+}
+
+function transitionFor(shot, t) {
+  const spec = shot.transition;
+  if (!spec) return null;
+  const type = String(spec.in || "cut");
+  if (type === "cut") return null;
+  const dur = spec.dur === undefined ? 0.35 : Number(spec.dur);
+  const elapsed = t - shot.start;
+  if (elapsed < 0 || elapsed >= dur) return null;
+  return { type: type, e: clamp01(elapsed / Math.max(0.001, dur)) };
+}
+
+function drawTransition(prev, shot, t, tr) {
+  const outT = prev ? Math.min(t, prev.end - 0.0005) : null;
+  const out = prev ? renderShotToBuffer(prev, outT, "out") : null;
+  const inn = renderShotToBuffer(shot, t, "in");
+  const e = tr.e;
+  ctx.save();
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = "source-over";
+
+  if (tr.type === "dissolve") {
+    const f = EASES.smooth(e);
+    if (out) {
+      ctx.globalAlpha = 1 - f;
+      ctx.drawImage(out, 0, 0);
+    }
+    /* Both sides pass through the field, so two pieces of type never meet. */
+    ctx.globalAlpha = Math.sin(Math.PI * f) * 0.92;
+    ctx.fillStyle = COL.bg;
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = f;
+    ctx.drawImage(inn, 0, 0);
+  } else if (tr.type === "veil") {
+    /* Out to the field, a beat of nothing, then the next shot arrives. */
+    const outA = 1 - EASES.out(clamp01(e / 0.42));
+    const inA = EASES.smooth(clamp01((e - 0.55) / 0.45));
+    if (out) {
+      ctx.globalAlpha = Math.max(0, outA);
+      ctx.drawImage(out, 0, 0);
+    }
+    ctx.globalAlpha = inA;
+    ctx.drawImage(inn, 0, 0);
+  } else if (tr.type === "sweep") {
+    if (out) {
+      ctx.globalAlpha = 1;
+      ctx.drawImage(out, 0, 0);
+    }
+    const edge = EASES.smooth(e) * W;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, edge, H);
+    ctx.clip();
+    ctx.globalAlpha = 1;
+    ctx.drawImage(inn, 0, 0);
+    ctx.restore();
+    ctx.save();
+    ctx.globalAlpha = 0.5;
+    ctx.fillStyle = COL.ink;
+    ctx.fillRect(edge - 1.5, 0, 3, H);
+    ctx.restore();
+  }
+  ctx.restore();
+}
 
 function drawFrame(t) {
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = "source-over";
   ctx.fillStyle = COL.bg;
   ctx.fillRect(0, 0, W, H);
 
-  const shot = DATA.shots.find((s) => t >= s.start && t < s.end) || DATA.shots[DATA.shots.length - 1];
+  const index = shotIndexAt(t);
+  const shot = DATA.shots[index];
   if (shot) {
-    const span = shot.end - shot.start;
-    const p = span > 0 ? (t - shot.start) / span : 0;
-    const cam = cameraFor(shot, t);
-
-    // The content drifts; the chrome does not.
-    ctx.save();
-    ctx.translate(W / 2 + cam.x, H / 2 + cam.y);
-    ctx.scale(cam.scale, cam.scale);
-    ctx.translate(-W / 2, -H / 2);
-
-    if (shot.label) {
-      text(shot.label.toUpperCase(), 90, 300, {
-        size: 26, family: MONO, tracking: 8, color: COL.dim,
-        alpha: shot.punch ? 1 : appear(p, 0.02),
-      });
-    }
-    const draw = KINDS[shot.kind];
-    if (draw) draw(shot, p, t);
-    ctx.restore();
+    const prev = index > 0 ? DATA.shots[index - 1] : null;
+    const tr = transitionFor(shot, t);
+    if (tr) drawTransition(prev, shot, t, tr);
+    else drawShotContent(shot, t);
   }
 
   ctx.drawImage(vignette, 0, 0);
-  drawGrain(t);
+  drawFilm(t);
   drawCaption(t);
   drawHud(t);
   ctx.restore();

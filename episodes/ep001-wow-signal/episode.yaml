@@ -46,6 +46,14 @@ bgm_gain: 0.28
 voice: en-US-AndrewMultilingualNeural
 rate: "+8%"
 
+# The film's texture. `film` is finer grain than the original look, cycled over
+# three tiles so the pattern does not repeat on a visible period, plus a gate
+# weave under a pixel. `off` is the look every episode had before this existed.
+motion:
+  texture: film
+  grain: 0.05
+  weave: 0.5
+
 hud:
   left: "RECORD 001"
   right: "THE WOW! SIGNAL"

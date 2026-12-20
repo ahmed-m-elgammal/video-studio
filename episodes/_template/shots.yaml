@@ -9,20 +9,58 @@
 #   title     label, display, sub                 one large line with an underline
 #   counter   label, from, to, unit, sub          a number counting up
 #   progress  label, segments, caption, foot      a bar filling across the shot
-#   stat      label, value, label, bar{value,note} one large figure
+#   stat      label, value, caption, bar{value,note}   one large figure
 #   lines     label, rows[]                       rows appearing one by one
-#   record    label, chars, values[], circle, margin_note, axis, foot
+#   record    label, chars, values[], circle, margin_note, axis, foot, top
 #                                                 a column of characters with value bars
-#   spectrum  label, at, axis, band{from,to,label}
+#   spectrum  label, at, axis, band{from,to,label}, reveal
 #                                                 a noise floor with one spike
-#   timeline  label, ticks, from_label, to_label, note
+#   timeline  label, ticks, from_label, to_label, note, head
 #                                                 a baseline of ticks filling in
-#   card      label, title, authors, venue, date, stamp
+#   card      label, title, authors, venue, date, stamp, paper
 #                                                 a framed document card
 #   finale    rows[], note                        two or three large closing lines
+#   trace     label, points[] or shape, divisions, draw, axis, peak, foot
+#                                                 a signal that draws itself
 #   still     label, text                         a plain paragraph
 #
 # Every kind also takes label, which prints small and dim above the content.
+#
+# ---------------------------------------------------------------------------
+# MOTION
+#
+# Everything below is optional. A shot that names none of it renders exactly as
+# it did before the motion system existed. What each one does, and when to use
+# it, is in docs/motion-system.md; the short version:
+#
+#   camera:                 where the frame is and where it is going
+#     move: push            push | pull | drift | rack | hold
+#     amount: 0.05          fraction of the frame
+#     parallax: 0.35        how much of the move the environment takes
+#   or
+#     keys: [[at, dx, dy, scale], ...]   an exact multi-point move
+#
+#   env:                    the layer behind the content
+#     light: {x, y, r, strength}         one soft light, the only gradient
+#     horizon: {y, alpha}                a hairline ground plane
+#     ticks: {y, count, alpha}           a measuring rule
+#     mass: {y, edge}                    a foreground edge
+#
+#   type:                   how the type arrives
+#     enter: rise           rise | settle | track | mask | cut
+#     label_enter: track    the same, for the kicker
+#     stagger: 0.12         per-row delay, a fraction of the shot
+#
+#   transition:             how the shot comes in
+#     in: dissolve          cut | dissolve | veil | sweep
+#     dur: 0.35
+#
+# Per-kind switches: grow (title), resolve (stat), draw_on / land / note_x
+# (record), reveal (spectrum), head (timeline), paper (card).
+#
+# Budget, because restraint is the look: one camera move per shot, one entrance
+# mode across a block, no camera move on a shot under two seconds, and the last
+# element landing by 0.85 of the shot so it can be read.
 
 - id: s01
   kind: still

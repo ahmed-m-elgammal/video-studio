@@ -67,7 +67,22 @@ SHOT_KINDS = {
     "listener": "the close: the Listener, small, with the carrier still up on screen",
     "burst": "a fast cascade of `count` marks, with a hard punch on the first frame",
     "still": "a plain paragraph of text",
+    "trace": "a signal that draws itself: `points`, or a `shape`, on an axis",
 }
+
+# The motion system. Every one of these is optional on a shot, and a shot that
+# names none of them renders exactly as it did before the system existed: see
+# docs/motion-system.md and scripts/check_motion.py.
+CAMERA_MOVES = {"push", "pull", "drift", "rack", "hold"}
+CAMERA_EASES = {"linear", "smooth", "in", "out"}
+TRANSITIONS = {"cut", "dissolve", "veil", "sweep"}
+ENTRANCES = {"rise", "settle", "track", "mask", "cut"}
+ENV_PARTS = {"light", "horizon", "ticks", "mass"}
+TRACE_SHAPES = {"rise-fall", "rise", "decay", "noise", "pulse"}
+MOTION_TEXTURES = {"off", "film"}
+MOTION_FLAGS = (
+    "resolve", "head", "paper", "draw_on", "land", "grow",
+)
 
 REQUIRED_SHOT_KEYS = ("id", "kind", "start", "end")
 
@@ -334,6 +349,229 @@ def validate_shot(path: Path, shot: dict) -> None:
         raise RenderError(
             f"{path}: shot {shot_id} (spectrum) needs `at`, where the spike sits, 0 to 1."
         )
+    if kind == "trace":
+        points = shot.get("points")
+        if points is not None:
+            if not isinstance(points, list) or len(points) < 2:
+                raise RenderError(
+                    f"{path}: shot {shot_id} (trace) needs `points` as a list of at least two numbers."
+                )
+            for value in points:
+                if not isinstance(value, (int, float)):
+                    raise RenderError(
+                        f"{path}: shot {shot_id} (trace) has a point that is not a number: {value!r}."
+                    )
+        shape = str(shot.get("shape") or "rise-fall")
+        if shape not in TRACE_SHAPES:
+            raise RenderError(
+                f"{path}: shot {shot_id} (trace) has shape {shape!r}. The shapes are: "
+                + ", ".join(sorted(TRACE_SHAPES))
+                + ", or give it `points`."
+            )
+        shot["shape"] = shape
+    for flag in MOTION_FLAGS:
+        if flag in shot and not isinstance(shot[flag], bool):
+            raise RenderError(
+                f"{path}: shot {shot_id} has `{flag}: {shot[flag]!r}`. It is true or false."
+            )
+    # `reveal` means two different things, so it is checked per kind: on a record
+    # it is the original integer that means "how much of the column is already
+    # up", and on a spectrum it is the new flag for the sweep.
+    if kind == "spectrum" and "reveal" in shot and not isinstance(shot["reveal"], bool):
+        raise RenderError(
+            f"{path}: shot {shot_id} (spectrum) has `reveal: {shot['reveal']!r}`. "
+            "On a spectrum it is true or false: whether the floor sweeps in."
+        )
+    if kind == "record" and "reveal" in shot:
+        try:
+            float(shot["reveal"])
+        except (TypeError, ValueError):
+            raise RenderError(
+                f"{path}: shot {shot_id} (record) has `reveal: {shot['reveal']!r}`. "
+                "On a record it is the number of seconds of reveal to skip, as a number."
+            )
+    if "camera" in shot:
+        validate_camera(path, shot)
+    if "transition" in shot:
+        validate_transition(path, shot)
+    if "env" in shot:
+        validate_env(path, shot)
+    if "type" in shot:
+        validate_type(path, shot)
+
+
+def validate_camera(path: Path, shot: dict) -> None:
+    """The camera rig: shorthands, or keyframes, never both."""
+    shot_id = shot["id"]
+    spec = shot["camera"]
+    if not isinstance(spec, dict):
+        raise RenderError(f"{path}: shot {shot_id} has `camera` that is not a mapping.")
+    span = shot["end"] - shot["start"]
+
+    if "keys" in spec:
+        if spec.get("move"):
+            raise RenderError(
+                f"{path}: shot {shot_id} gives the camera both `keys` and `move`. "
+                "A move is shorthand for keys; use one or the other."
+            )
+        keys = spec["keys"]
+        if not isinstance(keys, list) or len(keys) < 2:
+            raise RenderError(
+                f"{path}: shot {shot_id} camera `keys` needs at least two keyframes, [at, dx, dy, scale]."
+            )
+        previous = -1.0
+        for index, key in enumerate(keys, start=1):
+            if not isinstance(key, (list, tuple)) or len(key) != 4:
+                raise RenderError(
+                    f"{path}: shot {shot_id} camera key {index} is {key!r}; it has to be [at, dx, dy, scale]."
+                )
+            try:
+                at, dx, dy, scale = (float(v) for v in key)
+            except (TypeError, ValueError):
+                raise RenderError(f"{path}: shot {shot_id} camera key {index} has a value that is not a number.")
+            if not 0.0 <= at <= 1.0:
+                raise RenderError(
+                    f"{path}: shot {shot_id} camera key {index} sits at {at}; `at` is a fraction of the shot, 0 to 1."
+                )
+            if at < previous:
+                raise RenderError(
+                    f"{path}: shot {shot_id} camera keys are out of order at key {index}. "
+                    "They are read in time order, so the `at` values have to climb."
+                )
+            previous = at
+            if scale <= 0:
+                raise RenderError(f"{path}: shot {shot_id} camera key {index} has scale {scale}; it has to be positive.")
+    else:
+        move = str(spec.get("move") or "drift")
+        if move not in CAMERA_MOVES:
+            raise RenderError(
+                f"{path}: shot {shot_id} camera move {move!r}. The moves are: "
+                + ", ".join(sorted(CAMERA_MOVES))
+                + ", or give it `keys`."
+            )
+        if move == "rack" and not (spec.get("from") or spec.get("to")):
+            raise RenderError(
+                f"{path}: shot {shot_id} is a camera rack with no framings. "
+                "Give it `from: {x, y, scale}` and `to: {x, y, scale}` to move between."
+            )
+        if move in {"push", "pull", "drift", "rack"} and span < 2.0:
+            print(
+                f"  warning: {path.name} shot {shot_id} is {span:.1f}s and asks for a camera {move}. "
+                "A move that short does not read as a move."
+            )
+
+    if "ease" in spec and str(spec["ease"]) not in CAMERA_EASES:
+        raise RenderError(
+            f"{path}: shot {shot_id} camera ease {spec['ease']!r}. The eases are: "
+            + ", ".join(sorted(CAMERA_EASES))
+            + "."
+        )
+    if "parallax" in spec:
+        try:
+            parallax = float(spec["parallax"])
+        except (TypeError, ValueError):
+            raise RenderError(f"{path}: shot {shot_id} camera parallax is not a number.")
+        if not 0.0 <= parallax <= 1.0:
+            raise RenderError(
+                f"{path}: shot {shot_id} camera parallax is {parallax}; it is a depth ratio, 0 to 1."
+            )
+
+
+def validate_transition(path: Path, shot: dict) -> None:
+    """A transition belongs to the shot it brings in."""
+    shot_id = shot["id"]
+    spec = shot["transition"]
+    if not isinstance(spec, dict):
+        raise RenderError(f"{path}: shot {shot_id} has `transition` that is not a mapping.")
+    if "out" in spec:
+        raise RenderError(
+            f"{path}: shot {shot_id} sets `transition.out`. A transition belongs to the shot it "
+            "brings in, because a shot's end and the next shot's start are the same instant. Use `in`."
+        )
+    kind = str(spec.get("in") or "cut")
+    if kind not in TRANSITIONS:
+        raise RenderError(
+            f"{path}: shot {shot_id} transition {kind!r}. The transitions are: "
+            + ", ".join(sorted(TRANSITIONS))
+            + "."
+        )
+    try:
+        dur = float(spec.get("dur", 0.35))
+    except (TypeError, ValueError):
+        raise RenderError(f"{path}: shot {shot_id} transition `dur` is not a number.")
+    if not 0.0 < dur <= 1.5:
+        raise RenderError(
+            f"{path}: shot {shot_id} transition lasts {dur}s. It has to be over 0 and at most 1.5."
+        )
+    span = shot["end"] - shot["start"]
+    if dur > span * 0.4:
+        print(
+            f"  warning: {path.name} shot {shot_id} spends {dur:.2f}s of a {span:.2f}s shot in a "
+            f"{kind}. The shot has to survive on its own for the rest."
+        )
+
+
+def validate_env(path: Path, shot: dict) -> None:
+    shot_id = shot["id"]
+    env = shot["env"]
+    if not isinstance(env, dict):
+        raise RenderError(f"{path}: shot {shot_id} has `env` that is not a mapping.")
+    unknown = set(env) - ENV_PARTS
+    if unknown:
+        raise RenderError(
+            f"{path}: shot {shot_id} env has {', '.join(sorted(unknown))}, which nothing draws. "
+            "The parts are: " + ", ".join(sorted(ENV_PARTS)) + "."
+        )
+    for part, values in env.items():
+        if not isinstance(values, dict):
+            raise RenderError(f"{path}: shot {shot_id} env.{part} is not a mapping.")
+    lights = 1 if "light" in env else 0
+    if lights > 1:
+        raise RenderError(f"{path}: shot {shot_id} has more than one light in `env`.")
+
+
+def validate_type(path: Path, shot: dict) -> None:
+    shot_id = shot["id"]
+    spec = shot["type"]
+    if not isinstance(spec, dict):
+        raise RenderError(f"{path}: shot {shot_id} has `type` that is not a mapping.")
+    for key in ("enter", "label_enter"):
+        if key in spec and str(spec[key]) not in ENTRANCES:
+            raise RenderError(
+                f"{path}: shot {shot_id} type {key} {spec[key]!r}. The entrances are: "
+                + ", ".join(sorted(ENTRANCES))
+                + "."
+            )
+    if "stagger" in spec:
+        try:
+            stagger = float(spec["stagger"])
+        except (TypeError, ValueError):
+            raise RenderError(f"{path}: shot {shot_id} type `stagger` is not a number.")
+        if not 0.0 <= stagger <= 1.0:
+            raise RenderError(
+                f"{path}: shot {shot_id} type stagger is {stagger}; it is a fraction of the shot, 0 to 1."
+            )
+
+
+def motion_payload(episode: dict) -> dict:
+    """The film-level motion settings, checked here so a typo cannot pass quietly."""
+    motion = episode.get("motion") or {}
+    if not isinstance(motion, dict):
+        raise RenderError("episode.yaml has `motion` that is not a mapping.")
+    texture = str(motion.get("texture") or "off")
+    if texture not in MOTION_TEXTURES:
+        raise RenderError(
+            f"episode.yaml motion texture {texture!r}. The textures are: "
+            + ", ".join(sorted(MOTION_TEXTURES))
+            + "."
+        )
+    grain = float(motion.get("grain", 0.05))
+    if not 0.0 <= grain <= 0.2:
+        raise RenderError(f"episode.yaml motion grain is {grain}; it is an alpha, 0 to 0.2.")
+    weave = float(motion.get("weave", 0.5))
+    if not 0.0 <= weave <= 3.0:
+        raise RenderError(f"episode.yaml motion weave is {weave} pixels; it is under a pixel or two by design.")
+    return {"texture": texture, "grain": grain, "weave": weave}
 
 
 # ---------------------------------------------------------------------- scene
@@ -362,6 +600,7 @@ def build_payload(
         },
         "lines": timed,
         "personas": {pose: load_persona(pose) for pose in POSES},
+        "motion": motion_payload(episode),
         "shots": shots,
     }
 
