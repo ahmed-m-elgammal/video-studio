@@ -70,7 +70,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.04
@@ -127,7 +127,7 @@
   type:
     enter: settle
     label_enter: track
-    stagger: 0.12
+    stagger: 0.08
   camera:
     move: drift
     amount: 0.016
@@ -148,7 +148,7 @@
   type:
     enter: settle
     label_enter: track
-    stagger: 0.12
+    stagger: 0.08
   # The same framing as the instructor, on purpose: two voices on one tape.
   camera:
     move: drift
@@ -185,7 +185,7 @@
   type:
     enter: settle
     label_enter: track
-    stagger: 0.12
+    stagger: 0.08
   camera:
     move: push
     amount: 0.03

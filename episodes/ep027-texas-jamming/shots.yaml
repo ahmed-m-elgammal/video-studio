@@ -61,7 +61,7 @@
   type:
     enter: settle
     label_enter: track
-    stagger: 0.12
+    stagger: 0.08
   camera:
     move: push
     amount: 0.035
@@ -184,7 +184,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   # The comparison the film turns on: somewhere else, they found it.
   transition:
     in: veil

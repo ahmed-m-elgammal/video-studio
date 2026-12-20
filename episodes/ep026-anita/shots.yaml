@@ -24,8 +24,9 @@
   date: "2018"
   stamp: "FROM BELOW"
   paper: true
+  # The hook has to be readable in the first third of a second.
   type:
-    enter: rise
+    enter: cut
   camera:
     move: push
     amount: 0.02
@@ -79,7 +80,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.04
@@ -169,7 +170,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.035
@@ -204,19 +205,22 @@
     amount: 0.014
 
 - id: s13
-  kind: lines
+  kind: figure
   start: 50.2
   end: 54.4
+  # The people who looked, and who are still looking: the paper's own last move
+  # is a survey somebody has to go out and run over the same ice.
   label: "THE TEST"
-  rows:
-    - "THAT CAN BE TESTED"
-    - "RADAR OVER THE SAME ICE"
-  type:
-    enter: rise
-    stagger: 0.2
+  scene: desk
+  pose: seated
+  x: 0.46
+  height: 400
+  ground: 1330
+  grain: 0.02
   camera:
     move: drift
-    amount: 0.014
+    amount: 0.018
+    parallax: 0.25
 
 - id: s14
   kind: finale

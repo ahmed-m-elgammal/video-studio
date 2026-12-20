@@ -58,7 +58,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   transition:
     in: dissolve
     dur: 0.3
@@ -77,7 +77,7 @@
   type:
     enter: settle
     label_enter: track
-    stagger: 0.12
+    stagger: 0.08
   camera:
     move: drift
     amount: 0.016
@@ -186,7 +186,7 @@
   type:
     enter: settle
     label_enter: track
-    stagger: 0.12
+    stagger: 0.08
   # The turn: the claim arrives, and the rest of the film takes it apart.
   transition:
     in: veil

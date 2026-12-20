@@ -24,8 +24,10 @@
   venue: "Prints both final reports"
   stamp: "TWO ANSWERS"
   paper: true
+  # The hook has to be readable in the first third of a second, so the card is
+  # set rather than faded in.
   type:
-    enter: rise
+    enter: cut
   camera:
     move: push
     amount: 0.025
@@ -61,7 +63,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.045

@@ -21,8 +21,9 @@
   end: 4.0
   label: "1850 · JAMES FENIMORE COOPER"
   text: "A sound resembling the explosion of a heavy piece of artillery."
+  # The sentence is the hook: it is on the page from the first frame.
   type:
-    enter: rise
+    enter: cut
     stagger: 0.14
   camera:
     move: hold
@@ -93,7 +94,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   # A jump of a hundred and sixty-nine years, and the film takes a breath for it.
   transition:
     in: veil
