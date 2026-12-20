@@ -1,113 +1,222 @@
-# ep026 · fourteen shots over 60 seconds.
-# The carrying number is two: the events the balloon recorded.
+# ep026 · fourteen shots over 60 seconds, one per narration line.
+# Times are the cut points of the finished film. The narration is fixed; the
+# pictures are cut to it.
+#
+# The hook is the paper: a Physical Review Letters report of an "unusual
+# upward-going" event, stamped with the one word that makes it impossible. The
+# film's whole argument is in that adjective, so the film opens on the document
+# that used it, and the number lands second.
+#
+# There is no Listener in this film. Nobody was on the ice: ANITA flew over
+# Antarctica by itself for weeks, and the events were recorded by an instrument
+# with no one in the frame. A silhouette standing on the ice would be decoration
+# in a film that is entirely about a balloon, the ice, and a particle that is not
+# proven, so he stays out of it.
 
 - id: s01
-  kind: counter
+  kind: card
   start: 0.0
   end: 2.6
-  from: 0
-  to: 2
-  settle: 0.5
-  unit: "EVENTS"
+  label: "THE PAPER"
+  title: "Observation of an Unusual Upward-Going Cosmic-Ray-like Event in the Third Flight of ANITA"
+  authors: "P. W. Gorham et al., ANITA Collaboration"
+  venue: "Physical Review Letters 121, 161102"
+  date: "2018"
+  stamp: "FROM BELOW"
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: push
+    amount: 0.02
+    parallax: 0.2
 
 - id: s02
-  kind: still
+  kind: stat
   start: 2.6
   end: 6.4
-  label: "TWO EVENTS"
-  text: "Both rose out of the ice at a steep angle, and neither should have."
+  label: "THE COUNT"
+  value: "2"
+  caption: "RECORDED BY ANITA"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.4
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.7
+      strength: 0.08
 
 - id: s03
-  kind: title
+  kind: still
   start: 6.4
   end: 10.8
-  label: "THE INSTRUMENT"
-  display: "ANITA"
-  sub: "A balloon over Antarctica, listening in radio"
+  label: "WHAT THEY DID"
+  text: "Both rose out of the ice at a steep angle, and neither should have."
+  type:
+    enter: rise
+  camera:
+    move: drift
+    amount: 0.012
+  env:
+    light:
+      x: 0.48
+      y: 0.44
+      r: 0.7
+      strength: 0.06
 
 - id: s04
   kind: title
   start: 10.8
   end: 15.2
-  label: "THE TARGET"
-  display: "NEUTRINOS"
-  sub: "A radio flash in the ice"
+  label: "THE INSTRUMENT"
+  display: "ANITA"
+  sub: "A balloon over Antarctica, listening in radio"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
 
 - id: s05
-  kind: progress
+  kind: lines
   start: 15.2
   end: 19.8
-  label: "FROM ABOVE"
-  segments: 10
-  caption: "MOST SIGNALS COME DOWN"
-  foot: "an air shower, seen from above"
+  label: "WHAT IT WAS FOR"
+  rows:
+    - "BUILT TO HEAR NEUTRINOS"
+    - "HITTING THE ICE"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s06
-  kind: spectrum
+  kind: lines
   start: 19.8
   end: 24.2
-  label: "THE SURFACE"
-  at: 0.5
-  peak: "PHASE FLIP"
-  axis: "REFLECTION"
+  label: "FROM ABOVE"
+  rows:
+    - "MOST SIGNALS COME DOWN"
+    - "AN AIR SHOWER, SEEN FROM ABOVE"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s07
-  kind: stat
+  kind: still
   start: 24.2
   end: 28.6
+  label: "THE SURFACE"
+  text: "Those bounce off the surface, and the phase flips."
+  type:
+    enter: rise
+  camera:
+    move: drift
+    amount: 0.012
+  env:
+    light:
+      x: 0.5
+      y: 0.42
+      r: 0.7
+      strength: 0.06
+
+- id: s08
+  kind: stat
+  start: 28.6
+  end: 33.0
   label: "THE TWO EVENTS"
   value: "NO FLIP"
   caption: "THEY CAME FROM BELOW"
-
-- id: s08
-  kind: still
-  start: 28.6
-  end: 33.0
-  label: "THE READING"
-  text: "A particle that crossed the Earth and came out the other side."
+  camera:
+    move: hold
 
 - id: s09
-  kind: title
+  kind: lines
   start: 33.0
   end: 37.2
+  label: "THE READING"
+  rows:
+    - "CROSSED THE EARTH"
+    - "CAME OUT THE OTHER SIDE"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.014
+
+- id: s10
+  kind: title
+  start: 37.2
+  end: 41.6
   label: "THE CANDIDATE"
   display: "TAU NEUTRINO"
   sub: "Allowed by the standard model"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.035
+    parallax: 0.3
 
-- id: s10
+- id: s11
   kind: stat
-  start: 37.2
-  end: 41.6
+  start: 41.6
+  end: 45.8
   label: "WHAT IT WOULD COST"
   value: "×100"
   caption: "THE FLUX IT NEEDS"
   bar:
     value: 1.0
     note: "two orders of magnitude above every bound"
-
-- id: s11
-  kind: timeline
-  start: 41.6
-  end: 45.8
-  label: "THE BOUNDS"
-  ticks: 20
-  from_label: "AUGER"
-  to_label: "ICECUBE"
-  note: "BOTH RULE IT OUT"
+  camera:
+    move: hold
 
 - id: s12
-  kind: still
+  kind: lines
   start: 45.8
   end: 50.2
   label: "THE OTHER ANSWER"
-  text: "Or the ice itself: tilted layers of firn, reflecting the signal without a flip."
+  rows:
+    - "OR THE ICE REFLECTED THEM"
+    - "LAYERS OF FIRN, TILTED"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s13
-  kind: still
+  kind: lines
   start: 50.2
   end: 54.4
   label: "THE TEST"
-  text: "Radar over the same ice would show whether those layers are there."
+  rows:
+    - "THAT CAN BE TESTED"
+    - "RADAR OVER THE SAME ICE"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s14
   kind: finale
@@ -117,3 +226,10 @@
     - "THE EVENTS ARE REAL"
     - "THE PARTICLE IS NOT PROVEN"
   note: "ep026 · PRL 121, 161102"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  camera:
+    move: pull
+    amount: 0.018

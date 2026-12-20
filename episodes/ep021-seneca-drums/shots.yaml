@@ -1,23 +1,50 @@
-# ep021 · eleven shots over 60 seconds.
-# The number that carries the film is 176: years between the story and the survey.
-# The turn is the two-card sequence: the story on one card, the survey on the next.
+# ep021 · eleven shots over 60 seconds, one per narration line.
+# Times are the cut points of the finished film. The narration is fixed; the
+# pictures are cut to it.
+#
+# The hook is the sentence itself. This film is about a sound that has been in
+# print since 1850, so the first frame is what Cooper actually wrote: a line of
+# prose on the dark, set as a line, not framed as a document. The number lands
+# second, as the measure of how long that sentence has been standing.
+#
+# The turn is the survey: it went out to map shipwrecks and came back with a
+# lakebed full of holes. From there the film is two objects, the 1850 story and
+# the 2019 report, and the finding that the gas is where the sound is not.
+#
+# The Listener is in at 14.6, once, standing at the water while the sentence is
+# read out: the gun is a thing people heard across a lake at night, and this is
+# the only moment in the film that is about hearing rather than measuring.
 
 - id: s01
-  kind: counter
+  kind: still
   start: 0.0
   end: 4.0
-  from: 0
-  to: 176
-  settle: 0.6
-  unit: "YEARS"
+  label: "1850 · JAMES FENIMORE COOPER"
+  text: "A sound resembling the explosion of a heavy piece of artillery."
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: hold
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.78
+      strength: 0.07
 
 - id: s02
-  kind: title
+  kind: stat
   start: 4.0
   end: 9.6
-  label: "1850 TO NOW"
-  display: "THE LAKE GUN"
-  sub: "Seneca Lake, New York"
+  label: "THE RECORD"
+  value: "176"
+  caption: "YEARS IN PRINT"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.4
 
 - id: s03
   kind: card
@@ -29,13 +56,31 @@
   venue: "The Parthenon, New York"
   date: "1850"
   stamp: "FICTION"
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: push
+    amount: 0.022
+    parallax: 0.2
 
 - id: s04
-  kind: still
+  kind: figure
   start: 14.6
   end: 24.0
-  label: "WHAT HE WROTE"
-  text: "A sound resembling the explosion of a heavy piece of artillery, that can be accounted for by none of the known laws of nature."
+  # The one person in the film, where the sentence is about hearing: somebody
+  # standing at the water at night, which is where the gun is heard from.
+  label: "THE GUN"
+  scene: dark
+  pose: standing
+  x: 0.44
+  height: 560
+  ground: 1470
+  grain: 0.018
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.3
 
 - id: s05
   kind: title
@@ -44,14 +89,40 @@
   label: "2019"
   display: "THE SURVEY"
   sub: "Sonar, sent down to map the shipwrecks"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  # A jump of a hundred and sixty-nine years, and the film takes a breath for it.
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
 
 - id: s06
-  kind: stat
+  kind: card
   start: 31.0
   end: 36.6
-  label: "THE BOTTOM"
-  value: "CRATERED"
-  caption: "POCKMARKS OF UNKNOWN ORIGIN"
+  label: "WHAT IT FOUND"
+  title: "Seneca Lake Archaeological & Bathymetric Survey, 2019 Final Report"
+  authors: "A. Cohn and T. Manley"
+  venue: "Lake Champlain Maritime Museum"
+  date: "2019"
+  stamp: "POCKMARKS"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: push
+    amount: 0.02
+    parallax: 0.2
 
 - id: s07
   kind: lines
@@ -61,14 +132,28 @@
   rows:
     - "14 CRATERS SAMPLED"
     - "INSIDE AND OUTSIDE"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s08
-  kind: stat
+  kind: lines
   start: 42.6
   end: 48.6
   label: "METHANE"
-  value: "SAME"
-  caption: "INSIDE THE CRATERS AS OUTSIDE"
+  rows:
+    - "INSIDE THE CRATERS"
+    - "OUTSIDE THE CRATERS"
+    - "THE SAME LEVEL"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s09
   kind: still
@@ -76,14 +161,28 @@
   end: 54.0
   label: "WHAT THAT SUGGESTS"
   text: "Not a steady leak. Possibly a bubble building in the sediment, then letting go at once."
+  type:
+    enter: rise
+  camera:
+    move: drift
+    amount: 0.012
+  env:
+    light:
+      x: 0.46
+      y: 0.44
+      r: 0.7
+      strength: 0.06
 
 - id: s10
-  kind: lines
+  kind: stat
   start: 54.0
   end: 57.0
   label: "AND THE SOUND"
-  rows:
-    - "NOT HEARD BY THE TEAM"
+  value: "0"
+  caption: "OF THE TEAM HEARD THE GUN"
+  resolve: true
+  camera:
+    move: hold
 
 - id: s11
   kind: finale
@@ -93,3 +192,10 @@
     - "THE LAKEBED IS CRATERED"
     - "THE GUN IS UNRECORDED"
   note: "ep021 · Cooper 1850 · Cornell 2025 · Zenodo 2026"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  camera:
+    move: pull
+    amount: 0.018

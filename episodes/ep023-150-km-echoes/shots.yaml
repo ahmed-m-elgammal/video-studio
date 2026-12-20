@@ -1,77 +1,148 @@
-# ep023 · fifteen shots over 60 seconds.
-# The carrying number is 150: the altitude of the echo.
+# ep023 · fifteen shots over 60 seconds, one per narration line.
+# Times are the cut points of the finished film. The narration is fixed; the
+# pictures are cut to it.
+#
+# The hook is the return itself: a radar scan with one answer standing up out of
+# the noise, at an altitude where nothing was supposed to be. The number lands
+# second, as the reading off the scan.
+#
+# The turn is 2016: the headlines said the riddle was solved, and the 2023 review
+# that the film ends on counts what is actually settled. From 40.2 the film is
+# about the difference between naming a cause and closing a question.
+#
+# The Listener is in at 35.8, once, standing under it while the rockets go up:
+# the one moment in the film where a person is trying to see the thing, and
+# cannot.
 
 - id: s01
-  kind: counter
+  kind: spectrum
   start: 0.0
   end: 3.4
-  from: 0
-  to: 150
-  settle: 0.6
-  unit: "KILOMETRES"
+  label: "THE RETURN"
+  at: 0.54
+  bins: 220
+  axis: "ALTITUDE, KILOMETRES"
+  reveal: true
+  reveal_at: 0.38
+  # The sweep is the move; the frame holds so the scan is the only thing moving.
+  camera:
+    move: hold
 
 - id: s02
-  kind: title
+  kind: stat
   start: 3.4
   end: 7.6
-  label: "1962"
-  display: "JICAMARCA"
-  sub: "A radar near Lima, Peru"
+  label: "WHERE IT COMES FROM"
+  value: "150 km"
+  caption: "STRAIGHT UP"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.4
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.7
+      strength: 0.08
 
 - id: s03
   kind: title
   start: 7.6
   end: 11.4
+  label: "1962"
+  display: "JICAMARCA"
+  sub: "A radar built near Lima, Peru"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  transition:
+    in: dissolve
+    dur: 0.3
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+
+- id: s04
+  kind: title
+  start: 11.4
+  end: 14.8
   label: "THE FIRST DAY"
   display: "SWITCHED ON"
   sub: "The antenna looks straight up"
-
-- id: s04
-  kind: spectrum
-  start: 11.4
-  end: 14.8
-  label: "AN ANSWER"
-  at: 0.5
-  peak: "150 km"
-  axis: "ALTITUDE"
+  type:
+    enter: settle
+    label_enter: track
+    stagger: 0.12
+  camera:
+    move: drift
+    amount: 0.016
+  env:
+    light:
+      x: 0.48
+      y: 0.38
+      r: 0.78
+      strength: 0.08
+    horizon:
+      y: 0.75
+      alpha: 0.1
 
 - id: s05
-  kind: progress
+  kind: lines
   start: 14.8
   end: 18.2
+  label: "THE ANSWER"
+  rows:
+    - "SOMETHING ANSWERS BACK"
+    - "FROM THE SKY"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.014
+
+- id: s06
+  kind: progress
+  start: 18.2
+  end: 22.4
   label: "DAYLIGHT ONLY"
   segments: 12
   caption: "FROM DAWN TO DUSK"
   foot: "at night the echo is not there"
-
-- id: s06
-  kind: stat
-  start: 18.2
-  end: 22.4
-  label: "WHERE IT SITS"
-  value: "130-170 km"
-  caption: "THE LAYER IT COMES FROM"
-  bar:
-    value: 0.62
-    note: "lowest at noon, higher morning and evening"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s07
-  kind: still
+  kind: lines
   start: 22.4
   end: 26.6
-  label: "THE SHAPE"
-  text: "Layered, and drawn as a necklace: high at dawn, low at noon, high again by dusk."
+  label: "THE SHAPE THEY DREW"
+  rows:
+    - "HIGH AT DAWN"
+    - "LOW AT NOON"
+    - "HIGH AGAIN BY DUSK"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s08
   kind: stat
   start: 26.6
   end: 31.0
-  label: "SIGNAL"
+  label: "THE SIGNAL"
   value: "40 dB"
-  caption: "STRONGER THAN INCOHERENT SCATTER"
-  bar:
-    value: 0.85
-    note: "a few orders of magnitude above a quiet plasma"
+  caption: "ABOVE INCOHERENT SCATTER"
+  camera:
+    move: hold
 
 - id: s09
   kind: lines
@@ -81,14 +152,29 @@
   rows:
     - "ONLY NEAR THE MAGNETIC EQUATOR"
     - "ONLY AT 30 TO 60 MHz"
-    - "NEVER AT MIDDLE LATITUDES"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s10
-  kind: still
+  kind: figure
   start: 35.8
   end: 40.2
+  # The one person in the film, under a thing nobody could see from the ground.
   label: "THE ROCKETS"
-  text: "Sounding rockets went up through the layer with antennas and particle detectors. They saw almost nothing."
+  scene: dark
+  pose: standing
+  x: 0.5
+  height: 540
+  ground: 1470
+  grain: 0.018
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
 
 - id: s11
   kind: title
@@ -97,6 +183,18 @@
   label: "2016"
   display: "SOLVED"
   sub: "That is what the headlines said"
+  type:
+    enter: settle
+    label_enter: track
+    stagger: 0.12
+  # The turn: the claim arrives, and the rest of the film takes it apart.
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: push
+    amount: 0.045
+    parallax: 0.3
 
 - id: s12
   kind: still
@@ -104,15 +202,29 @@
   end: 49.0
   label: "THE MECHANISM"
   text: "Photoelectrons from sunlight, driving an upper hybrid instability in the plasma above the equator."
+  type:
+    enter: rise
+  camera:
+    move: drift
+    amount: 0.012
+  env:
+    light:
+      x: 0.48
+      y: 0.44
+      r: 0.7
+      strength: 0.06
 
 - id: s13
   kind: counter
   start: 49.0
   end: 52.6
+  label: "THE REVIEW"
   from: 0
   to: 27
   settle: 0.5
   unit: "RIDDLES"
+  camera:
+    move: hold
 
 - id: s14
   kind: stat
@@ -124,6 +236,8 @@
   bar:
     value: 0.67
     note: "nine remain open"
+  camera:
+    move: hold
 
 - id: s15
   kind: finale
@@ -133,3 +247,10 @@
     - "THE CAUSE IS NAMED"
     - "THE RIDDLE IS NOT CLOSED"
   note: "ep023 · Frontiers, 2023"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  camera:
+    move: pull
+    amount: 0.018

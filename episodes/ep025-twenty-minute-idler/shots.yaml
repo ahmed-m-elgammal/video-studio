@@ -1,14 +1,31 @@
-# ep025 · fourteen shots over 60 seconds.
-# The carrying number is twenty: minutes per hour.
+# ep025 · fourteen shots over 60 seconds, one per narration line.
+# Times are the cut points of the finished film. The narration is fixed; the
+# pictures are cut to it.
+#
+# The hook is a clock. The station's whole identity is a shape in time: twenty
+# minutes on, forty off, every hour, for years. So the first frame is a day drawn
+# as a rule with a playhead riding it, and the number lands second as the length
+# of the transmission.
+#
+# The film never gets a voice to play, so it does not pretend to: it measures.
+# Bars for the hour and the day, a spectrum for the two tones, a log line for the
+# three carriers, and one person who found it again.
+#
+# The Listener is in at 45.4, once: a listener is literally what re-found this
+# signal in 2014, and the film has nobody else in it.
 
 - id: s01
-  kind: counter
+  kind: timeline
   start: 0.0
   end: 2.4
-  from: 0
-  to: 20
-  settle: 0.5
-  unit: "MINUTES"
+  label: "THE STATION"
+  ticks: 24
+  head: true
+  from_label: "00:00"
+  to_label: "23:00"
+  note: "TWENTY MINUTES IN EVERY HOUR"
+  camera:
+    move: hold
 
 - id: s02
   kind: progress
@@ -16,26 +33,39 @@
   end: 6.6
   label: "ON, THEN OFF"
   segments: 3
-  caption: "TWENTY MINUTES IN THE HOUR"
+  caption: "THE HOUR, TWENTY MINUTES OF IT"
   foot: "the rest of the hour is silence"
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s03
-  kind: timeline
+  kind: lines
   start: 6.6
   end: 10.2
-  label: "EVERY HOUR"
-  ticks: 24
-  from_label: "00:00"
-  to_label: "23:00"
-  note: "ON THE HOUR, EVERY HOUR"
+  label: "THE PATTERN"
+  rows:
+    - "ON THE HOUR"
+    - "IT STARTS AGAIN"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s04
-  kind: title
+  kind: stat
   start: 10.2
   end: 14.2
   label: "JANUARY 1998"
-  display: "5305 kHz"
-  sub: "A carrier with no voice"
+  value: "5305 kHz"
+  caption: "A CARRIER WITH NO VOICE"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.4
 
 - id: s05
   kind: title
@@ -44,26 +74,58 @@
   label: "THE NAME"
   display: "BLANK CARRIER"
   sub: "What the monitors called it first"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.78
+      strength: 0.08
+    horizon:
+      y: 0.75
+      alpha: 0.1
 
 - id: s06
   kind: spectrum
   start: 18.6
   end: 23.0
   label: "NOT BLANK"
-  at: 0.5
+  at: 0.52
   peak: "250 Hz"
   axis: "TWO TONES"
+  bins: 200
+  reveal: true
+  reveal_at: 0.42
   band:
-    from: 0.45
-    to: 0.55
+    from: 0.44
+    to: 0.6
     label: "THE SHIFT"
+  camera:
+    move: hold
 
 - id: s07
-  kind: still
+  kind: lines
   start: 23.0
   end: 27.4
   label: "THE SOUND"
-  text: "A low burbling hum: a data signal shifting between two tones, 250 hertz apart."
+  rows:
+    - "A DATA SIGNAL"
+    - "SHIFTING BETWEEN TWO TONES"
+    - "A LOW BURBLE"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s08
   kind: progress
@@ -73,6 +135,9 @@
   segments: 24
   caption: "TWENTY MINUTES, EVERY HOUR"
   foot: "logged around the clock, not on a schedule"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s09
   kind: lines
@@ -83,6 +148,12 @@
     - "5305.5 kHz, TWENTY MINUTES"
     - "5307.5 kHz, FORTY"
     - "5308 kHz, SIXTY"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s10
   kind: title
@@ -91,24 +162,48 @@
   label: "TWO COUNTRIES"
   display: "LITHUANIA"
   sub: "And southern England, the same signal"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.035
+    parallax: 0.3
 
 - id: s11
-  kind: timeline
+  kind: lines
   start: 40.4
   end: 45.4
   label: "AUGUST 2010"
-  ticks: 12
-  from_label: "1998"
-  to_label: "2010"
-  note: "THEN SILENCE"
+  rows:
+    - "IT STOPS"
+    - "WEEKS PASS"
+    - "IT DOES NOT RETURN"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s12
-  kind: title
+  kind: figure
   start: 45.4
   end: 50.0
+  # A listener is what found it again in January 2014. Nobody else is in this film.
   label: "JANUARY 2014"
-  display: "BACK ON 5305"
-  sub: "Found again by a listener"
+  scene: desk
+  pose: seated
+  x: 0.46
+  height: 400
+  ground: 1330
+  grain: 0.02
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.25
 
 - id: s13
   kind: stat
@@ -117,9 +212,8 @@
   label: "STILL THE HOUR"
   value: "H+20"
   caption: "THE CUT-OFF, MOST DAYS"
-  bar:
-    value: 0.9
-    note: "sometimes it ran on past twenty minutes"
+  camera:
+    move: hold
 
 - id: s14
   kind: finale
@@ -129,3 +223,10 @@
     - "IT IS NOT DEAD AIR"
     - "IT IS A MACHINE KEEPING TIME"
   note: "ep025 · ENIGMA log, 1998-2014"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  camera:
+    move: pull
+    amount: 0.018

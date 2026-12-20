@@ -1,21 +1,47 @@
-# ep028 · fifteen shots over 60 seconds.
-# The carrying number is eight: times the operator asked for the name.
+# ep028 · fifteen shots over 60 seconds, one per narration line.
+# Times are the cut points of the finished film. The narration is fixed; the
+# pictures are cut to it.
+#
+# The hook is the transcript with nothing in it: eight requests for a name, and
+# eight zeros beside them, on the sheet. The film is about a call that exists and
+# a boat that does not, so the first frame is the part of the record that is
+# missing. The number lands second.
+#
+# Everything after that is the call itself, in order: the channel, what the caller
+# said, the silence, the position, and then the search that found none of it.
+#
+# The Listener is in at 54.6, once, on the afternoon the search was suspended:
+# the last thing in the film is somebody in a room with a tape and no boat.
 
 - id: s01
-  kind: counter
+  kind: record
   start: 0.0
   end: 2.6
-  from: 0
-  to: 8
-  settle: 0.5
-  unit: "TIMES"
+  label: "THE CALL"
+  chars: "????????"
+  values: [0, 0, 0, 0, 0, 0, 0, 0]
+  top: 600
+  cell: 92
+  paper: true
+  axis: "EIGHT REQUESTS FOR A NAME"
+  foot: "the answer never came"
+  camera:
+    move: hold
 
 - id: s02
-  kind: still
+  kind: lines
   start: 2.6
   end: 7.2
-  label: "THE QUESTION"
-  text: "The operator asked for the vessel's name eight times. It never came."
+  label: "THE OPERATOR"
+  rows:
+    - "EIGHT TIMES"
+    - "THE ANSWER NEVER CAME"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s03
   kind: stat
@@ -24,6 +50,9 @@
   label: "THE ANSWER"
   value: "0"
   caption: "NAMES GIVEN"
+  resolve: true
+  camera:
+    move: hold
 
 - id: s04
   kind: title
@@ -32,6 +61,24 @@
   label: "25 AUGUST"
   display: "WELLINGTON"
   sub: "Just after ten at night"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.78
+      strength: 0.08
+    horizon:
+      y: 0.75
+      alpha: 0.1
 
 - id: s05
   kind: spectrum
@@ -41,10 +88,15 @@
   at: 0.16
   peak: "CH 14"
   axis: "MARINE VHF"
+  bins: 160
+  reveal: true
+  reveal_at: 0.45
   band:
     from: 0.1
-    to: 0.22
+    to: 0.24
     label: "THE HARBOUR STATION"
+  camera:
+    move: hold
 
 - id: s06
   kind: still
@@ -52,6 +104,17 @@
   end: 24.0
   label: "THE CALL"
   text: "A boat being swamped, the caller says. The fuel tanks are gone."
+  type:
+    enter: rise
+  camera:
+    move: drift
+    amount: 0.012
+  env:
+    light:
+      x: 0.48
+      y: 0.44
+      r: 0.7
+      strength: 0.06
 
 - id: s07
   kind: lines
@@ -61,6 +124,12 @@
   rows:
     - "THE FUEL TANKS ARE GONE"
     - "TWO PEOPLE ABOARD"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s08
   kind: stat
@@ -69,14 +138,24 @@
   label: "AFTER THE FIRST REQUEST"
   value: "12 s"
   caption: "OF SILENCE"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.4
 
 - id: s09
-  kind: stat
+  kind: timeline
   start: 33.4
   end: 37.4
   label: "THE POSITION GIVEN"
-  value: "3 nm"
-  caption: "FROM KARORI ROCK"
+  ticks: 3
+  from_label: "THE CALLER"
+  to_label: "KARORI ROCK"
+  note: "THREE NAUTICAL MILES"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s10
   kind: lines
@@ -88,16 +167,24 @@
     - "COASTGUARD"
     - "THE AIRPORT FIRE SERVICE"
     - "AN INTERISLANDER FERRY"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s11
-  kind: timeline
+  kind: progress
   start: 42.0
   end: 46.2
   label: "THE SEARCH"
-  ticks: 6
-  from_label: "AFTERNOON"
-  to_label: "NIGHT"
-  note: "THE STRAIT, SEARCHED"
+  segments: 6
+  caption: "THE STRAIT, SEARCHED"
+  foot: "from the afternoon into the night"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s12
   kind: lines
@@ -108,6 +195,12 @@
     - "NO DEBRIS"
     - "NO CHILLY BIN"
     - "NO EMPTY TRAILER"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s13
   kind: stat
@@ -116,14 +209,24 @@
   label: "REPORTED MISSING"
   value: "0"
   caption: "NOBODY"
+  resolve: true
+  camera:
+    move: hold
 
 - id: s14
-  kind: title
+  kind: figure
   start: 54.6
   end: 57.6
+  # The one person in the film, on the afternoon the search was called off.
   label: "THE NEXT AFTERNOON"
-  display: "SUSPENDED"
-  sub: "The search was called off"
+  scene: desk
+  pose: seated
+  x: 0.5
+  height: 380
+  ground: 1330
+  grain: 0.018
+  camera:
+    move: hold
 
 - id: s15
   kind: finale
@@ -133,3 +236,10 @@
     - "THE CALL IS ON THE TAPE"
     - "THE BOAT IS NOT"
   note: "ep028 · RNZ, 2025"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  camera:
+    move: pull
+    amount: 0.018

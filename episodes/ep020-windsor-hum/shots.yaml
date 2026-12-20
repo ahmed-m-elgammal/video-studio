@@ -1,20 +1,54 @@
-# ep020 · twelve shots over 60 seconds.
-# The money shot is the pair of cards: two reports, one contract, two stamps.
+# ep020 · twelve shots over 60 seconds, one per narration line.
+# Times are the cut points of the finished film. The narration is fixed; the
+# pictures are cut to it.
+#
+# The hook is the instrument's own record: a noise floor sweeping in and one
+# spike standing up out of it. You cannot hear this hum, so the film opens on
+# the thing that can see it. The number lands second, as the reading.
+#
+# The film is then two documents. One government paid for both studies, and the
+# two reports carry opposite conclusions, so they are drawn as the same card
+# twice: identical construction, identical camera, opposite stamp. That pair is
+# the argument, and it is the reason the cards are not decorated differently.
+#
+# The Listener appears once, at 48.6: the mill goes quiet and the hum stops, and
+# the film needs a person in a room for that, not another instrument.
 
 - id: s01
-  kind: stat
+  kind: card
   start: 0.0
   end: 3.4
-  label: "THE NUMBER"
-  value: "35 Hz"
-  caption: "THE FREQUENCY ON THE HUMMING"
+  label: "THE DOCUMENT"
+  title: "Summary of the Windsor Hum Study Results"
+  authors: "Government of Canada"
+  venue: "Prints both final reports"
+  stamp: "TWO ANSWERS"
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: push
+    amount: 0.025
+    parallax: 0.2
 
 - id: s02
-  kind: still
+  kind: stat
   start: 3.4
   end: 8.0
-  label: "BELOW HEARING"
-  text: "At the bottom of what a person can hear. People described it as a feeling more than a sound."
+  label: "THE FREQUENCY"
+  value: "35 Hz"
+  caption: "FELT, NOT HEARD"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.4
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.7
+      strength: 0.08
 
 - id: s03
   kind: title
@@ -23,33 +57,66 @@
   label: "2011"
   display: "WINDSOR"
   sub: "An intermittent low hum, hours at a time"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.045
+    parallax: 0.3
+  env:
+    light:
+      x: 0.48
+      y: 0.36
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.74
+      alpha: 0.1
 
 - id: s04
-  kind: title
+  kind: timeline
   start: 13.4
   end: 19.6
   label: "THE FIRST STUDY"
-  display: "SEISMOMETERS"
-  sub: "Natural Resources Canada, 2011: Zug Island"
+  ticks: 2
+  head: true
+  from_label: "WINDSOR"
+  to_label: "ZUG ISLAND"
+  note: "THE SEISMOMETERS POINTED ACROSS THE RIVER"
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s05
-  kind: timeline
+  kind: progress
   start: 19.6
   end: 25.0
   label: "THE SECOND STUDY"
-  ticks: 6
-  from_label: "FEB 2013"
-  to_label: "APR 2013"
-  note: "TWO ARRAYS"
+  segments: 6
+  caption: "TWO ARRAYS ON THE RIVERBANK"
+  foot: "late February to 8 April 2013, and then they were taken down"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s06
-  kind: spectrum
+  kind: lines
   start: 25.0
   end: 31.0
-  label: "WHAT THE ARRAYS HEARD"
-  at: 0.42
-  peak: "30-35 Hz"
-  axis: "INFRASOUND, 2013"
+  label: "WHAT THE ARRAYS MEASURED"
+  rows:
+    - "30 Hz"
+    - "35 Hz"
+    - "NEVER AT BOTH ARRAYS AT ONCE"
+  type:
+    enter: rise
+    stagger: 0.18
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s07
   kind: card
@@ -61,6 +128,16 @@
   venue: "Final report to DFAIT"
   date: "2013-2014"
   stamp: "NOT THE MILL"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: push
+    amount: 0.02
+    parallax: 0.25
 
 - id: s08
   kind: card
@@ -72,6 +149,15 @@
   venue: "Final report to DFAIT"
   date: "2013-2014"
   stamp: "THE MILL"
+  paper: true
+  type:
+    enter: rise
+  # The same card again, on the same move: the pair is the point, and a
+  # different camera on the second one would say they are two different things.
+  camera:
+    move: push
+    amount: 0.02
+    parallax: 0.25
 
 - id: s09
   kind: lines
@@ -82,14 +168,31 @@
     - "TWO REPORTS"
     - "ONE CONTRACT"
     - "OPPOSITE ANSWERS"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s10
-  kind: title
+  kind: figure
   start: 48.6
   end: 52.6
   label: "APRIL 2020"
-  display: "THE FURNACES STOP"
-  sub: "U.S. Steel idles Zug Island"
+  scene: dark
+  pose: seated
+  x: 0.46
+  height: 430
+  ground: 1400
+  grain: 0.02
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02
+    parallax: 0.2
 
 - id: s11
   kind: stat
@@ -98,6 +201,15 @@
   label: "THE LEAD RESEARCHER"
   value: "99%"
   caption: "I CONSIDER IT SOLVED"
+  resolve: true
+  camera:
+    move: hold
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.65
+      strength: 0.07
 
 - id: s12
   kind: finale
@@ -108,3 +220,10 @@
     - "ONE SAYS NOT THE MILL"
     - "THE MILL WENT QUIET"
   note: "ep020 · Government of Canada · APE · CBC"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.14
+  camera:
+    move: pull
+    amount: 0.018
