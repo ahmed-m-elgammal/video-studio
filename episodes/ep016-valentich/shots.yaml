@@ -1,0 +1,95 @@
+# ep016 · eleven shots over 60 seconds, one per narration line.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.0
+  from: 0
+  to: 20
+  settle: 0.5
+  unit: "YEARS OLD"
+
+- id: s02
+  kind: title
+  start: 3.0
+  end: 8.8
+  label: "21 OCTOBER 1978"
+  display: "VH-DSJ"
+  sub: "Moorabbin to King Island, Bass Strait"
+
+- id: s03
+  kind: stat
+  start: 8.8
+  end: 13.4
+  label: "THE PILOT"
+  value: "150 HRS"
+  caption: "FREDERICK VALENTICH"
+
+- id: s04
+  kind: still
+  start: 13.4
+  end: 20.8
+  label: "19:06 · MELBOURNE FLIGHT SERVICE"
+  text: "Is there any known traffic below five thousand?"
+
+- id: s05
+  kind: lines
+  start: 20.8
+  end: 26.6
+  label: "THE REPLY"
+  rows:
+    - "NO KNOWN TRAFFIC"
+    - "A LARGE AIRCRAFT"
+    - "FOUR BRIGHT LIGHTS"
+
+- id: s06
+  kind: still
+  start: 26.6
+  end: 31.2
+  label: "19:11"
+  text: "It's not an aircraft."
+
+- id: s07
+  kind: burst
+  start: 31.2
+  end: 35.8
+  label: "THE LAST SOUND"
+  count: 40
+
+- id: s08
+  kind: stat
+  start: 35.8
+  end: 40.4
+  label: "THE SEARCH"
+  value: "1,000 SQ MI"
+  caption: "ENDED 25 OCTOBER"
+
+- id: s09
+  kind: card
+  start: 40.4
+  end: 45.8
+  label: "THE REPORT"
+  title: "Aircraft Accident Investigation Summary Report, VH-DSJ"
+  authors: "Commonwealth of Australia, Department of Transport"
+  venue: "V116/783/1047"
+  date: "27 April 1982"
+  stamp: "UNDETERMINED"
+
+- id: s10
+  kind: lines
+  start: 45.8
+  end: 53.0
+  label: "THE OFFICIAL READING"
+  rows:
+    - "DISORIENTATED"
+    - "HIS OWN LIGHTS IN THE WATER"
+    - "FLYING UPSIDE DOWN"
+
+- id: s11
+  kind: finale
+  start: 53.0
+  end: 60.0
+  rows:
+    - "THE RECORD IS A TRANSCRIPT"
+    - "THE WATER GAVE NOTHING BACK"
+  note: "ep016 · every claim in sources.md"

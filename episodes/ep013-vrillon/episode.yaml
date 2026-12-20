@@ -1,0 +1,46 @@
+# ep013: the Southern Television interruption, 26 November 1977.
+# Every value here is read by the renderer and the publisher.
+
+number: 13
+slug: vrillon
+title: "Vrillon"
+
+description: |
+  For a few minutes on 26 November 1977 the sound of a British television channel was replaced by a voice claiming to come from the Ashtar Galactic Command. The regulator worked out how it was done within four days. Nobody was ever caught, and the maximum fine was two hundred pounds.
+
+tags:
+  - vrillon
+  - southern television
+  - broadcast intrusion
+  - hannington
+  - 1977
+  - ashtar galactic command
+  - pirate broadcast
+  - british television
+  - radio mystery
+  - science documentary
+
+sources:
+  - wiki-southern
+  - transdiffusion-southern
+  - ofcom-tape
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 013"
+  right: "VRILLON"
+
+thumbnail: ""

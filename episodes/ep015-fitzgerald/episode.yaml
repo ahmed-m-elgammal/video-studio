@@ -1,0 +1,47 @@
+# ep015: SS Edmund Fitzgerald, 10 November 1975. Four words, three official
+# findings, no agreement.
+# Every value here is read by the renderer and the publisher.
+
+number: 15
+slug: fitzgerald
+title: "Holding Our Own"
+
+description: |
+  At ten past seven on 10 November 1975 the captain of the Edmund Fitzgerald answered a question from the ship behind him with four words. No distress call ever came. The Coast Guard, the safety board and the operators each published a different reason she sank.
+
+tags:
+  - edmund fitzgerald
+  - lake superior
+  - great lakes
+  - 1975
+  - marine casualty
+  - coast guard
+  - ntsb
+  - shipwreck
+  - radio mystery
+  - science documentary
+
+sources:
+  - wiki-fitz
+  - uscg-fitz
+  - mpr-fitz
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 015"
+  right: "EDMUND FITZGERALD"
+
+thumbnail: ""

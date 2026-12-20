@@ -1,0 +1,48 @@
+# ep016: Frederick Valentich, 21 October 1978. Six minutes of radio over Bass
+# Strait, and a file that never found the aircraft.
+# Every value here is read by the renderer and the publisher.
+
+number: 16
+slug: valentich
+title: "It's Not an Aircraft"
+
+description: |
+  On the night of 21 October 1978 a twenty-year-old pilot crossing Bass Strait told Melbourne Flight Service that a large aircraft with four bright lights was orbiting him, then that his engine was running rough, then that it was not an aircraft. The recording ends. The aircraft was never found, and the 1982 report says the reason for the disappearance has not been determined.
+
+tags:
+  - frederick valentich
+  - bass strait
+  - 1978
+  - cessna 182
+  - aviation mystery
+  - melbourne flight service
+  - australia
+  - radio transcript
+  - department of transport
+  - science documentary
+
+sources:
+  - snopes-valentich
+  - wiki-valentich
+  - report-1982
+  - transcript-dot
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 016"
+  right: "VH-DSJ"
+
+thumbnail: ""

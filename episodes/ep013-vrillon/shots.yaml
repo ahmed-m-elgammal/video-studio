@@ -1,0 +1,102 @@
+# ep013 · eleven shots over 60 seconds, one per narration line.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.0
+  from: 0
+  to: 200
+  settle: 0.5
+  unit: "POUNDS"
+
+- id: s02
+  kind: stat
+  start: 3.0
+  end: 9.5
+  label: "MAXIMUM FINE, 1977"
+  value: "£200"
+  caption: "WIRELESS TELEGRAPHY ACT 1949"
+  bar:
+    value: 1.0
+    note: "the whole penalty available"
+
+- id: s03
+  kind: title
+  start: 9.5
+  end: 17.0
+  label: "26 NOVEMBER 1977"
+  display: "HANNINGTON"
+  sub: "Southern Television, north Hampshire"
+
+- id: s04
+  kind: lines
+  start: 17.0
+  end: 25.0
+  label: "THE INTRUSION"
+  rows:
+    - "THE NEWSREADER STOPS"
+    - "A BUZZ"
+    - "A SLOW VOICE"
+
+- id: s05
+  kind: still
+  start: 25.0
+  end: 31.0
+  label: "WHAT IT SAID"
+  text: "All your weapons of evil must be destroyed. You have only a short time to learn to live together in peace."
+
+- id: s06
+  kind: progress
+  start: 31.0
+  end: 38.0
+  label: "THE MAST"
+  segments: 2
+  caption: "ROWRIDGE TO HANNINGTON, OFF AIR"
+  foot: "No landline. One aerial listening to another."
+
+- id: s07
+  kind: spectrum
+  start: 38.0
+  end: 45.0
+  label: "THE LOOPHOLE"
+  at: 0.22
+  peak: "LOCAL TRANSMITTER"
+  axis: "THE MAST'S OWN FREQUENCY"
+  band:
+    from: 0.05
+    to: 0.95
+    label: "TWO SIGNALS, ONE RECEIVER"
+
+- id: s08
+  kind: stat
+  start: 45.0
+  end: 51.5
+  label: "THE INDEPENDENT BROADCASTING AUTHORITY"
+  value: "FIRST"
+  caption: "OF ITS KIND IN BRITAIN"
+
+- id: s09
+  kind: timeline
+  start: 51.5
+  end: 56.4
+  label: "THE INVESTIGATION"
+  ticks: 5
+  from_label: "26 NOVEMBER"
+  to_label: "DECEMBER 1977"
+  note: "COMPLETE, NOBODY CHARGED"
+
+- id: s10
+  kind: still
+  start: 56.4
+  end: 57.6
+  label: "THE REGULATOR'S FILES"
+  text: "NO TAPE HELD"
+
+- id: s11
+  kind: finale
+  start: 57.6
+  end: 60.0
+  rows:
+    - "THE LOOPHOLE CLOSED"
+    - "THE VOICE WAS NEVER NAMED"
+  note: "ep013 · every claim in sources.md"
