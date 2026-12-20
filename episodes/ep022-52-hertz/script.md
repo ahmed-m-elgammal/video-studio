@@ -12,7 +12,7 @@ Fifty-two hertz.[^watkins-2004]
 
 ## L02 · 00:03.0
 
-Nineteen eighty-nine. A team at Woods Hole hears one call in the North Pacific, far above the band its whales use.[^whoi-52hz]
+Nineteen eighty-nine. A team at Woods Hole hears one call in the North Pacific, far above the band every other whale there used.[^whoi-52hz]
 
 ## L03 · 00:09.2
 
