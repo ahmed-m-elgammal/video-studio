@@ -1116,6 +1116,10 @@ function shotCardPaper(s, p) {
   const h = 112 + rows.length * 58 + 56 + (s.authors ? 54 : 0) + (s.venue ? 48 : 0) + (s.date ? 48 : 0) + 60 + stampBand;
   const enter = (s.type && s.type.enter) || "rise";
   const cx = x + w / 2, cy = y + h / 2;
+  /* The title's entrance is measured in seconds, not in a fraction of the shot:
+     a card that opens a film has to have its words up inside the first third of
+     a second, and a fraction of a five-second card is a second and a half. */
+  const span = Math.max(0.001, s.end - s.start);
 
   const plate = arrival(p, 0.02, 0.3, "cut").a;
   if (plate > 0) {
@@ -1134,11 +1138,14 @@ function shotCardPaper(s, p) {
     ctx.restore();
   }
 
+  const titleAt = 0.02 / span;
+  const titlePer = 0.03 / span;
+  const titleDur = 0.18 / span;
   rows.forEach((row, k) => {
-    arriveText(row, x + pad, y + pad + 40 + k * 58, titleOpts, arrival(p, 0.07 + k * 0.045, 0.24, enter));
+    arriveText(row, x + pad, y + pad + 40 + k * 58, titleOpts, arrival(p, titleAt + k * titlePer, titleDur, enter));
   });
   let cursor = y + pad + 40 + rows.length * 58 + 40;
-  const ruleP = clamp01((p - (0.07 + rows.length * 0.045)) / 0.3);
+  const ruleP = clamp01((p - (titleAt + rows.length * titlePer)) / (0.15 / span));
   if (ruleP > 0) rule(x + pad, cursor, x + pad + (w - pad * 2) * EASES.out(ruleP), cursor, COL.faint, 1);
   cursor += 56;
   if (s.authors) {
