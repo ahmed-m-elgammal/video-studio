@@ -47,7 +47,7 @@
   # settle is a fraction of the shot: 1.2 stopped the count at 4,098.
   settle: 0.8
   unit: "METRES"
-  label: "WHERE SHE WAS FOUND, FOURTEEN YEARS LATER"
+  label: "WHERE SHE WAS FOUND"
   camera:
     move: push
     amount: 0.03
