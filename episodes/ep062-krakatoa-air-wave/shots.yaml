@@ -1,25 +1,41 @@
-# ep062 · eleven shots over 60 seconds, one per narration line.
-# The number that carries the film is seven: passages of the air wave, four out
-# and three back. The turn is that the wave is an instrument record and the
-# sound is testimony.
+# ep062 · twelve shots over 60 seconds, cut at the narration lines.
+#
+# The hook is the wave drawing itself on a barograph: one passage, before the
+# film says how many there were. The Listener is at Rodriguez, once, because the
+# sound half of this story is only ever people.
 
 - id: s01
-  kind: counter
+  kind: trace
   start: 0.0
   end: 3.0
-  from: 0
-  to: 7
-  settle: 0.6
-  unit: "PASSAGES"
   label: "AUGUST 1883"
+  shape: pulse
+  baseline: 1150
+  height: 340
+  draw: 0.6
+  axis: "ONE PASSAGE OF THE AIR WAVE"
+  camera:
+    move: hold
 
 - id: s02
-  kind: title
+  kind: counter
   start: 3.0
   end: 10.0
   label: "BAROGRAPHS, WORLDWIDE"
-  display: "ONE WAVE"
-  sub: "Recorded seven times, on paper, in 1883"
+  from: 0
+  to: 7
+  settle: 0.55
+  unit: "PASSAGES"
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.8
+      strength: 0.09
 
 - id: s03
   kind: progress
@@ -29,6 +45,9 @@
   segments: 7
   caption: "FOUR PASSAGES FROM KRAKATOA, THREE FROM ITS ANTIPODES"
   foot: "Not fewer than seven times at many of the stations"
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s04
   kind: title
@@ -37,6 +56,14 @@
   label: "SUNDA STRAIT"
   display: "KRAKATOA"
   sub: "Between Java and Sumatra"
+  type:
+    enter: settle
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
 
 - id: s05
   kind: still
@@ -44,6 +71,10 @@
   end: 28.0
   label: "29 AUGUST 1883"
   text: "The whole of the northern part of the island had disappeared."
+  type:
+    enter: rise
+  camera:
+    move: hold
 
 - id: s06
   kind: card
@@ -55,24 +86,57 @@
   venue: "Trübner and Co., London"
   date: "1888"
   stamp: "FIVE YEARS LATER"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: pull
+    amount: 0.025
+    parallax: 0.25
 
 - id: s07
-  kind: stat
+  kind: figure
   start: 34.0
-  end: 40.0
-  label: "THE SOUND"
-  value: "3,080 mi"
-  caption: "RODRIGUEZ, THE FARTHEST REPORT"
+  end: 37.0
+  # The sound half of this film is only ever people, and this is the farthest of them.
+  label: "3,080 MILES AWAY"
+  scene: dark
+  pose: standing
+  x: 0.5
+  height: 420
+  ground: 1440
+  camera:
+    move: drift
+    amount: 0.014
+    parallax: 0.3
 
 - id: s08
+  kind: stat
+  start: 37.0
+  end: 40.0
+  label: "THE FARTHEST REPORT"
+  value: "3,080 mi"
+  caption: "RODRIGUEZ, SOUTH-WEST OF KRAKATOA"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.03
+
+- id: s09
   kind: stat
   start: 40.0
   end: 45.0
   label: "THE AREA"
   value: "1/13"
   caption: "OF THE SURFACE OF THE GLOBE"
+  camera:
+    move: drift
+    amount: 0.016
 
-- id: s09
+- id: s10
   kind: lines
   start: 45.0
   end: 51.0
@@ -81,18 +145,28 @@
     - "FAST WAVES: HEARD"
     - "LARGE WAVES: WINDOWS BROKEN"
     - "LONG WAVES: ROUND THE GLOBE"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.014
 
-- id: s10
+- id: s11
   kind: timeline
   start: 51.0
   end: 55.6
   label: "THE LONG WAVE"
   ticks: 7
+  head: true
   from_label: "OUT"
   to_label: "BACK"
   note: "SEVEN PASSAGES ON THE SAME TRACE"
+  camera:
+    move: drift
+    amount: 0.012
 
-- id: s11
+- id: s12
   kind: finale
   start: 55.6
   end: 60.0
@@ -100,3 +174,12 @@
     - "THE WAVE WAS RECORDED SEVEN TIMES"
     - "THE SOUND EXISTS ONLY AS TESTIMONY"
   note: "ep062 · Royal Society, 1888"
+  type:
+    enter: settle
+    stagger: 0.2
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02

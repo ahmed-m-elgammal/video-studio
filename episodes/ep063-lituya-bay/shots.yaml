@@ -1,16 +1,31 @@
-# ep063 · eleven shots over 60 seconds.
-# The number that carries the film is 1,720 feet, and it arrives twice: at the
-# top as the height, and at 41 s as the thing that was actually surveyed.
+# ep063 · twelve shots over 60 seconds, cut at the narration lines.
+#
+# The hook is the height itself, counted up over a measuring rule, because the
+# whole film turns on the difference between a number that was surveyed and a
+# wave that was inferred. The Listener is at the two people, once.
 
 - id: s01
   kind: counter
   start: 0.0
   end: 3.4
+  label: "LITUYA BAY · 9 JULY 1958"
   from: 0
   to: 1720
   settle: 0.7
   unit: "FEET"
-  label: "LITUYA BAY"
+  camera:
+    move: push
+    amount: 0.035
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.36
+      r: 0.8
+      strength: 0.08
+    horizon:
+      y: 0.62
+      alpha: 0.14
 
 - id: s02
   kind: title
@@ -19,6 +34,20 @@
   label: "9 JULY 1958"
   display: "LITUYA BAY"
   sub: "Gulf of Alaska, on the Fairweather fault"
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.045
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.08
 
 - id: s03
   kind: stat
@@ -27,6 +56,10 @@
   label: "THE ROCK"
   value: "40M yd³"
   caption: "INTO GILBERT INLET"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s04
   kind: stat
@@ -35,6 +68,10 @@
   label: "THE FALL"
   value: "3,000 ft"
   caption: "THE WALL IT CAME OFF"
+  resolve: true
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s05
   kind: stat
@@ -43,6 +80,11 @@
   label: "THE SURGE"
   value: "1,740 ft"
   caption: "OVER THE OPPOSITE WALL"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.035
+    parallax: 0.3
 
 - id: s06
   kind: stat
@@ -51,35 +93,67 @@
   label: "THE WAVE"
   value: "97-130 mph"
   caption: "OUT OF THE BAY TO THE MOUTH"
+  camera:
+    move: drift
+    amount: 0.018
 
 - id: s07
   kind: lines
   start: 34.4
-  end: 41.6
+  end: 38.0
   label: "WHAT IT LEFT"
   rows:
     - "4 SQUARE MILES OF FOREST"
     - "2 OF 3 BOATS SUNK"
     - "2 PEOPLE KILLED"
+  type:
+    enter: rise
+    stagger: 0.1
+  camera:
+    move: hold
 
 - id: s08
+  kind: figure
+  start: 38.0
+  end: 41.6
+  # The only two people the record counts, once.
+  label: "TWO PEOPLE"
+  scene: dark
+  pose: standing
+  x: 0.5
+  height: 400
+  ground: 1440
+  camera:
+    move: drift
+    amount: 0.014
+    parallax: 0.3
+
+- id: s09
   kind: still
   start: 41.6
   end: 47.0
   label: "THE TRIMLINE"
   text: "The edge on the hillside where the trees stop."
+  type:
+    enter: rise
+  camera:
+    move: hold
 
-- id: s09
+- id: s10
   kind: timeline
   start: 47.0
   end: 52.6
   label: "FIVE TRIMLINES"
   ticks: 5
+  head: true
   from_label: "1854"
   to_label: "1958"
   note: "THE HIGHEST, 1,720 FEET"
+  camera:
+    move: drift
+    amount: 0.014
 
-- id: s10
+- id: s11
   kind: lines
   start: 52.6
   end: 56.6
@@ -88,8 +162,14 @@
     - "TWO SURVIVORS' ACCOUNTS"
     - "A FIELD SURVEY"
     - "A SCALE MODEL"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.012
 
-- id: s11
+- id: s12
   kind: finale
   start: 56.6
   end: 60.0
@@ -97,3 +177,12 @@
     - "THE TRIMLINE IS SURVEYED"
     - "THE WAVE IS A RECONSTRUCTION"
   note: "ep063 · USGS Professional Paper 354-C, 1960"
+  type:
+    enter: settle
+    stagger: 0.2
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02

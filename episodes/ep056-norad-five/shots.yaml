@@ -1,74 +1,144 @@
-# ep056 · ten shots over 60 seconds, cut at the narration lines.
+# ep056 · eleven shots over 60 seconds, cut at the narration lines.
 # Times are the cut points of the film.
+#
+# The hook is the tally: five dated conferences stack up in three seconds before
+# the film has said anything, so the first thing a thumb lands on is the run of
+# dates itself. The number arrives second, as the explanation of that list.
+# The Listener is at the conference, once, where the film stops being about
+# instruments and becomes about the people who had to decide.
 
 - id: s01
-  kind: counter
+  kind: lines
   start: 0.0
   end: 3.0
+  rows:
+    - "3 OCTOBER 1979"
+    - "9 NOVEMBER 1979"
+    - "15 MARCH 1980"
+    - "3 JUNE 1980"
+    - "6 JUNE 1980"
+  type:
+    enter: rise
+    stagger: 0.05
+  camera:
+    move: drift
+    amount: 0.012
+
+- id: s02
+  kind: counter
+  start: 3.0
+  end: 10.0
+  label: "OCTOBER 1979 - JUNE 1980"
   from: 0
   to: 5
   settle: 0.55
   unit: "TIMES"
-
-- id: s02
-  kind: title
-  start: 3.0
-  end: 10.0
-  label: "OCTOBER 1979 - JUNE 1980"
-  display: "THREAT ASSESSMENT"
-  sub: "Five conferences in eight months"
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.8
+      strength: 0.09
 
 - id: s03
   kind: still
   start: 10.0
-  end: 17.0
+  end: 13.6
   label: "THE MEETING"
   text: "Convened when the NORAD commander determines there is a possibility of a threat, to determine its nature."
+  type:
+    enter: rise
+  camera:
+    move: hold
 
 - id: s04
+  kind: figure
+  start: 13.6
+  end: 17.0
+  # The one human presence: somebody senior, at a desk, deciding.
+  label: "THE CONFERENCE"
+  scene: desk
+  pose: seated
+  x: 0.48
+  height: 420
+  ground: 1360
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
+
+- id: s05
   kind: stat
   start: 17.0
   end: 24.0
-  label: "3 OCTOBER 1979"
+  label: "3 OCTOBER 1979 · MOUNT HEBO"
   value: "ONE"
   caption: "ROCKET BODY, CLOSE TO DECAY"
+  camera:
+    move: push
+    amount: 0.03
 
-- id: s05
+- id: s06
   kind: stat
   start: 24.0
   end: 31.0
   label: "9 NOVEMBER 1979"
   value: "SIMULATED"
   caption: "DATA FED INTO THE LIVE SYSTEM"
+  camera:
+    move: hold
 
-- id: s06
+- id: s07
   kind: stat
   start: 31.0
   end: 38.0
   label: "15 MARCH 1980"
   value: "FOUR"
   caption: "SOVIET MISSILES, ONE TRACK POINTING AT THE U.S."
+  camera:
+    move: push
+    amount: 0.035
+    parallax: 0.3
 
-- id: s07
+- id: s08
   kind: stat
   start: 38.0
   end: 45.0
   label: "3 AND 6 JUNE 1980"
   value: "TWICE"
   caption: "ONE FAULTY COMPONENT"
+  camera:
+    move: drift
+    amount: 0.016
 
-- id: s08
+- id: s09
   kind: card
   start: 45.0
   end: 51.0
+  # The record as an object: the audit is a sheet, and the verdict is stamped on
+  # it rather than described beside it.
   label: "THE AUDIT"
   title: "NORAD's Missile Warning System: What Went Wrong?"
   authors: "U.S. General Accounting Office"
   venue: "MASAD-81-30, to the Committee on Government Operations"
   date: "15 May 1981"
   stamp: "PREVENTABLE"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.25
 
-- id: s09
+- id: s10
   kind: lines
   start: 51.0
   end: 56.6
@@ -77,8 +147,14 @@
     - "NO SYSTEM COVERS ALL EXCEPTIONS"
     - "FALSE LAUNCHES COULD RECUR"
     - "THE FIX WAS PROCEDURAL"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.014
 
-- id: s10
+- id: s11
   kind: finale
   start: 56.6
   end: 60.0
@@ -86,3 +162,12 @@
     - "THE SIGNAL WAS IN THE SYSTEM"
     - "THE RAID WAS NOT"
   note: "ep056 · GAO MASAD-81-30, 1981"
+  type:
+    enter: settle
+    stagger: 0.2
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02

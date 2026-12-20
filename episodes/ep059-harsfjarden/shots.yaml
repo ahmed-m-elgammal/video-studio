@@ -1,33 +1,57 @@
-# ep059 · ten shots over 60 seconds, cut at the narration lines.
-# Times are the cut points of the film.
+# ep059 · eleven shots over 60 seconds, cut at the narration lines.
+#
+# The hook is the name of the recording: a duration, set as a title, before the
+# film says what it is. Then the chain that made it, drawn as a chain. The
+# Listener is the taxi boat, once, at the point where the tape stops being a
+# Soviet submarine and becomes somebody's afternoon job.
 
 - id: s01
-  kind: counter
+  kind: title
   start: 0.0
   end: 3.2
-  from: 0
-  to: 227
-  settle: 0.55
-  unit: "SECONDS"
+  label: "MÄLSTEN · 12 OCTOBER 1982"
+  display: "3:47"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+  camera:
+    move: push
+    amount: 0.035
+    parallax: 0.25
 
 - id: s02
-  kind: title
+  kind: stat
   start: 3.2
   end: 10.5
-  label: "MÄLSTEN, 12 OCTOBER 1982"
-  display: "3:47"
-  sub: "One recording, from a hydrophone chain"
-
-- id: s03
-  kind: stat
-  start: 10.5
-  end: 17.5
-  label: "THE CHAIN"
+  label: "THE HYDROPHONE CHAIN"
   value: "FIVE"
   caption: "HYDROPHONES, 100-150 M APART"
-  bar:
-    value: 0.4
-    note: "Laid at the exit from the Muskö naval base"
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.78
+      strength: 0.08
+
+- id: s03
+  kind: timeline
+  start: 10.5
+  end: 17.5
+  # The chain itself: five marks on a rule, at the exit from the naval base.
+  label: "AT THE EXIT FROM MUSKÖ"
+  ticks: 5
+  head: true
+  from_label: "HYDROPHONE 1"
+  to_label: "HYDROPHONE 5"
+  note: "100 TO 150 METRES BETWEEN EACH"
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s04
   kind: still
@@ -35,6 +59,10 @@
   end: 24.5
   label: "WHAT IT WAS CALLED"
   text: "Presented in Moscow in the early 1990s as evidence of a Soviet submarine."
+  type:
+    enter: rise
+  camera:
+    move: hold
 
 - id: s05
   kind: card
@@ -46,16 +74,45 @@
   venue: "FOI-R--2509--SE, Swedish Defence Research Agency"
   date: "May 2008"
   stamp: "REOPENED"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: pull
+    amount: 0.025
+    parallax: 0.25
 
 - id: s06
-  kind: stat
+  kind: figure
   start: 31.5
+  end: 35.0
+  # The whole tape turns out to be one man's afternoon.
+  label: "THE TAXI BOAT"
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 400
+  ground: 1420
+  camera:
+    move: drift
+    amount: 0.016
+    parallax: 0.3
+
+- id: s07
+  kind: stat
+  start: 35.0
   end: 38.5
   label: "IN THE AREA THAT AFTERNOON"
   value: "AMALIA"
   caption: "A TAXI BOAT"
+  camera:
+    move: push
+    amount: 0.03
 
-- id: s07
+- id: s08
   kind: lines
   start: 38.5
   end: 45.0
@@ -64,15 +121,25 @@
     - "CAVITATION NOISE"
     - "AMALIA'S PROPELLER"
     - "ONE BLADE FAULTED"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.018
 
-- id: s08
+- id: s09
   kind: still
   start: 45.0
   end: 51.5
   label: "WHAT IT COULD NOT SETTLE"
   text: "The number of blades on that propeller had been hard to determine since 1982."
+  type:
+    enter: rise
+  camera:
+    move: hold
 
-- id: s09
+- id: s10
   kind: lines
   start: 51.5
   end: 56.6
@@ -81,8 +148,14 @@
     - "THE NAVY'S OWN SONAR 204"
     - "OR A FOREIGN SONAR"
     - "NEITHER RULED OUT"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.022
 
-- id: s10
+- id: s11
   kind: finale
   start: 56.6
   end: 60.0
@@ -90,3 +163,12 @@
     - "THE PROPELLER HAS A NAME"
     - "THE PING DOES NOT"
   note: "ep059 · FOI-R--2509--SE, 2008"
+  type:
+    enter: settle
+    stagger: 0.2
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02
