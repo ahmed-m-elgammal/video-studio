@@ -1,0 +1,88 @@
+# ep066 · ten shots over 60 seconds.
+# The number that carries the film is 15,400 square kilometres. The turn is the
+# ship report from below and the satellite image from above, and then the gap
+# between the record and the cause.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 4.6
+  from: 0
+  to: 15400
+  settle: 0.8
+  unit: "SQUARE KILOMETRES"
+  label: "ONE NIGHT, ONE PATCH OF OCEAN"
+
+- id: s02
+  kind: title
+  start: 4.6
+  end: 12.0
+  label: "25 JANUARY 1995"
+  display: "THE MILKY SEA"
+  sub: "Northwestern Indian Ocean, off Somalia"
+
+- id: s03
+  kind: still
+  start: 12.0
+  end: 19.0
+  label: "THE SS LIMA"
+  text: "The ship was completely surrounded by a sea of milky-white colour, from horizon to horizon."
+
+- id: s04
+  kind: stat
+  start: 19.0
+  end: 26.0
+  label: "THE LOGBOOKS"
+  value: "235"
+  caption: "CASES REPORTED SINCE 1915"
+
+- id: s05
+  kind: stat
+  start: 26.0
+  end: 31.0
+  label: "FROM ABOVE"
+  value: "0"
+  caption: "OBSERVATIONS, BEFORE 2005"
+
+- id: s06
+  kind: title
+  start: 31.0
+  end: 38.0
+  label: "DEFENSE METEOROLOGICAL SATELLITE PROGRAM"
+  display: "THREE NIGHTS"
+  sub: "A low-light sensor built to watch cloud"
+
+- id: s07
+  kind: stat
+  start: 38.0
+  end: 45.0
+  label: "THE SECOND NIGHT"
+  value: "17,700 km²"
+  caption: "LARGER THAN THE FIRST"
+
+- id: s08
+  kind: stat
+  start: 45.0
+  end: 51.0
+  label: "THE CAUSE"
+  value: "BACTERIA"
+  caption: "THE WORKING HYPOTHESIS"
+
+- id: s09
+  kind: lines
+  start: 51.0
+  end: 56.0
+  label: "WHAT THE RECORD HOLDS"
+  rows:
+    - "THREE NIGHTS OF IMAGERY"
+    - "ONE SHIP'S ACCOUNT"
+    - "ONE CHANCE ENCOUNTER, EVER"
+
+- id: s10
+  kind: finale
+  start: 56.0
+  end: 60.0
+  rows:
+    - "THE GLOW IS RECORDED"
+    - "WHAT MAKES IT IS NOT"
+  note: "ep066 · PNAS 102, 2005"

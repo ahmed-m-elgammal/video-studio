@@ -1,0 +1,89 @@
+# ep068 · ten shots over 60 seconds, one per narration line.
+# The number that carries the film is 1.3 seconds of video. The turn is the
+# spectrum shot: the lines are real, and they do not choose between theories.
+
+- id: s01
+  kind: stat
+  start: 0.0
+  end: 4.0
+  label: "JULY 2012 · QINGHAI"
+  value: "1.3 s"
+  caption: "OF VIDEO, AND ONE SPECTRUM"
+
+- id: s02
+  kind: title
+  start: 4.0
+  end: 11.0
+  label: "A LIGHTNING CAMPAIGN"
+  display: "QINGHAI PLATEAU"
+  sub: "Northwest China, watching ordinary storms"
+
+- id: s03
+  kind: still
+  start: 11.0
+  end: 17.0
+  label: "THE SET-UP"
+  text: "Spectrometers, aimed at ordinary lightning, on a plateau where it is frequent."
+
+- id: s04
+  kind: stat
+  start: 17.0
+  end: 23.0
+  label: "THE STRIKE"
+  value: "900 m"
+  caption: "FROM THE SPECTROMETERS"
+
+- id: s05
+  kind: stat
+  start: 23.0
+  end: 29.0
+  label: "THE BALL"
+  value: "5 m"
+  caption: "THE GLOW, AS RECORDED"
+
+- id: s06
+  kind: lines
+  start: 29.0
+  end: 37.0
+  label: "WHAT IT DID"
+  rows:
+    - "DRIFTED 10 METRES"
+    - "ROSE ABOUT 3 METRES"
+    - "WHITE, THEN RED"
+
+- id: s07
+  kind: spectrum
+  start: 37.0
+  end: 44.0
+  label: "THE SPECTRUM"
+  at: 0.45
+  peak: "Si I"
+  axis: "400-1000 NANOMETRES"
+  band:
+    from: 0.35
+    to: 0.55
+    label: "SILICON · IRON · CALCIUM"
+
+- id: s08
+  kind: stat
+  start: 44.0
+  end: 50.0
+  label: "FIRST OF ITS KIND"
+  value: "1"
+  caption: "EMISSION SPECTRUM OF BALL LIGHTNING"
+
+- id: s09
+  kind: still
+  start: 50.0
+  end: 56.0
+  label: "WHAT IT DOES NOT DO"
+  text: "It fits the idea that lightning vaporises the ground. It does not prove it."
+
+- id: s10
+  kind: finale
+  start: 56.0
+  end: 60.0
+  rows:
+    - "THE SPECTRUM STANDS"
+    - "THE THEORY DOES NOT"
+  note: "ep068 · Phys. Rev. Lett. 112, 2014"

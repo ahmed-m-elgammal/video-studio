@@ -1,0 +1,52 @@
+# ep069: the Devil's Kettle, Brule River, Minnesota. Written from the DNR's
+# stream gauging, the magazine piece and the press release that followed, and
+# the local radio report that the dye trace was never run.
+# Every value here is read by the renderer and the publisher.
+
+number: 69
+slug: devils-kettle
+title: "The Devil's Kettle"
+
+description: |
+  The Brule River splits at a ridge of rhyolite above Lake Superior. One side falls fifty feet into a pool. The other pours into a hole in the rock and disappears. In late autumn 2016 the Minnesota DNR gauged the flow above the falls at 123 cubic feet per second and below it at 121, and in February 2017 announced the mystery solved. A dye trace was planned to show where the water came back. It was never run.
+
+tags:
+  - devils kettle
+  - brule river
+  - minnesota
+  - judge magney state park
+  - hydrology
+  - rhyolite
+  - stream gauging
+  - lake superior
+  - disappearing river
+  - science documentary
+
+# Source names from sources.md, in the order they appear under the video.
+sources:
+  - dnr-gauge
+  - dnr-magazine
+  - dnr-release
+  - wtip-trace
+
+# YouTube
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+# The film
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 069"
+  right: "THE DEVIL'S KETTLE"
+
+thumbnail: ""

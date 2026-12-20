@@ -1,0 +1,103 @@
+# ep064 · eleven shots over 60 seconds.
+# The number that carries the film is 150,000: the casualties the USGS says the
+# evacuation prevented. The turn is the pair of cards: 1977 says achievement,
+# 2006 says declassified.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.6
+  from: 0
+  to: 150000
+  settle: 0.7
+  unit: "CASUALTIES"
+  label: "AVOIDED, THE USGS SAYS"
+
+- id: s02
+  kind: title
+  start: 3.6
+  end: 10.6
+  label: "4 FEBRUARY 1975"
+  display: "HAICHENG"
+  sub: "Liaoning Province, China"
+
+- id: s03
+  kind: stat
+  start: 10.6
+  end: 17.0
+  label: "THE EARTHQUAKE"
+  value: "M 7.3"
+  caption: "AT 19:36 LOCAL TIME"
+
+- id: s04
+  kind: stat
+  start: 17.0
+  end: 22.4
+  label: "THE CITY"
+  value: "90%"
+  caption: "OF BUILDINGS DESTROYED OR BADLY DAMAGED"
+
+- id: s05
+  kind: lines
+  start: 22.4
+  end: 28.4
+  label: "WHAT IT COST"
+  rows:
+    - "2,041 DIED"
+    - "27,538 INJURED"
+
+- id: s06
+  kind: still
+  start: 28.4
+  end: 33.6
+  label: "THE STORY"
+  text: "China predicted the earthquake, and the city was evacuated first."
+
+- id: s07
+  kind: card
+  start: 33.6
+  end: 39.0
+  label: "THE 1977 ACCOUNT"
+  title: "Earthquake research in China"
+  authors: "B. Raleigh, U.S. Geological Survey"
+  venue: "Earthquake Information Bulletin"
+  date: "1977"
+  stamp: "EXTRAORDINARY ACHIEVEMENT"
+
+- id: s08
+  kind: card
+  start: 39.0
+  end: 45.6
+  label: "THE RECONSTRUCTION"
+  title: "Predicting the 1975 Haicheng Earthquake"
+  authors: "K. Wang · Q.-F. Chen · S. Sun · A. Wang"
+  venue: "Bulletin of the Seismological Society of America 96"
+  date: "2006"
+  stamp: "DECLASSIFIED"
+
+- id: s09
+  kind: stat
+  start: 45.6
+  end: 52.0
+  label: "THE OFFICIAL RECORD"
+  value: "2"
+  caption: "MIDDLE-TERM PREDICTIONS · NO SHORT-TERM ONE"
+
+- id: s10
+  kind: lines
+  start: 52.0
+  end: 56.6
+  label: "WHAT SAVED THEM"
+  rows:
+    - "A FORESHOCK SEQUENCE"
+    - "THE HOUR OF THE DAY"
+    - "HOW THE HOUSES WERE BUILT"
+
+- id: s11
+  kind: finale
+  start: 56.6
+  end: 60.0
+  rows:
+    - "THE EVACUATION HAPPENED"
+    - "THE FOUR-STAGE PREDICTION DID NOT"
+  note: "ep064 · USGS 1977 · BSSA 96, 2006"
