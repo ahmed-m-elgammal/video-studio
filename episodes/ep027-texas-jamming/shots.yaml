@@ -1,21 +1,56 @@
-# ep027 · fourteen shots over 60 seconds.
-# The carrying number is 300: kilometres from Dallas-Fort Worth.
+# ep027 · fourteen shots over 60 seconds, one per narration line.
+# Times are the cut points of the finished film. The narration is fixed; the
+# pictures are cut to it.
+#
+# The hook is the signal sitting on top of the band it is killing: a spectrum
+# with one spike inside the GPS bracket. It is the jammer as the instrument saw
+# it, and the film can show that and cannot show the jammer, which is the whole
+# story. The number lands second, as the reach.
+#
+# The turn is Denver, where the same problem was found and switched off. From
+# 43.0 the film is a comparison, and it ends on the ten months that followed.
+#
+# The Listener is in at 38.2, once, over the sentence that says the data draws
+# the reach and does not give an address: somebody with a map and no name to put
+# on it.
 
 - id: s01
-  kind: counter
+  kind: spectrum
   start: 0.0
   end: 3.4
-  from: 0
-  to: 300
-  settle: 0.6
-  unit: "KILOMETRES"
+  label: "THE SIGNAL"
+  at: 0.52
+  peak: "L1"
+  axis: "1575 MHz"
+  foot: "A diagram of the band, not a recording of it"
+  bins: 220
+  reveal: true
+  reveal_at: 0.4
+  band:
+    from: 0.42
+    to: 0.62
+    label: "GPS"
+  camera:
+    move: hold
 
 - id: s02
-  kind: still
+  kind: stat
   start: 3.4
   end: 8.0
   label: "THE REACH"
-  text: "Up to three hundred kilometres from Dallas-Fort Worth, at every altitude the data covers."
+  value: "300 km"
+  caption: "FROM DALLAS-FORT WORTH"
+  resolve: false
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.4
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.7
+      strength: 0.08
 
 - id: s03
   kind: title
@@ -24,6 +59,14 @@
   label: "17 OCTOBER 2022"
   display: "NOON"
   sub: "Dallas-Fort Worth"
+  type:
+    enter: settle
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.035
+    parallax: 0.3
 
 - id: s04
   kind: card
@@ -35,6 +78,16 @@
   venue: "Dallas region, D10 airspace"
   date: "17 October 2022"
   stamp: "CAUSE UNKNOWN"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: push
+    amount: 0.02
+    parallax: 0.2
 
 - id: s05
   kind: lines
@@ -45,6 +98,12 @@
     - "GPS ARRIVALS IMPACTED"
     - "DEPARTURE ROUTES IMPACTED"
     - "THE CAUSE IS YET UNKNOWN"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s06
   kind: stat
@@ -53,19 +112,26 @@
   label: "THE AIRPORT"
   value: "35R"
   caption: "RUNWAY, UNUSABLE"
+  camera:
+    move: hold
 
 - id: s07
-  kind: spectrum
+  kind: still
   start: 24.2
   end: 28.8
-  label: "THE SIGNAL"
-  at: 0.5
-  peak: "L1"
-  axis: "1575 MHz"
-  band:
-    from: 0.4
-    to: 0.6
-    label: "GPS"
+  label: "THE REPORTS"
+  text: "Aircraft reported position errors across the metroplex, at every altitude the data covers."
+  type:
+    enter: rise
+  camera:
+    move: drift
+    amount: 0.012
+  env:
+    light:
+      x: 0.48
+      y: 0.44
+      r: 0.7
+      strength: 0.06
 
 - id: s08
   kind: stat
@@ -74,25 +140,39 @@
   label: "THE TRACKS"
   value: "13"
   caption: "AIRCRAFT WITH POSITION JUMPS"
-  bar:
-    value: 0.3
-    note: "positions leaping across the map and back"
+  camera:
+    move: push
+    amount: 0.025
+    parallax: 0.4
 
 - id: s09
   kind: counter
   start: 33.4
   end: 38.2
+  label: "WHAT THE RESEARCHERS READ"
   from: 0
   to: 135
   settle: 0.7
   unit: "MILLION REPORTS"
+  camera:
+    move: hold
 
 - id: s10
-  kind: still
+  kind: figure
   start: 38.2
   end: 43.0
+  # The one person in the film, over the sentence about a map with no address on it.
   label: "THE LIMIT"
-  text: "The data draws the jammer's reach. It does not give its address."
+  scene: dark
+  pose: seated
+  x: 0.44
+  height: 430
+  ground: 1400
+  grain: 0.02
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
 
 - id: s11
   kind: title
@@ -101,6 +181,19 @@
   label: "JANUARY 2022"
   display: "DENVER"
   sub: "Thirty-three hours"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  # The comparison the film turns on: somewhere else, they found it.
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
 
 - id: s12
   kind: lines
@@ -111,6 +204,12 @@
     - "THE FCC DEPLOYED"
     - "THE EMITTER WAS FOUND"
     - "IT WAS SHUT DOWN"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s13
   kind: timeline
@@ -118,9 +217,13 @@
   end: 56.6
   label: "TEN MONTHS"
   ticks: 10
+  head: true
   from_label: "OCT 2022"
   to_label: "AUG 2023"
   note: "NO SOURCE"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s14
   kind: finale
@@ -130,3 +233,10 @@
     - "THE JAMMING IS IN THE DATA"
     - "THE JAMMER IS NOT"
   note: "ep027 · Inside GNSS, 2023"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  camera:
+    move: pull
+    amount: 0.018

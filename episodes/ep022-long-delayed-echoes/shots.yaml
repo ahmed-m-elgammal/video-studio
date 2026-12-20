@@ -1,130 +1,256 @@
 # ep022 · fifteen shots over 60 seconds, one per narration line.
-# Times are the cut points. The look is scripts/scene_template.html.
+# Times are the cut points of the finished film. The narration is fixed; the
+# pictures are cut to it.
+#
+# The hook is the recording: one transmission, then the same transmission
+# arriving again three seconds later and a tenth as strong. That is the whole
+# film in one frame, and the number lands second as its measurement. The trace
+# is drawn from the two things the letter states: the echo came three seconds
+# after the signal, at a tenth to a twentieth of its strength.
+#
+# The turn is 1973, when the delays were read as a map. From there the film is
+# about a fit: a three-second delay that had to become thirteen for the picture
+# to appear.
+#
+# The Listener is in at 10.2, once, at a desk: an engineer alone in Oslo with a
+# receiver, which is the only person in this story and the only moment it is
+# about somebody hearing rather than about a number.
 
 - id: s01
-  kind: counter
+  kind: trace
   start: 0.0
   end: 2.4
-  from: 0
-  to: 3
-  settle: 0.5
-  unit: "SECONDS"
+  label: "THE LOG"
+  points: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0.35, 1, 0.5, 0.12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.14, 0.05, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  draw: 0.88
+  baseline: 1080
+  height: 360
+  caption: "WHAT HALS HEARD IN 1927"
+  axis: "ONE TRANSMISSION"
+  foot: "A diagram of what the letter describes, not a recording: the signal, then the same signal back, a tenth to a twentieth as strong, three seconds late."
+  camera:
+    move: hold
 
 - id: s02
-  kind: title
+  kind: stat
   start: 2.4
   end: 5.8
-  label: "SUMMER 1927"
-  display: "JØRGEN HALS"
-  sub: "Bygdø, Oslo"
+  label: "THE DELAY"
+  value: "3 s"
+  caption: "AFTER THE MAIN SIGNAL"
+  resolve: false
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.4
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.7
+      strength: 0.08
 
 - id: s03
   kind: title
   start: 5.8
   end: 10.2
-  label: "THE TRANSMITTER"
-  display: "PCJJ"
-  sub: "A Dutch short-wave station"
+  label: "SUMMER 1927"
+  display: "JØRGEN HALS"
+  sub: "Bygdø, Oslo"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
 
 - id: s04
-  kind: progress
+  kind: figure
   start: 10.2
   end: 14.2
-  label: "ONE SIGNAL, TWO ECHOES"
-  segments: 2
-  caption: "THE SECOND ONE LATE"
-  foot: "the usual echo arrives in about a seventh of a second"
+  # The engineer at his receiver, alone. The one person in the film.
+  label: "THE RECEIVER"
+  scene: dark
+  pose: seated
+  x: 0.44
+  height: 430
+  ground: 1400
+  grain: 0.02
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.25
 
 - id: s05
-  kind: stat
+  kind: lines
   start: 14.2
   end: 19.2
-  label: "THE LATE ECHO"
-  value: "3 s"
-  caption: "AFTER THE MAIN SIGNAL"
-  bar:
-    value: 0.15
-    note: "a tenth to a twentieth of its strength"
+  label: "EVERY SIGNAL"
+  rows:
+    - "CAME BACK TWICE"
+    - "THE SECOND, THREE SECONDS LATE"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s06
-  kind: card
+  kind: stat
   start: 19.2
   end: 23.2
+  label: "THE ECHO"
+  value: "1/10"
+  caption: "TO A TWENTIETH OF THE STRENGTH"
+  bar:
+    value: 0.1
+    note: "the late echo against the signal that made it"
+  camera:
+    move: hold
+
+- id: s07
+  kind: card
+  start: 23.2
+  end: 27.6
   label: "THE LETTER"
   title: "Short Wave Echoes and the Aurora Borealis"
   authors: "Carl Størmer"
   venue: "Nature 122, 681"
   date: "3 November 1928"
   stamp: "ONE OBSERVER"
-
-- id: s07
-  kind: stat
-  start: 23.2
-  end: 27.6
-  label: "NOVEMBER 1928"
-  value: "122 · 681"
-  caption: "VOLUME AND PAGE"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: push
+    amount: 0.02
+    parallax: 0.2
 
 - id: s08
-  kind: title
+  kind: lines
   start: 27.6
   end: 31.2
-  label: "OCTOBER 1928"
-  display: "TWO CITIES"
-  sub: "Oslo and Eindhoven, the same delays"
+  label: "NOVEMBER 1928"
+  rows:
+    - "NATURE"
+    - "VOLUME 122, PAGE 681"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s09
   kind: timeline
   start: 31.2
   end: 35.6
-  label: "ONE PATH"
+  label: "OCTOBER 1928"
   ticks: 2
+  head: true
   from_label: "OSLO"
   to_label: "EINDHOVEN"
-  note: "BOTH ENDS HEARD IT"
+  note: "THE SAME DELAYS AT BOTH ENDS"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s10
   kind: title
   start: 35.6
   end: 39.6
+  label: "BOTH ENDS"
+  display: "ONE PATH"
+  sub: "Two cities, the same transmission, the same delay"
+  type:
+    enter: settle
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.035
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.75
+      strength: 0.08
+    horizon:
+      y: 0.76
+      alpha: 0.1
+
+- id: s11
+  kind: title
+  start: 39.6
+  end: 43.8
   label: "1973"
   display: "A MAP"
   sub: "The delays, read as distances"
-
-- id: s11
-  kind: still
-  start: 39.6
-  end: 43.8
-  label: "THE CLAIM"
-  text: "A spaceprobe parked at the Earth-Moon trailing point, repeating our own signals back to us."
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  # The turn of the film: the record becomes a story.
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
 
 - id: s12
-  kind: stat
+  kind: still
   start: 43.8
   end: 48.0
-  label: "WHAT THE PATTERN NEEDED"
-  value: "13 s"
-  caption: "INSTEAD OF 3"
-  bar:
-    value: 0.23
-    note: "one delay moved, so the picture would appear"
+  label: "THE CLAIM"
+  text: "A spaceprobe parked at the Earth-Moon trailing point, repeating our own signals back to us."
+  type:
+    enter: rise
+  camera:
+    move: drift
+    amount: 0.012
+  env:
+    light:
+      x: 0.48
+      y: 0.44
+      r: 0.7
+      strength: 0.06
 
 - id: s13
-  kind: lines
+  kind: stat
   start: 48.0
   end: 52.2
+  label: "WHAT THE PICTURE NEEDED"
+  value: "13 s"
+  caption: "INSTEAD OF 3"
+  resolve: false
+  camera:
+    move: hold
+
+- id: s14
+  kind: lines
+  start: 52.2
+  end: 55.6
   label: "WHAT THE FIT TOOK"
   rows:
     - "A DELAY MOVED FROM 3 TO 13"
     - "THE DELAYS ARE WHOLE SECONDS"
     - "THE CLOCKS WERE STOPWATCHES"
-
-- id: s14
-  kind: still
-  start: 52.2
-  end: 55.6
-  label: "THE DATA"
-  text: "The delays are integers. The timing was improvised. One point was moved to make the picture."
+  type:
+    enter: rise
+    stagger: 0.12
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s15
   kind: finale
@@ -134,3 +260,10 @@
     - "THE ECHO IS IN THE LOG"
     - "THE PROBE IS NOT"
   note: "ep022 · Nature 122, 681, 1928"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  camera:
+    move: pull
+    amount: 0.018

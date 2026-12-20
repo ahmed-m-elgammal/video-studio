@@ -40,6 +40,13 @@ bgm_gain: 0.28
 voice: en-US-AndrewMultilingualNeural
 rate: "+8%"
 
+# The film's texture. `film` is the grain and gate weave the motion system adds;
+# `off` is the look every episode had before it existed.
+motion:
+  texture: film
+  grain: 0.035
+  weave: 0.5
+
 hud:
   left: "RECORD 023"
   right: "THE 150-KILOMETRE ECHO"
