@@ -29,7 +29,6 @@
   label: "THE CORPUS"
   value: "8,719"
   caption: "CODAS, ONE CLAN"
-  resolve: true
   camera:
     move: hold
 
@@ -66,7 +65,6 @@
   label: "THE OLD CATALOGUE"
   value: "21"
   caption: "CODA TYPES, UNCHANGED SINCE THE EIGHTIES"
-  resolve: true
   camera:
     move: hold
 

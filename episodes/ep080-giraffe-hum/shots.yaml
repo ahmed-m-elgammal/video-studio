@@ -62,7 +62,6 @@
   label: "OF THE RECORDINGS"
   value: "0"
   caption: "IN THE INFRASONIC RANGE"
-  resolve: true
   camera:
     move: hold
 
