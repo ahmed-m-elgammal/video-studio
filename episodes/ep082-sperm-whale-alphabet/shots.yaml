@@ -1,23 +1,22 @@
 # ep082 · ten shots over 60 seconds, one per narration line.
 #
-# The hook is the claim: the headline the paper was released under. The film
-# opens on the headline and closes on the paper, and the distance between them
-# is the argument, so the corpus lands second as the thing the headline is
-# describing.
+# The hook is the word the paper was released under: ALPHABET, cut in whole on
+# the first frame, with the headline it came from under it. The film closes on
+# the headline as a document, so the word at the top and the page at the end are
+# the same claim seen twice, and the corpus lands second as the thing the
+# headline is describing.
 
 - id: s01
-  kind: card
+  kind: title
   start: 0.0
   end: 4.0
   label: "THE HEADLINE"
-  title: "Exploring the mysterious alphabet of sperm whales"
-  authors: "Rachel Gordon"
-  venue: "MIT News"
-  date: "7 May 2024"
-  stamp: "ALPHABET"
-  paper: true
+  display: "ALPHABET"
+  sub: "MIT News, 7 May 2024"
+  grow: true
   type:
     enter: cut
+    stagger: 0.06
   camera:
     move: push
     amount: 0.04
