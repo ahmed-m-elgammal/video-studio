@@ -1,36 +1,73 @@
 # ep008 · 12 shots over 60 seconds, one per narration line.
 # A shot changes when the voice does; the times are the line starts in script.md.
-# The look is scripts/scene_template.html; nothing here changes it.
+#
+# The hook is the test, on paper: nine off-source observations, eight of them
+# blank. That column is the whole argument of the film, so it opens the film and
+# comes back at 17.4 when the voice reaches it. The Listener is at 45.8, on the
+# line about the most sensitive search ever made of a star: one person at a
+# console, who found their own equipment.
 
 - id: s01
-  kind: stat
+  kind: record
   start: 0.0
   end: 2.9
-  label: THE FREQUENCY
-  value: '982'
-  caption: MEGAHERTZ
-  bar:
-    value: 0.982
-    note: 982.002 MHz, to the kilohertz
+  label: "982.002 MEGAHERTZ"
+  chars: '--------+'
+  values: [0, 0, 0, 0, 0, 0, 0, 0, 1]
+  top: 620
+  cell: 104
+  paper: true
+  reveal: 0
+  axis: 'A MARK IS A DETECTION. EIGHT OF NINE BLANK.'
+  camera:
+    move: push
+    amount: 0.03
+
 - id: s02
   kind: title
   start: 2.9
   end: 8.1
-  label: 29 APRIL 2019
-  display: PROXIMA CENTAURI
-  sub: The nearest star to the Sun. 1.295 parsecs.
+  label: "29 APRIL 2019"
+  display: "PROXIMA CENTAURI"
+  sub: "The nearest star to the Sun. 1.295 parsecs."
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
+
 - id: s03
   kind: spectrum
   start: 8.1
   end: 13.3
-  label: ONE NARROW CHANNEL
+  label: "DIAGRAM, NOT A RECORDING"
   at: 0.5
   peak: 982.002 MHz
   axis: 960 - 1087 MHz
+  reveal: true
+  reveal_at: 0.45
+  bins: 240
   band:
     from: 0.42
     to: 0.58
     label: A TENTH OF A HERTZ PER SECOND
+  camera:
+    move: drift
+    amount: 0.016
+
 - id: s04
   kind: counter
   start: 13.3
@@ -41,62 +78,101 @@
   unit: HOURS
   label: ON TARGET
   sub: Present in every observation of the star
+  camera:
+    move: hold
+
 - id: s05
   kind: record
   start: 17.4
   end: 21.2
+  # The same column again, this time circled on the ninth row: the one
+  # observation that was not blank, and the one that made the test inconclusive.
   label: NINE OFF-SOURCE OBSERVATIONS
   chars: '--------+'
-  values:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 2
-  axis: 'EIGHT BLANK. THE NINTH: FAINT, AND NOT DRIFTING.'
+  values: [0, 0, 0, 0, 0, 0, 0, 0, 1]
+  top: 620
+  cell: 104
+  paper: true
+  reveal: 0
+  circle: true
+  draw_on: true
+  circle_at: 0.28
+  land: true
+  note_at: 0.62
+  note_x: 0.6
+  margin_note: "9"
+  axis: 'A MARK IS A DETECTION. EIGHT OF NINE BLANK.'
+  type:
+    label_enter: track
+  camera:
+    keys:
+      - [0.0, 0, 0, 1.0]
+      - [0.55, 0, 168, 1.08]
+      - [1.0, 0, 168, 1.08]
+    ease: smooth
+
 - id: s06
   kind: lines
   start: 21.2
   end: 25.3
   label: THE TEST
   rows:
-  - 'ON TARGET: PRESENT'
-  - 'OFF TARGET: ABSENT'
-  - ONE OF THEM IS REAL
+    - 'ON TARGET: PRESENT'
+    - 'OFF TARGET: ABSENT'
+    - ONE OF THEM IS REAL
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: hold
+
 - id: s07
   kind: lines
   start: 25.3
   end: 29.8
   label: THE BAND AT 982 MHz
   rows:
-  - RESERVED FOR AIRCRAFT
-  - NONE REGISTERED IN AUSTRALIA
-  - NONE IN THE LOG
+    - RESERVED FOR AIRCRAFT
+    - NONE REGISTERED IN AUSTRALIA
+    - NONE IN THE LOG
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.012
+
 - id: s08
   kind: timeline
   start: 29.8
   end: 35.3
   label: RE-OBSERVATIONS
   ticks: 5
+  head: true
   from_label: NOV 2020
   to_label: MAY 2021
   note: NOTHING
+  camera:
+    move: drift
+    amount: 0.01
+
 - id: s09
-  kind: spectrum
+  kind: lines
   start: 35.3
   end: 41.3
+  # No spectrum here. The paper's finding is dozens of signals at harmonics of
+  # clock oscillators, not one spike, so the shot says that instead of drawing a
+  # single peak that would be a signal nobody recorded.
   label: THE COMB
-  at: 0.5
-  peak: 80.1 Hz
-  axis: FREQUENCY
-  band:
-    from: 0.05
-    to: 0.95
-    label: INTERFERENCE ACROSS THE WHOLE BAND
+  rows:
+  - DOZENS, THE SAME SHAPE
+  - AT HARMONICS OF CLOCK OSCILLATORS
+  type:
+    enter: rise
+    stagger: 0.18
+  camera:
+    move: hold
+
 - id: s10
   kind: card
   start: 41.3
@@ -108,16 +184,30 @@
   venue: Nature Astronomy 5, 1153
   date: 25 October 2021
   stamp: LOCAL
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: push
+    amount: 0.026
+
 - id: s11
-  kind: stat
+  kind: figure
   start: 45.8
   end: 51.8
-  label: THE SEARCH
-  value: '1'
-  caption: STAR, AT FULL SENSITIVITY
-  bar:
-    value: 1.0
-    note: the most sensitive search ever made of a stellar target
+  # The one human presence: the person who made the most sensitive search of a
+  # star ever attempted, and heard the building.
+  label: THE MOST SENSITIVE SEARCH EVER MADE OF THAT STAR
+  scene: desk
+  pose: seated
+  x: 0.44
+  height: 380
+  ground: 1340
+  camera:
+    move: drift
+    amount: 0.014
+    parallax: 0.3
+
 - id: s12
   kind: finale
   start: 51.8
@@ -126,3 +216,12 @@
   - THE SIGNAL WAS OURS
   - THE SEARCH WAS NOT WASTED
   note: "ep008 · Nature Astronomy, 2021"
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

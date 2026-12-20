@@ -37,6 +37,9 @@ bgm: docu_drone
 bgm_gain: 0.28
 voice: en-US-AndrewMultilingualNeural
 rate: +8%
+motion:
+  texture: film
+
 hud:
   left: RECORD 009
   right: PIONEER 10 / 11

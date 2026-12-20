@@ -1,14 +1,30 @@
 # ep002 · twelve shots over 60 seconds, one per narration line.
 # Times are the cut points of the finished film.
+#
+# The hook is the marker itself, drawn: a buzz, a pause, the same buzz again.
+# That cycle is the one thing in this story a stranger would recognise, so it is
+# the first frame and the frequency rides above it as the label. The marker comes
+# back at 36.0 as the thing that is still running, which is the film's argument.
 
 - id: s01
-  kind: spectrum
+  kind: trace
   start: 0.0
   end: 2.6
-  label: "FREQUENCY"
-  at: 0.5
-  peak: "4625 kHz"
-  axis: "UPPER SIDEBAND"
+  label: "4625 KILOHERTZ"
+  # One cycle of the channel marker, held rather than smoothed: the buzz, then
+  # the pause. About 1.25 s on and 1.85 s off, drawn as a square wave because
+  # that is what the receiver sees.
+  points: [1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0]
+  steps: true
+  draw: 0.35
+  baseline: 1000
+  height: 300
+  caption: "THE CHANNEL MARKER"
+  axis: "ONE CYCLE, ABOUT THREE SECONDS"
+  foot: "A diagram of the shape, not the recording itself."
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s02
   kind: title
@@ -17,22 +33,56 @@
   label: "THE BUZZER"
   display: "UVB-76"
   sub: "A buzz, a pause, the same buzz again"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
 
 - id: s03
-  kind: title
+  kind: figure
   start: 8.0
   end: 12.5
-  label: "SINCE THE 1970s"
-  display: "DAY AND NIGHT"
-  sub: "Reported in the 1970s, still on the air"
+  # The one human presence, where the film stops being about a machine: somebody
+  # has been sitting in a room with this station since the 1970s.
+  label: "SINCE THE 1970S"
+  scene: desk
+  pose: seated
+  x: 0.42
+  height: 380
+  ground: 1330
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
 
 - id: s04
   kind: title
   start: 12.5
   end: 17.0
-  label: "THE NAME THEY GAVE IT"
+  label: "THE NAME THE PRESS GAVE IT"
   display: "DOOMSDAY RADIO"
   sub: "Russian press, December 2026"
+  type:
+    enter: settle
+    label_enter: track
+    stagger: 0.12
+  camera:
+    move: push
+    amount: 0.035
 
 - id: s05
   kind: lines
@@ -42,6 +92,12 @@
   rows:
     - "IT LAUNCHES THE MISSILES"
     - "ON A DEAD HAND TRIGGER"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s06
   kind: lines
@@ -51,6 +107,15 @@
   rows:
     - "NO ORDER, NO DOCUMENT"
     - "NOBODY SAID IT LAUNCHES"
+  type:
+    enter: rise
+    stagger: 0.18
+  # The turn in the argument, and the only breath in the film.
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: hold
 
 - id: s07
   kind: card
@@ -62,6 +127,12 @@
   venue: "State Duma defence committee"
   date: "December 2024"
   stamp: "NO NUCLEAR LINK"
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s08
   kind: lines
@@ -71,35 +142,58 @@
   rows:
     - "A SPECIFIC ROLE"
     - "NOT A DETERRENT"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: hold
 
 - id: s09
-  kind: progress
+  kind: trace
   start: 36.0
   end: 41.0
+  # The marker again, and the point of the film: it is holding the channel, not
+  # waiting to fire anything.
   label: "WHAT IT DOES"
-  segments: 12
+  points: [1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0]
+  steps: true
+  draw: 0.55
+  baseline: 1080
+  height: 240
   caption: "HOLDS THE FREQUENCY OPEN"
-  foot: "the marker keeps the channel clear for traffic"
+  axis: "THE MARKER KEEPS THE CHANNEL CLEAR FOR TRAFFIC"
+  foot: "A diagram of the shape, not the recording itself."
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s10
   kind: stat
   start: 41.0
   end: 46.0
-  label: "TRAFFIC"
+  label: "TRAFFIC · 9 DECEMBER 2026"
   value: "23"
-  caption: "MESSAGES IN ONE DAY"
-  bar:
-    value: 1.0
-    note: "9 December 2026, by the loggers"
+  caption: "MESSAGES IN ONE DAY, COUNTED BY THE LOGGERS"
+  resolve: true
+  camera:
+    move: hold
 
 - id: s11
-  kind: lines
+  kind: card
   start: 46.0
   end: 53.0
   label: "THE CLAIM"
-  rows:
-    - "A CODEBOOK, REBUILT"
-    - "THE LOGGERS DISAGREE"
+  title: "AI has cracked Russia's doomsday radio, the world's most famous numbers station"
+  authors: "Erik Markus Kannike"
+  venue: "Blog post, December 2026"
+  date: "13 December 2026"
+  stamp: "CONTESTED"
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: push
+    amount: 0.028
 
 - id: s12
   kind: finale
@@ -109,3 +203,12 @@
     - "THE BUZZ CONTINUES"
     - "THE DOOMSDAY STORY DOES NOT"
   note: "ep002 · Meduza, 2026"
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

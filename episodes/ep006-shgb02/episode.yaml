@@ -47,6 +47,9 @@ bgm_gain: 0.28
 voice: en-US-AndrewMultilingualNeural
 rate: "+8%"
 
+motion:
+  texture: film
+
 hud:
   left: "RECORD 006"
   right: "SHGB02+14A"

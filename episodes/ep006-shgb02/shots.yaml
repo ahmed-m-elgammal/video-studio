@@ -1,14 +1,27 @@
 # ep006 · twelve shots over 60 seconds, one per narration line.
 # Times are the cut points of the finished film.
+#
+# The hook is the survey: two hundred patches of sky, one of them lit. That is
+# the whole story in a single frame, and the number that carries it, one minute,
+# rides above it rather than sitting in the middle of the film. The Listener is
+# at 36.0, on the direction where there are no stars: a person aiming at nothing.
 
 - id: s01
-  kind: counter
+  kind: card
   start: 0.0
   end: 2.6
-  from: 0
-  to: 60
-  settle: 0.55
-  unit: "SECONDS OBSERVED"
+  # The hook is the page that started it: a real New Scientist story, quoted
+  # with its own headline. It comes back at 42.0, stamped, once the film has
+  # shown what the paper actually found.
+  label: "ONE MINUTE"
+  title: "Mysterious signals from light years away"
+  authors: "Eugenie Samuel"
+  venue: "New Scientist"
+  date: "1 September 2004"
+  paper: true
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s02
   kind: stat
@@ -17,9 +30,9 @@
   label: "THE RECORD"
   value: "3"
   caption: "DETECTIONS, ABOUT A MINUTE IN TOTAL"
-  bar:
-    value: 1.0
-    note: "three occasions, about a minute in total"
+  resolve: true
+  camera:
+    move: hold
 
 - id: s03
   kind: title
@@ -28,6 +41,24 @@
   label: "FEBRUARY 2003"
   display: "ARECIBO"
   sub: "Two hundred patches of sky, re-observed"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
 
 - id: s04
   kind: lines
@@ -37,15 +68,30 @@
   rows:
     - "EVERY CANDIDATE FADED"
     - "THIS ONE GOT STRONGER"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: hold
 
 - id: s05
   kind: spectrum
   start: 18.0
   end: 24.0
-  label: "FREQUENCY"
+  label: "DIAGRAM, NOT A RECORDING"
   at: 0.5
   peak: "1420 MHz"
   axis: "THE WATERHOLE"
+  reveal: true
+  reveal_at: 0.45
+  bins: 240
+  band:
+    from: 0.36
+    to: 0.64
+    label: "WHERE HYDROGEN LISTENS"
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s06
   kind: stat
@@ -54,6 +100,9 @@
   label: "THE DRIFT"
   value: "8-37"
   caption: "HERTZ PER SECOND"
+  resolve: true
+  camera:
+    move: hold
 
 - id: s07
   kind: stat
@@ -62,15 +111,26 @@
   label: "IF IT WAS A PLANET"
   value: "×40"
   caption: "FASTER THAN EARTH'S SPIN"
+  resolve: true
+  camera:
+    move: hold
 
 - id: s08
-  kind: lines
+  kind: figure
   start: 36.0
   end: 42.0
-  label: "THE DIRECTION"
-  rows:
-    - "NO STARS"
-    - "FOR 1,000 LIGHT YEARS"
+  # A person aimed at a direction with nothing in it. This is the film's one
+  # human presence, and the reason it is a story rather than a table of numbers.
+  label: "NO STARS WITHIN 1,000 LIGHT YEARS"
+  scene: dark
+  pose: seated
+  x: 0.46
+  height: 400
+  ground: 1420
+  camera:
+    move: drift
+    amount: 0.016
+    parallax: 0.3
 
 - id: s09
   kind: card
@@ -82,6 +142,12 @@
   venue: "New Scientist"
   date: "1 September 2004"
   stamp: "BEST CANDIDATE"
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: push
+    amount: 0.028
 
 - id: s10
   kind: lines
@@ -91,6 +157,15 @@
   rows:
     - "NOT EXTRATERRESTRIAL"
     - "ALL HYPE AND NOISE"
+  type:
+    enter: rise
+    stagger: 0.2
+  # The turn: the day after the headline.
+  transition:
+    in: veil
+    dur: 0.4
+  camera:
+    move: hold
 
 - id: s11
   kind: lines
@@ -101,6 +176,12 @@
     - "CHANCE"
     - "TELESCOPE NOISE"
     - "A FAULT IN THE INSTRUMENT"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s12
   kind: finale
@@ -110,3 +191,12 @@
     - "THE CANDIDATE STANDS"
     - "THE CLAIM DOES NOT"
   note: "ep006 · New Scientist, 2004"
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

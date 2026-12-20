@@ -1,17 +1,24 @@
 # ep009 · 11 shots over 60 seconds, one per narration line.
 # A shot changes when the voice does; the times are the line starts in script.md.
-# The look is scripts/scene_template.html; nothing here changes it.
+#
+# The hook here is the number, and it is the exception the brief allows: 8.74 x
+# 10^-10 m/s^2 is the smallest figure in any of these films and the whole story
+# is that a push you could never feel turned out to be the spacecraft itself. The
+# digits lock one after another, which is a reading being taken rather than a
+# title card. The Listener is at 37.1, where the film stops being about orbits
+# and becomes about the people who rebuilt two dead spacecraft as thermal models.
 
 - id: s01
   kind: stat
   start: 0.0
   end: 4.6
-  label: THE ANOMALY
+  label: 'SUNWARD, AND CONSTANT'
   value: '8.74'
   caption: x 10^-10 m/s^2
-  bar:
-    value: 0.874
-    note: towards the Sun, constant, unexplained for fourteen years
+  resolve: true
+  camera:
+    move: hold
+
 - id: s02
   kind: lines
   start: 4.6
@@ -21,22 +28,53 @@
   - SUNWARD, AND CONSTANT
   - FOUND IN DOPPLER DATA
   - NAMED IN 1998
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.012
+
 - id: s03
   kind: title
   start: 9.7
   end: 16.7
-  label: 1972 - 2002
+  label: LAUNCHED 1972
   display: PIONEER 10 / 11
   sub: Two spacecraft that would not follow their own orbits
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
+
 - id: s04
   kind: timeline
   start: 16.7
   end: 22.2
   label: FOURTEEN YEARS
   ticks: 14
+  head: true
   from_label: '1998'
   to_label: '2012'
   note: A CRACK IN THE INVERSE-SQUARE LAW
+  camera:
+    move: drift
+    amount: 0.01
+
 - id: s05
   kind: lines
   start: 22.2
@@ -46,6 +84,12 @@
   - THE GENERATORS
   - THE ELECTRONICS
   - OR BOTH
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: hold
+
 - id: s06
   kind: progress
   start: 25.4
@@ -54,33 +98,51 @@
   segments: 11
   caption: ELEVEN DISTANCES, 3 TO 80 AU
   foot: every surface and strut, solved against flight telemetry
+  camera:
+    move: drift
+    amount: 0.012
+
 - id: s07
   kind: stat
   start: 31.3
   end: 37.1
-  label: HEAT AT LAUNCH
+  label: 'HEAT AT LAUNCH · 87.74 YEAR HALF-LIFE'
   value: 2.6 kW
   caption: OF PLUTONIUM
-  bar:
-    value: 1.0
-    note: '87.74 year half-life: it is still warm'
+  resolve: true
+  camera:
+    move: hold
+
 - id: s08
-  kind: still
+  kind: figure
   start: 37.1
   end: 43.0
+  # The one human presence. The physics is in the voice; the picture is the
+  # person who spent years rebuilding two spacecraft to find out what was
+  # pushing them.
   label: THE RECOIL
-  text: Heat leaves the spacecraft unevenly. Every photon carries momentum away from the surface that
-    emitted it. The sum of those momenta is a force, and it points at the Sun.
+  scene: desk
+  pose: seated
+  x: 0.44
+  height: 380
+  ground: 1340
+  camera:
+    move: drift
+    amount: 0.014
+    parallax: 0.3
+
 - id: s09
   kind: stat
   start: 43.0
   end: 49.6
   label: MODEL AGAINST TRACKING
   value: 7.4 / 10.1
-  caption: x 10^-10 m/s^2
-  bar:
-    value: 0.74
-    note: thermal recoil against the Doppler data
+  caption: x 10^-10 m/s^2, THERMAL RECOIL AGAINST THE DOPPLER DATA
+  resolve: true
+  camera:
+    move: push
+    amount: 0.025
+
 - id: s10
   kind: lines
   start: 49.6
@@ -90,6 +152,16 @@
   - MODEL, 7.4 +/- 2.5
   - DATA, 10.1 +/- 1.0
   - NO REAL DIFFERENCE
+  type:
+    enter: rise
+    stagger: 0.12
+  # The turn: the two numbers are the same number.
+  transition:
+    in: veil
+    dur: 0.35
+  camera:
+    move: hold
+
 - id: s11
   kind: finale
   start: 52.9
@@ -98,3 +170,12 @@
   - THE PROBE WAS PUSHING ITSELF
   - NOTHING WAS WRONG WITH GRAVITY
   note: "ep009 · Physical Review Letters, 2012"
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02
