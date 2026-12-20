@@ -151,7 +151,10 @@
   circle_at: 0.3
   land: true
   note_at: 0.66
-  note_x: 0.58
+  # Inside the sheet, under the column, where a note written on the page sits.
+  note_x: 0.30
+  note_y: 596
+  note_size: 66
   margin_note: "Wow!"
   type:
     label_enter: track
