@@ -1,0 +1,119 @@
+# ep026 · fourteen shots over 60 seconds.
+# The carrying number is two: the events the balloon recorded.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.6
+  from: 0
+  to: 2
+  settle: 0.5
+  unit: "EVENTS"
+
+- id: s02
+  kind: still
+  start: 2.6
+  end: 6.4
+  label: "TWO EVENTS"
+  text: "Both rose out of the ice at a steep angle, and neither should have."
+
+- id: s03
+  kind: title
+  start: 6.4
+  end: 10.8
+  label: "THE INSTRUMENT"
+  display: "ANITA"
+  sub: "A balloon over Antarctica, listening in radio"
+
+- id: s04
+  kind: title
+  start: 10.8
+  end: 15.2
+  label: "THE TARGET"
+  display: "NEUTRINOS"
+  sub: "A radio flash in the ice"
+
+- id: s05
+  kind: progress
+  start: 15.2
+  end: 19.8
+  label: "FROM ABOVE"
+  segments: 10
+  caption: "MOST SIGNALS COME DOWN"
+  foot: "an air shower, seen from above"
+
+- id: s06
+  kind: spectrum
+  start: 19.8
+  end: 24.2
+  label: "THE SURFACE"
+  at: 0.5
+  peak: "PHASE FLIP"
+  axis: "REFLECTION"
+
+- id: s07
+  kind: stat
+  start: 24.2
+  end: 28.6
+  label: "THE TWO EVENTS"
+  value: "NO FLIP"
+  caption: "THEY CAME FROM BELOW"
+
+- id: s08
+  kind: still
+  start: 28.6
+  end: 33.0
+  label: "THE READING"
+  text: "A particle that crossed the Earth and came out the other side."
+
+- id: s09
+  kind: title
+  start: 33.0
+  end: 37.2
+  label: "THE CANDIDATE"
+  display: "TAU NEUTRINO"
+  sub: "Allowed by the standard model"
+
+- id: s10
+  kind: stat
+  start: 37.2
+  end: 41.6
+  label: "WHAT IT WOULD COST"
+  value: "×100"
+  caption: "THE FLUX IT NEEDS"
+  bar:
+    value: 1.0
+    note: "two orders of magnitude above every bound"
+
+- id: s11
+  kind: timeline
+  start: 41.6
+  end: 45.8
+  label: "THE BOUNDS"
+  ticks: 20
+  from_label: "AUGER"
+  to_label: "ICECUBE"
+  note: "BOTH RULE IT OUT"
+
+- id: s12
+  kind: still
+  start: 45.8
+  end: 50.2
+  label: "THE OTHER ANSWER"
+  text: "Or the ice itself: tilted layers of firn, reflecting the signal without a flip."
+
+- id: s13
+  kind: still
+  start: 50.2
+  end: 54.4
+  label: "THE TEST"
+  text: "Radar over the same ice would show whether those layers are there."
+
+- id: s14
+  kind: finale
+  start: 54.4
+  end: 60.0
+  rows:
+    - "THE EVENTS ARE REAL"
+    - "THE PARTICLE IS NOT PROVEN"
+  note: "ep026 · PRL 121, 161102"

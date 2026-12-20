@@ -1,0 +1,131 @@
+# ep025 · fourteen shots over 60 seconds.
+# The carrying number is twenty: minutes per hour.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.4
+  from: 0
+  to: 20
+  settle: 0.5
+  unit: "MINUTES"
+
+- id: s02
+  kind: progress
+  start: 2.4
+  end: 6.6
+  label: "ON, THEN OFF"
+  segments: 3
+  caption: "TWENTY MINUTES IN THE HOUR"
+  foot: "the rest of the hour is silence"
+
+- id: s03
+  kind: timeline
+  start: 6.6
+  end: 10.2
+  label: "EVERY HOUR"
+  ticks: 24
+  from_label: "00:00"
+  to_label: "23:00"
+  note: "ON THE HOUR, EVERY HOUR"
+
+- id: s04
+  kind: title
+  start: 10.2
+  end: 14.2
+  label: "JANUARY 1998"
+  display: "5305 kHz"
+  sub: "A carrier with no voice"
+
+- id: s05
+  kind: title
+  start: 14.2
+  end: 18.6
+  label: "THE NAME"
+  display: "BLANK CARRIER"
+  sub: "What the monitors called it first"
+
+- id: s06
+  kind: spectrum
+  start: 18.6
+  end: 23.0
+  label: "NOT BLANK"
+  at: 0.5
+  peak: "250 Hz"
+  axis: "TWO TONES"
+  band:
+    from: 0.45
+    to: 0.55
+    label: "THE SHIFT"
+
+- id: s07
+  kind: still
+  start: 23.0
+  end: 27.4
+  label: "THE SOUND"
+  text: "A low burbling hum: a data signal shifting between two tones, 250 hertz apart."
+
+- id: s08
+  kind: progress
+  start: 27.4
+  end: 31.8
+  label: "ALL DAY"
+  segments: 24
+  caption: "TWENTY MINUTES, EVERY HOUR"
+  foot: "logged around the clock, not on a schedule"
+
+- id: s09
+  kind: lines
+  start: 31.8
+  end: 36.2
+  label: "THREE AT ONCE"
+  rows:
+    - "5305.5 kHz, TWENTY MINUTES"
+    - "5307.5 kHz, FORTY"
+    - "5308 kHz, SIXTY"
+
+- id: s10
+  kind: title
+  start: 36.2
+  end: 40.4
+  label: "TWO COUNTRIES"
+  display: "LITHUANIA"
+  sub: "And southern England, the same signal"
+
+- id: s11
+  kind: timeline
+  start: 40.4
+  end: 45.4
+  label: "AUGUST 2010"
+  ticks: 12
+  from_label: "1998"
+  to_label: "2010"
+  note: "THEN SILENCE"
+
+- id: s12
+  kind: title
+  start: 45.4
+  end: 50.0
+  label: "JANUARY 2014"
+  display: "BACK ON 5305"
+  sub: "Found again by a listener"
+
+- id: s13
+  kind: stat
+  start: 50.0
+  end: 54.6
+  label: "STILL THE HOUR"
+  value: "H+20"
+  caption: "THE CUT-OFF, MOST DAYS"
+  bar:
+    value: 0.9
+    note: "sometimes it ran on past twenty minutes"
+
+- id: s14
+  kind: finale
+  start: 54.6
+  end: 60.0
+  rows:
+    - "IT IS NOT DEAD AIR"
+    - "IT IS A MACHINE KEEPING TIME"
+  note: "ep025 · ENIGMA log, 1998-2014"
