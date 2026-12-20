@@ -83,7 +83,7 @@
   label: "THE ARCHIVE NUMBER"
   value: "1 · 2 · 51"
   caption: "FUND, LIST, CASE"
-  resolve: true
+  resolve: false
   camera:
     move: hold
 
@@ -198,7 +198,7 @@
   label: "THE TAPE"
   value: "12.03.1987"
   caption: "THE DATE ON THE INSTRUCTION"
-  resolve: true
+  resolve: false
   camera:
     move: hold
 

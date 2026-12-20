@@ -61,7 +61,7 @@
   label: "JANUARY 1998"
   value: "5305 kHz"
   caption: "A CARRIER WITH NO VOICE"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.03

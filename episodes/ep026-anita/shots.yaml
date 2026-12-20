@@ -39,7 +39,7 @@
   label: "THE COUNT"
   value: "2"
   caption: "RECORDED BY ANITA"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.03

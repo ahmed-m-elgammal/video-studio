@@ -41,7 +41,7 @@
   label: "THE RECORD"
   value: "176"
   caption: "YEARS IN PRINT"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.03
@@ -181,7 +181,7 @@
   label: "AND THE SOUND"
   value: "0"
   caption: "OF THE TEAM HEARD THE GUN"
-  resolve: true
+  resolve: false
   camera:
     move: hold
 

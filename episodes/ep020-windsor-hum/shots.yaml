@@ -40,7 +40,7 @@
   label: "THE FREQUENCY"
   value: "35 Hz"
   caption: "FELT, NOT HEARD"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.03
@@ -203,7 +203,7 @@
   label: "THE LEAD RESEARCHER"
   value: "99%"
   caption: "I CONSIDER IT SOLVED"
-  resolve: true
+  resolve: false
   camera:
     move: hold
   env:

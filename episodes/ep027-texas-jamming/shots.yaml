@@ -40,7 +40,7 @@
   label: "THE REACH"
   value: "300 km"
   caption: "FROM DALLAS-FORT WORTH"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.03

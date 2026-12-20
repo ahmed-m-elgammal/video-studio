@@ -38,7 +38,7 @@
   label: "THE DELAY"
   value: "3 s"
   caption: "AFTER THE MAIN SIGNAL"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.03
@@ -232,7 +232,7 @@
   label: "WHAT THE PICTURE NEEDED"
   value: "13 s"
   caption: "INSTEAD OF 3"
-  resolve: true
+  resolve: false
   camera:
     move: hold
 
