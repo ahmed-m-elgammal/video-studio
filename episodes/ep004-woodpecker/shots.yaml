@@ -11,8 +11,10 @@
   start: 0.0
   end: 2.8
   # The hook is the tap itself: ten marks landing in a single second, and the
-  # count printed under them. Nothing drawn that was not counted.
-  label: "TEN TAPS A SECOND"
+  # count printed under them. Nothing drawn that was not counted. The eyebrow
+  # names the second the marks occupy; the narration already says the rate, so
+  # the label does not repeat it.
+  label: "ONE SECOND OF TAPPING"
   count: 10
   columns: 10
   stagger: 0.06

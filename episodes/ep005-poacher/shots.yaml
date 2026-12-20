@@ -11,7 +11,9 @@
   kind: still
   start: 0.0
   end: 2.8
-  label: "SEVENTEEN FREQUENCIES"
+  # The narration says the frequency count, so the eyebrow names what is drawn
+  # instead of saying the sentence back at it.
+  label: "THE SAME FIVE DIGITS"
   text: "87383 87383 87383 87383 87383 87383 87383 87383 87383 87383"
   type:
     enter: cut
@@ -59,7 +61,7 @@
   band:
     from: 0.05
     to: 0.95
-    label: "THREE AT ONCE, EVERY HOUR, NOON TO TEN AT NIGHT"
+    label: "THE BAND IT USED"
   foot: "A diagram of the band, not a recording of it."
   camera:
     move: drift
@@ -98,7 +100,7 @@
   kind: stat
   start: 24.6
   end: 34.0
-  label: "THE MESSAGE · 45 MINUTES"
+  label: "THE MESSAGE"
   value: "200×5"
   caption: "EACH GROUP READ TWICE, IN FORTY-FIVE MINUTES"
   resolve: false
