@@ -49,7 +49,7 @@
   kind: spectrum
   start: 8.3
   end: 16.4
-  label: "DIAGRAM, NOT A RECORDING"
+  label: "SHORTWAVE"
   at: 0.14
   peak: "5.422 MHz"
   axis: "5.4 - 16.5 MHz"
@@ -60,6 +60,7 @@
     from: 0.05
     to: 0.95
     label: "THREE AT ONCE, EVERY HOUR, NOON TO TEN AT NIGHT"
+  foot: "A diagram of the band, not a recording of it."
   camera:
     move: drift
     amount: 0.016

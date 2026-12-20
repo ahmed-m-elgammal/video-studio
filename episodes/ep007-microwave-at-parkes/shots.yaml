@@ -125,7 +125,7 @@
   kind: spectrum
   start: 34.2
   end: 39.3
-  label: "JANUARY 2015 · DIAGRAM, NOT A RECORDING"
+  label: "JANUARY 2015 - THE NEW MONITOR"
   at: 0.86
   peak: "2.4 GHz"
   axis: "2.3 - 2.5 GHz"
@@ -136,6 +136,7 @@
     from: 0.78
     to: 0.96
     label: "THE OVEN, NOT THE SKY"
+  foot: "A diagram of the band, not a recording of it."
   camera:
     move: drift
     amount: 0.016

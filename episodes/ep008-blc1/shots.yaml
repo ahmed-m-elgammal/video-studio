@@ -11,7 +11,7 @@
   kind: spectrum
   start: 0.0
   end: 2.9
-  label: "DIAGRAM, NOT A RECORDING"
+  label: "THE CHANNEL"
   at: 0.5
   peak: 982.002 MHz
   axis: 960 - 1087 MHz
@@ -22,6 +22,7 @@
     from: 0.42
     to: 0.58
     label: ONE NARROW CHANNEL
+  foot: "A diagram of the band, not a recording of it."
   camera:
     move: push
     amount: 0.03

@@ -81,7 +81,7 @@
   kind: spectrum
   start: 18.0
   end: 24.0
-  label: "DIAGRAM, NOT A RECORDING"
+  label: "FREQUENCY"
   at: 0.5
   peak: "1420 MHz"
   axis: "THE WATERHOLE"
@@ -92,6 +92,7 @@
     from: 0.36
     to: 0.64
     label: "WHERE HYDROGEN LISTENS"
+  foot: "A diagram of the band, not a recording of it."
   camera:
     move: drift
     amount: 0.016
