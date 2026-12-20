@@ -447,14 +447,16 @@ function filmWeave(t) {
 
 function drawGrainFine(t, amplitude) {
   const frame = Math.round(t * (DATA.fps || 30));
-  const tile = grainTiles[frame % grainTiles.length];
-  /* Two screen pixels per noise pixel. At one pixel the grain is finer and the
-     encoder spends everything it has on it: the same film came out forty times
-     larger, which is grain in the bitrate rather than under the picture. */
+  /* Held for two frames, and two screen pixels per noise pixel. A codec spends
+     its bits on noise before anything else, and every one of these films is
+     re-encoded down to the upload copy a viewer actually sees, where heavy grain
+     turns to mud first. Held grain still reads as film and costs half as much. */
+  const held = frame >> 1;
+  const tile = grainTiles[held % grainTiles.length];
   const step = 2;
   const span = tile.width * step;
-  const ox = (frame * 37) % span;
-  const oy = (frame * 89) % span;
+  const ox = (held * 37) % span;
+  const oy = (held * 89) % span;
   ctx.save();
   ctx.globalAlpha = amplitude;
   ctx.globalCompositeOperation = "screen";
