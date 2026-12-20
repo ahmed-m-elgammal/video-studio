@@ -79,7 +79,9 @@
   start: 18.4
   end: 26.0
   label: "BEFORE HIM"
-  ticks: 22
+  # Three marks, because three dates are in the record: 1918, 1928 and 1937.
+  # Twenty-two ticks would have invented a history.
+  ticks: 3
   from_label: "1918"
   to_label: "1937"
   # The ticks fill towards the year the sign is named after, which is not the
@@ -133,7 +135,7 @@
   caption: "ONE HEARTBEAT"
   axis: "ONE SECOND"
   peak: "ONE CLICK"
-  foot: "A phone held against his chest, 2020."
+  foot: "A diagram of the rhythm, not the recording itself."
   # The camera racks into the peak as it lands: a magnification of the detail,
   # not a caption describing it.
   camera:
