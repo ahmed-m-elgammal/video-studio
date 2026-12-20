@@ -1,0 +1,88 @@
+# ep056 · ten shots over 60 seconds, cut at the narration lines.
+# Times are the cut points of the film.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.0
+  from: 0
+  to: 5
+  settle: 0.55
+  unit: "TIMES"
+
+- id: s02
+  kind: title
+  start: 3.0
+  end: 10.0
+  label: "OCTOBER 1979 - JUNE 1980"
+  display: "THREAT ASSESSMENT"
+  sub: "Five conferences in eight months"
+
+- id: s03
+  kind: still
+  start: 10.0
+  end: 17.0
+  label: "THE MEETING"
+  text: "Convened when the NORAD commander determines there is a possibility of a threat, to determine its nature."
+
+- id: s04
+  kind: stat
+  start: 17.0
+  end: 24.0
+  label: "3 OCTOBER 1979"
+  value: "ONE"
+  caption: "ROCKET BODY, CLOSE TO DECAY"
+
+- id: s05
+  kind: stat
+  start: 24.0
+  end: 31.0
+  label: "9 NOVEMBER 1979"
+  value: "SIMULATED"
+  caption: "DATA FED INTO THE LIVE SYSTEM"
+
+- id: s06
+  kind: stat
+  start: 31.0
+  end: 38.0
+  label: "15 MARCH 1980"
+  value: "FOUR"
+  caption: "SOVIET MISSILES, ONE TRACK POINTING AT THE U.S."
+
+- id: s07
+  kind: stat
+  start: 38.0
+  end: 45.0
+  label: "3 AND 6 JUNE 1980"
+  value: "TWICE"
+  caption: "ONE FAULTY COMPONENT"
+
+- id: s08
+  kind: card
+  start: 45.0
+  end: 51.0
+  label: "THE AUDIT"
+  title: "NORAD's Missile Warning System: What Went Wrong?"
+  authors: "U.S. General Accounting Office"
+  venue: "MASAD-81-30, to the Committee on Government Operations"
+  date: "15 May 1981"
+  stamp: "PREVENTABLE"
+
+- id: s09
+  kind: lines
+  start: 51.0
+  end: 56.6
+  label: "THE WARNING"
+  rows:
+    - "NO SYSTEM COVERS ALL EXCEPTIONS"
+    - "FALSE LAUNCHES COULD RECUR"
+    - "THE FIX WAS PROCEDURAL"
+
+- id: s10
+  kind: finale
+  start: 56.6
+  end: 60.0
+  rows:
+    - "THE SIGNAL WAS IN THE SYSTEM"
+    - "THE RAID WAS NOT"
+  note: "ep056 · GAO MASAD-81-30, 1981"

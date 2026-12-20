@@ -1,0 +1,102 @@
+# ep054 · ten shots over 60 seconds, cut at the narration lines.
+# Times are the cut points of the film.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.0
+  from: 0
+  to: 13
+  settle: 0.55
+  unit: "MICROWATTS / CM²"
+
+- id: s02
+  kind: title
+  start: 3.0
+  end: 9.5
+  label: "MOSCOW, 1953"
+  display: "THE CHANCERY"
+  sub: "A beam from a building across the street"
+
+- id: s03
+  kind: stat
+  start: 9.5
+  end: 16.0
+  label: "FIRST DETECTED"
+  value: "1953"
+  caption: "BY THE EMBASSY'S OWN RADIO OPERATORS"
+  bar:
+    value: 0.18
+    note: "The year the U.S. occupied the Chancery building"
+
+- id: s04
+  kind: stat
+  start: 16.0
+  end: 23.0
+  label: "AT ITS PEAK"
+  value: "14 h"
+  caption: "PER DAY"
+  bar:
+    value: 0.58
+    note: "Signal 3A, codenamed MUTS, up to fourteen hours a day"
+
+- id: s05
+  kind: timeline
+  start: 23.0
+  end: 29.0
+  label: "THE COMPLAINTS"
+  ticks: 9
+  from_label: "1967"
+  to_label: "1976"
+  note: "THE BEAM STAYED ON"
+
+- id: s06
+  kind: card
+  start: 29.0
+  end: 36.0
+  label: "THE CALL"
+  title: "Kissinger to Dobrynin"
+  authors: "Telephone transcript"
+  venue: "9 December 1975"
+  date: "1975"
+  stamp: "ASKED"
+
+- id: s07
+  kind: lines
+  start: 36.0
+  end: 43.0
+  label: "THE DEPARTMENT'S OWN BRIEFING"
+  rows:
+    - "SOME FLOORS ABOVE THE SOVIET STANDARD"
+    - "POWER REDUCED AFTER MAY 1975"
+    - "THE DEPARTMENT WANTED IT OFF"
+
+- id: s08
+  kind: card
+  start: 43.0
+  end: 49.5
+  label: "THE STUDY"
+  title: "Project PANDORA"
+  authors: "Central Intelligence Agency"
+  venue: "Effects of the beam on behaviour"
+  date: "1970s"
+  stamp: "NOTHING FOUND"
+
+- id: s09
+  kind: lines
+  start: 49.5
+  end: 56.6
+  label: "WHAT THE FILES LEAVE OPEN"
+  rows:
+    - "MIND CONTROL: DISCREDITED"
+    - "JAMMING OUR LISTENING: POSSIBLE"
+    - "POWERING THEIR BUGS: POSSIBLE"
+
+- id: s10
+  kind: finale
+  start: 56.6
+  end: 60.0
+  rows:
+    - "THE EXPOSURE IS IN THE RECORD"
+    - "THE PURPOSE IS NOT"
+  note: "ep054 · State Department Fact Sheet, Signal 3A"

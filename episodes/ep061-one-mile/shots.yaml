@@ -1,0 +1,85 @@
+# ep061 · ten shots over 60 seconds, cut at the narration lines.
+# Times are the cut points of the film.
+
+- id: s01
+  kind: stat
+  start: 0.0
+  end: 3.2
+  label: "THE TOW"
+  value: "1 MILE"
+  caption: "OF ANTENNA BEHIND THE AIRCRAFT"
+
+- id: s02
+  kind: title
+  start: 3.2
+  end: 10.5
+  label: "SEA OF JAPAN"
+  display: "THE TOWED ANTENNA"
+  sub: "An RB-47 listening for Soviet radars"
+
+- id: s03
+  kind: lines
+  start: 10.5
+  end: 17.5
+  label: "WHAT WAS NOT KNOWN"
+  rows:
+    - "TRANSMITTER POWER"
+    - "RECEIVER SENSITIVITY"
+    - "WHERE THE RADARS WERE"
+
+- id: s04
+  kind: stat
+  start: 17.5
+  end: 24.5
+  label: "THE TEST"
+  value: "5,000 ft"
+  caption: "DOWN, THEN BACK TO CRUISE"
+
+- id: s05
+  kind: still
+  start: 24.5
+  end: 31.5
+  label: "WHAT THE GROUND HEARD"
+  text: "A nearby U.S. signals station confirmed the Soviet radar had observed the aircraft's altitude change."
+
+- id: s06
+  kind: still
+  start: 31.5
+  end: 38.0
+  label: "WHAT THE AIRCRAFT HEARD"
+  text: "Its own warning receivers confirmed no other radars were tracking it at the time."
+
+- id: s07
+  kind: stat
+  start: 38.0
+  end: 45.0
+  label: "THE ANSWER"
+  value: "HEIGHT"
+  caption: "THE TALL KING RADAR COULD MEASURE IT"
+
+- id: s08
+  kind: stat
+  start: 45.0
+  end: 51.5
+  label: "WHAT ELSE CAME OUT"
+  value: "LOWER"
+  caption: "SOVIET LOW-ALTITUDE COVERAGE, BETTER THAN ESTIMATED"
+
+- id: s09
+  kind: lines
+  start: 51.5
+  end: 56.6
+  label: "THE CONSEQUENCE"
+  rows:
+    - "THE ESTIMATE WAS TOO HIGH"
+    - "SAC CHANGED ITS PENETRATION ALTITUDE"
+    - "LOWER, AND SURVIVABLE"
+
+- id: s10
+  kind: finale
+  start: 56.6
+  end: 60.0
+  rows:
+    - "THE ESTIMATE WAS WRONG"
+    - "THE MEASUREMENT MOVED THE BOMBERS"
+  note: "ep061 · Studies in Intelligence, CIA"

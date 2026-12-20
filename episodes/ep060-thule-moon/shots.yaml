@@ -1,0 +1,95 @@
+# ep060 · ten shots over 60 seconds, cut at the narration lines.
+# Times are the cut points of the film.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.2
+  from: 0
+  to: 5
+  settle: 0.55
+  unit: "DAYS"
+
+- id: s02
+  kind: title
+  start: 3.2
+  end: 10.5
+  label: "THULE, GREENLAND"
+  display: "BMEWS"
+  sub: "Operational 30 September 1960"
+
+- id: s03
+  kind: stat
+  start: 10.5
+  end: 17.0
+  label: "THE COVERAGE"
+  value: "160°"
+  caption: "FOUR SECTORS OF AZIMUTH"
+  bar:
+    value: 0.44
+    note: "Four sections, a total azimuth scan of 160 degrees"
+
+- id: s04
+  kind: spectrum
+  start: 17.0
+  end: 24.0
+  label: "5 OCTOBER 1960"
+  at: 0.5
+  peak: "ECHO"
+  axis: "ONE THULE FAN"
+  band:
+    from: 0.3
+    to: 0.7
+    label: "READ AS A MISSILE THREAT"
+
+- id: s05
+  kind: lines
+  start: 24.0
+  end: 31.0
+  label: "THE ALARM"
+  rows:
+    - "NO IMPACT POINTS PREDICTED"
+    - "NORAD TREATED IT AS FALSE"
+    - "SAC TREATED IT AS FALSE"
+
+- id: s06
+  kind: stat
+  start: 31.0
+  end: 38.0
+  label: "THE INVESTIGATION"
+  value: "THE MOON"
+  caption: "RADAR ECHOES"
+
+- id: s07
+  kind: still
+  start: 38.0
+  end: 45.0
+  label: "THE FIX"
+  text: "Improved gating procedures were instituted, to prevent another false moon alarm."
+
+- id: s08
+  kind: lines
+  start: 45.0
+  end: 51.5
+  label: "WHAT HAD NOT HAPPENED"
+  rows:
+    - "NO FAILURE OF THE RADAR"
+    - "NO MISSILES IN THE AIR"
+    - "ONE FALSE ALARM"
+
+- id: s09
+  kind: stat
+  start: 51.5
+  end: 56.6
+  label: "WHERE THE FAULT SAT"
+  value: "FILTERING"
+  caption: "NOT THE RADAR"
+
+- id: s10
+  kind: finale
+  start: 56.6
+  end: 60.0
+  rows:
+    - "THE ECHO WAS REAL"
+    - "THE ATTACK WAS NOT"
+  note: "ep060 · IDA Study S-467, 1975"

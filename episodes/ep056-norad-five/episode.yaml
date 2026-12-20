@@ -1,0 +1,50 @@
+# ep056: NORAD's five threat assessment conferences, 1979-1980. Written from the
+# GAO's own audit of the missile warning system.
+# Every value here is read by the renderer and the publisher.
+
+number: 56
+slug: norad-five
+title: "Five Times in Eight Months"
+
+description: |
+  Between October 1979 and June 1980 the North American Air Defense Command convened a threat assessment conference five times. One alarm came from a rocket body falling out of orbit, one from a training tape fed into the live system, one from a Soviet exercise, two from a single faulty component. The GAO's 1981 audit says which of them were preventable.
+
+tags:
+  - norad
+  - false alarm
+  - cold war
+  - nuclear warning
+  - gao
+  - declassified
+  - cheyenne mountain
+  - missile warning
+  - audit
+  - science documentary
+
+# Source names from sources.md, in the order they appear under the video.
+sources:
+  - gao-list
+  - gao-nov9
+  - gao-finding
+
+# YouTube
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+# The film
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 056"
+  right: "FIVE TIMES IN EIGHT MONTHS"
+
+thumbnail: ""

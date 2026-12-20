@@ -1,0 +1,96 @@
+# ep058 · ten shots over 60 seconds, cut at the narration lines.
+# Times are the cut points of the film.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.0
+  from: 0
+  to: 15
+  settle: 0.55
+  unit: "REPORTS"
+
+- id: s02
+  kind: title
+  start: 3.0
+  end: 10.0
+  label: "GULF OF TONKIN, AUGUST 1964"
+  display: "FIFTEEN"
+  sub: "Published intercept reports"
+
+- id: s03
+  kind: counter
+  start: 10.0
+  end: 17.5
+  from: 15
+  to: 122
+  settle: 0.6
+  unit: "IN THE FILE"
+
+- id: s04
+  kind: card
+  start: 17.5
+  end: 24.5
+  label: "THE STUDY"
+  title: "Skunks, Bogies, Silent Hounds, and the Flying Fish"
+  authors: "Robert J. Hanyok, Center for Cryptologic History"
+  venue: "Cryptologic Quarterly, released under FOIA"
+  date: "2005"
+  stamp: "NO ATTACK"
+
+- id: s05
+  kind: lines
+  start: 24.5
+  end: 31.5
+  label: "WHAT HANOI'S NAVY WAS DOING"
+  rows:
+    - "SALVAGING TWO BOATS"
+    - "DAMAGED ON 2 AUGUST"
+    - "NOT ATTACKING"
+
+- id: s06
+  kind: stat
+  start: 31.5
+  end: 38.5
+  label: "WHAT WAS LEFT OUT"
+  value: "90%"
+  caption: "OF THE RELEVANT INTERCEPTS"
+  bar:
+    value: 0.9
+    note: "The withheld information constituted nearly 90 percent of all available SIGINT"
+
+- id: s07
+  kind: lines
+  start: 38.5
+  end: 45.0
+  label: "THE HISTORIAN'S WORD FOR IT"
+  rows:
+    - "NOT A CONSPIRACY"
+    - "ANALYTIC ERROR"
+    - "CONTRARY EVIDENCE NOT WEIGHED"
+
+- id: s08
+  kind: lines
+  start: 45.0
+  end: 51.0
+  label: "WHAT THE REPORTS CARRIED"
+  rows:
+    - "SEVERE ANALYTIC ERRORS"
+    - "UNEXPLAINED TRANSLATION CHANGES"
+    - "TWO UNRELATED EVENTS JOINED"
+
+- id: s09
+  kind: still
+  start: 51.0
+  end: 56.6
+  label: "THE RECORD"
+  text: "The intercepts existed. The attack they were said to prove did not."
+
+- id: s10
+  kind: finale
+  start: 56.6
+  end: 60.0
+  rows:
+    - "FIFTEEN REPORTS WENT OUT"
+    - "A HUNDRED AND TWENTY-TWO EXISTED"
+  note: "ep058 · NSA Cryptologic Quarterly, 2005 release"

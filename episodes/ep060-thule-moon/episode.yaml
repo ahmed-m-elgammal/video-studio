@@ -1,0 +1,51 @@
+# ep060: the Thule moon alarm of 5 October 1960. Written from the declassified
+# IDA history of U.S. warning, not from the "near miss" retellings.
+# Every value here is read by the renderer and the publisher.
+
+number: 60
+slug: thule-moon
+title: "The Moon Over Thule"
+
+description: |
+  The ballistic missile radar at Thule went operational on 30 September 1960. Five days later its echoes were read as a possible missile threat, and the investigation found they were returns from the moon. Nothing had failed. The filtering had simply never been asked about the moon.
+
+tags:
+  - bmews
+  - thule
+  - greenland
+  - norad
+  - cold war
+  - declassified
+  - false alarm
+  - radar
+  - ida
+  - science documentary
+
+# Source names from sources.md, in the order they appear under the video.
+sources:
+  - ida-ioc
+  - ida-azimuth
+  - ida-moon
+  - ida-gating
+
+# YouTube
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+# The film
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 060"
+  right: "THE MOON OVER THULE"
+
+thumbnail: ""

@@ -1,0 +1,91 @@
+# ep057 · ten shots over 60 seconds, cut at the narration lines.
+# Times are the cut points of the film.
+
+- id: s01
+  kind: stat
+  start: 0.0
+  end: 3.2
+  label: "BRITAIN'S SHARE"
+  value: "£1.4m"
+  caption: "CAPITAL CONTRIBUTION"
+
+- id: s02
+  kind: title
+  start: 3.2
+  end: 10.5
+  label: "ORFORD NESS, SUFFOLK"
+  display: "COBRA MIST"
+  sub: "An over-the-horizon radar, built to look east"
+
+- id: s03
+  kind: timeline
+  start: 10.5
+  end: 17.0
+  label: "ITS LIFE"
+  ticks: 12
+  from_label: "1972"
+  to_label: "1973"
+  note: "CLOSED"
+
+- id: s04
+  kind: lines
+  start: 17.0
+  end: 24.0
+  label: "THE NOISE"
+  rows:
+    - "HEARD ON THE RETURNS"
+    - "TESTS COULD NOT FIND IT"
+    - "THE SOURCE WAS NEVER NAMED"
+
+- id: s05
+  kind: stat
+  start: 24.0
+  end: 31.0
+  label: "WHAT LATER WORK SUGGESTED"
+  value: "ON LAND"
+  caption: "SOVIET COUNTERMEASURES NOT RULED OUT"
+
+- id: s06
+  kind: still
+  start: 31.0
+  end: 38.0
+  label: "2 JULY 1973"
+  text: "A private notice question in the House of Lords: why the station had closed without warning, and what the taxpayer had put into it."
+
+- id: s07
+  kind: card
+  start: 38.0
+  end: 46.0
+  label: "THE ANSWER"
+  title: "Orfordness Radar Research Station"
+  authors: "Secretary of State for Defence, Lord Carrington"
+  venue: "House of Lords, Hansard vol. 344"
+  date: "2 July 1973"
+  stamp: "NOT RENEWED"
+
+- id: s08
+  kind: stat
+  start: 46.0
+  end: 52.0
+  label: "THE QUESTION PUT TO HIM"
+  value: "A DEAL?"
+  caption: "HE SAID NO"
+
+- id: s09
+  kind: lines
+  start: 52.0
+  end: 56.6
+  label: "WHAT THE RECORD HOLDS"
+  rows:
+    - "£1.4 MILLION, ITEMISED"
+    - "ONE MONTH'S NOTICE"
+    - "ONE SENTENCE OF REASON"
+
+- id: s10
+  kind: finale
+  start: 56.6
+  end: 60.0
+  rows:
+    - "THE COST IS ITEMISED"
+    - "THE INTERFERENCE IS NOT"
+  note: "ep057 · Hansard, 2 July 1973"

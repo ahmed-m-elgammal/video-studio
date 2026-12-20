@@ -1,0 +1,99 @@
+# ep055 · ten shots over 60 seconds, cut at the narration lines.
+# Times are the cut points of the film.
+
+- id: s01
+  kind: stat
+  start: 0.0
+  end: 3.2
+  label: "THE COUNT"
+  value: "SEVERAL HUNDRED"
+  caption: "SIGNALS OF UNKNOWN ORIGIN"
+
+- id: s02
+  kind: title
+  start: 3.2
+  end: 10.0
+  label: "VELA, 1980"
+  display: "THE ZOO"
+  sub: "What the bhangmeters could not place"
+
+- id: s03
+  kind: stat
+  start: 10.0
+  end: 17.0
+  label: "ON EACH SATELLITE"
+  value: "2"
+  caption: "BHANGMETERS, AT DIFFERENT SENSITIVITIES"
+  bar:
+    value: 0.2
+    note: "One more sensitive, one less, so a wide range of brightness is recorded"
+
+- id: s04
+  kind: progress
+  start: 17.0
+  end: 24.0
+  label: "EVERY TRIGGER"
+  segments: 8
+  caption: "LIGHTNING, COSMIC RAYS, LAMPS, SUNLIGHT"
+  foot: "hundreds of thousands recorded"
+
+- id: s05
+  kind: lines
+  start: 24.0
+  end: 31.0
+  label: "THE PANEL'S WORD FOR THEM"
+  rows:
+    - "ZOO EVENTS"
+    - "OF UNKNOWN ORIGIN"
+    - "NOT SATISFACTORILY UNDERSTOOD"
+
+- id: s06
+  kind: spectrum
+  start: 31.0
+  end: 38.5
+  label: "22 SEPTEMBER 1979"
+  at: 0.5
+  peak: "DOUBLE FLASH"
+  axis: "SOUTH ATLANTIC"
+  band:
+    from: 0.34
+    to: 0.66
+    label: "ONE BHANGMETER"
+
+- id: s07
+  kind: card
+  start: 38.5
+  end: 46.0
+  label: "THE PANEL"
+  title: "Ad Hoc Panel Report on the September 22 Event"
+  authors: "J. P. Ruina and others, for the Office of Science and Technology Policy"
+  venue: "Executive Office of the President"
+  date: "17 July 1980"
+  stamp: "THREE MEETINGS"
+
+- id: s08
+  kind: stat
+  start: 46.0
+  end: 52.0
+  label: "THE FINDING"
+  value: "PROBABLY NOT"
+  caption: "A NUCLEAR EXPLOSION"
+
+- id: s09
+  kind: lines
+  start: 52.0
+  end: 56.6
+  label: "WHY"
+  rows:
+    - "ORIGIN CLOSE TO THE SATELLITE"
+    - "NOT NEAR THE GROUND"
+    - "POSSIBLY A METEOROID STRIKE"
+
+- id: s10
+  kind: finale
+  start: 56.6
+  end: 60.0
+  rows:
+    - "THE FLASH GOT A VERDICT"
+    - "THE ZOO NEVER DID"
+  note: "ep055 · OSTP Ad Hoc Panel Report, 1980"
