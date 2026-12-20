@@ -1,0 +1,109 @@
+# ep003 · twelve shots over 60 seconds, one per narration line.
+# Times are the cut points of the finished film.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.6
+  from: 0
+  to: 6
+  settle: 0.55
+  unit: "TIMES EXPECTED"
+
+- id: s02
+  kind: title
+  start: 2.6
+  end: 7.5
+  label: "JULY 2006"
+  display: "ARCADE"
+  sub: "Palestine, Texas"
+
+- id: s03
+  kind: title
+  start: 7.5
+  end: 12.5
+  label: "THE INSTRUMENT"
+  display: "SEVEN"
+  sub: "Radiometers, cooled with liquid helium"
+
+- id: s04
+  kind: title
+  start: 12.5
+  end: 18.0
+  label: "THE PLAN"
+  display: "FIRST STARS"
+  sub: "The faint heat of the earliest galaxies"
+
+- id: s05
+  kind: stat
+  start: 18.0
+  end: 24.0
+  label: "WHAT IT FOUND"
+  value: "×6"
+  caption: "LOUDER THAN PREDICTED"
+  bar:
+    value: 1.0
+    note: "six times the radio background anyone expected to find"
+
+- id: s06
+  kind: spectrum
+  start: 24.0
+  end: 30.5
+  label: "THE EXCESS"
+  at: 0.35
+  peak: "50 mK"
+  axis: "3 TO 90 GHZ"
+
+- id: s07
+  kind: progress
+  start: 30.5
+  end: 36.0
+  label: "THE VIEW"
+  segments: 7
+  caption: "SEVEN PER CENT OF THE SKY"
+  foot: "120,000 feet above Texas"
+
+- id: s08
+  kind: lines
+  start: 36.0
+  end: 42.0
+  label: "RULED OUT"
+  rows:
+    - "PRIMORDIAL STARS"
+    - "KNOWN RADIO SOURCES"
+
+- id: s09
+  kind: lines
+  start: 42.0
+  end: 47.5
+  label: "ALSO RULED OUT"
+  rows:
+    - "RADIO GALAXIES"
+    - "NOT ENOUGH OF THEM"
+
+- id: s10
+  kind: title
+  start: 47.5
+  end: 52.0
+  label: "IT HAS A NAME"
+  display: "SPACE ROAR"
+  sub: "Six times the sky we can account for"
+
+- id: s11
+  kind: timeline
+  start: 52.0
+  end: 56.0
+  label: "SINCE JULY 2006"
+  ticks: 20
+  from_label: "2006"
+  to_label: "2026"
+  note: "NO SOURCE"
+
+- id: s12
+  kind: finale
+  start: 56.0
+  end: 60.0
+  rows:
+    - "THE MEASUREMENT STANDS"
+    - "THE SOURCE DOES NOT"
+  note: "ep003 · every claim in sources.md"

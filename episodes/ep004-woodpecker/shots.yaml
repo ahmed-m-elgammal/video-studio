@@ -56,11 +56,11 @@
   start: 27.4
   end: 29.5
   label: "POWER"
-  value: "TENS"
-  caption: "OF MEGAWATTS, ESTIMATED"
+  value: "10"
+  caption: "MEGAWATTS, RADIATED, ESTIMATED"
   bar:
     value: 1.0
-    note: "1977: monitoring engineers said 20 or 40 MW or more"
+    note: "effective radiated power, antenna gain included; the transmitter output was far lower"
 
 - id: s07
   kind: title
