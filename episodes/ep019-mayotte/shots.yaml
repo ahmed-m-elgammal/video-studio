@@ -154,7 +154,7 @@
   label: "ON THE BOTTOM"
   value: "820 m"
   caption: "A NEW EDIFICE"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.035
@@ -181,7 +181,7 @@
   label: "DEPTH"
   value: ">55 km"
   caption: "WHERE THE MAGMA STARTED"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.03
@@ -193,7 +193,7 @@
   label: "DRAINED"
   value: "1.3 km³"
   caption: "FROM A RESERVOIR 25-35 KM DOWN"
-  resolve: true
+  resolve: false
   grain: 0.022
   camera:
     move: hold

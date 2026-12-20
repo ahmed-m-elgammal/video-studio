@@ -183,7 +183,7 @@
   label: "THE WRECK"
   value: "530 FT"
   caption: "TWO PIECES, FOUND 14 NOVEMBER"
-  resolve: true
+  resolve: false
   grain: 0.022
   camera:
     move: push

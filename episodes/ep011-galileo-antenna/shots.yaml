@@ -229,7 +229,7 @@
   label: "ONE IMAGE"
   value: "9 h"
   caption: "160 BITS PER SECOND, AFTER THE SOFTWARE UPDATES"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.035
