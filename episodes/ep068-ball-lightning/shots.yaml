@@ -1,14 +1,23 @@
 # ep068 · ten shots over 60 seconds, one per narration line.
-# The number that carries the film is 1.3 seconds of video. The turn is the
-# spectrum shot: the lines are real, and they do not choose between theories.
+#
+# The hook is the length of the record: one point three seconds of video, shown
+# as a playhead crossing the only clip that exists, from white to red. The film
+# then walks back to the instruments that happened to be pointed the right way.
+# No Listener: nothing in this story turns on a person. The ball appeared, the
+# spectrometers read it, and the record is a spectrum.
 
 - id: s01
-  kind: stat
+  kind: timeline
   start: 0.0
   end: 4.0
-  label: "JULY 2012 · QINGHAI"
-  value: "1.3 s"
-  caption: "OF VIDEO, AND ONE SPECTRUM"
+  label: "THE WHOLE RECORD"
+  ticks: 13
+  head: true
+  from_label: "WHITE"
+  to_label: "RED"
+  note: "ONE POINT THREE SECONDS"
+  camera:
+    move: hold
 
 - id: s02
   kind: title
@@ -17,6 +26,27 @@
   label: "A LIGHTNING CAMPAIGN"
   display: "QINGHAI PLATEAU"
   sub: "Northwest China, watching ordinary storms"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: push
+    amount: 0.035
+    parallax: 0.4
+  env:
+    light:
+      x: 0.5
+      y: 0.36
+      r: 0.78
+      strength: 0.08
+    horizon:
+      y: 0.64
+      alpha: 0.12
 
 - id: s03
   kind: still
@@ -24,6 +54,12 @@
   end: 17.0
   label: "THE SET-UP"
   text: "Spectrometers, aimed at ordinary lightning, on a plateau where it is frequent."
+  type:
+    enter: mask
+  grain: 0.02
+  camera:
+    move: drift
+    amount: 0.018
 
 - id: s04
   kind: stat
@@ -32,6 +68,15 @@
   label: "THE STRIKE"
   value: "900 m"
   caption: "FROM THE SPECTROMETERS"
+  resolve: false
+  camera:
+    move: push
+    amount: 0.03
+  env:
+    ticks:
+      y: 0.58
+      count: 28
+      alpha: 0.09
 
 - id: s05
   kind: stat
@@ -40,6 +85,10 @@
   label: "THE BALL"
   value: "5 m"
   caption: "THE GLOW, AS RECORDED"
+  resolve: false
+  camera:
+    move: push
+    amount: 0.035
 
 - id: s06
   kind: lines
@@ -50,19 +99,30 @@
     - "DRIFTED 10 METRES"
     - "ROSE ABOUT 3 METRES"
     - "WHITE, THEN RED"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s07
   kind: spectrum
   start: 37.0
   end: 44.0
-  label: "THE SPECTRUM"
+  label: "THE SPECTRUM · DRAWN, NOT RECORDED"
   at: 0.45
-  peak: "Si I"
   axis: "400-1000 NANOMETRES"
+  reveal: true
+  reveal_at: 0.42
+  bins: 240
   band:
     from: 0.35
     to: 0.55
     label: "SILICON · IRON · CALCIUM"
+  # The lines are the record, so the frame sits still and lets them arrive.
+  camera:
+    move: hold
 
 - id: s08
   kind: stat
@@ -71,13 +131,29 @@
   label: "FIRST OF ITS KIND"
   value: "1"
   caption: "EMISSION SPECTRUM OF BALL LIGHTNING"
+  resolve: false
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s09
-  kind: still
+  kind: figure
   start: 50.0
   end: 56.0
-  label: "WHAT IT DOES NOT DO"
-  text: "Silicon, iron and calcium are soil, not air. The glow carried all three."
+  # The human turn: a lightning specialist looked at the spectrum and said the
+  # data do not choose between the theories, and that the thing seems to be
+  # made of dirt. Somebody read it.
+  label: "A LIGHTNING SPECIALIST'S VERDICT"
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 440
+  ground: 1420
+  grain: 0.024
+  camera:
+    move: drift
+    amount: 0.016
+    parallax: 0.3
 
 - id: s10
   kind: finale
@@ -87,3 +163,13 @@
     - "THE SPECTRUM STANDS"
     - "THE BALL OF AIR DOES NOT"
   note: "ep068 · Phys. Rev. Lett. 112, 2014"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02

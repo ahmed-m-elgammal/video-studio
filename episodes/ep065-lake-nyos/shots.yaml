@@ -1,29 +1,80 @@
 # ep065 · eleven shots over 60 seconds, one per narration line.
-# The number that carries the film is one cubic kilometre, and it is checked
-# against the only other measurement the report has: ninety centimetres of lake.
+#
+# The hook is the check itself: a cubic kilometre of gas measured against a
+# shoreline that fell ninety centimetres. Two figures that do not look like they
+# belong in the same sentence, side by side in the first frame. The volume then
+# arrives as the explanation of that, and the film goes back to the night.
+#
+# The report is the record, and it behaves like a sheet when it appears: the
+# card carries the paper, and the volume it calculated is already on screen
+# before the viewer is told where it came from.
 
 - id: s01
-  kind: stat
+  kind: lines
   start: 0.0
   end: 3.4
-  label: "LAKE NYOS · 21 AUGUST 1986"
-  value: "1 km³"
-  caption: "OF CARBON DIOXIDE, RELEASED"
+  label: "THE CHECK"
+  rows:
+    - "1 KM³ OF GAS"
+    - "90 CM OF SHORELINE"
+  type:
+    enter: rise
+    stagger: 0.22
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s02
-  kind: title
+  kind: stat
   start: 3.4
   end: 9.4
-  label: "NORTHWEST CAMEROON"
-  display: "LAKE NYOS"
-  sub: "A crater lake in the mountains"
+  label: "WHAT THE CALCULATION GAVE"
+  value: "1 km³"
+  caption: "OF CARBON DIOXIDE, RELEASED"
+  resolve: false
+  # The number is the explanation of the pairing, so it follows it in.
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: push
+    amount: 0.045
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
 
 - id: s03
-  kind: still
+  kind: title
   start: 9.4
   end: 15.0
   label: "21 AUGUST 1986"
-  text: "By 9:30 that evening the weather was calm and the air was cool."
+  display: "LAKE NYOS"
+  sub: "Northwest Cameroon"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: drift
+    amount: 0.022
+    parallax: 0.45
+  env:
+    light:
+      x: 0.5
+      y: 0.34
+      r: 0.7
+      strength: 0.07
+    horizon:
+      y: 0.62
+      alpha: 0.13
+    mass:
+      y: 0.8
+      edge: 0.16
 
 - id: s04
   kind: stat
@@ -32,21 +83,52 @@
   label: "THE SOUND"
   value: "15-20 s"
   caption: "OF RUMBLING, THEN A WARM SMELL"
+  resolve: false
+  camera:
+    move: push
+    amount: 0.03
+  env:
+    ticks:
+      y: 0.58
+      count: 30
+      alpha: 0.09
 
 - id: s05
   kind: still
   start: 20.0
   end: 25.4
   label: "WHAT WAS SEEN"
-  text: "A white cloud came off the lake and flowed downhill into the valleys."
+  # The record's own detail about the cloud, not the narration's sentence: the
+  # report measured how high it stood above the rim before it went down.
+  text: "The cloud rose about a hundred metres above the crater rim, then flowed downhill."
+  type:
+    enter: mask
+  grain: 0.02
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.3
+  env:
+    mass:
+      y: 0.76
+      edge: 0.14
 
 - id: s06
-  kind: stat
+  kind: figure
   start: 25.4
   end: 31.0
-  label: "THE DEAD"
-  value: "1,700+"
-  caption: "AT LEAST, BELOW THE LAKE"
+  # The one human presence, where the film becomes about people: the cloud went
+  # down into the villages. Standing at the shore, small against the ground line.
+  label: "AT LEAST 1,700 PEOPLE"
+  scene: dark
+  pose: standing
+  x: 0.42
+  height: 430
+  ground: 1400
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
 
 - id: s07
   kind: counter
@@ -57,35 +139,67 @@
   settle: 0.6
   unit: "CENTIMETRES"
   label: "THE LAKE LEVEL FELL"
+  # The only instrument the report had for the volume: a waterline.
+  camera:
+    move: push
+    amount: 0.03
+  env:
+    ticks:
+      y: 0.56
+      count: 24
+      alpha: 0.1
 
 - id: s08
-  kind: stat
+  kind: card
   start: 36.0
   end: 41.0
-  label: "THE CHECK"
-  value: "1 km³"
-  caption: "AND THE SHORELINE MOVED 90 CM"
-
-- id: s09
-  kind: card
-  start: 41.0
-  end: 47.0
   label: "THE REPORT"
   title: "The 21 August 1986 Lake Nyos Gas Disaster, Cameroon"
   authors: "M. L. Tuttle and the U.S. scientific team"
-  venue: "U.S. Geological Survey Open-File Report 87-97"
+  venue: "USGS Open-File Report 87-97"
   date: "1987"
-  stamp: "NO ERUPTION"
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: pull
+    amount: 0.025
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.46
+      r: 0.6
+      strength: 0.07
+
+- id: s09
+  kind: lines
+  start: 41.0
+  end: 47.0
+  label: "WHAT THE GAS WAS"
+  rows:
+    - "MAGMATIC"
+    - "HELD IN THE BOTTOM WATER"
+    - "THEN RELEASED"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s10
-  kind: lines
+  kind: stat
   start: 47.0
   end: 53.0
   label: "WHAT THE REPORT RULES OUT"
-  rows:
-    - "NO VOLCANIC ERUPTION"
-    - "NO DIRECT VOLCANIC ACTIVITY"
-    - "THE GAS CAME FROM MAGMATIC SOURCES"
+  value: "NONE"
+  caption: "DIRECT VOLCANIC ACTIVITY"
+  resolve: true
+  # Nothing moves: the finding is an absence, and the frame should sit with it.
+  camera:
+    move: hold
+  grain: 0.022
 
 - id: s11
   kind: finale
@@ -95,3 +209,14 @@
     - "THE CUBIC KILOMETRE STANDS"
     - "THE ERUPTION DOES NOT"
   note: "ep065 · USGS Open-File Report 87-97, 1987"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  # The breath before the last line.
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02
