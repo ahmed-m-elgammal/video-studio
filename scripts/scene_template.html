@@ -461,6 +461,13 @@ function shotLines(s, p) {
      under half a second. This is the one place in the film where anything moves
      at speed, and it only happens because the shot is marked `punch`. */
   const fast = !!s.punch;
+  /* Every row in the block takes the size the longest row needs. Fitting each
+     row on its own gives a shot whose lines are different sizes, which reads as
+     a mistake rather than as emphasis. */
+  const rowSize = rows.reduce(
+    (smallest, row) => Math.min(smallest, fitSize(row.toUpperCase(), 900, size, { weight: "600", family: SANS, tracking: 3 })),
+    size,
+  );
   rows.forEach((row, i) => {
     const y = 720 + i * 150;
     if (fast) {
@@ -476,7 +483,7 @@ function shotLines(s, p) {
       ctx.translate(90, y + dy);
       ctx.scale(sc, sc);
       rule(0, -74, 640 * e, -74, COL.faint, 2);
-      text(row.toUpperCase(), 0, 0, { size: fitSize(row.toUpperCase(), 900, size, { weight: "600", family: SANS, tracking: 3 }), weight: "600", family: SANS, tracking: 3 });
+      text(row.toUpperCase(), 0, 0, { size: rowSize, weight: "600", family: SANS, tracking: 3 });
       ctx.restore();
       return;
     }
@@ -485,7 +492,7 @@ function shotLines(s, p) {
     ctx.save();
     ctx.globalAlpha = alpha;
     rule(90, y - 74, 90 + 640 * easeOut((p - 0.1 - i * 0.18) / 0.4), y - 74, COL.faint, 2);
-    text(row.toUpperCase(), 90, y, { size: fitSize(row.toUpperCase(), 900, size, { weight: "600", family: SANS, tracking: 3 }), weight: "600", family: SANS, tracking: 3 });
+    text(row.toUpperCase(), 90, y, { size: rowSize, weight: "600", family: SANS, tracking: 3 });
     ctx.restore();
   });
 }
@@ -692,10 +699,14 @@ function shotCard(s, p) {
 
 function shotFinale(s, p) {
   const rows = s.rows || [];
+  const blockSize = rows.reduce(
+    (smallest, row) => Math.min(smallest, fitSize(row.toUpperCase(), 900, 96, { weight: "700", family: SANS, tracking: 3 })),
+    96,
+  );
   rows.forEach((row, i) => {
     const alpha = appear(p, 0.05 + i * 0.22);
     if (alpha <= 0) return;
-    const size = fitSize(row, 900, 96, { weight: "700", family: SANS, tracking: 3 });
+    const size = blockSize;
     text(row.toUpperCase(), 90, 820 + i * 130, {
       size: size, weight: "700", family: SANS, tracking: 3, alpha: alpha,
     });
