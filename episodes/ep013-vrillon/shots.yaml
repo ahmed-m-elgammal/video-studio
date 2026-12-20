@@ -16,8 +16,7 @@
     - "MUST BE DESTROYED"
   grain: 0.022
   type:
-    enter: mask
-    stagger: 0.2
+    enter: cut
   camera:
     move: hold
 
@@ -56,7 +55,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.04

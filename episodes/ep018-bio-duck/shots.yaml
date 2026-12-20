@@ -133,7 +133,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.04
@@ -169,7 +169,7 @@
   end: 46.6
   label: "THE DOCUMENT"
   title: "Mysterious bio-duck sound attributed to the Antarctic minke whale"
-  authors: "Risch, Siebert, Van Opzeeland, Van Parijs, Friedlaender"
+  authors: "D. Risch, U. Siebert, I. Van Opzeeland et al."
   venue: "Biology Letters 10 (4) 20140175"
   date: "30 April 2014"
   stamp: "CONFIRMED"

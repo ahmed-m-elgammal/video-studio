@@ -15,7 +15,7 @@
   note: "129 ABOARD"
   grain: 0.018
   type:
-    enter: settle
+    enter: cut
   camera:
     move: hold
 
@@ -30,7 +30,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   transition:
     in: dissolve
     dur: 0.4
@@ -169,7 +169,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.16
+    stagger: 0.08
   transition:
     in: dissolve
     dur: 0.35
