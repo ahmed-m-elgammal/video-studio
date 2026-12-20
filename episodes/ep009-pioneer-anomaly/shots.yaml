@@ -1,0 +1,100 @@
+# ep009 · 11 shots over 60 seconds, one per narration line.
+# A shot changes when the voice does; the times are the line starts in script.md.
+# The look is scripts/scene_template.html; nothing here changes it.
+
+- id: s01
+  kind: stat
+  start: 0.0
+  end: 4.6
+  label: THE ANOMALY
+  value: '8.74'
+  caption: x 10^-10 m/s^2
+  bar:
+    value: 0.874
+    note: towards the Sun, constant, unexplained for fourteen years
+- id: s02
+  kind: lines
+  start: 4.6
+  end: 9.7
+  label: WHAT IT WAS
+  rows:
+  - SUNWARD, AND CONSTANT
+  - FOUND IN DOPPLER DATA
+  - NAMED IN 1998
+- id: s03
+  kind: title
+  start: 9.7
+  end: 16.7
+  label: 1972 - 2002
+  display: PIONEER 10 / 11
+  sub: Two spacecraft that would not follow their own orbits
+- id: s04
+  kind: timeline
+  start: 16.7
+  end: 22.2
+  label: FOURTEEN YEARS
+  ticks: 14
+  from_label: '1998'
+  to_label: '2012'
+  note: A CRACK IN THE INVERSE-SQUARE LAW
+- id: s05
+  kind: lines
+  start: 22.2
+  end: 25.4
+  label: THE SUSPECTS
+  rows:
+  - THE GENERATORS
+  - THE ELECTRONICS
+  - OR BOTH
+- id: s06
+  kind: progress
+  start: 25.4
+  end: 31.3
+  label: THE THERMAL MODEL
+  segments: 11
+  caption: ELEVEN DISTANCES, 3 TO 80 AU
+  foot: every surface and strut, solved against flight telemetry
+- id: s07
+  kind: stat
+  start: 31.3
+  end: 37.1
+  label: HEAT AT LAUNCH
+  value: 2.6 kW
+  caption: OF PLUTONIUM
+  bar:
+    value: 1.0
+    note: '87.74 year half-life: it is still warm'
+- id: s08
+  kind: still
+  start: 37.1
+  end: 43.0
+  label: THE RECOIL
+  text: Heat leaves the spacecraft unevenly. Every photon carries momentum away from the surface that
+    emitted it. The sum of those momenta is a force, and it points at the Sun.
+- id: s09
+  kind: stat
+  start: 43.0
+  end: 49.6
+  label: MODEL AGAINST TRACKING
+  value: 7.4 / 10.1
+  caption: x 10^-10 m/s^2
+  bar:
+    value: 0.74
+    note: thermal recoil against the Doppler data
+- id: s10
+  kind: lines
+  start: 49.6
+  end: 52.9
+  label: THE COMPARISON
+  rows:
+  - MODEL 7.4 +/- 2.5
+  - DATA 10.1 +/- 1.0
+  - NO REAL DIFFERENCE
+- id: s11
+  kind: finale
+  start: 52.9
+  end: 60.0
+  rows:
+  - THE PROBE WAS PUSHING ITSELF
+  - NOTHING WAS WRONG WITH GRAVITY
+  note: ep009 - every claim in sources.md

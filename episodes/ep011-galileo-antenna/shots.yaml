@@ -1,0 +1,109 @@
+# ep011 · 12 shots over 60 seconds, one per narration line.
+# A shot changes when the voice does; the times are the line starts in script.md.
+# The look is scripts/scene_template.html; nothing here changes it.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.2
+  from: 0
+  to: 10
+  settle: 0.6
+  unit: BITS PER SECOND
+  label: THE DOWNLINK
+- id: s02
+  kind: stat
+  start: 2.2
+  end: 6.8
+  label: THE DESIGN
+  value: 134,400
+  caption: BITS PER SECOND
+  bar:
+    value: 1.0
+    note: what the high-gain antenna was for
+- id: s03
+  kind: title
+  start: 6.8
+  end: 11.4
+  label: 11 APRIL 1991
+  display: GALILEO
+  sub: 4.8 metres of gold-plated mesh on eighteen ribs
+- id: s04
+  kind: lines
+  start: 11.4
+  end: 17.5
+  label: STOWED SINCE LAUNCH
+  rows:
+  - BEHIND A SUNSHADE
+  - INSIDE EARTH'S ORBIT
+  - EIGHTEEN MONTHS
+- id: s05
+  kind: progress
+  start: 17.5
+  end: 22.5
+  label: THE DEPLOYMENT
+  segments: 18
+  caption: THE MOTORS RAN. THE RIBS STOPPED PART WAY.
+  foot: 11 April 1991, 37 million miles from Earth
+- id: s06
+  kind: stat
+  start: 22.5
+  end: 26.7
+  label: THE FAILURE
+  value: PIN
+  caption: IN SOCKET, AT EACH RIB'S MIDPOINT
+  bar:
+    value: 0.9
+    note: friction, not power
+- id: s07
+  kind: lines
+  start: 26.7
+  end: 33.1
+  label: WHAT HAPPENED TO THE LUBRICANT
+  rows:
+  - A COATING HELD IT
+  - PRELOADING CRACKED IT
+  - FOUR TRIPS WORE IT OUT
+- id: s08
+  kind: lines
+  start: 33.1
+  end: 39.2
+  label: WHY THE TESTS MISSED IT
+  rows:
+  - VACUUM NO MOVEMENT
+  - IN AIR SLIPPERY
+- id: s09
+  kind: timeline
+  start: 39.2
+  end: 44.2
+  label: TWO YEARS OF ATTEMPTS
+  ticks: 24
+  from_label: '1991'
+  to_label: '1996'
+  note: SUNLIGHT. PULSING. RETRACTION.
+- id: s10
+  kind: lines
+  start: 44.2
+  end: 48.8
+  label: MARCH 1996
+  rows:
+  - THE LAST ATTEMPT
+  - IT NEVER OPENED
+- id: s11
+  kind: stat
+  start: 48.8
+  end: 54.1
+  label: ONE IMAGE
+  value: 9 h
+  caption: UNCOMPRESSED
+  bar:
+    value: 1.0
+    note: 160 bits per second at best, after the software updates
+- id: s12
+  kind: finale
+  start: 54.1
+  end: 60.0
+  rows:
+  - IT NEVER OPENED
+  - JUPITER WAS STILL PHOTOGRAPHED
+  note: ep011 - every claim in sources.md

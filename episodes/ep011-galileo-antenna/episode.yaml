@@ -1,0 +1,47 @@
+# One episode, one folder, one file that describes it.
+
+number: 11
+slug: galileo-antenna
+title: Ten Bits per Second
+description: 'On 11 April 1991 the Galileo spacecraft tried to open its high-gain antenna on the way to
+  Jupiter. The motors stalled. The investigation that followed traced the failure to a dry lubricant,
+  a cracked ceramic coating, and four cross-country trips. Galileo flew its entire mission at ten bits
+  per second instead of 134,400.
+
+
+  Sources are listed below. Every factual claim in the narration is sourced.'
+tags:
+- galileo
+- jupiter
+- nasa
+- spacecraft engineering
+- antenna
+- failure analysis
+- science documentary
+- space history
+sources:
+- gal-rate
+- gal-design
+- gal-antenna
+- gal-sunshade
+- gal-deploy
+- gal-cause
+- gal-attempts
+- gal-workaround
+- gal-seventy
+privacy: unlisted
+publish_at: ''
+made_for_kids: false
+category: '28'
+language: en
+style: lemmino-noir-dossier
+duration: 60
+aspect: '9:16'
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: +8%
+hud:
+  left: RECORD 011
+  right: GALILEO
+thumbnail: ''

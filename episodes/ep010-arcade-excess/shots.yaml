@@ -1,0 +1,95 @@
+# ep010 · 10 shots over 60 seconds, one per narration line.
+# A shot changes when the voice does; the times are the line starts in script.md.
+# The look is scripts/scene_template.html; nothing here changes it.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 1.9
+  from: 0
+  to: 50
+  settle: 0.8
+  unit: MILLIKELVIN
+  label: THE EXCESS
+- id: s02
+  kind: stat
+  start: 1.9
+  end: 8.8
+  label: AT 3.3 GHz
+  value: '50'
+  caption: MILLIKELVIN OVER THE CMB
+  bar:
+    value: 0.5
+    note: +/- 7, and more than five sigma
+- id: s03
+  kind: title
+  start: 8.8
+  end: 13.8
+  label: 2006 · BALLOON ALTITUDE
+  display: ARCADE 2
+  sub: An open-aperture radiometer, cooled to the sky it measured
+- id: s04
+  kind: lines
+  start: 13.8
+  end: 20.3
+  label: WHY IT COULD MEASURE THIS
+  rows:
+  - NO WINDOWS
+  - COOLED TO THE SKY
+  - A CALIBRATOR ON BOARD
+- id: s05
+  kind: spectrum
+  start: 20.3
+  end: 26.8
+  label: THE BACKGROUND
+  at: 0.5
+  peak: 2.725 K
+  axis: 3 - 90 GHz
+  band:
+    from: 0.3
+    to: 0.7
+    label: THE SAME TEMPERATURE AT EVERY FREQUENCY
+- id: s06
+  kind: lines
+  start: 26.8
+  end: 32.6
+  label: THE MEASUREMENT
+  rows:
+  - '10, 30, 90: THE CMB'
+  - '8 AND 3: AN EXCESS'
+  - BOTH ABOVE FIVE SIGMA
+- id: s07
+  kind: stat
+  start: 32.6
+  end: 42.8
+  label: THE FIT, 22 MHz TO 10 GHz
+  value: 1.26 K
+  caption: AT ONE GIGAHERTZ
+  bar:
+    value: 0.63
+    note: falling as frequency to the power of 2.60
+- id: s08
+  kind: card
+  start: 42.8
+  end: 49.7
+  label: THE COMPANION PAPER
+  title: Interpretation of the ARCADE 2 Absolute Sky Brightness Measurement
+  authors: M. Seiffert, D. J. Fixsen, A. Kogut and others
+  venue: ApJ 734, 6
+  date: '2011'
+  stamp: OPEN
+- id: s09
+  kind: stat
+  start: 49.7
+  end: 52.5
+  label: OF THE THREE SUSPECTS
+  value: '0'
+  caption: RULED OUT
+- id: s10
+  kind: finale
+  start: 52.5
+  end: 60.0
+  rows:
+  - THE EXCESS IS REAL
+  - WHAT MAKES IT IS NOT KNOWN
+  note: ep010 - every claim in sources.md
