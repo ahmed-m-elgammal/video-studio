@@ -1,0 +1,124 @@
+# ep037 · thirteen shots over 60 seconds, one per narration line.
+# A shot changes when the voice does; the times are the line starts in script.md.
+# The look is scripts/scene_template.html; nothing here changes it.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.0
+  from: 0
+  to: 50
+  settle: 0.5
+  unit: "PARTS PER MILLION"
+  label: "THE OBLATENESS"
+
+- id: s02
+  kind: stat
+  start: 3.0
+  end: 8.0
+  label: "1967"
+  value: "5.0 ± 0.7"
+  caption: "x 10^-5"
+  bar:
+    value: 0.5
+    note: "equatorial minus polar radius, over radius"
+
+- id: s03
+  kind: title
+  start: 8.0
+  end: 12.5
+  label: "THE INSTRUMENT"
+  display: "A ROTATING TELESCOPE"
+  sub: "Princeton, then a better site in California"
+
+- id: s04
+  kind: stat
+  start: 12.5
+  end: 17.0
+  label: "THE CONSEQUENCE"
+  value: "8%"
+  caption: "OF EINSTEIN'S PERIHELION"
+  bar:
+    value: 0.08
+    note: "the discrepancy the shape would imply"
+
+- id: s05
+  kind: still
+  start: 17.0
+  end: 21.0
+  label: "WHY IT MATTERED"
+  text: "Mercury's perihelion precession was general relativity's first triumph. An oblateness this large would move it by eight per cent of the predicted amount."
+
+- id: s06
+  kind: timeline
+  start: 21.0
+  end: 25.0
+  label: "FIFTY YEARS OF MEASUREMENT"
+  ticks: 10
+  from_label: "1967"
+  to_label: "2025"
+  note: "THE ERROR BARS FELL"
+
+- id: s07
+  kind: title
+  start: 25.0
+  end: 29.5
+  label: "2025"
+  display: "SDO"
+  sub: "Measuring the limb from orbit"
+
+- id: s08
+  kind: stat
+  start: 29.5
+  end: 34.0
+  label: "THE ANSWER"
+  value: "9.02"
+  caption: "PARTS PER MILLION"
+  bar:
+    value: 0.18
+    note: "+/- 0.72, measured at 617 nanometres"
+
+- id: s09
+  kind: lines
+  start: 34.0
+  end: 37.5
+  label: "AGAINST 1967"
+  rows:
+    - "FIFTY PARTS PER MILLION"
+    - "NINE PARTS PER MILLION"
+
+- id: s10
+  kind: stat
+  start: 37.5
+  end: 42.0
+  label: "THE DIFFERENCE"
+  value: "5x"
+  caption: "SMALLER"
+  bar:
+    value: 0.2
+    note: "the modern value against the 1967 one"
+
+- id: s11
+  kind: still
+  start: 42.0
+  end: 45.5
+  label: "WHAT DID IT"
+  text: "Bright magnetic patches near the limb inflate the apparent oblateness. Remove them and the Sun is as round as a uniformly rotating star should be."
+
+- id: s12
+  kind: lines
+  start: 45.5
+  end: 52.0
+  label: "WHAT IS LEFT"
+  rows:
+    - "THE SHAPE WAS MEASURED"
+    - "THE CRACK IS NOT THERE"
+
+- id: s13
+  kind: finale
+  start: 52.0
+  end: 60.0
+  rows:
+    - "THE 1967 MEASUREMENT WAS REAL"
+    - "THE CRACK IN RELATIVITY WAS NOT"
+  note: "ep037 · PRL 1967 / A&A 2025"

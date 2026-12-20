@@ -1,0 +1,139 @@
+# ep034 · fourteen shots over 60 seconds, one per narration line.
+# A shot changes when the voice does; the times are the line starts in script.md.
+# The look is scripts/scene_template.html; nothing here changes it.
+
+- id: s01
+  kind: stat
+  start: 0.0
+  end: 2.5
+  label: "THE DEBRIS"
+  value: "1 µm"
+  caption: "ACROSS"
+  bar:
+    value: 0.05
+    note: "one fiftieth the width of a human hair"
+
+- id: s02
+  kind: still
+  start: 2.5
+  end: 7.0
+  label: "THE OBJECT"
+  text: "A dot beside the star Fomalhaut, announced as a planet orbiting another star."
+
+- id: s03
+  kind: title
+  start: 7.0
+  end: 11.5
+  label: "2008"
+  display: "FOMALHAUT b"
+  sub: "A dot in Hubble images, moving between years"
+
+- id: s04
+  kind: title
+  start: 11.5
+  end: 15.0
+  label: "THE NAME"
+  display: "A PLANET"
+  sub: "What the announcement said"
+
+- id: s05
+  kind: stat
+  start: 15.0
+  end: 18.0
+  label: "THE DISTANCE"
+  value: "25"
+  caption: "LIGHT-YEARS"
+  bar:
+    value: 0.25
+    note: "a nearby star with a ring of debris"
+
+- id: s06
+  kind: lines
+  start: 18.0
+  end: 22.5
+  label: "TWO THINGS WRONG"
+  rows:
+    - "TOO BRIGHT IN VISIBLE LIGHT"
+    - "NO INFRARED SIGNATURE"
+
+- id: s07
+  kind: stat
+  start: 22.5
+  end: 26.5
+  label: "SPITZER"
+  value: "NONE"
+  caption: "INFRARED HEAT DETECTED"
+  bar:
+    value: 0.0
+    note: "a planet of that size should have glowed"
+
+- id: s08
+  kind: timeline
+  start: 26.5
+  end: 30.5
+  label: "A DECADE OF HUBBLE"
+  ticks: 10
+  from_label: "2004"
+  to_label: "2014"
+  note: "FADING EVERY YEAR"
+
+- id: s09
+  kind: stat
+  start: 30.5
+  end: 33.0
+  label: "2014"
+  value: "GONE"
+  caption: "BELOW DETECTION"
+  bar:
+    value: 0.0
+    note: "absent from the last images"
+
+- id: s10
+  kind: title
+  start: 33.0
+  end: 37.5
+  label: "THE ANSWER"
+  display: "DUST"
+  sub: "A cloud, not a world"
+
+- id: s11
+  kind: stat
+  start: 37.5
+  end: 42.0
+  label: "THE COLLISION"
+  value: "200 km"
+  caption: "EACH BODY, BEFORE IMPACT"
+  bar:
+    value: 1.0
+    note: "two icy bodies, inside a ring of debris"
+
+- id: s12
+  kind: stat
+  start: 42.0
+  end: 46.0
+  label: "THE CLOUD NOW"
+  value: "> 1 AU"
+  caption: "WIDER THAN EARTH'S ORBIT"
+  bar:
+    value: 0.8
+    note: "spread by radiation pressure"
+
+- id: s13
+  kind: stat
+  start: 46.0
+  end: 52.0
+  label: "HOW OFTEN"
+  value: "1 / 200,000 yr"
+  caption: "ONE EVENT"
+  bar:
+    value: 0.1
+    note: "in this system"
+
+- id: s14
+  kind: finale
+  start: 52.0
+  end: 60.0
+  rows:
+    - "SOMETHING WAS PHOTOGRAPHED"
+    - "IT WAS NOT A PLANET"
+  note: "ep034 · PNAS 117, 2020"
