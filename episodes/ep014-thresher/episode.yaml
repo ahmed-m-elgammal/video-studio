@@ -1,0 +1,46 @@
+# ep014: USS Thresher, 10 April 1963. The last transmission and the court that
+# had to work backwards from a sound.
+# Every value here is read by the renderer and the publisher.
+
+number: 14
+slug: thresher
+title: "Thresher"
+
+description: |
+  At 09:13 on 10 April 1963 the rescue ship Skylark heard a garbled message from a submarine at test depth: minor difficulties, positive up angle, attempting to blow. Four minutes later the submarine was gone with 129 men. The court of inquiry never saw the joint that failed, and the Navy rebuilt its submarines around that fact.
+
+tags:
+  - uss thresher
+  - submarine
+  - 1963
+  - underwater telephone
+  - court of inquiry
+  - subsafe
+  - us navy
+  - naval history
+  - radio mystery
+  - science documentary
+
+sources:
+  - nhhc-thresher
+  - wiki-thresher
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 014"
+  right: "THRESHER"
+
+thumbnail: ""

@@ -1,0 +1,46 @@
+# ep012: STENDEC. The last Morse message of BSAA Star Dust, 2 August 1947.
+# Every value here is read by the renderer and the publisher.
+
+number: 12
+slug: stendec
+title: "STENDEC"
+
+description: |
+  At 17:41 on 2 August 1947 a British airliner over the Andes sent its arrival time and one word nobody has ever explained. The aircraft was found in a glacier fifty-one years later. The word was not.
+
+tags:
+  - stendec
+  - star dust
+  - bsaa
+  - avro lancastrian
+  - andes
+  - morse code
+  - aviation mystery
+  - 1947
+  - radio
+  - science documentary
+
+sources:
+  - bbc-stendec
+  - nova-report
+  - wiki-stardust
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 012"
+  right: "STENDEC"
+
+thumbnail: ""
