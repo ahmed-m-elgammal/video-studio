@@ -61,10 +61,10 @@
   label: "5 OCTOBER 1960"
   at: 0.5
   peak: "ECHO"
-  axis: "ONE THULE FAN"
+  axis: "ONE THULE FAN · A DIAGRAM"
   reveal: true
   reveal_at: 0.4
-  bins: 240
+  bins: 120
   band:
     from: 0.3
     to: 0.7

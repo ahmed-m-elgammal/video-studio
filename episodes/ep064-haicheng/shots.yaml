@@ -21,14 +21,13 @@
     parallax: 0.3
 
 - id: s02
-  kind: counter
+  kind: stat
   start: 3.6
   end: 10.6
   label: "THE USGS ESTIMATE"
-  from: 0
-  to: 150000
-  settle: 0.7
-  unit: "CASUALTIES AVOIDED"
+  value: "150,000"
+  caption: "DEATHS AND INJURIES AVOIDED"
+  resolve: true
   camera:
     move: push
     amount: 0.04
@@ -118,8 +117,8 @@
   label: "THE RECONSTRUCTION"
   title: "Predicting the 1975 Haicheng Earthquake"
   authors: "K. Wang · Q.-F. Chen · S. Sun · A. Wang"
-  venue: "Bulletin of the Seismological Society of America 96"
-  date: "2006"
+  venue: "BSSA 96 (3)"
+  date: "June 2006"
   stamp: "DECLASSIFIED"
   paper: true
   type:

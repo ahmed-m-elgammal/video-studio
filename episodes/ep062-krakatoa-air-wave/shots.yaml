@@ -13,6 +13,7 @@
   baseline: 1150
   height: 340
   draw: 0.6
+  caption: "A DIAGRAM OF THE WAVE, NOT THE RECORDING"
   axis: "ONE PASSAGE OF THE AIR WAVE"
   camera:
     move: hold
@@ -38,13 +39,17 @@
       strength: 0.09
 
 - id: s03
-  kind: progress
+  kind: lines
   start: 10.0
   end: 16.0
   label: "FOUR OUT, THREE BACK"
-  segments: 7
-  caption: "FOUR PASSAGES FROM KRAKATOA, THREE FROM ITS ANTIPODES"
-  foot: "Not fewer than seven times at many of the stations"
+  rows:
+    - "FOUR PASSAGES FROM KRAKATOA"
+    - "THREE FROM ITS ANTIPODES"
+    - "NOT FEWER THAN SEVEN AT MANY STATIONS"
+  type:
+    enter: rise
+    stagger: 0.14
   camera:
     move: drift
     amount: 0.016
@@ -59,7 +64,7 @@
   type:
     enter: settle
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.04
@@ -82,7 +87,7 @@
   end: 34.0
   label: "THE REPORT"
   title: "The Eruption of Krakatoa and Subsequent Phenomena"
-  authors: "Krakatoa Committee of the Royal Society, edited by G. J. Symons"
+  authors: "Royal Society committee · ed. G. J. Symons"
   venue: "Trübner and Co., London"
   date: "1888"
   stamp: "FIVE YEARS LATER"
