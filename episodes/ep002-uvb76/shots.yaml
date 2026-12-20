@@ -161,11 +161,11 @@
   baseline: 1080
   height: 240
   caption: "HOLDS THE FREQUENCY OPEN"
-  axis: "THE MARKER KEEPS THE CHANNEL CLEAR FOR TRAFFIC"
+  axis: "THE SAME CYCLE, STILL RUNNING"
   foot: "A diagram of the shape, not the recording itself."
   camera:
-    move: drift
-    amount: 0.016
+    move: push
+    amount: 0.05
 
 - id: s10
   kind: stat

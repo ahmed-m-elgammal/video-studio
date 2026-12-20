@@ -180,7 +180,7 @@
   end: 51.8
   # The one human presence: the person who made the most sensitive search of a
   # star ever attempted, and heard the building.
-  label: THE MOST SENSITIVE SEARCH EVER MADE OF THAT STAR
+  label: THE MOST SENSITIVE SEARCH OF THAT STAR
   scene: desk
   pose: seated
   x: 0.44
