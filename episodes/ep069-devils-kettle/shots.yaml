@@ -18,7 +18,7 @@
   stamp: "SOLVED"
   paper: true
   type:
-    enter: rise
+    enter: cut
   camera:
     move: push
     amount: 0.03
