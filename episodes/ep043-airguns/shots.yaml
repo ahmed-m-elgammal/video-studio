@@ -138,9 +138,6 @@
   value: "6.9-10.4 km"
   caption: "MODELLED DISTANCE TO 160 dB, 6,600 CUBIC INCHES"
   resolve: true
-  bar:
-    value: 0.35
-    note: "The 180-dB shutdown radius was modelled at 1.1 to 1.7 km"
   camera:
     move: push
     amount: 0.02
@@ -153,6 +150,7 @@
   rows:
     - "INSIDE IT, THE SURVEY SHUTS DOWN"
     - "FOR MARINE MAMMALS"
+    - "180 dB AT 1.1 TO 1.7 KM"
     - "THE ZONE IS MODELLED, NOT MEASURED"
   type:
     enter: rise

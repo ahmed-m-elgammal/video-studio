@@ -150,9 +150,6 @@
   value: "1.2 ms"
   caption: "144 dB AT ONE METRE"
   resolve: true
-  bar:
-    value: 0.5
-    note: "1,300 detections in 45 minutes"
   camera:
     move: push
     amount: 0.015

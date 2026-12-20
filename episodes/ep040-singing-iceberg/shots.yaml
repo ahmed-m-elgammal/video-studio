@@ -50,14 +50,14 @@
   end: 20.8
   label: "WHAT IT LOOKED LIKE"
   at: 0.28
-  peak: "0.5-6 Hz"
+  peak: "6 Hz"
   axis: "FREQUENCY"
   bins: 200
   reveal: true
   band:
     from: 0.16
     to: 0.44
-    label: "MORE THAN 30 OVERTONES"
+    label: "FUNDAMENTALS, 0.5 TO 6 HZ"
   camera:
     move: drift
     amount: 0.016
@@ -70,6 +70,7 @@
   rows:
     - "NARROW PEAKS"
     - "A PITCH THAT SLIDES"
+    - "MORE THAN 30 OVERTONES"
   type:
     enter: rise
     stagger: 0.16

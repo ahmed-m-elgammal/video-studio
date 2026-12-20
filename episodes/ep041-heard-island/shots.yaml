@@ -66,9 +66,6 @@
   value: "221 dB"
   caption: "AT ONE METRE, FIVE SOURCES AT A TIME"
   resolve: true
-  bar:
-    value: 1.0
-    note: "Ten sources on the array; five fired together"
   camera:
     move: push
     amount: 0.02

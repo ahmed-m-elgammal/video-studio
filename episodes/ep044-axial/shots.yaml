@@ -131,12 +131,9 @@
   at: 0.34
   peak: "BANG"
   axis: "A CRUST CRACKS, THE SEA GETS IN"
+  caption: "OVER MOUNDS UP TO 30 METRES HIGH"
   bins: 200
   reveal: true
-  band:
-    from: 0.2
-    to: 0.5
-    label: "MOUNDS UP TO 30 METRES HIGH"
   camera:
     move: drift
     amount: 0.016

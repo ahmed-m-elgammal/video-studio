@@ -14,7 +14,8 @@
   # line the paper fits at 0.4 Hz a year. Nothing between them is invented.
   points: [21.9, 15.2]
   axis: "1963 → 2008"
-  caption: "THE FUNDAMENTAL, OFF CALIFORNIA"
+  caption: "THE FUNDAMENTAL: 21.9 HZ IN 1963, 15.2 HZ IN 2008"
+  foot: "The paper fits a straight line through them at 0.4 Hz a year"
   baseline: 1120
   height: 360
   draw: 0.8
