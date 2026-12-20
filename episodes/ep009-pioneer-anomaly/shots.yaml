@@ -15,7 +15,7 @@
   label: 'SUNWARD, AND CONSTANT'
   value: '8.74'
   caption: x 10^-10 m/s^2
-  resolve: true
+  resolve: false
   camera:
     move: hold
 
@@ -109,7 +109,7 @@
   label: 'HEAT AT LAUNCH · 87.74 YEAR HALF-LIFE'
   value: '2.6'
   caption: KILOWATTS OF PLUTONIUM HEAT AT LAUNCH
-  resolve: true
+  resolve: false
   camera:
     move: hold
 
@@ -138,7 +138,7 @@
   label: MODEL AGAINST TRACKING
   value: '7.4'
   caption: x 10^-10 m/s^2, AGAINST 10.1 FROM THE TRACKING DATA
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.025

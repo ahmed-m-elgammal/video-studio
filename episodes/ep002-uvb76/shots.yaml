@@ -174,7 +174,7 @@
   label: "TRAFFIC · 9 DECEMBER 2026"
   value: "23"
   caption: "MESSAGES IN ONE DAY, COUNTED BY THE LOGGERS"
-  resolve: true
+  resolve: false
   camera:
     move: hold
 

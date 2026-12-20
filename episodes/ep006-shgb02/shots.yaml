@@ -33,7 +33,7 @@
   label: "THE RECORD"
   value: "3"
   caption: "DETECTIONS, ABOUT A MINUTE IN TOTAL"
-  resolve: true
+  resolve: false
   camera:
     move: hold
 
@@ -104,7 +104,7 @@
   label: "THE DRIFT"
   value: "8-37"
   caption: "HERTZ PER SECOND"
-  resolve: true
+  resolve: false
   camera:
     move: hold
 
@@ -115,7 +115,7 @@
   label: "IF IT WAS A PLANET"
   value: "×40"
   caption: "FASTER THAN EARTH'S SPIN"
-  resolve: true
+  resolve: false
   camera:
     move: hold
 

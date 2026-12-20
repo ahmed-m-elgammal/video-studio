@@ -101,7 +101,7 @@
   label: "POWER · ANTENNA GAIN INCLUDED"
   value: "10"
   caption: "MEGAWATTS, RADIATED"
-  resolve: true
+  resolve: false
   camera:
     move: hold
 

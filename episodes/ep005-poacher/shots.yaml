@@ -103,7 +103,7 @@
   label: "THE MESSAGE · 45 MINUTES"
   value: "200×5"
   caption: "EACH GROUP READ TWICE, IN FORTY-FIVE MINUTES"
-  resolve: true
+  resolve: false
   camera:
     move: hold
 

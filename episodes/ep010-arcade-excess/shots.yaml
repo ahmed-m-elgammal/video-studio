@@ -32,7 +32,7 @@
   label: AT 3.3 GHz
   value: '50'
   caption: MILLIKELVIN OVER THE CMB, PLUS OR MINUS 7
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.025
@@ -87,7 +87,7 @@
   label: THE BACKGROUND
   value: '2.725'
   caption: KELVIN, AT 10, 30 AND 90 GHz
-  resolve: true
+  resolve: false
   camera:
     move: hold
 
@@ -113,7 +113,7 @@
   label: 'THE FIT, 22 MHz TO 10 GHz · INDEX -2.60'
   value: '1.26'
   caption: KELVIN AT ONE GIGAHERTZ
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.025

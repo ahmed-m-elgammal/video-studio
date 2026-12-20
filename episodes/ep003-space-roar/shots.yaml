@@ -54,7 +54,7 @@
   label: "THE INSTRUMENT"
   value: "7"
   caption: "RADIOMETERS, COOLED WITH LIQUID HELIUM"
-  resolve: true
+  resolve: false
   camera:
     move: hold
 
@@ -80,7 +80,7 @@
   label: "WHAT IT FOUND"
   value: "×6"
   caption: "LOUDER THAN PREDICTED"
-  resolve: true
+  resolve: false
   camera:
     move: hold
 
@@ -91,7 +91,7 @@
   label: "AT 3.3 GIGAHERTZ · ON 2.730 KELVIN"
   value: "50"
   caption: "MILLIKELVIN OVER THE COSMIC BACKGROUND"
-  resolve: true
+  resolve: false
   camera:
     move: hold
 
