@@ -13,7 +13,6 @@
   label: "THE LARGEST FINE AVAILABLE, 1977"
   value: "£200"
   caption: "WIRELESS TELEGRAPHY ACT 1949"
-  resolve: true
   grain: 0.02
   camera:
     move: hold

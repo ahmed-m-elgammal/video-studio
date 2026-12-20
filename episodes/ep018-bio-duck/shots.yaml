@@ -12,7 +12,6 @@
   label: "THE SIGNATURE"
   value: "3.1 s"
   caption: "ONE SERIES TO THE NEXT"
-  resolve: true
   grain: 0.02
   camera:
     move: hold
