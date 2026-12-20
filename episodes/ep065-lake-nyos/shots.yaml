@@ -58,7 +58,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: drift
     amount: 0.022

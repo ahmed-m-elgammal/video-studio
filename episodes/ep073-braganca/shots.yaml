@@ -15,6 +15,7 @@
   type:
     enter: mask
     label_enter: track
+    dur: 0.08
   # Two seconds: the name, and nothing else moves.
   camera:
     move: hold

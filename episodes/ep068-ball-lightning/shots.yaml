@@ -30,7 +30,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   transition:
     in: dissolve
     dur: 0.4
@@ -137,17 +137,23 @@
     amount: 0.025
 
 - id: s09
-  kind: still
+  kind: figure
   start: 50.0
   end: 56.0
-  label: "WHAT IT DOES NOT DO"
-  text: "Silicon, iron and calcium are soil, not air. The glow carried all three."
-  type:
-    enter: mask
-  grain: 0.022
+  # The human turn: a lightning specialist looked at the spectrum and said the
+  # data do not choose between the theories, and that the thing seems to be
+  # made of dirt. Somebody read it.
+  label: "A LIGHTNING SPECIALIST'S VERDICT"
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 440
+  ground: 1420
+  grain: 0.024
   camera:
     move: drift
     amount: 0.016
+    parallax: 0.3
 
 - id: s10
   kind: finale

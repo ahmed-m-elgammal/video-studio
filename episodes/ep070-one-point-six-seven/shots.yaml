@@ -14,6 +14,7 @@
   type:
     enter: mask
     label_enter: track
+    dur: 0.08
   # Three measurements, a hundredth of a second apart, with no explanation yet.
   # The film spends its next fifty seconds saying what they were used for.
   camera:
@@ -30,7 +31,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.035

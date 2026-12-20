@@ -20,14 +20,13 @@
   grain: 0.022
 
 - id: s02
-  kind: counter
+  kind: stat
   start: 4.6
   end: 12.0
-  from: 0
-  to: 15400
-  settle: 0.8
-  unit: "SQUARE KILOMETRES"
   label: "ONE NIGHT, ONE PATCH OF OCEAN"
+  value: "15,400"
+  caption: "SQUARE KILOMETRES, 25 JANUARY 1995"
+  resolve: true
   # The area arrives as the explanation of the zero.
   transition:
     in: dissolve
