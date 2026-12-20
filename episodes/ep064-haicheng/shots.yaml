@@ -1,33 +1,54 @@
-# ep064 · eleven shots over 60 seconds.
-# The number that carries the film is 150,000: the casualties the USGS says the
-# evacuation prevented. The turn is the pair of cards: 1977 says achievement,
-# 2006 says declassified.
+# ep064 · eleven shots over 60 seconds, cut at the narration lines.
+#
+# The hook is a person: somebody in Haicheng on the evening of 4 February 1975,
+# before the film says the number. The Listener appears once, here, because this
+# is the one film in the group whose subject is a whole town at seven in the
+# evening. Everything after it is documents arguing about what saved them.
 
 - id: s01
-  kind: counter
+  kind: figure
   start: 0.0
   end: 3.6
-  from: 0
-  to: 150000
-  settle: 0.7
-  unit: "CASUALTIES"
-  label: "AVOIDED, THE USGS SAYS"
+  label: "4 FEBRUARY 1975 · 19:36"
+  scene: dark
+  pose: standing
+  x: 0.5
+  height: 460
+  ground: 1440
+  camera:
+    move: drift
+    amount: 0.014
+    parallax: 0.3
 
 - id: s02
-  kind: title
+  kind: stat
   start: 3.6
   end: 10.6
-  label: "4 FEBRUARY 1975"
-  display: "HAICHENG"
-  sub: "Liaoning Province, China"
+  label: "THE USGS ESTIMATE"
+  value: "150,000"
+  caption: "DEATHS AND INJURIES AVOIDED"
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.8
+      strength: 0.09
 
 - id: s03
   kind: stat
   start: 10.6
   end: 17.0
-  label: "THE EARTHQUAKE"
-  value: "M 7.3"
-  caption: "AT 19:36 LOCAL TIME"
+  label: "HAICHENG, LIAONING"
+  value: "7.3"
+  caption: "MAGNITUDE, AT 19:36 LOCAL TIME"
+  resolve: false
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s04
   kind: stat
@@ -36,6 +57,10 @@
   label: "THE CITY"
   value: "90%"
   caption: "OF BUILDINGS DESTROYED OR BADLY DAMAGED"
+  resolve: false
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s05
   kind: lines
@@ -45,6 +70,11 @@
   rows:
     - "2,041 DIED"
     - "27,538 INJURED"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: hold
 
 - id: s06
   kind: still
@@ -52,6 +82,10 @@
   end: 33.6
   label: "THE STORY"
   text: "China predicted the earthquake, and the city was evacuated first."
+  type:
+    enter: rise
+  camera:
+    move: hold
 
 - id: s07
   kind: card
@@ -63,17 +97,38 @@
   venue: "Earthquake Information Bulletin"
   date: "1977"
   stamp: "EXTRAORDINARY ACHIEVEMENT"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: push
+    amount: 0.025
+    parallax: 0.25
 
 - id: s08
   kind: card
   start: 39.0
   end: 45.6
+  # The same story, re-opened: the second sheet is the answer to the first.
   label: "THE RECONSTRUCTION"
   title: "Predicting the 1975 Haicheng Earthquake"
   authors: "K. Wang · Q.-F. Chen · S. Sun · A. Wang"
-  venue: "Bulletin of the Seismological Society of America 96"
-  date: "2006"
+  venue: "BSSA 96 (3)"
+  date: "June 2006"
   stamp: "DECLASSIFIED"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: pull
+    amount: 0.025
+    parallax: 0.25
 
 - id: s09
   kind: stat
@@ -82,6 +137,10 @@
   label: "THE OFFICIAL RECORD"
   value: "2"
   caption: "MIDDLE-TERM PREDICTIONS · NO SHORT-TERM ONE"
+  resolve: false
+  camera:
+    move: push
+    amount: 0.035
 
 - id: s10
   kind: lines
@@ -92,6 +151,12 @@
     - "A FORESHOCK SEQUENCE"
     - "THE HOUR OF THE DAY"
     - "HOW THE HOUSES WERE BUILT"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s11
   kind: finale
@@ -101,3 +166,12 @@
     - "THE EVACUATION HAPPENED"
     - "THE FOUR-STAGE PREDICTION DID NOT"
   note: "ep064 · USGS 1977 · BSSA 96, 2006"
+  type:
+    enter: settle
+    stagger: 0.2
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02

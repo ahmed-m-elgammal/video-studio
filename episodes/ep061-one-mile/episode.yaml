@@ -45,6 +45,13 @@ bgm_gain: 0.28
 voice: en-US-AndrewMultilingualNeural
 rate: "+8%"
 
+# The film's texture, as the pilot has it: fine grain cycled over three tiles so
+# the pattern does not repeat on a visible period, plus a gate weave under a
+# pixel. Nothing else in this file changes.
+motion:
+  texture: film
+  grain: 0.035
+
 hud:
   left: "RECORD 061"
   right: "ONE MILE"

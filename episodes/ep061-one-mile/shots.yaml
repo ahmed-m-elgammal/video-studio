@@ -1,5 +1,8 @@
-# ep061 · ten shots over 60 seconds, cut at the narration lines.
-# Times are the cut points of the film.
+# ep061 · eleven shots over 60 seconds, cut at the narration lines.
+#
+# The hook is the measurement itself: a mile of antenna, set as a figure with the
+# frame easing back off it. The Listener is the pilot, once, at the moment the
+# film reaches the man who had to lie about what he was doing up there.
 
 - id: s01
   kind: stat
@@ -8,6 +11,12 @@
   label: "THE TOW"
   value: "1 MILE"
   caption: "OF ANTENNA BEHIND THE AIRCRAFT"
+  resolve: false
+  camera:
+    keys:
+      - [0.0, 0, 0, 1.1]
+      - [1.0, 0, 0, 1.0]
+    ease: smooth
 
 - id: s02
   kind: title
@@ -16,6 +25,23 @@
   label: "SEA OF JAPAN"
   display: "THE TOWED ANTENNA"
   sub: "An RB-47 listening for Soviet radars"
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.045
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.08
+    horizon:
+      y: 0.68
+      alpha: 0.12
 
 - id: s03
   kind: lines
@@ -26,6 +52,12 @@
     - "TRANSMITTER POWER"
     - "RECEIVER SENSITIVITY"
     - "WHERE THE RADARS WERE"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.018
 
 - id: s04
   kind: stat
@@ -34,38 +66,73 @@
   label: "THE TEST"
   value: "5,000 ft"
   caption: "DOWN, THEN BACK TO CRUISE"
+  resolve: false
+  camera:
+    move: push
+    amount: 0.035
+    parallax: 0.3
 
 - id: s05
   kind: still
   start: 24.5
-  end: 31.5
+  end: 28.0
   label: "WHAT THE GROUND HEARD"
   text: "A nearby U.S. signals station confirmed the Soviet radar had observed the aircraft's altitude change."
+  type:
+    enter: rise
+  camera:
+    move: hold
 
 - id: s06
+  kind: figure
+  start: 28.0
+  end: 31.5
+  # The pilot, once: he told his superior it was turbulence.
+  label: "TURBULENCE, HE TOLD THEM"
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 400
+  ground: 1420
+  camera:
+    move: drift
+    amount: 0.016
+    parallax: 0.3
+
+- id: s07
   kind: still
   start: 31.5
   end: 38.0
   label: "WHAT THE AIRCRAFT HEARD"
   text: "Its own warning receivers confirmed no other radars were tracking it at the time."
+  type:
+    enter: rise
+  camera:
+    move: hold
 
-- id: s07
+- id: s08
   kind: stat
   start: 38.0
   end: 45.0
   label: "THE ANSWER"
   value: "HEIGHT"
   caption: "THE TALL KING RADAR COULD MEASURE IT"
+  camera:
+    move: push
+    amount: 0.035
 
-- id: s08
+- id: s09
   kind: stat
   start: 45.0
   end: 51.5
   label: "WHAT ELSE CAME OUT"
   value: "LOWER"
   caption: "SOVIET LOW-ALTITUDE COVERAGE, BETTER THAN ESTIMATED"
+  camera:
+    move: drift
+    amount: 0.016
 
-- id: s09
+- id: s10
   kind: lines
   start: 51.5
   end: 56.6
@@ -74,8 +141,14 @@
     - "THE ESTIMATE WAS TOO HIGH"
     - "SAC CHANGED ITS PENETRATION ALTITUDE"
     - "LOWER, AND SURVIVABLE"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.014
 
-- id: s10
+- id: s11
   kind: finale
   start: 56.6
   end: 60.0
@@ -83,3 +156,12 @@
     - "THE ESTIMATE WAS WRONG"
     - "THE MEASUREMENT MOVED THE BOMBERS"
   note: "ep061 · Studies in Intelligence, CIA"
+  type:
+    enter: settle
+    stagger: 0.2
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02

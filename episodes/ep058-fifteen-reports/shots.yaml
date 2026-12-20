@@ -1,44 +1,89 @@
-# ep058 · ten shots over 60 seconds, cut at the narration lines.
-# Times are the cut points of the film.
+# ep058 · eleven shots over 60 seconds, cut at the narration lines.
+#
+# The hook is the study itself: an internal NSA journal with the strangest title
+# in this series on its cover. Fifteen lands second, then the file it was cut
+# from arrives as a wall of marks rather than as a bigger number. The Listener
+# is the historian, once, at the moment somebody goes back to the files.
 
 - id: s01
-  kind: counter
+  kind: card
   start: 0.0
   end: 3.0
+  label: "THE STUDY"
+  title: "Skunks, Bogies, Silent Hounds, and the Flying Fish"
+  authors: "Robert J. Hanyok · NSA Center for Cryptologic History"
+  venue: "Cryptologic Quarterly"
+  date: "Released 2005"
+  paper: true
+  type:
+    enter: cut
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.25
+
+- id: s02
+  kind: counter
+  start: 3.0
+  end: 10.0
+  label: "PUBLISHED INTERCEPT REPORTS"
   from: 0
   to: 15
   settle: 0.55
   unit: "REPORTS"
-
-- id: s02
-  kind: title
-  start: 3.0
-  end: 10.0
-  label: "GULF OF TONKIN, AUGUST 1964"
-  display: "FIFTEEN"
-  sub: "Published intercept reports"
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.8
+      strength: 0.09
 
 - id: s03
-  kind: counter
+  kind: burst
   start: 10.0
   end: 17.5
-  from: 15
-  to: 122
-  settle: 0.6
-  unit: "IN THE FILE"
+  # The file as a wall of marks: 122 intercepts, counted, not described.
+  label: "IN THE FILE"
+  count: 122
+  columns: 24
+  stagger: 0.045
+  camera:
+    move: hold
 
 - id: s04
-  kind: card
+  kind: figure
   start: 17.5
-  end: 24.5
-  label: "THE STUDY"
-  title: "Skunks, Bogies, Silent Hounds, and the Flying Fish"
-  authors: "Robert J. Hanyok, Center for Cryptologic History"
-  venue: "Cryptologic Quarterly, released under FOIA"
-  date: "2005"
-  stamp: "NO ATTACK"
+  end: 21.0
+  label: "2005 · THE FILES"
+  scene: desk
+  pose: seated
+  x: 0.5
+  height: 400
+  ground: 1380
+  camera:
+    move: drift
+    amount: 0.016
+    parallax: 0.3
 
 - id: s05
+  kind: stat
+  start: 21.0
+  end: 24.5
+  label: "THE FINDING"
+  value: "NO ATTACK"
+  caption: "THE NIGHT OF 4 AUGUST 1964"
+  camera:
+    move: push
+    amount: 0.03
+
+- id: s06
   kind: lines
   start: 24.5
   end: 31.5
@@ -47,19 +92,28 @@
     - "SALVAGING TWO BOATS"
     - "DAMAGED ON 2 AUGUST"
     - "NOT ATTACKING"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.018
 
-- id: s06
+- id: s07
   kind: stat
   start: 31.5
   end: 38.5
   label: "WHAT WAS LEFT OUT"
   value: "90%"
   caption: "OF THE RELEVANT INTERCEPTS"
+  resolve: false
   bar:
     value: 0.9
-    note: "The withheld information constituted nearly 90 percent of all available SIGINT"
+    note: "Nearly 90 percent of all available SIGINT"
+  camera:
+    move: hold
 
-- id: s07
+- id: s08
   kind: lines
   start: 38.5
   end: 45.0
@@ -68,8 +122,14 @@
     - "NOT A CONSPIRACY"
     - "ANALYTIC ERROR"
     - "CONTRARY EVIDENCE NOT WEIGHED"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.022
 
-- id: s08
+- id: s09
   kind: lines
   start: 45.0
   end: 51.0
@@ -78,15 +138,25 @@
     - "SEVERE ANALYTIC ERRORS"
     - "UNEXPLAINED TRANSLATION CHANGES"
     - "TWO UNRELATED EVENTS JOINED"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.016
 
-- id: s09
+- id: s10
   kind: still
   start: 51.0
   end: 56.6
   label: "THE RECORD"
   text: "The intercepts existed. The attack they were said to prove did not."
+  type:
+    enter: rise
+  camera:
+    move: hold
 
-- id: s10
+- id: s11
   kind: finale
   start: 56.6
   end: 60.0
@@ -94,3 +164,12 @@
     - "FIFTEEN REPORTS WENT OUT"
     - "A HUNDRED AND TWENTY-TWO EXISTED"
   note: "ep058 · NSA Cryptologic Quarterly, 2005 release"
+  type:
+    enter: settle
+    stagger: 0.2
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02
