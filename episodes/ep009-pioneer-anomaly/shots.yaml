@@ -87,8 +87,8 @@
   end: 52.9
   label: THE COMPARISON
   rows:
-  - MODEL: 7.4 +/- 2.5
-  - DATA: 10.1 +/- 1.0
+  - MODEL 7.4 +/- 2.5
+  - DATA 10.1 +/- 1.0
   - NO REAL DIFFERENCE
 - id: s11
   kind: finale

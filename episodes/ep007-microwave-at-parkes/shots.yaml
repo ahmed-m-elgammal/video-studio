@@ -99,7 +99,7 @@
   start: 43.0
   end: 48.1
   label: DISPERSION MEASURE, 17 MARCH 2015
-  text: "410.3   410.3   399.6  pc cm-3"
+  text: 410.3   410.3   399.6  pc cm-3
 - id: s12
   kind: card
   start: 48.1

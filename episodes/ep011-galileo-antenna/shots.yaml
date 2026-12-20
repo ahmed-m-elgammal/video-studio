@@ -70,8 +70,8 @@
   end: 39.2
   label: WHY THE TESTS MISSED IT
   rows:
-  - VACUUM: NO MOVEMENT
-  - IN AIR: SLIPPERY
+  - VACUUM NO MOVEMENT
+  - IN AIR SLIPPERY
 - id: s09
   kind: timeline
   start: 39.2
