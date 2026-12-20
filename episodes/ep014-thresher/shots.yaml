@@ -106,7 +106,6 @@
   label: "THE WRECK"
   value: "8,400 FT"
   caption: "PHOTOGRAPHED BY TRIESTE II"
-  resolve: true
   camera:
     move: push
     amount: 0.035

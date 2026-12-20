@@ -58,7 +58,6 @@
   label: "THE PILOT"
   value: "150 HRS"
   caption: "FREDERICK VALENTICH"
-  resolve: true
   camera:
     move: push
     amount: 0.03
@@ -135,7 +134,6 @@
   label: "THE SEARCH"
   value: "1,000 SQ MI"
   caption: "ENDED 25 OCTOBER, NOTHING FOUND"
-  resolve: true
   camera:
     move: push
     amount: 0.035

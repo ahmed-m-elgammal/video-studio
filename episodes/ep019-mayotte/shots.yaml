@@ -92,7 +92,6 @@
   label: "IN ONE YEAR"
   value: "7,000"
   caption: "EARTHQUAKES, AND 407 SLOW SIGNALS"
-  resolve: true
   camera:
     move: push
     amount: 0.035

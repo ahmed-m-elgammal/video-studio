@@ -32,7 +32,6 @@
   label: "THE DESIGN"
   value: "134,400"
   caption: "BITS PER SECOND"
-  resolve: true
   camera:
     move: push
     amount: 0.05

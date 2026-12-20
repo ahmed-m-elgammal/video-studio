@@ -156,7 +156,6 @@
   label: "THE GLACIER"
   value: "15,000 FT"
   caption: "TWO CLIMBERS, AN ENGINE IN THE ICE"
-  resolve: true
   grain: 0.02
   camera:
     move: push

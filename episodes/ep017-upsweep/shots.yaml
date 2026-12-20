@@ -110,7 +110,6 @@
   label: "ROUGHLY LOCATED"
   value: "54°S 140°W"
   caption: "SOUTHERN PACIFIC"
-  resolve: true
   camera:
     move: push
     amount: 0.03

@@ -103,7 +103,6 @@
   label: "THE SAME WINTER"
   value: "2 SEAS"
   caption: "WEDDELL SEA AND WESTERN AUSTRALIA"
-  resolve: true
   camera:
     move: push
     amount: 0.03
