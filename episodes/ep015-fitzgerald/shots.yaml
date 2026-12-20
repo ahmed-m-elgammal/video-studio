@@ -103,7 +103,7 @@
   start: 25.9
   end: 29.0
   label: "McSORLEY"
-  scene: desk
+  scene: dark
   pose: seated
   x: 0.44
   height: 400
