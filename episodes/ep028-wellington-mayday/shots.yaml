@@ -219,11 +219,11 @@
   end: 57.6
   # The one person in the film, on the afternoon the search was called off.
   label: "THE NEXT AFTERNOON"
-  scene: desk
-  pose: seated
+  scene: dark
+  pose: standing
   x: 0.5
-  height: 380
-  ground: 1330
+  height: 540
+  ground: 1470
   grain: 0.018
   camera:
     move: hold

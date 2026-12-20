@@ -73,11 +73,11 @@
   end: 14.2
   # The engineer at his receiver, alone. The one person in the film.
   label: "THE RECEIVER"
-  scene: desk
+  scene: dark
   pose: seated
   x: 0.44
-  height: 400
-  ground: 1330
+  height: 430
+  ground: 1400
   grain: 0.02
   camera:
     move: drift

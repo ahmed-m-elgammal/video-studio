@@ -194,11 +194,11 @@
   end: 50.0
   # A listener is what found it again in January 2014. Nobody else is in this film.
   label: "JANUARY 2014"
-  scene: desk
+  scene: dark
   pose: seated
   x: 0.46
-  height: 400
-  ground: 1330
+  height: 430
+  ground: 1400
   grain: 0.02
   camera:
     move: drift
