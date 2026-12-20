@@ -80,20 +80,19 @@
     amount: 0.02
 
 - id: s06
-  kind: spectrum
+  kind: lines
   start: 30.5
   end: 36.4
-  label: "THE SIGNAL"
-  at: 0.42
-  peak: "TORUŃ"
-  axis: "ONE TRANSMITTER'S FOOTPRINT"
-  reveal: true
-  reveal_at: 0.4
-  bins: 220
-  band:
-    from: 0.1
-    to: 0.78
-    label: "OLD TOWN, BARRACKS, SECURITY POLICE"
+  label: "HOW FAR IT REACHED"
+  rows:
+    - "THE OLD TOWN"
+    - "THE BARRACKS"
+    - "THE SECURITY POLICE HEADQUARTERS"
+  type:
+    enter: rise
+    stagger: 0.16
+  # Where the signal landed is a list of places in the record, not a spectrum:
+  # nobody measured its spectrum, they watched the screens in those buildings.
   camera:
     move: hold
 

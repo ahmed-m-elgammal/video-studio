@@ -11,7 +11,7 @@
   start: 0.0
   end: 4.0
   label: "THE WHOLE RECORD"
-  ticks: 60
+  ticks: 13
   head: true
   from_label: "WHITE"
   to_label: "RED"
@@ -112,7 +112,6 @@
   end: 44.0
   label: "THE SPECTRUM"
   at: 0.45
-  peak: "Si I"
   axis: "400-1000 NANOMETRES"
   reveal: true
   reveal_at: 0.42

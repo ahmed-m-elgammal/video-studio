@@ -45,22 +45,20 @@
       strength: 0.08
 
 - id: s03
-  kind: spectrum
+  kind: title
   start: 10.6
   end: 17.8
-  label: "THE CHANNEL"
-  at: 0.5
-  peak: "BBC TWO"
-  axis: "AFTER CLOSEDOWN"
-  reveal: true
-  reveal_at: 0.4
-  bins: 240
-  band:
-    from: 0.3
-    to: 0.7
-    label: "THE BBC'S OWN WAVEBAND"
+  label: "AFTER CLOSEDOWN, ON THE BBC'S OWN CHANNEL"
+  display: "BBC TWO"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+  # The waveband was never measured by anyone in this story: the station simply
+  # broadcast where BBC Two had been.
   camera:
-    move: hold
+    move: push
+    amount: 0.025
 
 - id: s04
   kind: lines
@@ -85,9 +83,6 @@
   label: "THE EQUIPMENT"
   value: "£200"
   caption: "A VIDEO RECORDER"
-  bar:
-    value: 0.67
-    note: "A £300 transmitter, three-hour tapes, nobody in the room"
   camera:
     move: push
     amount: 0.025

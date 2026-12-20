@@ -6,22 +6,16 @@
 # one human presence, at the moment the story stops being about a transmitter.
 
 - id: s01
-  kind: spectrum
+  kind: title
   start: 0.0
   end: 3.2
-  label: "THE START OF EVERY INTRUSION"
-  at: 0.08
-  peak: "1.67 s"
-  axis: "FUZZ, THEN FULL POWER"
-  reveal: true
-  reveal_at: 0.32
-  bins: 220
-  band:
-    from: 0.02
-    to: 0.16
-    label: "STEP-UP"
-  # The spike is at the left edge because that is where it happened: the first
-  # second and a half of the intrusion, before the message.
+  label: "A HUNDREDTH OF A SECOND APART"
+  display: "1.66  1.67  1.68"
+  type:
+    enter: mask
+    label_enter: track
+  # Three measurements, a hundredth of a second apart, with no explanation yet.
+  # The film spends its next fifty seconds saying what they were used for.
   camera:
     move: hold
 
@@ -71,9 +65,6 @@
   label: "THE CASE"
   value: "NINE DAYS"
   caption: "OF TESTIMONY"
-  bar:
-    value: 1.0
-    note: "Nineteen hundred pages of transcript"
   camera:
     move: push
     amount: 0.025
