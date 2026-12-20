@@ -1,0 +1,52 @@
+# ep067: the first sprite image, 6 July 1989. Written from the Science paper and
+# from NASA's history of the shuttle videotapes, which lists the reports the
+# community ignored for a century.
+# Every value here is read by the renderer and the publisher.
+
+number: 67
+slug: sprites
+title: "Above the Storm"
+
+description: |
+  On the night of 6 July 1989 a low-light television camera caught an upward electrical discharge over a thunderstorm 250 kilometres away. It was the first time the phenomenon now called a sprite had been recorded. Pilots and observers had been describing the same thing since at least 1886, in almost the same words, and the lightning community had ignored them because nobody had ever caught one on film.
+
+tags:
+  - sprites
+  - red sprites
+  - transient luminous events
+  - lightning
+  - upper atmosphere
+  - 1989
+  - nasa
+  - atmospheric electricity
+  - science documentary
+
+# Source names from sources.md, in the order they appear under the video.
+sources:
+  - science-250
+  - ntrs-image
+  - ghrc-first
+  - ghrc-history
+  - ghrc-shuttle
+
+# YouTube
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+# The film
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 067"
+  right: "ABOVE THE STORM"
+
+thumbnail: ""

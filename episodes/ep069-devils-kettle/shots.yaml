@@ -1,0 +1,99 @@
+# ep069 · eleven shots over 60 seconds, one per narration line.
+# The number that carries the film is 123 cubic feet per second, and its pair is
+# 121: the two readings that closed the case. The turn is the dye trace that
+# was announced and never run.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 4.4
+  from: 0
+  to: 123
+  settle: 0.6
+  unit: "CUBIC FEET PER SECOND"
+  label: "ABOVE THE FALLS"
+
+- id: s02
+  kind: title
+  start: 4.4
+  end: 11.0
+  label: "LATE AUTUMN 2016"
+  display: "THE BRULE RIVER"
+  sub: "Above the Devil's Kettle falls"
+
+- id: s03
+  kind: counter
+  start: 11.0
+  end: 17.0
+  from: 0
+  to: 121
+  settle: 0.6
+  unit: "CUBIC FEET PER SECOND"
+  label: "BELOW THE FALLS"
+
+- id: s04
+  kind: stat
+  start: 17.0
+  end: 24.0
+  label: "THE DIFFERENCE"
+  value: "2"
+  caption: "WITHIN THE TOLERANCE OF THE GAUGES"
+
+- id: s05
+  kind: title
+  start: 24.0
+  end: 30.0
+  label: "JUDGE C. R. MAGNEY STATE PARK"
+  display: "LAKE SUPERIOR"
+  sub: "The North Shore, Minnesota"
+
+- id: s06
+  kind: still
+  start: 30.0
+  end: 37.0
+  label: "THE SPLIT"
+  text: "The river divides at a ridge of rhyolite. One side falls fifty feet into a pool. The other goes into a hole."
+
+- id: s07
+  kind: lines
+  start: 37.0
+  end: 43.0
+  label: "THE HOLE"
+  rows:
+    - "A CAVERNOUS POTHOLE IN RHYOLITE"
+    - "THE WATER GOES IN"
+    - "NOTHING COMES OUT HERE"
+
+- id: s08
+  kind: still
+  start: 43.0
+  end: 48.0
+  label: "WHAT PEOPLE TRIED"
+  text: "Sticks into the pothole. Nothing ever came out downstream."
+
+- id: s09
+  kind: card
+  start: 48.0
+  end: 53.0
+  label: "THE ANNOUNCEMENT"
+  title: "Hydrologists solve mystery of Devil's Kettle waterfall"
+  authors: "Minnesota Department of Natural Resources"
+  venue: "News release"
+  date: "28 February 2017"
+  stamp: "SOLVED"
+
+- id: s10
+  kind: still
+  start: 53.0
+  end: 56.6
+  label: "THE PLAN"
+  text: "A dye trace that autumn, to show where the water comes back."
+
+- id: s11
+  kind: finale
+  start: 56.6
+  end: 60.0
+  rows:
+    - "THE GAUGES AGREE"
+    - "THE ROUTE WAS NEVER TRACED"
+  note: "ep069 · Minnesota DNR, 2016-2017"

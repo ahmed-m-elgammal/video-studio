@@ -1,0 +1,52 @@
+# ep066: the milky sea of 25 January 1995. Written from the PNAS paper that
+# found it in satellite data, and the ship report it is matched to.
+# Every value here is read by the renderer and the publisher.
+
+number: 66
+slug: milky-sea
+title: "The Milky Sea"
+
+description: |
+  On 25 January 1995 the officer of a merchant ship 150 nautical miles east of Somalia reported a sea of milky white, horizon to horizon. Mariners had reported the same thing since the seventeenth century: 235 logged cases since 1915, and almost no science. In 2005 a team found that night in the archive of a military weather satellite, glowing for three consecutive nights across at least 15,400 square kilometres. The light is recorded now. What makes it is still a hypothesis.
+
+tags:
+  - milky sea
+  - bioluminescence
+  - indian ocean
+  - 1995
+  - satellite remote sensing
+  - dmsp
+  - bacteria
+  - oceanography
+  - unexplained light
+  - science documentary
+
+# Source names from sources.md, in the order they appear under the video.
+sources:
+  - pnas-area
+  - pnas-lima
+  - pnas-history
+  - pnas-first
+  - pnas-abstract
+
+# YouTube
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+# The film
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 066"
+  right: "THE MILKY SEA"
+
+thumbnail: ""

@@ -1,0 +1,102 @@
+# ep062 · eleven shots over 60 seconds, one per narration line.
+# The number that carries the film is seven: passages of the air wave, four out
+# and three back. The turn is that the wave is an instrument record and the
+# sound is testimony.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.0
+  from: 0
+  to: 7
+  settle: 0.6
+  unit: "PASSAGES"
+  label: "AUGUST 1883"
+
+- id: s02
+  kind: title
+  start: 3.0
+  end: 10.0
+  label: "BAROGRAPHS, WORLDWIDE"
+  display: "ONE WAVE"
+  sub: "Recorded seven times, on paper, in 1883"
+
+- id: s03
+  kind: progress
+  start: 10.0
+  end: 16.0
+  label: "FOUR OUT, THREE BACK"
+  segments: 7
+  caption: "FOUR PASSAGES FROM KRAKATOA, THREE FROM ITS ANTIPODES"
+  foot: "Not fewer than seven times at many of the stations"
+
+- id: s04
+  kind: title
+  start: 16.0
+  end: 22.0
+  label: "SUNDA STRAIT"
+  display: "KRAKATOA"
+  sub: "Between Java and Sumatra"
+
+- id: s05
+  kind: still
+  start: 22.0
+  end: 28.0
+  label: "29 AUGUST 1883"
+  text: "The whole of the northern part of the island had disappeared."
+
+- id: s06
+  kind: card
+  start: 28.0
+  end: 34.0
+  label: "THE REPORT"
+  title: "The Eruption of Krakatoa and Subsequent Phenomena"
+  authors: "Krakatoa Committee of the Royal Society, edited by G. J. Symons"
+  venue: "Trübner and Co., London"
+  date: "1888"
+  stamp: "FIVE YEARS LATER"
+
+- id: s07
+  kind: stat
+  start: 34.0
+  end: 40.0
+  label: "THE SOUND"
+  value: "3,080 mi"
+  caption: "RODRIGUEZ, THE FARTHEST REPORT"
+
+- id: s08
+  kind: stat
+  start: 40.0
+  end: 45.0
+  label: "THE AREA"
+  value: "1/13"
+  caption: "OF THE SURFACE OF THE GLOBE"
+
+- id: s09
+  kind: lines
+  start: 45.0
+  end: 51.0
+  label: "THE COMMITTEE'S THREE KINDS"
+  rows:
+    - "FAST WAVES: HEARD"
+    - "LARGE WAVES: WINDOWS BROKEN"
+    - "LONG WAVES: ROUND THE GLOBE"
+
+- id: s10
+  kind: timeline
+  start: 51.0
+  end: 55.6
+  label: "THE LONG WAVE"
+  ticks: 7
+  from_label: "OUT"
+  to_label: "BACK"
+  note: "SEVEN PASSAGES ON THE SAME TRACE"
+
+- id: s11
+  kind: finale
+  start: 55.6
+  end: 60.0
+  rows:
+    - "THE WAVE WAS RECORDED SEVEN TIMES"
+    - "THE SOUND EXISTS ONLY AS TESTIMONY"
+  note: "ep062 · Royal Society, 1888"

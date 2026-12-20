@@ -1,0 +1,93 @@
+# ep067 · ten shots over 60 seconds, one per narration line.
+# The number that carries the film is 250 kilometres: the distance from the
+# camera to the storm. The turn is the timeline at the end: 1886 to 1989, with
+# no photograph in between.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 4.4
+  from: 0
+  to: 250
+  settle: 0.6
+  unit: "KILOMETRES"
+  label: "CAMERA TO STORM"
+
+- id: s02
+  kind: title
+  start: 4.4
+  end: 12.0
+  label: "6 JULY 1989"
+  display: "ONE FRAME"
+  sub: "A low-light television, a storm 250 km away"
+
+- id: s03
+  kind: title
+  start: 12.0
+  end: 18.0
+  label: "THE INSTRUMENT"
+  display: "LOW-LIGHT TV"
+  sub: "A camera built to see what the eye cannot"
+
+- id: s04
+  kind: still
+  start: 18.0
+  end: 24.0
+  label: "WHAT IT CAUGHT"
+  text: "An upward discharge out of the top of a thunderstorm, into the clear air above it."
+
+- id: s05
+  kind: card
+  start: 24.0
+  end: 32.0
+  label: "THE LITERATURE"
+  title: "Darts of light, ascending like rockets"
+  authors: "MacKenzie and Toynbee, 1886"
+  venue: "quoted in Boeck et al., NASA"
+  date: "1886"
+  stamp: "IGNORED"
+
+- id: s06
+  kind: lines
+  start: 32.0
+  end: 39.0
+  label: "WHY IT WAS MISSED"
+  rows:
+    - "NEVER CAPTURED ON FILM"
+    - "NO SHARED VOCABULARY"
+    - "DESCRIPTIONS VARIED"
+
+- id: s07
+  kind: stat
+  start: 39.0
+  end: 45.0
+  label: "AFTER THE FIRST FRAME"
+  value: "17"
+  caption: "MORE EXAMPLES, FROM SHUTTLE VIDEO"
+
+- id: s08
+  kind: title
+  start: 45.0
+  end: 51.0
+  label: "1994"
+  display: "SPRITES"
+  sub: "The name came from a video"
+
+- id: s09
+  kind: timeline
+  start: 51.0
+  end: 55.6
+  label: "A CENTURY OF REPORTS"
+  ticks: 5
+  from_label: "1886"
+  to_label: "1989"
+  note: "AND NO PHOTOGRAPH"
+
+- id: s10
+  kind: finale
+  start: 55.6
+  end: 60.0
+  rows:
+    - "THE REPORTS WERE A CENTURY OLD"
+    - "THE PICTURE WAS NEW"
+  note: "ep067 · Science 249, 1990 · NASA GHRC"

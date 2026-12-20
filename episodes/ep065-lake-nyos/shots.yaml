@@ -1,0 +1,97 @@
+# ep065 · eleven shots over 60 seconds, one per narration line.
+# The number that carries the film is one cubic kilometre, and it is checked
+# against the only other measurement the report has: ninety centimetres of lake.
+
+- id: s01
+  kind: stat
+  start: 0.0
+  end: 3.4
+  label: "LAKE NYOS · 21 AUGUST 1986"
+  value: "1 km³"
+  caption: "OF CARBON DIOXIDE, RELEASED"
+
+- id: s02
+  kind: title
+  start: 3.4
+  end: 9.4
+  label: "NORTHWEST CAMEROON"
+  display: "LAKE NYOS"
+  sub: "A crater lake in the mountains"
+
+- id: s03
+  kind: still
+  start: 9.4
+  end: 15.0
+  label: "21 AUGUST 1986"
+  text: "By 9:30 that evening the weather was calm and the air was cool."
+
+- id: s04
+  kind: stat
+  start: 15.0
+  end: 20.0
+  label: "THE SOUND"
+  value: "15-20 s"
+  caption: "OF RUMBLING, THEN A WARM SMELL"
+
+- id: s05
+  kind: still
+  start: 20.0
+  end: 25.4
+  label: "WHAT WAS SEEN"
+  text: "A white cloud came off the lake and flowed downhill into the valleys."
+
+- id: s06
+  kind: stat
+  start: 25.4
+  end: 31.0
+  label: "THE DEAD"
+  value: "1,700+"
+  caption: "AT LEAST, BELOW THE LAKE"
+
+- id: s07
+  kind: counter
+  start: 31.0
+  end: 36.0
+  from: 0
+  to: 90
+  settle: 0.6
+  unit: "CENTIMETRES"
+  label: "THE LAKE LEVEL FELL"
+
+- id: s08
+  kind: stat
+  start: 36.0
+  end: 41.0
+  label: "THE CHECK"
+  value: "1 km³"
+  caption: "AND THE SHORELINE MOVED 90 CM"
+
+- id: s09
+  kind: card
+  start: 41.0
+  end: 47.0
+  label: "THE REPORT"
+  title: "The 21 August 1986 Lake Nyos Gas Disaster, Cameroon"
+  authors: "M. L. Tuttle and the U.S. scientific team"
+  venue: "U.S. Geological Survey Open-File Report 87-97"
+  date: "1987"
+  stamp: "NO ERUPTION"
+
+- id: s10
+  kind: lines
+  start: 47.0
+  end: 53.0
+  label: "WHAT THE REPORT RULES OUT"
+  rows:
+    - "NO VOLCANIC ERUPTION"
+    - "NO DIRECT VOLCANIC ACTIVITY"
+    - "AN UNDETERMINED TRIGGER"
+
+- id: s11
+  kind: finale
+  start: 53.0
+  end: 60.0
+  rows:
+    - "THE GAS IS MEASURED"
+    - "THE TRIGGER IS NOT"
+  note: "ep065 · USGS Open-File Report 87-97, 1987"
