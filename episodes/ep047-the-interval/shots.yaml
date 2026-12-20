@@ -1,0 +1,122 @@
+# ep047 · fourteen shots over 60 seconds.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.2
+  from: 0
+  to: 2550
+  settle: 0.6
+  unit: "FLIGHT HOURS"
+  label: "THE LUBRICATION INTERVAL"
+
+- id: s02
+  kind: title
+  start: 3.2
+  end: 8.6
+  label: "THE SCHEDULE"
+  display: "ONE SCREW"
+  sub: "The horizontal stabilizer jackscrew, MD-80"
+
+- id: s03
+  kind: counter
+  start: 8.6
+  end: 11.6
+  from: 500
+  to: 500
+  settle: 0.4
+  unit: "FLIGHT HOURS"
+  label: "1987"
+
+- id: s04
+  kind: progress
+  start: 11.6
+  end: 18.4
+  label: "1996"
+  segments: 8
+  caption: "EIGHT MONTHS, NO FLIGHT-HOUR LIMIT"
+  foot: "At that year's utilization, eight months was about 2,550 flight hours"
+
+- id: s05
+  kind: still
+  start: 18.4
+  end: 21.6
+  label: "WHAT THE SCREW DOES"
+  text: "It raises and lowers the leading edge of the horizontal stabilizer, and the nose with it."
+
+- id: s06
+  kind: title
+  start: 21.6
+  end: 25.6
+  label: "31 JANUARY 2000"
+  display: "FLIGHT 261"
+  sub: "McDonnell Douglas MD-83, N963AS"
+
+- id: s07
+  kind: counter
+  start: 25.6
+  end: 27.6
+  from: 0
+  to: 88
+  settle: 0.4
+  unit: "PEOPLE ABOARD"
+
+- id: s08
+  kind: stat
+  start: 27.6
+  end: 32.2
+  label: "THE ACME NUT"
+  value: "NO THREADS"
+  caption: "WORN AWAY, THEN SHEARED OFF IN FLIGHT"
+  bar:
+    value: 1.0
+    note: "The failure the report describes as total thread loss"
+
+- id: s09
+  kind: lines
+  start: 32.2
+  end: 40.2
+  label: "WHAT THE BOARD NAMED"
+  rows:
+    - "THE MISSED LUBRICATION"
+    - "THE EXTENDED INTERVAL"
+    - "THE FAA'S APPROVAL OF IT"
+    - "THE END PLAY CHECK INTERVAL"
+
+- id: s10
+  kind: lines
+  start: 40.2
+  end: 44.8
+  label: "AND"
+  rows:
+    - "NO FAIL-SAFE FOR TOTAL THREAD LOSS"
+
+- id: s11
+  kind: counter
+  start: 44.8
+  end: 49.6
+  from: 2550
+  to: 650
+  settle: 1.4
+  unit: "FLIGHT HOURS"
+  label: "AFTER THE ACCIDENT"
+
+- id: s12
+  kind: stat
+  start: 49.6
+  end: 53.6
+  label: "THE FINDING"
+  value: "LIKELIHOOD"
+  caption: "THE EXTENSION INCREASED IT"
+  bar:
+    value: 1.0
+    note: "That a missed lubrication would wear the threads to failure"
+
+- id: s13
+  kind: finale
+  start: 53.6
+  end: 60.0
+  rows:
+    - "ONE MISSED GREASE"
+    - "AN INTERVAL THAT MADE IT FATAL"
+  note: "ep047 · NTSB/AAR-02/01"

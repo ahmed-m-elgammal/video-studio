@@ -1,0 +1,48 @@
+# ep050: the MV Derbyshire. Written from the 2000 report of the re-opened
+# formal investigation, which quotes the 1980 finding it overturns.
+# Every value here is read by the renderer and the publisher.
+
+number: 50
+slug: frame-65
+title: "Frame 65"
+
+description: |
+  A four-year-old British ore carrier vanished south-east of Japan in September 1980 with forty-four people aboard. The first inquiry could not say why, but it did say the crew had left a lid unsecured on the foredeck. Fourteen years later a union paid for a search and found her at four thousand two hundred metres, and the inquiry that reopened the case rejected the finding against the crew.
+
+tags:
+  - mv derbyshire
+  - bulk carrier
+  - formal investigation
+  - typhoon orchid
+  - hatch covers
+  - frame 65
+  - marine casualty
+  - shipwreck
+  - load line convention
+  - science documentary
+
+sources:
+  - derby-loss
+  - derby-found
+  - derby-1980
+  - derby-2000
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 050"
+  right: "MV DERBYSHIRE"
+
+thumbnail: ""

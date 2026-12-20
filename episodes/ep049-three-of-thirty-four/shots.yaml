@@ -1,0 +1,128 @@
+# ep049 · fourteen shots over 60 seconds.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.2
+  from: 0
+  to: 34
+  settle: 0.4
+  unit: "ABOARD"
+  label: "12 FEBRUARY 1983"
+
+- id: s02
+  kind: title
+  start: 2.2
+  end: 6.6
+  label: "OFF CHINCOTEAGUE, VIRGINIA"
+  display: "MARINE ELECTRIC"
+  sub: "U.S. bulk carrier, coal laden"
+
+- id: s03
+  kind: lines
+  start: 6.6
+  end: 13.8
+  label: "THE HULL"
+  rows:
+    - "BUILT 1944, AS A T-2 TANKSHIP"
+    - "CONVERTED 1961"
+    - "THIRTY-NINE YEARS OLD"
+
+- id: s04
+  kind: stat
+  start: 13.8
+  end: 19.0
+  label: "0300"
+  value: "5-8°"
+  caption: "TRIM BY THE BOW"
+  bar:
+    value: 0.55
+    note: "Six or seven feet of water over the forward deck"
+
+- id: s05
+  kind: still
+  start: 19.0
+  end: 23.8
+  label: "THE DECK"
+  text: "Water was flooding the deck near the No. 1 hatch cover, and the ship was losing her freeboard forward."
+
+- id: s06
+  kind: stat
+  start: 23.8
+  end: 28.2
+  label: "THE BEACON"
+  value: "EB-2BW"
+  caption: "MARTECH WHALER, ON THE PORT BRIDGE WING"
+  bar:
+    value: 0.0
+    note: "No signal was heard from it by rescue personnel"
+
+- id: s07
+  kind: spectrum
+  start: 28.2
+  end: 31.0
+  label: "THE DISTRESS BAND"
+  at: 0.5
+  peak: "NOTHING HEARD"
+  axis: "THE DISTRESS FREQUENCY"
+  band:
+    from: 0.4
+    to: 0.6
+    label: "WHERE IT SHOULD HAVE BEEN"
+
+- id: s08
+  kind: timeline
+  start: 31.0
+  end: 35.8
+  label: "THE LAST MINUTES"
+  ticks: 5
+  from_label: "ABANDON"
+  to_label: "CAPSIZE"
+  note: "FIVE MINUTES"
+
+- id: s09
+  kind: stat
+  start: 35.8
+  end: 40.2
+  label: "THE WATER"
+  value: "39°F"
+  caption: "NO IMMERSION SUITS ABOARD"
+  bar:
+    value: 0.15
+    note: "Twenty of the men died of hypothermia"
+
+- id: s10
+  kind: counter
+  start: 40.2
+  end: 43.4
+  from: 34
+  to: 3
+  settle: 1.0
+  unit: "SURVIVORS"
+
+- id: s11
+  kind: still
+  start: 43.4
+  end: 49.4
+  label: "THE FINDING"
+  text: "The Board could not determine what opened the hull. Its probable cause was flooding of several forward compartments from an undetermined structural failure."
+
+- id: s12
+  kind: stat
+  start: 49.4
+  end: 53.4
+  label: "THE HATCH COVERS"
+  value: "8 FT"
+  caption: "THE STATIC HEAD THEY WERE DESIGNED FOR"
+  bar:
+    value: 1.0
+    note: "Not gauged at the 1980 or 1982 surveys"
+
+- id: s13
+  kind: finale
+  start: 53.4
+  end: 60.0
+  rows:
+    - "THIRTY-FOUR ABOARD"
+    - "THREE CAME HOME"
+  note: "ep049 · NTSB/MAR-84/01"

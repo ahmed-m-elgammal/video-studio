@@ -1,0 +1,47 @@
+# ep048: Air Midwest flight 5481. Written from NTSB/AAR-04/01.
+# Every value here is read by the renderer and the publisher.
+
+number: 48
+slug: seven-degrees
+title: "Seven Degrees"
+
+description: |
+  A Beech 1900 taking off from Charlotte on 8 January 2003 could move its elevator down seven degrees. The manual asks for fourteen, and the takeoff needed nine. The safety board traced the travel to a cable adjustment made the night before, and the balance of the aeroplane to a weight table the regulator had written.
+
+tags:
+  - air midwest 5481
+  - beech 1900d
+  - ntsb
+  - elevator rigging
+  - weight and balance
+  - faa oversight
+  - aviation maintenance
+  - air accident investigation
+  - aviation history
+  - science documentary
+
+sources:
+  - am5481-cause
+  - am5481-travel
+  - am5481-rigging
+  - am5481-weight
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 048"
+  right: "FLIGHT 5481"
+
+thumbnail: ""

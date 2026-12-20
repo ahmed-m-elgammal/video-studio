@@ -1,0 +1,47 @@
+# ep049: the Marine Electric. Written from NTSB/MAR-84/01.
+# Every value here is read by the renderer and the publisher.
+
+number: 49
+slug: three-of-thirty-four
+title: "Three of Thirty-Four"
+
+description: |
+  On 12 February 1983 a converted tanker loaded with coal went down off Virginia with thirty-four men aboard. Her distress beacon was never heard, twenty of the men died of cold in the water, and the safety board could not say what opened her hull. What it could say was that the hatch covers had been designed for eight feet of water, and that nobody had measured them since.
+
+tags:
+  - marine electric
+  - bulk carrier
+  - ntsb
+  - epirb
+  - hypothermia
+  - coast guard
+  - marine casualty
+  - shipwreck
+  - air accident investigation
+  - science documentary
+
+sources:
+  - me-cause
+  - me-epirb
+  - me-ship
+  - me-abandon
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 049"
+  right: "MARINE ELECTRIC"
+
+thumbnail: ""

@@ -1,0 +1,47 @@
+# ep053: Piper Alpha. Written from volume 1 of the public inquiry report.
+# Every value here is read by the renderer and the publisher.
+
+number: 53
+slug: the-permit
+title: "The Permit"
+
+description: |
+  Two hundred and twenty-six men were on Piper Alpha on the night of 6 July 1988, and sixty-one came home. The inquiry found the first explosion was fed by condensate from a pump that was being restarted without anyone knowing its relief valve had been taken out. It also found that the failure of the permit system was not an isolated mistake.
+
+tags:
+  - piper alpha
+  - occidental petroleum
+  - cullen inquiry
+  - offshore
+  - north sea
+  - permit to work
+  - process safety
+  - marine casualty
+  - 1988
+  - science documentary
+
+sources:
+  - piper-numbers
+  - piper-cause
+  - piper-fire
+  - piper-blame
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 053"
+  right: "PIPER ALPHA"
+
+thumbnail: ""

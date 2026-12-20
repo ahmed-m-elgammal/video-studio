@@ -1,0 +1,46 @@
+# ep052: the El Faro. Written from NTSB/MAR-17/01.
+# Every value here is read by the renderer and the publisher.
+
+number: 52
+slug: the-open-scuttle
+title: "The Open Scuttle"
+
+description: |
+  The El Faro's voyage data recorder held more than twenty-six hours of the bridge, and the last of it ends at 07:39:41.8 on 1 October 2015. The ship went down that morning in Hurricane Joaquin with thirty-three people aboard. The safety board found the water came in through a watertight scuttle nobody had closed, and that the captain had been working from weather that was already hours old.
+
+tags:
+  - el faro
+  - hurricane joaquin
+  - ntsb
+  - voyage data recorder
+  - cargo ship
+  - tote maritime
+  - marine casualty
+  - shipwreck
+  - 2015
+  - science documentary
+
+sources:
+  - elfaro-loss
+  - elfaro-vdr
+  - elfaro-cause
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 052"
+  right: "EL FARO"
+
+thumbnail: ""

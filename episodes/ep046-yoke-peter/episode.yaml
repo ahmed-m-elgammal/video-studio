@@ -1,0 +1,48 @@
+# ep046: the Comet. Written from the 1955 Court of Inquiry report on G-ALYP and
+# G-ALYY, which is the document that settles what the test found.
+# Every value here is read by the renderer and the publisher.
+
+number: 46
+slug: yoke-peter
+title: "Yoke Peter"
+
+description: |
+  On 10 January 1954 a BOAC Comet broke up off Elba with thirty-five people aboard. The inquiry found the cause in fatigue at the corner of a window, and it also found that de Havilland had run that same test a year earlier: a cabin section, pressurised eighteen thousand times, that failed in fatigue at the corner of a window. The failure was judged to prove the design safe.
+
+tags:
+  - comet
+  - de havilland
+  - boac
+  - metal fatigue
+  - 1954
+  - elba
+  - naples
+  - air accident investigation
+  - aviation history
+  - science documentary
+
+sources:
+  - comet-tests
+  - comet-yoke-peter
+  - comet-rae
+  - comet-naples
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 046"
+  right: "YOKE PETER"
+
+thumbnail: ""
