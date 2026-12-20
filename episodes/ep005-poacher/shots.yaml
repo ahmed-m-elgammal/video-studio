@@ -81,18 +81,16 @@
     amount: 0.012
 
 - id: s05
-  kind: lines
+  kind: stat
   start: 21.3
   end: 24.6
-  # Plain, because the honest object here is the header that opens the film and
-  # the digits after it were never published. No invented transcript.
+  # The count is the fact the record gives; the header itself was never published,
+  # so there is no transcript to draw. The narration says "read ten times", so the
+  # graphic lands the ten rather than repeating the sentence back at it.
   label: "THE HEADER"
-  rows:
-    - "A FIVE-DIGIT HEADER"
-    - "READ TEN TIMES"
-  type:
-    enter: rise
-    stagger: 0.18
+  value: "10"
+  caption: "REPEATS"
+  resolve: false
   camera:
     move: hold
 

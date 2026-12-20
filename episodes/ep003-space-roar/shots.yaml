@@ -96,18 +96,17 @@
     move: hold
 
 - id: s07
-  kind: lines
+  kind: stat
   start: 30.5
   end: 36.0
-  # Not a progress bar. The bar fills to the end of the shot whatever the shot
-  # is about, so it cannot say "seven per cent" without contradicting itself.
+  # The number lands on the altitude, not the coverage: the narration says both,
+  # and a two-row list of the same sentence read as a transcript of the caption.
+  # No bar: the bar fills to the end of the shot whatever the shot is about, so
+  # it cannot say "seven per cent" without contradicting itself.
   label: "THE VIEW"
-  rows:
-    - "SEVEN PER CENT OF THE SKY"
-    - "FROM THIRTY-SEVEN KILOMETRES UP"
-  type:
-    enter: rise
-    stagger: 0.2
+  value: "37"
+  caption: "KILOMETRES UP"
+  resolve: false
   camera:
     move: drift
     amount: 0.012
