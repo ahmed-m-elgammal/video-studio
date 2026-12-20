@@ -1,0 +1,115 @@
+# ep053 · twelve shots over 60 seconds.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.0
+  from: 0
+  to: 226
+  settle: 0.8
+  unit: "ON THE PLATFORM"
+  label: "6 JULY 1988"
+
+- id: s02
+  kind: title
+  start: 3.0
+  end: 7.4
+  label: "THE NORTH SEA"
+  display: "PIPER ALPHA"
+  sub: "Oil and gas production platform"
+
+- id: s03
+  kind: counter
+  start: 7.4
+  end: 9.4
+  from: 226
+  to: 61
+  settle: 0.9
+  unit: "SURVIVORS"
+
+- id: s04
+  kind: timeline
+  start: 9.4
+  end: 14.6
+  label: "THE EVENING"
+  ticks: 6
+  from_label: "21.45 PUMP TRIPS"
+  to_label: "22.00"
+  note: "FIRST EXPLOSION"
+
+- id: s05
+  kind: lines
+  start: 14.6
+  end: 26.2
+  label: "THE CHAIN"
+  rows:
+    - "A CONDENSATE INJECTION PUMP, SHUT DOWN"
+    - "ITS RELIEF VALVE, REMOVED"
+    - "A BLANK FLANGE, NOT LEAK-TIGHT"
+    - "A SHIFT HANDOVER THAT DID NOT SAY SO"
+
+- id: s06
+  kind: stat
+  start: 26.2
+  end: 30.0
+  label: "THE PERMIT"
+  value: "NOT OPERATED"
+  caption: "AS THE PROCEDURE REQUIRED"
+  bar:
+    value: 1.0
+    note: "The court found this was not an isolated mistake"
+
+- id: s07
+  kind: lines
+  start: 30.0
+  end: 34.4
+  label: "THE RESPONSE"
+  rows:
+    - "DIESEL FIRE PUMPS ON MANUAL"
+    - "DELUGE SYSTEM INOPERATIVE"
+
+- id: s08
+  kind: timeline
+  start: 34.4
+  end: 38.4
+  label: "22.20"
+  ticks: 3
+  from_label: "FIRST EXPLOSION"
+  to_label: "TARTAN RISER"
+  note: "SECOND EXPLOSION"
+
+- id: s09
+  kind: counter
+  start: 38.4
+  end: 43.0
+  from: 0
+  to: 165
+  settle: 0.8
+  unit: "DIED ON PIPER"
+
+- id: s10
+  kind: stat
+  start: 43.0
+  end: 47.4
+  label: "AND"
+  value: "+2"
+  caption: "THE CREW OF THE FAST RESCUE CRAFT"
+  bar:
+    value: 0.02
+    note: "167 in all"
+
+- id: s11
+  kind: still
+  start: 47.4
+  end: 50.8
+  label: "THE INQUIRY"
+  text: "Management were too easily satisfied that the permit to work system was being operated correctly, and failed to provide the training required to operate it."
+
+- id: s12
+  kind: finale
+  start: 50.8
+  end: 60.0
+  rows:
+    - "A VALVE WAS MISSING"
+    - "A PERMIT WAS SIGNED"
+  note: "ep053 · Public Inquiry, Volume 1, 1990"

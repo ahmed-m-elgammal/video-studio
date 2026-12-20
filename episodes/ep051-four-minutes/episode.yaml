@@ -1,0 +1,48 @@
+# ep051: the Herald of Free Enterprise. Written from the 1987 report of the
+# formal investigation under Mr Justice Sheen.
+# Every value here is read by the renderer and the publisher.
+
+number: 51
+slug: four-minutes
+title: "Four Minutes"
+
+description: |
+  The Herald of Free Enterprise passed the outer mole at Zeebrugge at 18.24 on 6 March 1987 and capsized four minutes later, with both bow doors open. The inquiry found the sleeping man whose job it was, and then went past him: it found that the company had been warned about a bridge indicator for those doors, had dismissed the idea, and fitted the lights within days of the disaster.
+
+tags:
+  - herald of free enterprise
+  - zeebrugge
+  - ro-ro ferry
+  - formal investigation
+  - sheen report
+  - bow doors
+  - marine casualty
+  - shipwreck
+  - 1987
+  - science documentary
+
+sources:
+  - herald-sailing
+  - herald-doors
+  - herald-lights
+  - herald-company
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 051"
+  right: "HERALD OF FREE ENTERPRISE"
+
+thumbnail: ""

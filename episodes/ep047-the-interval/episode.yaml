@@ -1,0 +1,47 @@
+# ep047: Alaska Airlines flight 261. Written from NTSB/AAR-02/01, which is the
+# document that puts the interval at the centre of the accident.
+# Every value here is read by the renderer and the publisher.
+
+number: 47
+slug: the-interval
+title: "The Interval"
+
+description: |
+  The tailplane of an MD-80 is moved by a screw, and the screw is greased on a schedule. Between 1987 and 1996 that schedule went from five hundred flight hours to about two thousand five hundred and fifty. On 31 January 2000 the threads inside the nut sheared off over the Pacific, and the safety board named the interval, and the regulator's approval of it, as contributing to the loss of eighty-eight people.
+
+tags:
+  - alaska airlines 261
+  - md-83
+  - jackscrew
+  - ntsb
+  - aviation maintenance
+  - airworthiness directive
+  - faa oversight
+  - air accident investigation
+  - aviation history
+  - science documentary
+
+sources:
+  - ak261-interval
+  - ak261-cause
+  - ak261-loss
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 047"
+  right: "ALASKA 261"
+
+thumbnail: ""

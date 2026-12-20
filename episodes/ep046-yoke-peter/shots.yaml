@@ -1,0 +1,135 @@
+# ep046 · fourteen shots over 60 seconds.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.6
+  from: 0
+  to: 18000
+  settle: 0.55
+  unit: "PRESSURISATIONS"
+  label: "THE CABIN TEST"
+
+- id: s02
+  kind: title
+  start: 2.6
+  end: 8.2
+  label: "UNITED KINGDOM, 1953"
+  display: "THE TEST SECTION"
+  sub: "de Havilland Comet 1, pressure cabin"
+
+- id: s03
+  kind: stat
+  start: 8.2
+  end: 12.4
+  label: "WHERE IT ENDED"
+  value: "A WINDOW CORNER"
+  caption: "THE SKIN FAILED IN FATIGUE"
+  bar:
+    value: 1.0
+    note: "The test ended in fatigue, not in proof"
+
+- id: s04
+  kind: lines
+  start: 12.4
+  end: 16.8
+  label: "THE REPORT'S OWN WORDS"
+  rows:
+    - "A SMALL DEFECT IN THE SKIN"
+    - "EIGHTEEN THOUSAND CYCLES"
+    - "REGARDED AS AN AMPLE MARGIN"
+
+- id: s05
+  kind: stat
+  start: 16.8
+  end: 21.2
+  label: "WHAT HAD FLOWN"
+  value: "800"
+  caption: "PRESSURISED FLIGHTS, THE MOST ANY COMET HAD DONE"
+  bar:
+    value: 0.04
+    note: "Against a design target of 10,000"
+
+- id: s06
+  kind: title
+  start: 21.2
+  end: 25.6
+  label: "10 JANUARY 1954"
+  display: "ROME TO LONDON"
+  sub: "G-ALYP, call sign Yoke Peter"
+
+- id: s07
+  kind: still
+  start: 25.6
+  end: 29.8
+  label: "LAST TRANSMISSION, 0951"
+  text: "George How Jig from George Yoke Peter, did you get my —"
+
+- id: s08
+  kind: record
+  start: 29.8
+  end: 33.8
+  label: "G-ALYP"
+  chars: "ELBA"
+  values: [30, 26, 22, 18]
+  axis: "WRECKAGE FOUND OFF THE ISLAND"
+  foot: "Fatigue in the skin at the corner of the rear ADF aerial window"
+
+- id: s09
+  kind: title
+  start: 33.8
+  end: 37.8
+  label: "FARNBOROUGH"
+  display: "A WHOLE COMET"
+  sub: "Cycled to destruction in a water tank"
+
+- id: s10
+  kind: counter
+  start: 37.8
+  end: 43.4
+  from: 0
+  to: 3000
+  settle: 0.7
+  unit: "CYCLES"
+  label: "YOKE UNCLE"
+
+- id: s11
+  kind: stat
+  start: 43.4
+  end: 46.8
+  label: "AGAINST THE LOSS AT ELBA"
+  value: "×3"
+  caption: "THE LIFE THE AIRCRAFT HAD FLOWN"
+  bar:
+    value: 0.33
+    note: "An unexpected failure, the report says"
+
+- id: s12
+  kind: timeline
+  start: 46.8
+  end: 51.0
+  label: "ELEVEN WEEKS"
+  ticks: 11
+  from_label: "10 JAN 1954"
+  to_label: "8 APR 1954"
+  note: "NAPLES"
+
+- id: s13
+  kind: card
+  start: 51.0
+  end: 55.2
+  label: "THE DOCUMENT"
+  title: "Report of the Court of Inquiry into the Accidents to Comet G-ALYP and Comet G-ALYY"
+  authors: "Court of Inquiry, Civil Aviation"
+  venue: "Ministry of Transport and Civil Aviation, HMSO"
+  date: "1955"
+  stamp: "FATIGUE"
+
+- id: s14
+  kind: finale
+  start: 54.8
+  end: 60.0
+  rows:
+    - "THE TEST FAILED IN FATIGUE"
+    - "SO DID THE AEROPLANE"
+  note: "ep046 · Court of Inquiry, 1955"

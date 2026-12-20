@@ -1,0 +1,112 @@
+# ep050 · twelve shots over 60 seconds.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.4
+  from: 0
+  to: 4200
+  settle: 0.9
+  unit: "METRES"
+  label: "WHERE SHE WAS FOUND"
+
+- id: s02
+  kind: timeline
+  start: 3.4
+  end: 8.6
+  label: "FOURTEEN YEARS"
+  ticks: 14
+  from_label: "1980"
+  to_label: "1994"
+  note: "FOUND"
+
+- id: s03
+  kind: title
+  start: 8.6
+  end: 14.0
+  label: "SEPTEMBER 1980"
+  display: "DERBYSHIRE"
+  sub: "Ore/bulk/ore carrier, four years old"
+
+- id: s04
+  kind: still
+  start: 14.0
+  end: 19.4
+  label: "LAST RADIO MESSAGE, 1019Z"
+  text: "Hove to in a violent storm, force 11 wind, thirty-foot waves. Then no more transmissions."
+
+- id: s05
+  kind: stat
+  start: 19.4
+  end: 22.8
+  label: "ABOARD"
+  value: "44"
+  caption: "FORTY-TWO CREW, AND TWO OF THEIR WIVES"
+  bar:
+    value: 1.0
+    note: "The largest British ship ever lost at sea"
+
+- id: s06
+  kind: still
+  start: 22.8
+  end: 31.8
+  label: "THE 1980 REPORT"
+  text: "The evidence available does not support any firmer conclusion. But the main reason for water entering the bow was found to be the crew's failure to secure the foredeck hatch lid."
+
+- id: s07
+  kind: lines
+  start: 31.8
+  end: 34.8
+  label: "THE IMPUTATION"
+  rows:
+    - "SERIOUS NEGLIGENCE, AGAINST THE CREW"
+
+- id: s08
+  kind: card
+  start: 34.8
+  end: 39.4
+  label: "THE SEARCH"
+  title: "Report of the Re-opened Formal Investigation into the loss of the M.V. Derbyshire"
+  authors: "High Court, Admiralty"
+  venue: "Formal Investigation, re-opened"
+  date: "2000"
+  stamp: "RE-OPENED"
+
+- id: s09
+  kind: lines
+  start: 39.4
+  end: 46.8
+  label: "WHAT THE WRECKAGE SHOWED"
+  rows:
+    - "No. 1 HATCH COVERS COLLAPSED INWARDS"
+    - "No. 2 AND No. 3 THE SAME, IN TURN"
+    - "THE CREW'S LID NOT THE CAUSE"
+
+- id: s10
+  kind: stat
+  start: 46.8
+  end: 51.4
+  label: "THE SEA"
+  value: "10.85 m"
+  caption: "SIGNIFICANT WAVE HEIGHT"
+  bar:
+    value: 1.0
+    note: "Beyond the collapse strength of the forward covers, even at zero speed"
+
+- id: s11
+  kind: progress
+  start: 51.4
+  end: 56.2
+  label: "THE RULE"
+  segments: 2
+  caption: "42 kPa REQUIRED, 83 RECOMMENDED"
+  foot: "Minimum forward hatch cover strength under ILLC 66, and what the report asked for"
+
+- id: s12
+  kind: finale
+  start: 56.2
+  end: 60.0
+  rows:
+    - "TWO INQUIRIES, ONE SHIP"
+    - "OPPOSITE VERDICTS"
+  note: "ep050 · Re-opened Formal Investigation, 2000"

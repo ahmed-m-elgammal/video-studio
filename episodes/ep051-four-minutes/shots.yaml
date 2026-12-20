@@ -1,0 +1,106 @@
+# ep051 · twelve shots over 60 seconds.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.6
+  from: 0
+  to: 4
+  settle: 0.5
+  unit: "MINUTES"
+  label: "OUTER MOLE TO CAPSIZE"
+
+- id: s02
+  kind: timeline
+  start: 2.6
+  end: 7.6
+  label: "THE LAST PASSAGE"
+  ticks: 4
+  from_label: "18.24 OUTER MOLE"
+  to_label: "18.28"
+  note: "ON HER SIDE"
+
+- id: s03
+  kind: title
+  start: 7.6
+  end: 11.6
+  label: "6 MARCH 1987"
+  display: "ZEEBRUGGE"
+  sub: "Herald of Free Enterprise, Dover service"
+
+- id: s04
+  kind: stat
+  start: 11.6
+  end: 15.4
+  label: "ABOARD"
+  value: "459"
+  caption: "PASSENGERS, AND A CREW OF 80"
+  bar:
+    value: 1.0
+    note: "Light easterly breeze, very little sea or swell"
+
+- id: s05
+  kind: lines
+  start: 15.4
+  end: 19.0
+  label: "THE DOORS"
+  rows:
+    - "INNER BOW DOORS OPEN"
+    - "OUTER BOW DOORS OPEN"
+
+- id: s06
+  kind: still
+  start: 19.0
+  end: 23.6
+  label: "THE ASSISTANT BOSUN"
+  text: "It was his duty to close the doors at departure. He had opened them on arrival, and he was asleep."
+
+- id: s07
+  kind: progress
+  start: 23.6
+  end: 28.0
+  label: "G DECK"
+  segments: 4
+  caption: "WATER OVER THE VEHICLE DECK"
+  foot: "Squat and bow wave as she accelerated past the mole"
+
+- id: s08
+  kind: counter
+  start: 28.0
+  end: 34.0
+  from: 0
+  to: 188
+  settle: 1.2
+  unit: "KILLED"
+
+- id: s09
+  kind: still
+  start: 34.0
+  end: 42.4
+  label: "1985, A MEMORANDUM FROM THE SHIPS"
+  text: "There is no indication on the bridge as to whether the bow or stern doors are closed. Indicator lights on the mimic panel could enable the bridge team to monitor it."
+
+- id: s10
+  kind: lines
+  start: 42.4
+  end: 45.8
+  label: "THE REPLY FROM THE OFFICE"
+  rows:
+    - "NICE, BUT DON'T WE ALREADY PAY SOMEONE"
+    - "ASSUME HE TELLS THE BRIDGE"
+
+- id: s11
+  kind: still
+  start: 45.8
+  end: 50.6
+  label: "AFTER"
+  text: "Within a matter of days after the disaster, indicator lights were installed in the remaining Spirit class ships and other ships of the fleet."
+
+- id: s12
+  kind: finale
+  start: 50.6
+  end: 60.0
+  rows:
+    - "ONE MAN SLEPT"
+    - "THE COMPANY WAS BLAMED"
+  note: "ep051 · Formal Investigation, 1987"
