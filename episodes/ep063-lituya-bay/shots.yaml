@@ -54,8 +54,8 @@
   start: 10.4
   end: 16.0
   label: "THE ROCK"
-  value: "40M"
-  caption: "CUBIC YARDS OF ROCK, INTO GILBERT INLET"
+  value: "40M yd³"
+  caption: "INTO GILBERT INLET"
   resolve: true
   camera:
     move: push
@@ -66,8 +66,8 @@
   start: 16.0
   end: 21.4
   label: "THE FALL"
-  value: "3,000"
-  caption: "FEET: THE WALL IT CAME OFF"
+  value: "3,000 ft"
+  caption: "THE WALL IT CAME OFF"
   resolve: true
   camera:
     move: drift
@@ -78,8 +78,8 @@
   start: 21.4
   end: 27.6
   label: "THE SURGE"
-  value: "1,740"
-  caption: "FEET OVER THE OPPOSITE WALL"
+  value: "1,740 ft"
+  caption: "OVER THE OPPOSITE WALL"
   resolve: true
   camera:
     move: push
@@ -91,8 +91,8 @@
   start: 27.6
   end: 34.4
   label: "THE WAVE"
-  value: "97-130"
-  caption: "MILES AN HOUR, OUT OF THE BAY TO THE MOUTH"
+  value: "97-130 mph"
+  caption: "OUT OF THE BAY TO THE MOUTH"
   camera:
     move: drift
     amount: 0.018

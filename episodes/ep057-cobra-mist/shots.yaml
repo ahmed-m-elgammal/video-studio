@@ -24,8 +24,8 @@
   start: 3.2
   end: 10.5
   label: "COBRA MIST"
-  value: "£1.4"
-  caption: "MILLION POUNDS · BRITAIN'S CAPITAL CONTRIBUTION"
+  value: "£1.4m"
+  caption: "BRITAIN'S CAPITAL CONTRIBUTION"
   resolve: true
   camera:
     move: push
@@ -106,11 +106,11 @@
   end: 38.0
   # The human cost of a one-sentence answer, once.
   label: "ONE MONTH'S NOTICE"
-  scene: desk
-  pose: seated
+  scene: dark
+  pose: standing
   x: 0.5
-  height: 400
-  ground: 1380
+  height: 420
+  ground: 1440
   camera:
     move: drift
     amount: 0.016

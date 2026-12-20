@@ -61,11 +61,11 @@
   end: 17.0
   # The one human presence: somebody senior, at a desk, deciding.
   label: "THE CONFERENCE"
-  scene: desk
+  scene: dark
   pose: seated
-  x: 0.48
-  height: 420
-  ground: 1360
+  x: 0.46
+  height: 430
+  ground: 1400
   camera:
     move: drift
     amount: 0.018

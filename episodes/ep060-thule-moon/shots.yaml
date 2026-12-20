@@ -44,8 +44,8 @@
   start: 10.5
   end: 17.0
   label: "THE COVERAGE"
-  value: "160"
-  caption: "DEGREES OF AZIMUTH, IN FOUR SECTORS"
+  value: "160°"
+  caption: "FOUR SECTORS OF AZIMUTH"
   resolve: true
   bar:
     value: 0.44
@@ -79,11 +79,11 @@
   end: 27.0
   # The judgement: two commands, deciding not to believe it.
   label: "NORAD · SAC"
-  scene: desk
+  scene: dark
   pose: seated
-  x: 0.5
-  height: 400
-  ground: 1380
+  x: 0.46
+  height: 430
+  ground: 1400
   camera:
     move: drift
     amount: 0.014
