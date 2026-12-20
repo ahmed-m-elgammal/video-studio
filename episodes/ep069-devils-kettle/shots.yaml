@@ -102,18 +102,18 @@
       edge: 0.15
 
 - id: s06
-  kind: still
+  kind: stat
   start: 30.0
   end: 37.0
   label: "THE SPLIT"
-  text: "The river divides at a ridge of rhyolite. One side falls fifty feet into a pool. The other goes into a hole."
-  type:
-    enter: mask
-  grain: 0.02
+  # The drop is the measurement the magazine gave. The old still printed the
+  # narration's own sentence under the narration, and pre-empted the next line.
+  value: "50 FT"
+  caption: "THE EAST SIDE, INTO A POOL"
+  resolve: false
   camera:
     move: drift
     amount: 0.018
-    parallax: 0.3
   env:
     mass:
       y: 0.78
@@ -163,14 +163,16 @@
     amount: 0.03
 
 - id: s10
-  kind: still
+  kind: title
   start: 53.0
   end: 56.6
   label: "THE PLAN"
-  text: "A dye trace that autumn, to show where the water comes back."
+  # The date is the whole shot: the autumn the trace was announced for. The
+  # narration says what it was for; the frame does not say it again.
+  display: "FALL 2017"
   type:
     enter: mask
-  grain: 0.02
+    stagger: 0.08
   camera:
     move: drift
     amount: 0.012

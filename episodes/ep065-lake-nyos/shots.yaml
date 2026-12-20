@@ -98,7 +98,9 @@
   start: 20.0
   end: 25.4
   label: "WHAT WAS SEEN"
-  text: "A white cloud came off the lake and flowed downhill into the valleys."
+  # The record's own detail about the cloud, not the narration's sentence: the
+  # report measured how high it stood above the rim before it went down.
+  text: "The cloud rose about a hundred metres above the crater rim, then flowed downhill."
   type:
     enter: mask
   grain: 0.02

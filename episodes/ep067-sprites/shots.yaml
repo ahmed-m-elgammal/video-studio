@@ -75,8 +75,9 @@
   kind: still
   start: 18.0
   end: 24.0
-  label: "WHAT IT CAUGHT"
-  text: "An upward discharge out of the top of a thunderstorm, into the clear air above it."
+  label: "WHAT THE PAPER SUGGESTED"
+  # The paper's own reading of the image, not the narration's description of it.
+  text: "Probably two localized electric charge concentrations at the cloud tops."
   type:
     enter: mask
   grain: 0.02
