@@ -134,7 +134,7 @@
   at: 0.34
   peak: "BANG"
   axis: "A CRUST CRACKS, THE SEA GETS IN"
-  caption: "A DIAGRAM OF THE SOUND, NOT THE RECORDING"
+  foot: "A diagram of the sound, not a recording of it."
   bins: 200
   reveal: true
   camera:

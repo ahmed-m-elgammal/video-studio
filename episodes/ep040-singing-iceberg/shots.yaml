@@ -50,7 +50,7 @@
   at: 0.28
   peak: "6 Hz"
   axis: "FREQUENCY"
-  caption: "A DIAGRAM OF THE SPECTRUM, NOT THE RECORDING"
+  foot: "A diagram of the spectrum, not a recording of it."
   bins: 200
   reveal: true
   band:

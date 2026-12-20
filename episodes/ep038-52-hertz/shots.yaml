@@ -15,7 +15,7 @@
   at: 0.74
   peak: "52 Hz"
   axis: "PITCH, HERTZ"
-  caption: "A DIAGRAM OF THE PITCH, NOT THE RECORDING"
+  foot: "A diagram of the pitch, not a recording of it."
   bins: 200
   band:
     from: 0.12

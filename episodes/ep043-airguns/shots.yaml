@@ -82,7 +82,7 @@
   at: 0.2
   peak: "AIRGUN"
   axis: "LOW FREQUENCY, EVERY SUMMER"
-  caption: "A DIAGRAM OF WHERE IT ARRIVED, NOT THE RECORDING"
+  foot: "A diagram of where it arrived, not a recording of it."
   bins: 220
   reveal: true
   band:
