@@ -1,0 +1,45 @@
+# ep073: TV do Nordeste, Bragança, 12 February 1990, and the relay the state seized.
+# Every value here is read by the renderer and the publisher.
+
+number: 73
+slug: braganca
+title: "Bragança"
+
+description: |
+  On 12 February 1990 the second Portuguese channel in Bragança stopped being RTP and became TV do Nordeste: pictures of the city, traditional music, a local news bulletin, and a promise to return every Monday after nine. It never returned. The Government called it a feud inside one party and a civil governor resigned. The state's answer was not to find the broadcasters but to seize the private relay that had carried television to the town for more than ten years, and a deputy asked parliament why.
+
+tags:
+  - braganca
+  - portugal 1990
+  - tv do nordeste
+  - pirate television
+  - rtp
+  - broadcast intrusion
+  - assembleia da republica
+  - tras-os-montes
+  - media history
+  - science documentary
+
+sources:
+  - ar-requerimento
+  - observador-cassete
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 073"
+  right: "BRAGANÇA"
+
+thumbnail: ""
