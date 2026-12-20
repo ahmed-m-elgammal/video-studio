@@ -107,8 +107,8 @@
   start: 31.3
   end: 37.1
   label: 'HEAT AT LAUNCH · 87.74 YEAR HALF-LIFE'
-  value: 2.6 kW
-  caption: OF PLUTONIUM
+  value: '2.6'
+  caption: KILOWATTS OF PLUTONIUM HEAT AT LAUNCH
   resolve: true
   camera:
     move: hold
@@ -136,8 +136,8 @@
   start: 43.0
   end: 49.6
   label: MODEL AGAINST TRACKING
-  value: 7.4 / 10.1
-  caption: x 10^-10 m/s^2, THERMAL RECOIL AGAINST THE DOPPLER DATA
+  value: '7.4'
+  caption: x 10^-10 m/s^2, AGAINST 10.1 FROM THE TRACKING DATA
   resolve: true
   camera:
     move: push

@@ -111,8 +111,8 @@
   start: 32.6
   end: 42.8
   label: 'THE FIT, 22 MHz TO 10 GHz · INDEX -2.60'
-  value: 1.26 K
-  caption: AT ONE GIGAHERTZ
+  value: '1.26'
+  caption: KELVIN AT ONE GIGAHERTZ
   resolve: true
   camera:
     move: push
