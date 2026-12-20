@@ -115,7 +115,6 @@
   label: "WHERE IT CAME FROM"
   value: "890 m"
   caption: "3.5 KILOMETRES FROM THE ARRAY"
-  resolve: true
   camera:
     move: push
     amount: 0.02
@@ -157,7 +156,6 @@
   label: "ONE SOUND INSIDE THE CHORUS"
   value: "1.2 ms"
   caption: "144 dB AT ONE METRE"
-  resolve: true
   camera:
     move: push
     amount: 0.015

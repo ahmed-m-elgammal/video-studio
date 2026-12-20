@@ -27,7 +27,6 @@
   label: "THE CABIN TEST"
   value: "18,000"
   caption: "PRESSURISATIONS BEFORE IT BROKE"
-  resolve: true
   camera:
     move: push
     amount: 0.025
@@ -168,7 +167,6 @@
   label: "YOKE UNCLE, IN THE TANK"
   value: "3,000"
   caption: "CYCLES BEFORE IT FAILED"
-  resolve: true
   camera:
     move: push
     amount: 0.02

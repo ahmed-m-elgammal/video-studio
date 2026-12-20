@@ -14,7 +14,6 @@
   label: "THE RECORDING"
   value: "3,000"
   caption: "KILOMETRES: THE AIRGUN PULSES AT THE MOORINGS"
-  resolve: true
   bar:
     # 6.9-10.4 km against 3,000 km: the permit's zone at the same scale as the
     # distance the same pulses were recorded over.
@@ -138,7 +137,6 @@
   label: "THE MITIGATION ZONE"
   value: "6.9-10.4"
   caption: "KILOMETRES TO 160 dB, MODELLED, 6,600 CUBIC INCHES"
-  resolve: true
   camera:
     move: push
     amount: 0.02

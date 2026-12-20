@@ -28,7 +28,6 @@
   label: "ONE EPISODE"
   value: "16 HOURS"
   caption: "ON THE SEISMOGRAPHS OF NEUMAYER BASE"
-  resolve: true
   camera:
     move: hold
 
@@ -39,7 +38,6 @@
   label: "FROM THE SOURCE"
   value: "820 km"
   caption: "HOW FAR THE TREMOR WAS RECORDED"
-  resolve: true
   camera:
     move: push
     amount: 0.025

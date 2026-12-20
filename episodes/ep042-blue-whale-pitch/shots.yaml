@@ -37,7 +37,6 @@
   label: "THE DROP"
   value: "31%"
   caption: "LOWER THAN IN 1963"
-  resolve: true
   camera:
     move: drift
     amount: 0.015
@@ -63,7 +62,6 @@
   label: "THE RATE"
   value: "0.4"
   caption: "HERTZ A YEAR, A CORRELATION OF MINUS 0.99 WITH A STRAIGHT LINE"
-  resolve: true
   camera:
     move: push
     amount: 0.02

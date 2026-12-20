@@ -125,7 +125,6 @@
   label: "ONE SEASON'S TRACK"
   value: "11,062"
   caption: "KILOMETRES, THE LONGEST OF THE TWELVE; THE SHORTEST WAS 708"
-  resolve: true
   camera:
     move: push
     amount: 0.02

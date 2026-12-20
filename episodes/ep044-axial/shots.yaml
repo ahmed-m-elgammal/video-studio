@@ -13,7 +13,6 @@
   label: "AUGUST 2015"
   value: "22,000"
   caption: "EXPLOSIONS COUNTED ON THE SEA FLOOR"
-  resolve: true
   env:
     # The bottom of the sea: light far above, the floor a dark mass in front.
     light:
@@ -61,7 +60,6 @@
   label: "THE DEPTH"
   value: "1,700 m"
   caption: "TWO BROADBAND HYDROPHONES ON THE SEA FLOOR"
-  resolve: true
   camera:
     move: push
     amount: 0.02

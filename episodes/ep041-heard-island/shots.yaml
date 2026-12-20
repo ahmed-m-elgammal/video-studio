@@ -66,7 +66,6 @@
   label: "THE SOURCE"
   value: "221 dB"
   caption: "AT ONE METRE, FIVE SOURCES AT A TIME"
-  resolve: true
   camera:
     move: push
     amount: 0.02
@@ -111,7 +110,6 @@
   label: "TRAVEL TIME"
   value: "3.5 h"
   caption: "BERMUDA AND WHIDBEY ISLAND, BOTH AT 18 MM"
-  resolve: true
   camera:
     move: push
     amount: 0.02
@@ -123,7 +121,6 @@
   label: "THE RANGE"
   value: "18,000"
   caption: "KILOMETRES, NEARLY HALFWAY ROUND THE EARTH"
-  resolve: true
   camera:
     move: push
     amount: 0.025
