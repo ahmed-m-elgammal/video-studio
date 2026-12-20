@@ -28,8 +28,8 @@
   start: 3.0
   end: 8.0
   label: "1967"
-  value: "5.0 ± 0.7"
-  caption: "x 10^-5"
+  value: "5.0"
+  caption: "± 0.7, IN UNITS OF 10^-5"
   resolve: true
   bar:
     value: 0.5
@@ -47,6 +47,7 @@
   sub: "Princeton, then a better site in California"
   type:
     enter: mask
+    stagger: 0.08
     label_enter: track
   camera:
     move: push
@@ -115,6 +116,7 @@
   sub: "Measuring the limb from orbit"
   type:
     enter: mask
+    stagger: 0.08
   camera:
     move: push
     amount: 0.04

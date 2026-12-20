@@ -17,7 +17,7 @@
   steps: true
   baseline: 1080
   height: 330
-  draw: 0.22
+  draw: 0.07
   peak: "3.92 mm/s"
   caption: "THE CHANGE ACROSS THE ENCOUNTER"
   axis: "8 DECEMBER 1990, GALILEO"
@@ -34,6 +34,7 @@
   sub: "A flyby of Earth, 960 kilometres above it"
   type:
     enter: mask
+    stagger: 0.08
     label_enter: track
   camera:
     move: push
@@ -162,6 +163,7 @@
   sub: "Rosetta flew past Earth twice more"
   type:
     enter: settle
+    stagger: 0.08
   camera:
     move: push
     amount: 0.035

@@ -16,7 +16,7 @@
   points: [1, 1, 0.98, 0.9, 0.72, 0.6, 0.55, 0.6, 0.72, 0.9, 0.98, 1, 1]
   baseline: 1080
   height: 340
-  draw: 0.26
+  draw: 0.08
   caption: "THE SKY-AVERAGED SPECTRUM"
   axis: "50 - 100 MHz, THE DIP AT 78"
   foot: "A diagram of the fitted profile, not a recording"
@@ -32,6 +32,7 @@
   sub: "A table-sized antenna in Western Australia"
   type:
     enter: mask
+    stagger: 0.08
     label_enter: track
   camera:
     move: push
@@ -49,8 +50,8 @@
   start: 8.0
   end: 11.5
   label: "THE PROFILE"
-  value: "0.5 K"
-  caption: "DEEP, 19 MEGAHERTZ WIDE"
+  value: "0.5"
+  caption: "KELVIN DEEP, 19 MEGAHERTZ WIDE"
   resolve: true
   bar:
     value: 0.5
@@ -119,6 +120,7 @@
   sub: "A second radiometer, the same sky"
   type:
     enter: mask
+    stagger: 0.08
   camera:
     move: push
     amount: 0.035

@@ -19,6 +19,7 @@
   grow: true
   type:
     enter: mask
+    stagger: 0.08
     label_enter: track
   camera:
     move: hold
@@ -32,6 +33,7 @@
   sub: "A satellite built to measure the distance to the stars"
   type:
     enter: settle
+    stagger: 0.08
   camera:
     move: push
     amount: 0.04
@@ -67,6 +69,7 @@
   sub: "In the nearest young cluster in the sky"
   type:
     enter: settle
+    stagger: 0.08
   camera:
     move: push
     amount: 0.03
@@ -115,6 +118,7 @@
   sub: "Used as one telescope, Hawaii to Germany"
   type:
     enter: settle
+    stagger: 0.08
   camera:
     move: push
     amount: 0.03

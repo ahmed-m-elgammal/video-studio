@@ -16,7 +16,7 @@
   points: [0.03, 0.03, 0.03, 0.03, 0.03, 0.04, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.04, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 1, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.04, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.04, 0.03, 0.03, 0.03, 0.03]
   baseline: 1090
   height: 340
-  draw: 0.30
+  draw: 0.09
   peak: "30 Jy"
   caption: "THE BURST"
   axis: "FIVE MILLISECONDS"
@@ -33,6 +33,7 @@
   sub: "A 210-foot dish in Australia"
   type:
     enter: mask
+    stagger: 0.08
     label_enter: track
   camera:
     move: push
@@ -216,6 +217,7 @@
   sub: "The same source, years apart, more than once"
   type:
     enter: settle
+    stagger: 0.08
   camera:
     move: push
     amount: 0.03

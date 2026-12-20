@@ -47,6 +47,8 @@ rate: "+8%"
 # under a pixel. `off` is the look the film had before the motion system.
 motion:
   texture: film
+  grain: 0.035
+  weave: 0.5
 
 hud:
   left: "RECORD 030"

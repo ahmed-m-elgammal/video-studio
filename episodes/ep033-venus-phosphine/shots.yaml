@@ -17,7 +17,7 @@
   axis: "MILLIMETRE WAVELENGTH · NOT A RECORDING"
   bins: 260
   reveal: true
-  reveal_at: 0.5
+  reveal_at: 0.12
   camera:
     move: hold
 
@@ -30,6 +30,7 @@
   sub: "A line in the millimetre band, above the clouds"
   type:
     enter: mask
+    stagger: 0.08
     label_enter: track
   camera:
     move: push
@@ -103,6 +104,7 @@
   sub: "One word, taken out of the sentence"
   type:
     enter: cut
+    stagger: 0.08
     label_enter: cut
   # The word is the event: nothing moves on it.
   camera:

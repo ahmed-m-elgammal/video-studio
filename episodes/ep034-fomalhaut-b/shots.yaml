@@ -11,8 +11,8 @@
   start: 0.0
   end: 2.5
   label: "THE DEBRIS"
-  value: "1 µm"
-  caption: "ACROSS"
+  value: "1"
+  caption: "MICRON ACROSS"
   resolve: true
   bar:
     value: 0.05
@@ -48,6 +48,7 @@
   sub: "A dot in Hubble images, moving between years"
   type:
     enter: mask
+    stagger: 0.08
     label_enter: track
   camera:
     move: push
@@ -63,6 +64,7 @@
   sub: "What the announcement said"
   type:
     enter: settle
+    stagger: 0.08
   camera:
     move: push
     amount: 0.03
@@ -76,6 +78,7 @@
   sub: "A nearby star with a ring of debris"
   type:
     enter: track
+    stagger: 0.08
   camera:
     move: drift
     amount: 0.012
@@ -111,18 +114,22 @@
   grain: 0.026
 
 - id: s08
-  kind: timeline
+  kind: figure
   start: 26.5
   end: 30.5
-  label: "A DECADE OF HUBBLE"
-  ticks: 10
-  head: true
-  from_label: "2004"
-  to_label: "2014"
-  note: "FADING EVERY YEAR"
+  # The turn to people. The narration here is Hubble kept looking for a decade,
+  # so the film gives that decade a person at a desk rather than a timeline: the
+  # ones who kept pointing the telescope at a dot that was going out.
+  label: "HUBBLE, 2008 - 2014"
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 430
+  ground: 1420
   camera:
     move: drift
-    amount: 0.012
+    amount: 0.016
+    parallax: 0.3
 
 - id: s09
   kind: title
@@ -133,6 +140,7 @@
   sub: "Below detection"
   type:
     enter: cut
+    stagger: 0.08
     label_enter: cut
   camera:
     move: hold
@@ -147,6 +155,7 @@
   sub: "A cloud, not a world"
   type:
     enter: settle
+    stagger: 0.08
   # The reveal is the turn of the film, so it gets the breath.
   transition:
     in: veil
@@ -160,8 +169,8 @@
   start: 37.5
   end: 42.0
   label: "THE COLLISION"
-  value: "200 km"
-  caption: "EACH BODY, BEFORE IMPACT"
+  value: "200"
+  caption: "KILOMETRES EACH, BEFORE IMPACT"
   resolve: true
   bar:
     value: 1.0
@@ -175,8 +184,8 @@
   start: 42.0
   end: 46.0
   label: "THE CLOUD NOW"
-  value: "> 1 AU"
-  caption: "WIDER THAN EARTH'S ORBIT"
+  value: "1"
+  caption: "AU, WIDER THAN EARTH'S ORBIT"
   resolve: true
   bar:
     value: 0.8
@@ -189,8 +198,8 @@
   start: 46.0
   end: 52.0
   label: "HOW OFTEN"
-  value: "1 / 200,000 yr"
-  caption: "ONE EVENT"
+  value: "1"
+  caption: "IN TWO HUNDRED THOUSAND YEARS"
   resolve: true
   bar:
     value: 0.1
