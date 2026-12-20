@@ -1,0 +1,93 @@
+# ep083 · ten shots over 60 seconds, one per narration line.
+# The number that carries the film is 1937, and the question left open after it.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 4.2
+  from: 1900
+  to: 1937
+  settle: 0.7
+  unit: "THE DESCRIPTION"
+
+- id: s02
+  kind: title
+  start: 4.2
+  end: 11.0
+  label: "LOUIS HAMMAN"
+  display: "THE SIGN"
+  sub: "A noise in the chest, in time with the heart"
+
+- id: s03
+  kind: still
+  start: 11.0
+  end: 18.4
+  label: "WHAT HE DESCRIBED"
+  text: "Peculiar sounds that consist of crackles, bubbles or churning sounds, over the lower portion of the sternum and to the left of it."
+
+- id: s04
+  kind: timeline
+  start: 18.4
+  end: 26.0
+  label: "IN THE LITERATURE"
+  ticks: 22
+  from_label: "1918"
+  to_label: "1937"
+  note: "GUNSHOT WOUNDS, THEN A COLLAPSED LUNG"
+
+- id: s05
+  kind: lines
+  start: 26.0
+  end: 32.4
+  label: "WHY IT IS BARELY ON TAPE"
+  rows:
+    - "RARE"
+    - "TRANSIENT"
+    - "ONLY RARELY RECORDED"
+
+- id: s06
+  kind: title
+  start: 32.4
+  end: 38.2
+  label: "2020"
+  display: "A PHONE"
+  sub: "A nineteen-year-old, recording his own chest"
+
+- id: s07
+  kind: stat
+  start: 38.2
+  end: 43.4
+  label: "THE RECORDING"
+  value: "ONE CLICK"
+  caption: "WITH EVERY HEARTBEAT"
+
+- id: s08
+  kind: card
+  start: 43.4
+  end: 51.0
+  label: "THE PAPER"
+  title: "The clicking chest: what exactly did Hamman hear?"
+  authors: "N. Jimidar · P. Lauwers · E. Govaerts · M. Claeys"
+  venue: "European Heart Journal - Case Reports 4 (6)"
+  date: "12 November 2020"
+  stamp: "A QUESTION"
+
+- id: s09
+  kind: lines
+  start: 51.0
+  end: 55.6
+  label: "HOW IT HAS BEEN DESCRIBED"
+  rows:
+    - "CRUNCHING"
+    - "RASPING"
+    - "CLICKING"
+    - "WHOOPING"
+
+- id: s10
+  kind: finale
+  start: 55.6
+  end: 60.0
+  rows:
+    - "THE CLICK IS ON TAPE"
+    - "WHAT IT WAS, THE TITLE STILL ASKS"
+  note: "ep083 · EHJ Case Reports 4 (6), 2020"

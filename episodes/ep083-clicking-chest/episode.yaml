@@ -1,0 +1,44 @@
+# ep083: Hamman's sign. A sound in the chest that has been described since 1937
+# and recorded only a handful of times.
+
+number: 83
+slug: clicking-chest
+title: "The Clicking Chest"
+
+description: |
+  Louis Hamman described a noise in the chest in 1937: crackles, bubbles, churning, in time with the heart. Doctors have met it since in gunshot wounds and in collapsed lungs. It is rare, it passes, and for most of a century it was almost never recorded. In 2020 a nineteen-year-old put his phone against his chest and the click went into the literature, under a title that asks what exactly Hamman heard.
+
+tags:
+  - hamman sign
+  - clicking chest
+  - pneumothorax
+  - pneumomediastinum
+  - medical recording
+  - case report
+  - heart sounds
+  - unexplained sounds
+  - science documentary
+
+sources:
+  - ehj-2020
+  - annals-hamman
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 083"
+  right: "THE CLICKING CHEST"
+
+thumbnail: ""

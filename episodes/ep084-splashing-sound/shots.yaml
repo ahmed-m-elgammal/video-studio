@@ -1,0 +1,91 @@
+# ep084 · ten shots over 60 seconds, one per narration line.
+# The number that carries the film is two weeks, and the consultants who came late.
+
+- id: s01
+  kind: stat
+  start: 0.0
+  end: 4.4
+  label: "HOW LONG IT LASTED"
+  value: "2 WEEKS"
+  caption: "THEN IT STOPPED, SUDDENLY"
+
+- id: s02
+  kind: title
+  start: 4.4
+  end: 11.0
+  label: "EDINBURGH, JUNE 1885"
+  display: "MR B."
+  sub: "Aged 24, a student of medicine"
+
+- id: s03
+  kind: lines
+  start: 11.0
+  end: 17.6
+  label: "WHAT HE REPORTED"
+  rows:
+    - "PAIN IN THE CHEST"
+    - "PAIN UNDER THE LEFT SHOULDER BLADE"
+    - "A FEELING OF CONSTRICTION"
+
+- id: s04
+  kind: still
+  start: 17.6
+  end: 24.0
+  label: "THE SOUND"
+  text: "A splashing sound, synchronous with the heart's action, audible to the patient himself."
+
+- id: s05
+  kind: timeline
+  start: 24.0
+  end: 29.8
+  label: "NOT THE FIRST TIME"
+  ticks: 3
+  from_label: "1882"
+  to_label: "1885"
+  note: "A FRIEND IN THE SAME BED WAS WOKEN BY IT"
+
+- id: s06
+  kind: card
+  start: 29.8
+  end: 36.4
+  label: "THE READING"
+  title: "Case in which a loud splashing sound was produced synchronously with cardiac action"
+  authors: "W. Russell · J. Cormack Smith"
+  venue: "Transactions, Medico-Chirurgical Society of Edinburgh 4: 245"
+  date: "15 July 1885"
+  stamp: "DISPUTED"
+
+- id: s07
+  kind: lines
+  start: 36.4
+  end: 43.4
+  label: "THE ARGUMENT"
+  rows:
+    - "A POUCH OF STOMACH"
+    - "AIR AND FLUID BESIDE THE HEART"
+    - "AN ABSCESS, DISMISSED"
+
+- id: s08
+  kind: title
+  start: 43.4
+  end: 48.6
+  label: "TWO CONSULTANTS SENT FOR"
+  display: "TO LISTEN"
+  sub: "Interested in cardiac curiosities"
+
+- id: s09
+  kind: stat
+  start: 48.6
+  end: 55.0
+  label: "WHEN THEY ARRIVED"
+  value: "SILENT"
+  caption: "GONE A DAY OR TWO BEFORE"
+
+- id: s10
+  kind: finale
+  start: 55.0
+  end: 60.0
+  rows:
+    - "THE SOUND IS IN THE RECORD"
+    - "THE CAUSE NEVER WAS"
+  note: "ep084 · Medico-Chirurgical Society of Edinburgh, 1885"

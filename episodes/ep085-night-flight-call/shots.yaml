@@ -1,0 +1,96 @@
+# ep085 · ten shots over 60 seconds, one per narration line.
+# The number that carries the film is 100 milliseconds, the length of the call.
+
+- id: s01
+  kind: stat
+  start: 0.0
+  end: 4.0
+  label: "THE WHOLE CALL"
+  value: "100 ms"
+  caption: "LESS THAN A TENTH OF A SECOND"
+
+- id: s02
+  kind: spectrum
+  start: 4.0
+  end: 11.2
+  label: "TWO TONES AT ONCE"
+  at: 0.62
+  peak: "6-10 kHz"
+  axis: "THE NIGHT SKY"
+  band:
+    from: 0.52
+    to: 0.78
+    label: "TWO TONES MEANS A SYRINX"
+
+- id: s03
+  kind: title
+  start: 11.2
+  end: 18.0
+  label: "AUTUMN 2012"
+  display: "MINATITLAN"
+  sub: "Veracruz, Mexico: a microphone pointed up"
+
+- id: s04
+  kind: lines
+  start: 18.0
+  end: 25.0
+  label: "WHAT TWO TONES RULE OUT"
+  rows:
+    - "A BAT"
+    - "A FLYING SQUIRREL"
+
+- id: s05
+  kind: stat
+  start: 25.0
+  end: 29.6
+  label: "AT THE STATION"
+  value: "NEW"
+  caption: "A CALL TYPE NOT LOGGED BEFORE"
+
+- id: s06
+  kind: progress
+  start: 29.6
+  end: 35.6
+  label: "THE CANDIDATES"
+  segments: 6
+  caption: "SPECIES THAT CROSS VERACRUZ"
+  foot: "Small passerines that migrate at night"
+
+- id: s07
+  kind: stat
+  start: 35.6
+  end: 40.8
+  label: "THE MATCH"
+  value: "NONE"
+  caption: "NO SPECIES FITS THE CALL"
+
+- id: s08
+  kind: card
+  start: 40.8
+  end: 46.8
+  label: "THE PAPER"
+  title: "An unidentified nocturnal flight call from southern Mexico"
+  authors: "W. R. Evans · M. Grosselet · G. Ruiz Michael"
+  venue: "Huitzil 18 (1)"
+  date: "2017"
+  stamp: "UNIDENTIFIED"
+
+- id: s09
+  kind: lines
+  start: 46.8
+  end: 54.0
+  label: "WHAT THE CALL HAS"
+  rows:
+    - "A SEASON"
+    - "AN HOUR OF THE NIGHT"
+    - "A SHAPE ON THE SPECTROGRAM"
+    - "NO NAME"
+
+- id: s10
+  kind: finale
+  start: 54.0
+  end: 60.0
+  rows:
+    - "THE CALL IS DOCUMENTED"
+    - "THE BIRD IS NOT NAMED"
+  note: "ep085 · Huitzil 18 (1), 2017"
