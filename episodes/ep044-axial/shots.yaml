@@ -127,11 +127,11 @@
   kind: spectrum
   start: 40.6
   end: 46.0
-  label: "THE LARGE ONES"
+  label: "THE LARGE ONES, OVER MOUNDS UP TO 30 METRES HIGH"
   at: 0.34
   peak: "BANG"
   axis: "A CRUST CRACKS, THE SEA GETS IN"
-  caption: "OVER MOUNDS UP TO 30 METRES HIGH"
+  caption: "A DIAGRAM OF THE SOUND, NOT THE RECORDING"
   bins: 200
   reveal: true
   camera:

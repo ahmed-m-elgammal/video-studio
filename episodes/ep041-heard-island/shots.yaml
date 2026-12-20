@@ -14,6 +14,7 @@
   at: 0.5
   peak: "57 Hz"
   axis: "FREQUENCY"
+  caption: "A DIAGRAM OF THE FREQUENCY, NOT THE RECORDING"
   bins: 200
   band:
     from: 0.42

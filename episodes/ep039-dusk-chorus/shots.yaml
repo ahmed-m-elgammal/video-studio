@@ -44,6 +44,7 @@
   at: 0.62
   peak: "2.6 kHz"
   axis: "FREQUENCY"
+  caption: "A DIAGRAM OF THE BAND, NOT THE RECORDING"
   bins: 220
   reveal: true
   reveal_at: 0.35

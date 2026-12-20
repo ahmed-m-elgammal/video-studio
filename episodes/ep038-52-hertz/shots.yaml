@@ -15,6 +15,7 @@
   at: 0.74
   peak: "52 Hz"
   axis: "PITCH, HERTZ"
+  caption: "A DIAGRAM OF THE PITCH, NOT THE RECORDING"
   bins: 200
   band:
     from: 0.12
