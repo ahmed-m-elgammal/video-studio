@@ -1,4 +1,4 @@
-# ep003 · eleven shots over 60 seconds, one per narration line.
+# ep003 · twelve shots over 60 seconds, one per narration line.
 # Times are the cut points of the finished film.
 
 - id: s01
@@ -13,23 +13,31 @@
 - id: s02
   kind: title
   start: 2.6
-  end: 9.0
+  end: 7.5
   label: "JULY 2006"
   display: "ARCADE"
-  sub: "Seven radiometers, cooled with liquid helium"
+  sub: "Palestine, Texas"
 
 - id: s03
   kind: title
-  start: 9.0
-  end: 15.5
+  start: 7.5
+  end: 12.5
+  label: "THE INSTRUMENT"
+  display: "SEVEN"
+  sub: "Radiometers, cooled with liquid helium"
+
+- id: s04
+  kind: title
+  start: 12.5
+  end: 18.0
   label: "THE PLAN"
   display: "FIRST STARS"
   sub: "The faint heat of the earliest galaxies"
 
-- id: s04
+- id: s05
   kind: stat
-  start: 15.5
-  end: 21.5
+  start: 18.0
+  end: 24.0
   label: "WHAT IT FOUND"
   value: "×6"
   caption: "LOUDER THAN PREDICTED"
@@ -37,63 +45,63 @@
     value: 1.0
     note: "six times the radio background anyone expected to find"
 
-- id: s05
+- id: s06
   kind: spectrum
-  start: 21.5
-  end: 28.0
+  start: 24.0
+  end: 30.5
   label: "THE EXCESS"
   at: 0.35
   peak: "50 mK"
   axis: "3 TO 90 GHZ"
 
-- id: s06
+- id: s07
   kind: progress
-  start: 28.0
-  end: 34.0
+  start: 30.5
+  end: 36.0
   label: "THE VIEW"
   segments: 7
   caption: "SEVEN PER CENT OF THE SKY"
   foot: "120,000 feet above Texas"
 
-- id: s07
+- id: s08
   kind: lines
-  start: 34.0
-  end: 40.0
+  start: 36.0
+  end: 42.0
   label: "RULED OUT"
   rows:
     - "PRIMORDIAL STARS"
     - "KNOWN RADIO SOURCES"
 
-- id: s08
+- id: s09
   kind: lines
-  start: 40.0
-  end: 46.0
+  start: 42.0
+  end: 47.5
   label: "ALSO RULED OUT"
   rows:
     - "RADIO GALAXIES"
-    - "PACK THEM IN LIKE SARDINES"
+    - "NOT ENOUGH OF THEM"
 
-- id: s09
+- id: s10
   kind: title
-  start: 46.0
-  end: 51.0
+  start: 47.5
+  end: 52.0
   label: "IT HAS A NAME"
   display: "SPACE ROAR"
   sub: "Six times the sky we can account for"
 
-- id: s10
+- id: s11
   kind: timeline
-  start: 51.0
-  end: 55.6
+  start: 52.0
+  end: 56.0
   label: "SINCE JULY 2006"
   ticks: 20
   from_label: "2006"
   to_label: "2026"
   note: "NO SOURCE"
 
-- id: s11
+- id: s12
   kind: finale
-  start: 55.6
+  start: 56.0
   end: 60.0
   rows:
     - "THE MEASUREMENT STANDS"

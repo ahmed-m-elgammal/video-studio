@@ -1,11 +1,16 @@
 # ep003 · The Space Roar: narration
 
 <!--
-Eleven lines, 60 seconds, in the shape ep001 uses: the number, the instrument,
+Twelve lines, 60 seconds, in the shape ep001 uses: the number, the instrument,
 what it ruled out, the close.
 
 Line times are the times the voice starts in the finished 60-second render.
 Claim markers name entries in sources.md.
+
+Every sentence here is eight words or fewer, because the scene cuts captions at
+eight words: a longer sentence breaks mid-phrase on screen and reads as a typo
+at phone size. The full stops are the cut points, so the captions break where
+the writing breaks.
 
 The film says the measurement stands and the source does not, which is what the
 record supports: the excess is in the data and no origin has been agreed. It
@@ -18,40 +23,44 @@ Six times.[^nasa-six]
 
 ## L02 · 00:02.6
 
-July 2006. A balloon over Texas, carrying seven radiometers cooled to the temperature of space.[^nasa-flight][^arcade2-instrument]
+July 2006. A balloon over Texas.[^nasa-flight]
 
-## L03 · 00:09.0
+## L03 · 00:07.5
 
-The plan was to catch the faint heat of the first stars.[^nasa-plan]
+Seven radiometers, cooled to the temperature of space.[^arcade2-instrument]
 
-## L04 · 00:15.5
+## L04 · 00:12.5
 
-Instead it found a hiss six times louder than anyone had predicted.[^nasa-kogut]
+The plan was to catch the first stars.[^nasa-plan]
 
-## L05 · 00:21.5
+## L05 · 00:18.0
 
-Fifty millikelvin of it at 3.3 gigahertz, on top of the cosmic microwave background.[^arcade2-excess]
+Instead it found a hiss. Six times louder than predicted.[^nasa-kogut]
 
-## L06 · 00:28.0
+## L06 · 00:24.0
 
-Seven per cent of the sky, from thirty-seven kilometres up.[^wiki-view]
+Fifty millikelvin at 3.3 gigahertz. On top of the cosmic background.[^arcade2-excess]
 
-## L07 · 00:34.0
+## L07 · 00:30.5
 
-Primordial stars were ruled out. Known radio sources were ruled out.[^nasa-ruled-out]
+Seven per cent of the sky. From thirty-seven kilometres up.[^wiki-view]
 
-## L08 · 00:40.0
+## L08 · 00:36.0
+
+Primordial stars were ruled out. So were known radio sources.[^nasa-ruled-out]
+
+## L09 · 00:42.0
 
 Not enough radio galaxies either. Pack them in like sardines.[^ucsb-sardines]
 
-## L09 · 00:46.0
+## L10 · 00:47.5
 
 It has a name now. The space roar.[^wiki-name]
 
-## L10 · 00:51.0
+## L11 · 00:52.0
 
-Twenty years on, the source is still a mystery.[^nasa-mystery][^wiki-unsolved]
+Twenty years on, still no source.[^nasa-mystery][^wiki-unsolved]
 
-## L11 · 00:55.6
+## L12 · 00:56.0
 
 The measurement stands. The source does not.
