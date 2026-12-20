@@ -73,7 +73,7 @@
   head: true
   from_label: "5 MHz"
   to_label: "22 MHz"
-  note: "FOLLOWING THE IONOSPHERE, UP AND DOWN THE DAY"
+  note: "THE RANGE MONITORS LOGGED IN 1977"
   camera:
     move: drift
     amount: 0.012

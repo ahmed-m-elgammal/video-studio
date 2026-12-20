@@ -116,7 +116,7 @@
   head: true
   from_label: "1970s"
   to_label: "JULY 2008"
-  note: "THREE DECADES, EVERY HOUR"
+  note: "THREE PARALLEL FREQUENCIES"
   camera:
     move: drift
     amount: 0.01

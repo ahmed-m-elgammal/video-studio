@@ -117,7 +117,7 @@
   settle: 0.6
   unit: SECONDS
   label: "THE INTERVAL"
-  sub: "Twenty-two seconds is not astronomy. It is a power cycle."
+  sub: "The magnetron's power cycle, at less than full power"
   camera:
     move: hold
 
