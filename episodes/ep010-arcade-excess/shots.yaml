@@ -34,9 +34,9 @@
   end: 20.3
   label: WHY IT COULD MEASURE THIS
   rows:
-  - NO WINDOWS BETWEEN OPTICS AND SKY
-  - COOLED TO THE SKY'S OWN TEMPERATURE
-  - A BLACKBODY CALIBRATOR ON THE SAME BALLOON
+  - NO WINDOWS
+  - COOLED TO THE SKY
+  - A CALIBRATOR ON BOARD
 - id: s05
   kind: spectrum
   start: 20.3
@@ -55,9 +55,9 @@
   end: 32.6
   label: THE MEASUREMENT
   rows:
-  - '10, 30, 90 GHz: THE CMB'
-  - '8 AND 3 GHz: AN EXCESS'
-  - BOTH CHANNELS ABOVE FIVE SIGMA
+  - '10, 30, 90: THE CMB'
+  - '8 AND 3: AN EXCESS'
+  - BOTH ABOVE FIVE SIGMA
 - id: s07
   kind: stat
   start: 32.6

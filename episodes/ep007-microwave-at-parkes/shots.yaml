@@ -36,9 +36,9 @@
   end: 15.9
   label: THE FINGERPRINT
   rows:
-  - PLASMA DELAYS LOW FREQUENCIES
-  - SO THE PULSE ARRIVES SWEPT
-  - IT IS ALSO EASY TO FAKE
+  - LOW BANDS ARRIVE LATE
+  - SO THE PULSE IS SWEPT
+  - EASY TO FAKE
 - id: s05
   kind: stat
   start: 15.9
@@ -92,14 +92,14 @@
   label: 17 MARCH 2015
   rows:
   - STAFF KITCHEN
-  - DOOR OPENED MID-CYCLE
+  - DOOR OPEN MID-CYCLE
   - THREE PERYTONS
 - id: s11
   kind: still
   start: 43.0
   end: 48.1
   label: DISPERSION MEASURE, 17 MARCH 2015
-  text: 410.3    410.3    399.6   pc cm-3      the Woolshed microwave, door open
+  text: "410.3   410.3   399.6  pc cm-3"
 - id: s12
   kind: card
   start: 48.1

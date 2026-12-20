@@ -18,8 +18,8 @@
   end: 9.7
   label: WHAT IT WAS
   rows:
-  - A CONSTANT SUNWARD ACCELERATION
-  - FOUND IN DOPPLER TRACKING
+  - SUNWARD, AND CONSTANT
+  - FOUND IN DOPPLER DATA
   - NAMED IN 1998
 - id: s03
   kind: title
@@ -43,8 +43,8 @@
   end: 25.4
   label: THE SUSPECTS
   rows:
-  - THE RADIOISOTOPE GENERATORS
-  - THE ELECTRICAL SUBSYSTEMS
+  - THE GENERATORS
+  - THE ELECTRONICS
   - OR BOTH
 - id: s06
   kind: progress
@@ -87,9 +87,9 @@
   end: 52.9
   label: THE COMPARISON
   rows:
-  - 7.4 +/- 2.5 FROM THE MODEL
-  - 10.1 +/- 1.0 FROM THE TRACKING
-  - NO SIGNIFICANT DIFFERENCE
+  - MODEL: 7.4 +/- 2.5
+  - DATA: 10.1 +/- 1.0
+  - NO REAL DIFFERENCE
 - id: s11
   kind: finale
   start: 52.9

@@ -35,8 +35,8 @@
   label: STOWED SINCE LAUNCH
   rows:
   - BEHIND A SUNSHADE
-  - CLOSER TO THE SUN THAN EARTH
-  - EIGHTEEN MONTHS WAITING
+  - INSIDE EARTH'S ORBIT
+  - EIGHTEEN MONTHS
 - id: s05
   kind: progress
   start: 17.5
@@ -61,17 +61,17 @@
   end: 33.1
   label: WHAT HAPPENED TO THE LUBRICANT
   rows:
-  - A CERAMIC COATING HELD IT
-  - PRELOADING AT THE FACTORY CRACKED IT
-  - VIBRATION AND FOUR CROSS-COUNTRY TRIPS WORE IT AWAY
+  - A COATING HELD IT
+  - PRELOADING CRACKED IT
+  - FOUR TRIPS WORE IT OUT
 - id: s08
   kind: lines
   start: 33.1
   end: 39.2
   label: WHY THE TESTS MISSED IT
   rows:
-  - THE VACUUM TEST NEVER MOVED THE PINS
-  - IN AIR, THE BARE METAL WAS SLIPPERY ENOUGH
+  - VACUUM: NO MOVEMENT
+  - IN AIR: SLIPPERY
 - id: s09
   kind: timeline
   start: 39.2
@@ -88,7 +88,7 @@
   label: MARCH 1996
   rows:
   - THE LAST ATTEMPT
-  - THE ANTENNA NEVER OPENED
+  - IT NEVER OPENED
 - id: s11
   kind: stat
   start: 48.8
@@ -104,6 +104,6 @@
   start: 54.1
   end: 60.0
   rows:
-  - THE ANTENNA NEVER OPENED
+  - IT NEVER OPENED
   - JUPITER WAS STILL PHOTOGRAPHED
   note: ep011 - every claim in sources.md
