@@ -1,0 +1,123 @@
+# ep035 · thirteen shots over 60 seconds, one per narration line.
+# A shot changes when the voice does; the times are the line starts in script.md.
+# The look is scripts/scene_template.html; nothing here changes it.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.0
+  from: 0
+  to: 7
+  settle: 0.5
+  unit: "PARTS PER BILLION"
+  label: "THE SPIKE"
+
+- id: s02
+  kind: title
+  start: 3.0
+  end: 7.5
+  label: "LATE 2013"
+  display: "GALE CRATER"
+  sub: "Curiosity, sniffing the air"
+
+- id: s03
+  kind: lines
+  start: 7.5
+  end: 12.0
+  label: "THE MEASUREMENTS"
+  rows:
+    - "FOUR SAMPLES IN TWO MONTHS"
+    - "AVERAGE: 7 PPBV"
+    - "BEFORE AND AFTER: A TENTH"
+
+- id: s04
+  kind: still
+  start: 12.0
+  end: 17.0
+  label: "WHAT IT IMPLIES"
+  text: "A gas that sharp and that brief needs a local source. Something is releasing methane near the rover."
+
+- id: s05
+  kind: title
+  start: 17.0
+  end: 21.5
+  label: "2019"
+  display: "TRACE GAS ORBITER"
+  sub: "ExoMars, looking down at the whole planet"
+
+- id: s06
+  kind: stat
+  start: 21.5
+  end: 26.0
+  label: "THE INSTRUMENT"
+  value: "ACS / NOMAD"
+  caption: "ON THE ORBITER"
+  bar:
+    value: 1.0
+    note: "more sensitive than anything on the surface"
+
+- id: s07
+  kind: lines
+  start: 26.0
+  end: 30.0
+  label: "WHAT IT FOUND"
+  rows:
+    - "NO METHANE"
+    - "BOTH HEMISPHERES"
+    - "APRIL TO AUGUST 2018"
+
+- id: s08
+  kind: stat
+  start: 30.0
+  end: 33.5
+  label: "THE UPPER LIMIT"
+  value: "0.05"
+  caption: "PARTS PER BILLION"
+  bar:
+    value: 0.05
+    note: "for the whole atmosphere it could see"
+
+- id: s09
+  kind: stat
+  start: 33.5
+  end: 38.0
+  label: "AGAINST THE ROVER"
+  value: "10-100x"
+  caption: "LOWER"
+  bar:
+    value: 0.9
+    note: "than the previously reported detections"
+
+- id: s10
+  kind: lines
+  start: 38.0
+  end: 42.0
+  label: "WHAT WOULD RECONCILE IT"
+  rows:
+    - "A PROCESS THAT DESTROYS METHANE FAST"
+    - "FASTER THAN IT CAN SPREAD"
+
+- id: s11
+  kind: lines
+  start: 42.0
+  end: 47.0
+  label: "THE OTHER READING"
+  rows:
+    - "A LOCAL SOURCE"
+    - "INVISIBLE FROM ABOVE"
+
+- id: s12
+  kind: still
+  start: 47.0
+  end: 52.0
+  label: "THE TWO READINGS"
+  text: "Curiosity measures the air at its own wheels. The orbiter measures the air above everything. They do not agree."
+
+- id: s13
+  kind: finale
+  start: 52.0
+  end: 60.0
+  rows:
+    - "THE SPIKE IS IN THE DATA"
+    - "THE PLANET-WIDE METHANE IS NOT"
+  note: "ep035 · Science, 2014 / Nature, 2019"

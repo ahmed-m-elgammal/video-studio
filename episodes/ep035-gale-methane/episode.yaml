@@ -1,0 +1,47 @@
+# ep035: methane at Gale Crater. Every value here is read by the renderer and the
+# publisher; nothing about the film is typed at upload time.
+
+number: 35
+slug: gale-methane
+title: "The Spike at Gale Crater"
+
+description: |
+  Curiosity measured seven parts per billion of methane above Gale Crater in late 2013, four times in two months, then watched it fall back to a tenth of that. In 2019 the ExoMars Trace Gas Orbiter looked down at the whole planet for four months and put an upper limit of 0.05 parts per billion. This is the spike, the non-detection, and what would have to be true for both.
+
+tags:
+  - mars
+  - methane
+  - curiosity
+  - exomars
+  - trace gas orbiter
+  - gale crater
+  - astrobiology
+  - planetary science
+  - science documentary
+
+# Source names from sources.md, in the order they appear under the video.
+sources:
+  - gale-nasa
+  - gale-tgo
+
+# YouTube
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+# The film
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 035"
+  right: "GALE CRATER"
+
+thumbnail: ""

@@ -1,0 +1,47 @@
+# ep033: phosphine at Venus. Every value here is read by the renderer and the
+# publisher; nothing about the film is typed at upload time.
+
+number: 33
+slug: venus-phosphine
+title: "Twenty Parts per Billion"
+
+description: |
+  In September 2020 a team reported phosphine above the clouds of Venus, at about twenty parts per billion, from one line in the millimetre band. On Earth that gas is made by microbes. What followed was a recalibration: the observatory that supplied the quantity revised its own procedure for a target this bright, and an independent reanalysis of the same data found upper limits instead. This is what survived.
+
+tags:
+  - venus
+  - phosphine
+  - alma
+  - jcmt
+  - spectroscopy
+  - astrobiology
+  - calibration error
+  - science documentary
+
+# Source names from sources.md, in the order they appear under the video.
+sources:
+  - phos-paper
+  - phos-addendum
+  - phos-matters
+
+# YouTube
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+# The film
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 033"
+  right: "VENUS / PHOSPHINE"
+
+thumbnail: ""
