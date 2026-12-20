@@ -1,13 +1,33 @@
 # ep076 · ten shots over 60 seconds, one per narration line.
+#
+# The hook is a name: the ship. A station that broadcast to a country from a
+# boat, and then from hills, and then spent four years arguing about where the
+# transmitter actually was. The name lands first and the years follow it.
 
 - id: s01
-  kind: counter
+  kind: title
   start: 0.0
   end: 2.5
-  from: 0
-  to: 4
-  settle: 0.5
-  unit: "YEARS"
+  label: "FOUR YEARS OF BROADCASTS"
+  display: "HATZVI"
+  sub: "A ship offshore, and transmitters on land"
+  grow: true
+  punch: true
+  type:
+    enter: cut
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.8
+      strength: 0.08
+    horizon:
+      y: 0.62
+      alpha: 0.16
 
 - id: s02
   kind: timeline
@@ -18,6 +38,10 @@
   from_label: "JANUARY 1995"
   to_label: "NOVEMBER 1998"
   note: "FOUR YEARS OF BROADCASTS"
+  head: true
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s03
   kind: lines
@@ -25,9 +49,15 @@
   end: 15.8
   label: "THE STATION"
   rows:
-    - "A SHIP, THE HATZVI"
-    - "SITES ON THE WEST BANK"
-    - "POWERFUL TRANSMITTERS"
+    - "A SHIP OFFSHORE"
+    - "TRANSMITTERS ON LAND"
+    - "MOST OF THE COUNTRY"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.015
 
 - id: s04
   kind: stat
@@ -35,7 +65,9 @@
   end: 21.4
   label: "THE REACH"
   value: "NATIONAL"
-  caption: "EVERY DAY EXCEPT THE SABBATH"
+  caption: "DOZENS OF STAFF, EVERY DAY BUT THE SABBATH"
+  camera:
+    move: hold
 
 - id: s05
   kind: lines
@@ -46,6 +78,12 @@
     - "BEIT EL"
     - "PSAGOT"
     - "HAR BRACHA"
+  type:
+    enter: rise
+    stagger: 0.18
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s06
   kind: stat
@@ -54,6 +92,9 @@
   label: "THE FINDING"
   value: "ON LAND"
   caption: "AND INSIDE THE COASTAL WATERS"
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s07
   kind: stat
@@ -62,15 +103,26 @@
   label: "20 OCTOBER 2003"
   value: "TEN"
   caption: "CONVICTED IN JERUSALEM"
+  camera:
+    move: hold
 
 - id: s08
-  kind: lines
+  kind: figure
   start: 40.3
   end: 48.1
   label: "THE JUDGE"
-  rows:
-    - "ENFORCEMENT: DISMAL"
-    - "CHANNEL SEVEN: SCOT-FREE"
+  # One man standing in the dark while the court's own note lands: the station
+  # got off scot-free. This is where the law stops being about transmitters.
+  scene: dark
+  pose: standing
+  x: 0.5
+  height: 520
+  ground: 1440
+  grain: 0.025
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.3
 
 - id: s09
   kind: stat
@@ -81,7 +133,9 @@
   caption: "IN FINES, ALMOST"
   bar:
     value: 1.0
-    note: "Four community service terms; a 2006 pardon for four convictions"
+    note: "Four community service terms; a 2006 pardon erased four convictions"
+  camera:
+    move: hold
 
 - id: s10
   kind: finale
@@ -91,3 +145,13 @@
     - "THE SHIP WAS THE ARGUMENT"
     - "THE LAND WAS THE EVIDENCE"
   note: "ep076 · Jerusalem Magistrates Court, 2003"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

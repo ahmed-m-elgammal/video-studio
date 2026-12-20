@@ -1,13 +1,20 @@
 # ep077 · ten shots over 60 seconds, one per narration line.
+#
+# The hook is a sentence: the owner's own press release, in its own words. The
+# whole film is statements - the owner's, the agency's, the security service's -
+# so it opens on one, and the document itself comes later, racked into.
 
 - id: s01
-  kind: counter
+  kind: still
   start: 0.0
   end: 2.2
-  from: 0
-  to: 30
-  settle: 0.55
-  unit: "MINUTES"
+  label: "30 MINUTES · BAUER MEDIA, 10 NOVEMBER 2017"
+  text: "Someone interfered with the frequency using a pirate transmitter."
+  type:
+    enter: cut
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s02
   kind: title
@@ -16,13 +23,40 @@
   label: "10 NOVEMBER 2017"
   display: "MALMÖ"
   sub: "Half past nine in the morning"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
 
 - id: s03
-  kind: still
+  kind: lines
   start: 7.1
   end: 14.2
   label: "WHAT WAS PLAYING"
-  text: "A recruitment song for the Islamic State, on a commercial music station's frequency."
+  rows:
+    - "THE MORNING SHOW STOPS"
+    - "A RECRUITMENT SONG"
+    - "ON THE STATION'S FREQUENCY"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s04
   kind: stat
@@ -31,6 +65,8 @@
   label: "WHO HEARD IT"
   value: "MALMÖ"
   caption: "ONLY"
+  camera:
+    move: hold
 
 - id: s05
   kind: card
@@ -42,34 +78,49 @@
   venue: "Press release"
   date: "10 November 2017"
   stamp: "PIRATE"
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s06
-  kind: spectrum
+  kind: timeline
   start: 27.0
   end: 36.0
   label: "THE DISTANCE"
-  at: 0.25
-  peak: "PIRATE"
-  axis: "HUNDREDS OF METRES TO KILOMETRES"
-  band:
-    from: 0.05
-    to: 0.5
-    label: "CLOSE ENOUGH TO WIN"
+  ticks: 20
+  from_label: "A FEW HUNDRED METRES"
+  to_label: "A FEW KILOMETRES"
+  note: "FROM THE STATION'S OWN TRANSMITTER"
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s07
-  kind: still
+  kind: lines
   start: 36.0
   end: 40.9
-  label: "THE AGENCY"
-  text: "Afterwards, the chance of finding it is not great. The transmitter has to be found while it is running."
+  label: "THE WINDOW"
+  rows:
+    - "IT CAN ONLY BE FOUND"
+    - "WHILE IT IS RUNNING"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: hold
 
 - id: s08
   kind: stat
   start: 40.9
   end: 48.4
-  label: "POST- OCH TELESTYRELSEN"
+  label: "POST OCH TELESTYRELSEN"
   value: "20 YEARS"
-  caption: "THE FIRST CASE OF ITS KIND"
+  caption: "THE FIRST CASE OF ITS KIND AT THE AGENCY"
+  camera:
+    move: hold
 
 - id: s09
   kind: lines
@@ -78,7 +129,12 @@
   label: "THE SECURITY SERVICE"
   rows:
     - "WE KNOW WHAT HAPPENED"
-    - "WE CANNOT SAY HOW WE ARE HANDLING IT"
+    - "WE WILL NOT SAY HOW WE ARE HANDLING IT"
+  type:
+    enter: rise
+    stagger: 0.18
+  camera:
+    move: hold
 
 - id: s10
   kind: finale
@@ -88,3 +144,13 @@
     - "THE SONG IS ON THE RECORD"
     - "THE TRANSMITTER IS NOT"
   note: "ep077 · Sveriges Television, 10 November 2017"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

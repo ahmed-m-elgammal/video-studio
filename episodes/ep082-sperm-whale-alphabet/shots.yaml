@@ -1,24 +1,37 @@
 # ep082 · ten shots over 60 seconds, one per narration line.
-# The number that carries the film is 8,719 codas, and the gap that closes it.
+#
+# The hook is the claim: the headline the paper was released under. The film
+# opens on the headline and closes on the paper, and the distance between them
+# is the argument, so the corpus lands second as the thing the headline is
+# describing.
 
 - id: s01
-  kind: counter
+  kind: card
   start: 0.0
   end: 4.0
-  from: 0
-  to: 8719
-  settle: 0.9
-  unit: "CODAS"
+  label: "THE HEADLINE"
+  title: "Exploring the mysterious alphabet of sperm whales"
+  authors: "Rachel Gordon"
+  venue: "MIT News"
+  date: "7 May 2024"
+  stamp: "ALPHABET"
+  paper: true
+  type:
+    enter: cut
+  camera:
+    move: push
+    amount: 0.04
 
 - id: s02
-  kind: record
+  kind: stat
   start: 4.0
   end: 9.6
-  label: "A CODA"
-  chars: "CLICK"
-  values: [7, 4, 6, 3, 5]
-  axis: "INTERVALS BETWEEN CLICKS"
-  foot: "A short, stereotyped exchange of clicks"
+  label: "THE CORPUS"
+  value: "8,719"
+  caption: "CODAS, ONE CLAN"
+  resolve: true
+  camera:
+    move: hold
 
 - id: s03
   kind: title
@@ -26,7 +39,25 @@
   end: 15.4
   label: "THE EASTERN CARIBBEAN"
   display: "EC-1"
-  sub: "One clan, one recording set, 8,719 codas"
+  sub: "One clan, the largest sperm whale recording set there is"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
 
 - id: s04
   kind: stat
@@ -34,7 +65,10 @@
   end: 21.0
   label: "THE OLD CATALOGUE"
   value: "21"
-  caption: "CODA TYPES"
+  caption: "CODA TYPES, UNCHANGED SINCE THE EIGHTIES"
+  resolve: true
+  camera:
+    move: hold
 
 - id: s05
   kind: lines
@@ -44,33 +78,52 @@
   rows:
     - "RUBATO"
     - "ORNAMENTATION"
+  type:
+    enter: rise
+    stagger: 0.18
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s06
-  kind: progress
+  kind: still
   start: 26.2
   end: 31.8
-  label: "FOUR FEATURES"
-  segments: 4
-  caption: "RHYTHM, TEMPO, RUBATO, ORNAMENTATION"
-  foot: "Combined freely, in every coda"
+  label: "THE TWO NEW FEATURES"
+  text: "Rubato: slow changes in timing across a conversation. Ornamentation: an extra click on the end."
+  type:
+    enter: rise
+  camera:
+    move: hold
 
 - id: s07
   kind: stat
   start: 31.8
   end: 37.6
   label: "THE REPERTOIRE"
-  value: "x10"
-  caption: "MORE DISTINGUISHABLE CODAS"
-  bar:
-    value: 0.92
-    note: "Nearly an order of magnitude"
+  value: "×10"
+  caption: "MORE DISTINGUISHABLE CODAS, NEARLY TEN TIMES"
+  camera:
+    move: push
+    amount: 0.02
 
 - id: s08
-  kind: still
+  kind: figure
   start: 37.6
   end: 43.4
-  label: "THE HEADLINE"
-  text: "An alphabet. A language-like system. Structure that sounds like speech."
+  label: "THE RESEARCHER"
+  # The careful paper, and the headline it came out under. The person is the
+  # one whose work was flattened into the word alphabet.
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 500
+  ground: 1430
+  grain: 0.025
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
 
 - id: s09
   kind: card
@@ -78,10 +131,16 @@
   end: 49.8
   label: "THE PAPER"
   title: "Contextual and combinatorial structure in sperm whale vocalisations"
-  authors: "P. Sharma · S. Gero · R. Payne · D. F. Gruber · D. Rus · A. Torralba · J. Andreas"
+  authors: "Sharma, Gero, Payne and four others"
   venue: "Nature Communications 15: 3617"
   date: "7 May 2024"
   stamp: "STRUCTURE"
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: pull
+    amount: 0.025
 
 - id: s10
   kind: finale
@@ -91,3 +150,13 @@
     - "THE STRUCTURE IS IN THE PAPER"
     - "THE ALPHABET IS IN THE HEADLINE"
   note: "ep082 · Nature Communications 15, 2024"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

@@ -1,13 +1,24 @@
 # ep075 · ten shots over 60 seconds, one per narration line.
+#
+# The hook is the place: the transmission tower the staff walked into. One
+# person at the foot of a mast, in the dark, is the whole story in one frame,
+# and the signal that dies is the second beat rather than the first.
 
 - id: s01
-  kind: counter
+  kind: figure
   start: 0.0
   end: 3.0
-  from: 0
-  to: 8
-  settle: 0.5
-  unit: "HOURS"
+  label: "EIGHT HOURS OFF THE AIR"
+  scene: antenna
+  pose: standing
+  x: 0.42
+  height: 360
+  ground: 1360
+  grain: 0.025
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.3
 
 - id: s02
   kind: title
@@ -15,7 +26,25 @@
   end: 9.5
   label: "11 DECEMBER 1998"
   display: "SÃO PAULO"
-  sub: "TV Manchete"
+  sub: "TV Manchete goes dark"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
 
 - id: s03
   kind: lines
@@ -26,6 +55,11 @@
     - "NOT A FAULT"
     - "EMPLOYEES INSIDE"
     - "THE SIGNAL GONE"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: hold
 
 - id: s04
   kind: stat
@@ -34,23 +68,36 @@
   label: "UNPAID SINCE"
   value: "SEPTEMBER"
   caption: "THREE MONTHS"
+  camera:
+    move: hold
 
 - id: s05
-  kind: progress
+  kind: stat
   start: 19.5
   end: 26.7
   label: "THE LEGAL LIMIT"
-  segments: 48
-  caption: "HOURS DARK BEFORE THE CONCESSION IS REVOKED"
-  foot: "The station was dark for eight"
+  value: "48 HOURS"
+  caption: "DARK BEFORE THE CONCESSION IS REVOKED"
+  bar:
+    value: 0.167
+    note: "The station was dark for eight of them"
+  camera:
+    move: push
+    amount: 0.02
 
 - id: s06
-  kind: stat
+  kind: counter
   start: 26.7
   end: 35.4
   label: "THE ROTATION"
-  value: "80 / 450"
-  caption: "STAFF WORKING EACH DAY"
+  from: 0
+  to: 80
+  settle: 0.6
+  unit: "OF 450 STAFF"
+  sub: "Eighty working each day, so the station stayed on"
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s07
   kind: lines
@@ -60,6 +107,12 @@
   rows:
     - "THEY TOOK THE SIGNAL"
     - "THEY KEPT IT ALIVE"
+  type:
+    enter: rise
+    stagger: 0.18
+  camera:
+    move: push
+    amount: 0.02
 
 - id: s08
   kind: timeline
@@ -70,6 +123,10 @@
   from_label: "DECEMBER 1998"
   to_label: "MAY 1999"
   note: "CONCESSION AND DEBT"
+  head: true
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s09
   kind: lines
@@ -78,7 +135,12 @@
   label: "THAT MONTH"
   rows:
     - "THREE TIMES DARK"
-    - "EIGHT HOURS THE FIRST"
+    - "IN ONE MONTH"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: hold
 
 - id: s10
   kind: finale
@@ -88,3 +150,13 @@
     - "THEY TOOK THE STATION OFF THE AIR"
     - "THEY WERE THE ONLY THING KEEPING IT ON"
   note: "ep075 · Folha de S.Paulo, 14 December 1998"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

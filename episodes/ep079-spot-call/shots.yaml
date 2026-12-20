@@ -1,26 +1,32 @@
 # ep079 · eleven shots over 60 seconds, one per narration line.
-# The number that carries the film is 22 hertz: the bottom of the band.
+#
+# The hook is the image the call is named for: one mark in a spectrogram that
+# has been averaged over hours. The name arrives late, as a title, once the
+# viewer has already seen the thing it names.
 
 - id: s01
-  kind: stat
+  kind: spectrum
   start: 0.0
   end: 3.4
-  label: "THE BOTTOM OF THE BAND"
-  value: "22 Hz"
-  caption: "A TONE NOBODY HAS CLAIMED"
+  label: "IN A LONG AVERAGE"
+  at: 0.5
+  peak: "THE SPOT"
+  axis: "22 - 28 HERTZ"
+  foot: "A diagram of the spot, not a recording of it."
+  bins: 300
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s02
-  kind: spectrum
+  kind: stat
   start: 3.4
   end: 10.2
-  label: "THE SHAPE"
-  at: 0.5
-  peak: "10 s"
-  axis: "22 - 28 HZ"
-  band:
-    from: 0.36
-    to: 0.64
-    label: "A SMOOTH BELL FOR AN ENVELOPE"
+  label: "ONE CALL"
+  value: "10 s"
+  caption: "A SMOOTH BELL FOR AN ENVELOPE"
+  camera:
+    move: hold
 
 - id: s03
   kind: timeline
@@ -31,15 +37,22 @@
   from_label: "ONE CALL"
   to_label: "TWO TO THREE MINUTES LATER"
   note: "AGAIN"
+  head: true
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s04
   kind: counter
   start: 17.0
   end: 23.4
+  label: "THE RECORDINGS"
   from: 2002
   to: 2016
   settle: 0.7
-  unit: "YEARS OF RECORDINGS"
+  unit: "YEARS OFF AUSTRALIA"
+  camera:
+    move: hold
 
 - id: s05
   kind: lines
@@ -50,14 +63,35 @@
     - "SOUTHERN OCEAN"
     - "INDIAN OCEAN"
     - "THE GREAT AUSTRALIAN BIGHT"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s06
   kind: title
   start: 28.6
   end: 34.6
-  label: "IN A LONG SPECTROGRAM"
-  display: "A SPOT"
-  sub: "Averaged over hours, one mark, and the name stuck"
+  label: "AVERAGED OVER HOURS"
+  display: "THE SPOT"
+  sub: "One mark, and that is the whole name"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.035
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.78
+      strength: 0.08
 
 - id: s07
   kind: still
@@ -65,6 +99,10 @@
   end: 39.8
   label: "THE COMPARISON"
   text: "It resembles the first half of an Antarctic blue whale Z-call."
+  type:
+    enter: rise
+  camera:
+    move: hold
 
 - id: s08
   kind: lines
@@ -74,28 +112,46 @@
   rows:
     - "BLUE WHALES: FEBRUARY TO OCTOBER"
     - "THIS CALLER: MAY TO DECEMBER"
-    - "DIFFERENT FREQUENCY DRIFT"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: hold
 
 - id: s09
-  kind: card
+  kind: figure
   start: 46.2
   end: 50.6
-  label: "THE PAPER"
-  title: "Spot call: A common sound from an unidentified great whale in Australian temperate waters"
-  authors: "R. Ward · A. N. Gavrilov · R. D. McCauley"
-  venue: "JASA Express Letters 142 (4)"
-  date: "2017"
-  stamp: "UNIDENTIFIED"
+  label: "THE COMPARISON"
+  # Whoever sat with the two recordings and could not make them match: the
+  # comparison that failed is why the film has an ending at all.
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 500
+  ground: 1430
+  grain: 0.025
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
 
 - id: s10
-  kind: lines
+  kind: card
   start: 50.6
   end: 56.0
-  label: "WHAT THE PAPER CONCLUDES"
-  rows:
-    - "ANOTHER GREAT WHALE"
-    - "NOT A BLUE WHALE"
-    - "SPECIES NOT IDENTIFIED"
+  label: "THE PAPER"
+  title: "Spot call: a common sound from an unidentified great whale in Australian temperate waters"
+  authors: "R. Ward · A. N. Gavrilov · R. D. McCauley"
+  venue: "JASA 142 (4)"
+  date: "2017"
+  stamp: "UNIDENTIFIED"
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: pull
+    amount: 0.025
 
 - id: s11
   kind: finale
@@ -105,3 +161,13 @@
     - "THE CALL IS COMMON"
     - "THE ANIMAL HAS NO NAME"
   note: "ep079 · JASA 142 (4), 2017"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

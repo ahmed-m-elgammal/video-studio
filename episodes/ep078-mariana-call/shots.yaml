@@ -1,24 +1,41 @@
 # ep078 · twelve shots over 60 seconds, one per narration line.
-# The number that carries the film is 0.596 seconds: the median length of the call.
+#
+# The hook is the recording itself: the call drawing itself on the axis it was
+# measured on, half a second long. Nothing about this film is a document, so it
+# opens on the sound and the numbers follow it.
 
 - id: s01
-  kind: stat
+  kind: title
   start: 0.0
   end: 3.6
   label: "THE CALL"
-  value: "0.596 s"
-  caption: "MEDIAN DURATION"
+  display: "0.596 s"
+  sub: "Median duration, 473 to 554 hertz"
+  grow: true
+  type:
+    enter: cut
+  camera:
+    move: hold
 
 - id: s02
-  kind: stat
+  kind: spectrum
   start: 3.6
   end: 12.8
   label: "WHERE IT SITS"
-  value: "500 Hz"
-  caption: "MEDIAN 473 TO 554 HERTZ"
-  bar:
-    value: 0.5
-    note: "A low, narrow band, and nothing above it"
+  at: 0.5
+  peak: "500 Hz"
+  axis: "473 - 554 HERTZ"
+  foot: "A diagram of the band, not a recording of it."
+  reveal: true
+  reveal_at: 0.45
+  bins: 260
+  band:
+    from: 0.42
+    to: 0.58
+    label: "THE BAND"
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s03
   kind: title
@@ -27,6 +44,24 @@
   label: "2018 AND 2021"
   display: "MARIANA"
   sub: "Drifting recorders across the archipelago"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
 
 - id: s04
   kind: timeline
@@ -36,7 +71,10 @@
   ticks: 12
   from_label: "DUSK"
   to_label: "DAWN"
-  note: "NOTHING BY DAY"
+  note: "LISTENING THROUGH THE NIGHT"
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s05
   kind: lines
@@ -46,6 +84,12 @@
   rows:
     - "TONAL"
     - "STEREOTYPED"
+    - "ONLY AFTER DARK"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: hold
 
 - id: s06
   kind: stat
@@ -54,6 +98,8 @@
   label: "HOW THEY ARRIVE"
   value: "NO CHORUS"
   caption: "ONE CALL AT A TIME"
+  camera:
+    move: hold
 
 - id: s07
   kind: stat
@@ -62,25 +108,38 @@
   label: "ANYWHERE ELSE"
   value: "NOWHERE"
   caption: "NOT DETECTED OUTSIDE THE ARCHIPELAGO"
+  camera:
+    move: push
+    amount: 0.02
 
 - id: s08
-  kind: lines
+  kind: figure
   start: 32.4
   end: 37.6
-  label: "WHAT IT WAS CHECKED AGAINST"
-  rows:
-    - "WHALES"
-    - "TURTLES"
-    - "FISH"
+  label: "THE AUTHORS"
+  # The people who went through the recordings by hand and compared the call
+  # with the known sounds of whales, turtles and fish.
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 500
+  ground: 1430
+  grain: 0.025
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
 
 - id: s09
-  kind: progress
+  kind: stat
   start: 37.6
   end: 42.8
-  label: "THE SAME RECORDINGS"
-  segments: 4
-  caption: "BRYDE'S WHALE CALLS, SAME SEASON"
-  foot: "Time of year and where the calls fell pointed the same way"
+  label: "IN THE SAME RECORDINGS"
+  value: "SAME SEASON"
+  caption: "BRYDE'S WHALE CALLS"
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s10
   kind: card
@@ -92,13 +151,23 @@
   venue: "JASA Express Letters 3 (1)"
   date: "2023"
   stamp: "HYPOTHESIS"
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: pull
+    amount: 0.025
 
 - id: s11
   kind: still
   start: 48.4
   end: 53.0
-  label: "WHAT THE PAPER SAYS"
+  label: "THE PAPER'S OWN WORD"
   text: "We hypothesize this 500-Hz pulsed call is produced by Bryde's whales."
+  type:
+    enter: mask
+  camera:
+    move: hold
 
 - id: s12
   kind: finale
@@ -108,3 +177,13 @@
     - "THE CALL IS RECORDED"
     - "THE WHALE IS A HYPOTHESIS"
   note: "ep078 · JASA Express Letters 3 (1), 2023"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

@@ -36,6 +36,13 @@ bgm_gain: 0.28
 voice: en-US-AndrewMultilingualNeural
 rate: "+8%"
 
+# The film's texture: grain over three tiles cycled by frame, plus a gate weave
+# under a pixel. Same settings as the pilot, so the channel looks like one hand.
+motion:
+  texture: film
+  grain: 0.035
+  weave: 0.5
+
 hud:
   left: "RECORD 079"
   right: "THE SPOT"

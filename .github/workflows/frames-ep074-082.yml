@@ -1,0 +1,59 @@
+name: Frames (074-082)
+
+# Renders stills out of the nine episodes of the ep074-082 motion pass, so they
+# can be looked at without rendering the films. It draws nothing itself: it
+# calls the repo's own engine setup and scripts/frames.py on the runner and
+# hands the PNGs back as an artifact.
+#
+# It runs on a push to this branch, because workflow_dispatch only works for a
+# workflow that is already on the default branch. Delete it when the branch is
+# merged; it is a looking glass, not part of the pipeline.
+
+on:
+  push:
+    branches: [motion/ep074-082]
+    paths:
+      - "episodes/ep07[4-9]*/**"
+      - "episodes/ep08[0-2]*/**"
+      - ".github/workflows/frames-ep074-082.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Install Python deps
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          pip install pyyaml
+      - name: Install the engine
+        run: |
+          set -euo pipefail
+          python -c "import sys; sys.path.insert(0,'scripts'); import render_episode as r; from pathlib import Path; r.engine_ready(Path('.engine').resolve())"
+      - name: Render stills
+        run: |
+          set -euo pipefail
+          for slug in ep074-ztohoven ep075-manchete ep076-channel-seven ep077-malmo ep078-mariana-call ep079-spot-call ep080-giraffe-hum ep081-bowhead-songs ep082-sperm-whale-alphabet; do
+            python scripts/frames.py "episodes/$slug" --every-shot --out "/tmp/frames/$slug" || exit 1
+            python scripts/frames.py "episodes/$slug" --times 0.04,0.30,59.9 --out "/tmp/frames/$slug" || exit 1
+          done
+          find /tmp/frames -name '*.png' | sort
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: frames-074-082
+          path: /tmp/frames/**/*.png
+          if-no-files-found: warn
+          retention-days: 14

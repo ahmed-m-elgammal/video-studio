@@ -1,14 +1,23 @@
 # ep080 · ten shots over 60 seconds, one per narration line.
-# The number that carries the film is 947 hours of audio.
+#
+# The hook is the size of the listening: 947 hours of audio, collected to test
+# a belief about giraffes. There is no document and no printout in this record,
+# so the film opens on the effort itself and the belief it was collected to
+# test fails on screen at 16 seconds.
 
 - id: s01
-  kind: counter
+  kind: title
   start: 0.0
   end: 4.4
-  from: 0
-  to: 947
-  settle: 0.8
-  unit: "HOURS OF AUDIO"
+  label: "HOURS OF AUDIO"
+  display: "947"
+  sub: "Three zoos, day and night"
+  grow: true
+  type:
+    enter: cut
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s02
   kind: lines
@@ -19,19 +28,32 @@
     - "BERLIN TIERPARK"
     - "COPENHAGEN ZOO"
     - "VIENNA ZOO"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s03
   kind: spectrum
   start: 10.2
   end: 16.0
-  label: "THE ASSUMPTION"
+  label: "WHAT THEY EXPECTED"
   at: 0.06
   peak: "20 Hz"
   axis: "BELOW HEARING"
+  foot: "A diagram of what they expected to hear, not a recording."
+  reveal: true
+  reveal_at: 0.5
+  bins: 200
   band:
     from: 0.0
     to: 0.2
-    label: "INFRASOUND, WHERE THEY WERE SUPPOSED TO BE"
+    label: "WHERE THEY WERE SUPPOSED TO BE"
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s04
   kind: stat
@@ -40,6 +62,9 @@
   label: "OF THE RECORDINGS"
   value: "0"
   caption: "IN THE INFRASONIC RANGE"
+  resolve: true
+  camera:
+    move: hold
 
 - id: s05
   kind: title
@@ -48,6 +73,21 @@
   label: "WHAT WAS THERE INSTEAD"
   display: "A HUM"
   sub: "Harmonic, sustained, frequency-modulated"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.035
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.78
+      strength: 0.08
 
 - id: s06
   kind: stat
@@ -59,6 +99,8 @@
   bar:
     value: 0.52
     note: "92.01 Hz, plus or minus 25.78"
+  camera:
+    move: hold
 
 - id: s07
   kind: timeline
@@ -68,7 +110,11 @@
   ticks: 12
   from_label: "MIDNIGHT"
   to_label: "SUNRISE"
-  note: "HUM"
+  note: "COPENHAGEN: TWO HOURS BEFORE SUNRISE"
+  head: true
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s08
   kind: card
@@ -80,16 +126,30 @@
   venue: "BMC Research Notes 8: 425"
   date: "9 September 2015"
   stamp: "OPEN QUESTION"
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: pull
+    amount: 0.02
 
 - id: s09
-  kind: lines
+  kind: figure
   start: 45.6
   end: 51.0
-  label: "WHAT THE PAPER SAYS"
-  rows:
-    - "NO BEHAVIOURAL DATA"
-    - "A CONTACT CALL, SUGGESTED"
-    - "A HINT, NOT A RESULT"
+  label: "THE RECORDISTS"
+  # 947 hours, and no behavioural data to go with them: the people who could
+  # have claimed more and did not.
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 500
+  ground: 1430
+  grain: 0.025
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
 
 - id: s10
   kind: finale
@@ -97,5 +157,15 @@
   end: 60.0
   rows:
     - "THE HUM IS RECORDED"
-    - "ITS PURPOSE IS NOT KNOWN"
+    - "WHAT IT IS FOR IS NOT KNOWN"
   note: "ep080 · BMC Research Notes 8, 2015"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02
