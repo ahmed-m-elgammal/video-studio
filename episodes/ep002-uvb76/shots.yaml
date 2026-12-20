@@ -1,106 +1,111 @@
-# ep002 · ten shots over 60 seconds, one per narration line.
-# The look comes from scripts/scene_template.html and is not changed here.
-# s07 is the money shot: the frequency itself, one spike on a noise floor.
+# ep002 · twelve shots over 60 seconds, one per narration line.
+# Times are the cut points of the finished film.
 
 - id: s01
-  kind: counter
+  kind: spectrum
   start: 0.0
   end: 2.6
-  from: 0
-  to: 4625
-  settle: 0.55
-  unit: "KILOHERTZ"
+  label: "FREQUENCY"
+  at: 0.5
+  peak: "4625 kHz"
+  axis: "UPPER SIDEBAND"
 
 - id: s02
-  kind: progress
+  kind: title
   start: 2.6
-  end: 10.0
-  label: "THE MARKER"
-  segments: 20
-  caption: "A BUZZ, A PAUSE, THE SAME BUZZ"
-  foot: "about twenty times a minute, day and night"
+  end: 8.0
+  label: "THE BUZZER"
+  display: "UVB-76"
+  sub: "A buzz, a pause, the same buzz again"
 
 - id: s03
   kind: title
-  start: 10.0
-  end: 17.4
-  label: "4625 kHz · 64-METRE BAND"
-  display: "THE BUZZER"
-  sub: "Russian military shortwave, on the air since the 1970s"
+  start: 8.0
+  end: 12.5
+  label: "SINCE THE 1970s"
+  display: "DAY AND NIGHT"
+  sub: "Reported in the 1970s, still on the air"
 
 - id: s04
-  kind: figure
-  start: 17.4
-  end: 22.8
-  scene: antenna
-  pose: standing
-  x: 0.38
-  ground: 1300
-  height: 300
-  label: "WHEN THE MARKER DROPS"
+  kind: title
+  start: 12.5
+  end: 17.0
+  label: "THE NAME THEY GAVE IT"
+  display: "DOOMSDAY RADIO"
+  sub: "Russian press, December 2026"
 
 - id: s05
-  kind: counter
-  start: 22.8
-  end: 29.0
-  from: 0
-  to: 23
-  settle: 0.6
-  unit: "MESSAGES"
-  label: "9 DECEMBER 2026"
+  kind: lines
+  start: 17.0
+  end: 22.0
+  label: "THE STORY"
+  rows:
+    - "IT LAUNCHES THE MISSILES"
+    - "ON A DEAD HAND TRIGGER"
 
 - id: s06
-  kind: card
-  start: 29.0
-  end: 37.4
-  label: "THE ADMISSION"
-  title: "This station does have a specific role and a fairly important job."
-  authors: "Andrey Kartapolov"
-  venue: "Parlamentskaya Gazeta"
-  date: "December 2024"
-  stamp: "MILITARY"
+  kind: lines
+  start: 22.0
+  end: 26.0
+  label: "THE RECORD"
+  rows:
+    - "NO ORDER, NO DOCUMENT"
+    - "NOBODY SAID IT LAUNCHES"
 
 - id: s07
-  kind: spectrum
-  start: 37.4
-  end: 45.0
-  label: "THE FREQUENCY"
-  at: 0.5
-  peak: "4625 kHz"
-  axis: "4600 — 4650 kHz"
-  band:
-    from: 0.34
-    to: 0.66
-    label: "64-METRE BAND"
+  kind: card
+  start: 26.0
+  end: 31.0
+  label: "DECEMBER 2024"
+  title: "Interview with Parlamentskaya Gazeta"
+  authors: "Andrey Kartapolov"
+  venue: "State Duma defence committee"
+  date: "December 2024"
+  stamp: "NO NUCLEAR LINK"
 
 - id: s08
   kind: lines
-  start: 45.0
-  end: 53.6
-  punch: true
-  label: "13 DECEMBER 2026"
+  start: 31.0
+  end: 36.0
+  label: "WHAT HE SAID"
   rows:
-    - "THE CODEBOOK, REBUILT"
-    - "THE DRILL, FORECAST"
-    - "TWO DAYS EARLY"
+    - "A SPECIFIC ROLE"
+    - "NOT A DETERRENT"
 
 - id: s09
-  kind: lines
-  start: 53.6
-  end: 57.2
-  label: "THE LISTENERS"
-  rows:
-    - "DECADES OF LOGS"
-    - "NOT CONVINCED"
+  kind: progress
+  start: 36.0
+  end: 41.0
+  label: "WHAT IT DOES"
+  segments: 12
+  caption: "HOLDS THE FREQUENCY OPEN"
+  foot: "the marker keeps the channel clear for traffic"
 
 - id: s10
-  kind: listener
-  start: 57.2
+  kind: stat
+  start: 41.0
+  end: 46.0
+  label: "TRAFFIC"
+  value: "23"
+  caption: "MESSAGES IN ONE DAY"
+  bar:
+    value: 1.0
+    note: "9 December 2026, by the loggers"
+
+- id: s11
+  kind: lines
+  start: 46.0
+  end: 53.0
+  label: "THE CLAIM"
+  rows:
+    - "A CODEBOOK, REBUILT"
+    - "THE LOGGERS DISAGREE"
+
+- id: s12
+  kind: finale
+  start: 53.0
   end: 60.0
-  scene: dark
-  x: 0.33
-  ground: 1440
-  height: 520
-  spike: true
-  spike_x: 0.78
-  spike_label: "4625 kHz"
+  rows:
+    - "THE BUZZ CONTINUES"
+    - "THE DOOMSDAY STORY DOES NOT"
+  note: "ep002 · every claim in sources.md"
