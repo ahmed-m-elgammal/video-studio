@@ -59,11 +59,11 @@
   # The one human presence, where the film stops being about a machine: somebody
   # has been sitting in a room with this station since the 1970s.
   label: "SINCE THE 1970S"
-  scene: desk
+  scene: dark
   pose: seated
   x: 0.42
-  height: 380
-  ground: 1330
+  height: 400
+  ground: 1400
   camera:
     move: drift
     amount: 0.018

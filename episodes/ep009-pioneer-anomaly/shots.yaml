@@ -121,11 +121,11 @@
   # person who spent years rebuilding two spacecraft to find out what was
   # pushing them.
   label: THE RECOIL
-  scene: desk
+  scene: dark
   pose: seated
   x: 0.44
   height: 380
-  ground: 1340
+  ground: 1400
   camera:
     move: drift
     amount: 0.014

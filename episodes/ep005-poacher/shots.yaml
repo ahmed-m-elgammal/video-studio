@@ -160,11 +160,11 @@
   # The one human presence: somebody at a receiver, and no record of who they
   # were or what the numbers told them.
   label: "NEVER CONFIRMED · NEVER NAMED"
-  scene: desk
+  scene: dark
   pose: seated
   x: 0.44
   height: 360
-  ground: 1340
+  ground: 1400
   camera:
     move: drift
     amount: 0.014
