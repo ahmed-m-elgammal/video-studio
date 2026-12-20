@@ -419,7 +419,8 @@ function shotProgress(s, p) {
   }
   if (s.caption) {
     text(s.caption.toUpperCase(), 90, y - 46, {
-      size: 28, family: MONO, tracking: 6, color: COL.dim, alpha: appear(p, 0.15),
+      size: fitSize(s.caption.toUpperCase(), 900, 28, { family: MONO, tracking: 6 }),
+      family: MONO, tracking: 6, color: COL.dim, alpha: appear(p, 0.15),
     });
   }
   if (s.foot) {
@@ -475,7 +476,7 @@ function shotLines(s, p) {
       ctx.translate(90, y + dy);
       ctx.scale(sc, sc);
       rule(0, -74, 640 * e, -74, COL.faint, 2);
-      text(row.toUpperCase(), 0, 0, { size: size, weight: "600", family: SANS, tracking: 3 });
+      text(row.toUpperCase(), 0, 0, { size: fitSize(row.toUpperCase(), 900, size, { weight: "600", family: SANS, tracking: 3 }), weight: "600", family: SANS, tracking: 3 });
       ctx.restore();
       return;
     }
@@ -484,7 +485,7 @@ function shotLines(s, p) {
     ctx.save();
     ctx.globalAlpha = alpha;
     rule(90, y - 74, 90 + 640 * easeOut((p - 0.1 - i * 0.18) / 0.4), y - 74, COL.faint, 2);
-    text(row.toUpperCase(), 90, y, { size: size, weight: "600", family: SANS, tracking: 3 });
+    text(row.toUpperCase(), 90, y, { size: fitSize(row.toUpperCase(), 900, size, { weight: "600", family: SANS, tracking: 3 }), weight: "600", family: SANS, tracking: 3 });
     ctx.restore();
   });
 }
@@ -572,7 +573,9 @@ function shotSpectrum(s, p) {
   ctx.restore();
   rule(x0, base, x1, base, COL.dim, 2);
   if (s.peak) {
-    text(s.peak, spikeX, base - height - 40, {
+    const peakHalf = measure(s.peak, { size: 46, weight: "700", family: MONO }) / 2;
+    const peakX = Math.min(W - 40 - peakHalf, Math.max(40 + peakHalf, spikeX));
+    text(s.peak, peakX, base - height - 40, {
       size: 46, weight: "700", family: MONO, align: "center", alpha: appear(p, 0.45),
     });
   }
@@ -587,8 +590,12 @@ function shotSpectrum(s, p) {
     rule(bx0, base + 130, bx1, base + 130, COL.dim, 2);
     rule(bx0, base + 118, bx0, base + 142, COL.dim, 2);
     rule(bx1, base + 118, bx1, base + 142, COL.dim, 2);
-    text(s.band.label.toUpperCase(), (bx0 + bx1) / 2, base + 190, {
-      size: 26, family: MONO, tracking: 6, color: COL.dim, align: "center",
+    const bandText = s.band.label.toUpperCase();
+    const bandHalf = measure(bandText, { size: 26, family: MONO, tracking: 6 }) / 2;
+    const bandCx = Math.min(W - 40 - bandHalf, Math.max(40 + bandHalf, (bx0 + bx1) / 2));
+    const bandSize = fitSize(bandText, W - 80, 26, { family: MONO, tracking: 6 });
+    text(bandText, bandCx, base + 190, {
+      size: bandSize, family: MONO, tracking: 6, color: COL.dim, align: "center",
     });
   }
 }
@@ -619,7 +626,8 @@ function shotTimeline(s, p) {
   }
   if (s.note) {
     text(s.note.toUpperCase(), W / 2, y + 110, {
-      size: 44, weight: "600", family: SANS, tracking: 4, align: "center", alpha: appear(p, 0.6),
+      size: fitSize(s.note.toUpperCase(), W - 180, 44, { weight: "600", family: SANS, tracking: 4 }),
+      weight: "600", family: SANS, tracking: 4, align: "center", alpha: appear(p, 0.6),
     });
   }
 }
@@ -627,7 +635,8 @@ function shotTimeline(s, p) {
 function shotCard(s, p) {
   const x = 90, y = 660, w = W - 180;
   const titleRows = wrap(s.title, w - 112, { size: 44, weight: "600", family: SANS }).slice(0, 4);
-  const h = 112 + titleRows.length * 58 + 56 + (s.authors ? 54 : 0) + (s.venue ? 48 : 0) + (s.date ? 48 : 0) + 60;
+  const stampBand = s.stamp ? 160 : 0;
+  const h = 112 + titleRows.length * 58 + 56 + (s.authors ? 54 : 0) + (s.venue ? 48 : 0) + (s.date ? 48 : 0) + 60 + stampBand;
   const alpha = appear(p, 0.02);
   ctx.save();
   ctx.globalAlpha = alpha;
@@ -659,16 +668,23 @@ function shotCard(s, p) {
     });
   }
   if (s.stamp) {
+    // The stamp lives in its own band at the foot of the card, never over the
+    // metadata above it, and it is sized to the box so a long word cannot run
+    // off the edge. Both were real: "UNRESOLVED" used to sit on top of the
+    // authors and venue lines and hang past the card border.
     const stampAlpha = appear(p, 0.55);
+    const label = s.stamp.toUpperCase();
+    const boxW = 360, boxH = 112, inner = boxW - 44;
+    const stampSize = fitSize(label, inner, 56, { weight: "700", family: MONO, tracking: 6 });
     ctx.save();
     ctx.globalAlpha = stampAlpha;
-    ctx.translate(x + w - 210, y + h - 140);
+    ctx.translate(x + w - (boxW / 2) - 40, y + h - (stampBand / 2) - 4);
     ctx.rotate(-0.12);
     ctx.strokeStyle = COL.accent;
     ctx.lineWidth = 6;
-    ctx.strokeRect(-150, -56, 300, 100);
-    text(s.stamp.toUpperCase(), 0, 12, {
-      size: 56, weight: "700", family: MONO, tracking: 8, color: COL.accent, align: "center",
+    ctx.strokeRect(-boxW / 2, -boxH / 2, boxW, boxH);
+    text(label, 0, stampSize * 0.36, {
+      size: stampSize, weight: "700", family: MONO, tracking: 6, color: COL.accent, align: "center",
     });
     ctx.restore();
   }
@@ -686,7 +702,8 @@ function shotFinale(s, p) {
   });
   if (s.note) {
     text(s.note, 90, 820 + rows.length * 130 + 60, {
-      size: 28, family: MONO, tracking: 2, color: COL.dim, alpha: appear(p, 0.6),
+      size: fitSize(s.note, W - 180, 28, { family: MONO, tracking: 2 }),
+      family: MONO, tracking: 2, color: COL.dim, alpha: appear(p, 0.6),
     });
   }
 }
