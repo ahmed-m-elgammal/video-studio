@@ -50,7 +50,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.04
@@ -132,7 +132,7 @@
   label: "THE STUDY"
   title: "Project PANDORA tested whether the beam changed behaviour"
   authors: "Central Intelligence Agency"
-  venue: "Moscow Signal Activity, 10 February 1976"
+  venue: "Moscow Signal Activity, Feb 1976"
   date: "1970s"
   stamp: "NOTHING FOUND"
   paper: true

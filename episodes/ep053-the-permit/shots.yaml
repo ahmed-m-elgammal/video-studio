@@ -35,7 +35,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.04
@@ -177,8 +177,8 @@
   end: 55.4
   label: "THE INQUIRY"
   title: "Management were too easily satisfied that the permit to work system was being operated correctly."
-  authors: "And failed to provide the training required to operate it"
-  venue: "Public Inquiry into the Piper Alpha Disaster, Volume 1"
+  authors: "Failed to provide the training"
+  venue: "Piper Alpha inquiry, Volume 1"
   date: "1990"
   stamp: "NOT ISOLATED"
   paper: true

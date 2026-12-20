@@ -65,7 +65,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.035
@@ -92,7 +92,7 @@
   type:
     enter: rise
     label_enter: track
-    stagger: 0.16
+    stagger: 0.08
   camera:
     move: push
     amount: 0.03
@@ -144,8 +144,8 @@
   end: 33.0
   label: "THE MANIFEST"
   title: "Load manifest, Air Midwest flight 5481"
-  authors: "Calculated takeoff weight 17,028 pounds"
-  venue: "Calculated centre of gravity 37.8 percent MAC"
+  authors: "Takeoff weight 17,028 pounds"
+  venue: "Centre of gravity 37.8 percent MAC"
   date: "8 January 2003"
   stamp: "CALCULATED"
   paper: true
@@ -185,8 +185,9 @@
   end: 42.6
   label: "THE REGULATOR'S TABLE"
   title: "Average passenger weights, as the advisory circular allowed them"
-  authors: "180 pounds in spring and summer, 185 in autumn and winter"
-  venue: "Twenty of that for carry-on baggage"
+  authors: "180 lb, spring and summer"
+  venue: "185 lb, autumn and winter"
+  date: "Twenty of it for carry-on"
   stamp: "FAULTED"
   paper: true
   type:

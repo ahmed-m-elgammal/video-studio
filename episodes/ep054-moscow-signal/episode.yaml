@@ -48,6 +48,8 @@ rate: "+8%"
 # under a pixel.
 motion:
   texture: film
+  grain: 0.035
+  weave: 0.5
 
 hud:
   left: "RECORD 054"

@@ -5,9 +5,9 @@
 # then holds two documents apart from each other, the 1980 report and the 2000
 # one, because the distance between them is the story.
 #
-# The Listener is not in this film. The forty-four aboard are named in the
-# report and this film names none of them; a silhouette would be doing the work
-# of a memorial it has no right to.
+# The Listener appears once, at the search a union paid for in 1994. That is the
+# only moment in the story where somebody acted on the record rather than wrote
+# it, and it is where the film turns.
 
 - id: s01
   kind: card
@@ -15,7 +15,7 @@
   end: 3.4
   label: "LAST TRANSMISSION"
   title: "1019Z. Hove to in a violent storm, force 11 wind, thirty-foot waves."
-  authors: "The last radio message from the Derbyshire"
+  authors: "The Derbyshire's last radio message"
   venue: "M.V. Derbyshire, ore carrier"
   date: "9 September 1980"
   stamp: "LAST"
@@ -59,7 +59,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.04
@@ -105,7 +105,7 @@
   end: 26.6
   label: "THE FIRST INQUIRY"
   title: "The loss of the M.V. Derbyshire, first formal investigation"
-  authors: "The evidence available does not support any firmer conclusion"
+  authors: "No firmer conclusion was supported"
   venue: "1980"
   stamp: "SERIOUS NEGLIGENCE"
   paper: true
@@ -148,19 +148,20 @@
     move: hold
 
 - id: s09
-  kind: title
+  kind: figure
   start: 34.8
   end: 39.4
-  label: "A UNION PAID FOR IT"
-  display: "THE SEARCH"
-  sub: "The ITF funded an underwater search in 1994"
-  type:
-    enter: mask
-    label_enter: track
-    stagger: 0.16
+  label: "1994, THE SEARCH"
+  # The people who went looking, and found her. This is the turn in the film.
+  scene: dark
+  pose: standing
+  x: 0.5
+  height: 420
+  ground: 1420
   camera:
-    move: push
-    amount: 0.035
+    move: drift
+    amount: 0.018
+    parallax: 0.3
 
 - id: s10
   kind: lines
@@ -202,7 +203,7 @@
   type:
     enter: settle
     label_enter: track
-    stagger: 0.18
+    stagger: 0.08
   camera:
     move: hold
 

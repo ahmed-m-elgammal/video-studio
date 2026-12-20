@@ -46,7 +46,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.04
@@ -134,7 +134,7 @@
   end: 42.4
   label: "1985, FROM THE SHIP"
   title: "There is no indication on the bridge whether the bow or stern doors are closed."
-  authors: "Indicator lights on the mimic panel would let the bridge team watch it"
+  authors: "Indicator lights on the mimic panel"
   venue: "A memorandum from the ship"
   date: "1985"
   stamp: "ASKED"

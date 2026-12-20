@@ -18,7 +18,7 @@
   # glide up, it was extended five times.
   points: [500, 1000, 1200, 1600, 2550]
   steps: true
-  draw: 0.5
+  draw: 0.22
   baseline: 1180
   height: 360
   peak: "2,550"
@@ -42,7 +42,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.04
@@ -108,7 +108,7 @@
   type:
     enter: settle
     label_enter: track
-    stagger: 0.16
+    stagger: 0.08
   camera:
     move: push
     amount: 0.03

@@ -5,9 +5,10 @@
 # business keeping. The timestamp where the audio stops comes third, as the
 # thing the span was measuring.
 #
-# The Listener is not in this film. The recording is the only voice in it and
-# the film does not quote it; a figure in the dark would be a dramatisation of
-# thirty-three deaths.
+# The Listener appears once, at the recovery. The film does not quote the
+# recording and does not stage the sinking; the one thing people did in this
+# story that the record shows them doing is going down fifteen thousand feet to
+# fetch the capsule back.
 
 - id: s01
   kind: timeline
@@ -74,7 +75,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.04
@@ -146,17 +147,20 @@
     amount: 0.012
 
 - id: s10
-  kind: counter
+  kind: figure
   start: 44.2
   end: 49.4
-  from: 0
-  to: 15250
-  settle: 1.0
-  unit: "FEET"
-  label: "THE CAPSULE"
+  label: "THE RECOVERY, 15,250 FEET"
+  # The people who went down for the capsule. The film's last human act.
+  scene: dark
+  pose: standing
+  x: 0.48
+  height: 410
+  ground: 1425
   camera:
-    move: push
-    amount: 0.025
+    move: drift
+    amount: 0.018
+    parallax: 0.3
 
 - id: s11
   kind: stat
