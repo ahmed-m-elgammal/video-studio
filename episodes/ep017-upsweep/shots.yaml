@@ -1,0 +1,114 @@
+# ep017 · thirteen shots over 60 seconds.
+# The number that carries the film is 35: years in the catalogue, August 1991 to now.
+
+- id: s01
+  kind: title
+  start: 0.0
+  end: 3.0
+  label: "AUGUST 1991"
+  display: "THE UPSWEEP"
+  sub: "NOAA Pacific Marine Environmental Laboratory"
+
+- id: s02
+  kind: timeline
+  start: 3.0
+  end: 8.0
+  label: "THE RECORD"
+  ticks: 35
+  from_label: "AUG 1991"
+  to_label: "NOW"
+  note: "STILL RECORDING"
+
+- id: s03
+  kind: spectrum
+  start: 8.0
+  end: 12.6
+  label: "IN THE WATER ALREADY"
+  at: 0.54
+  axis: "TIME · FREQUENCY"
+
+- id: s04
+  kind: progress
+  start: 12.6
+  end: 18.6
+  label: "ONE TRAIN"
+  segments: 9
+  caption: "EACH ELEMENT SWEEPS UPWARD"
+  foot: "Several seconds each, one after another"
+
+- id: s05
+  kind: stat
+  start: 18.6
+  end: 22.6
+  label: "REACH"
+  value: "PACIFIC"
+  caption: "RECORDED ACROSS THE WHOLE OCEAN"
+
+- id: s06
+  kind: timeline
+  start: 22.6
+  end: 26.6
+  label: "SEASONAL"
+  ticks: 24
+  from_label: "SPRING"
+  to_label: "AUTUMN"
+  note: "A PEAK AT BOTH ENDS"
+
+- id: s07
+  kind: stat
+  start: 26.6
+  end: 31.8
+  label: "ROUGHLY LOCATED"
+  value: "54°S 140°W"
+  caption: "SOUTHERN PACIFIC"
+
+- id: s08
+  kind: still
+  start: 31.8
+  end: 35.6
+  label: "THE SEAFLOOR"
+  text: "Near the location of inferred volcanic seismicity. The catalogue does not claim that is the source."
+
+- id: s09
+  kind: stat
+  start: 35.6
+  end: 40.0
+  label: "TO LISTEN"
+  value: "×20"
+  caption: "THE RECORDING, SPED UP"
+
+- id: s10
+  kind: card
+  start: 40.0
+  end: 47.6
+  label: "THE DOCUMENT"
+  title: "Acoustics Monitoring Program: Upsweep"
+  authors: "NOAA Pacific Marine Environmental Laboratory"
+  venue: "PMEL Acoustics Program"
+  date: "Catalogue entry"
+  stamp: "UNRESOLVED"
+
+- id: s11
+  kind: lines
+  start: 47.6
+  end: 52.4
+  label: "SINCE THE FIRST YEAR"
+  rows:
+    - "SOURCE LEVEL DECLINING"
+    - "NEVER ABSENT"
+
+- id: s12
+  kind: still
+  start: 52.4
+  end: 56.6
+  label: "TODAY"
+  text: "Detected on NOAA's equatorial autonomous hydrophone arrays. The origin of the sound is unresolved."
+
+- id: s13
+  kind: finale
+  start: 56.6
+  end: 60.0
+  rows:
+    - "EVERY SPRING, EVERY AUTUMN"
+    - "NOBODY KNOWS WHY"
+  note: "ep017 · pmel.noaa.gov/acoustics"

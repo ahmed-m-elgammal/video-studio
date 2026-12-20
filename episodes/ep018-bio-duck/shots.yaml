@@ -1,0 +1,111 @@
+# ep018 · twelve shots over 60 seconds.
+# The number that carries the film is 3.1 seconds: the interval between series.
+
+- id: s01
+  kind: stat
+  start: 0.0
+  end: 3.4
+  label: "THE SIGNATURE"
+  value: "3.1 s"
+  caption: "ONE SERIES TO THE NEXT"
+
+- id: s02
+  kind: progress
+  start: 3.4
+  end: 8.4
+  label: "A SERIES"
+  segments: 7
+  caption: "FIVE TO TWELVE PULSES"
+  foot: "Each pulse sweeps downward, then the series repeats"
+
+- id: s03
+  kind: title
+  start: 8.4
+  end: 13.6
+  label: "THE 1960s"
+  display: "BIO-DUCK"
+  sub: "Named by submarine crews who heard it on sonar"
+
+- id: s04
+  kind: spectrum
+  start: 13.6
+  end: 19.6
+  label: "WHAT IT IS MADE OF"
+  at: 0.3
+  peak: "50-300 Hz"
+  axis: "HARMONICS TO 1 kHz"
+  band:
+    from: 0.2
+    to: 0.42
+    label: "PULSE BAND"
+
+- id: s05
+  kind: stat
+  start: 19.6
+  end: 25.0
+  label: "THE SAME WINTER"
+  value: "2 SEAS"
+  caption: "WEDDELL SEA AND WESTERN AUSTRALIA"
+
+- id: s06
+  kind: timeline
+  start: 25.0
+  end: 29.6
+  label: "ON TAPE"
+  ticks: 50
+  from_label: "1960s"
+  to_label: "2014"
+  note: "NO SOURCE"
+
+- id: s07
+  kind: title
+  start: 29.6
+  end: 34.6
+  label: "FEBRUARY 2013"
+  display: "WILHELMINA BAY"
+  sub: "Two Antarctic minke whales, tagged"
+
+- id: s08
+  kind: lines
+  start: 34.6
+  end: 39.6
+  label: "ON THE TAG"
+  rows:
+    - "SIX SERIES"
+    - "JUST BEFORE A FEEDING DIVE"
+
+- id: s09
+  kind: card
+  start: 39.6
+  end: 46.6
+  label: "THE DOCUMENT"
+  title: "Mysterious bio-duck sound attributed to the Antarctic minke whale"
+  authors: "Risch, Siebert, Van Opzeeland, Van Parijs, Friedlaender"
+  venue: "Biology Letters 10 (4) 20140175"
+  date: "30 April 2014"
+  stamp: "CONFIRMED"
+
+- id: s10
+  kind: lines
+  start: 46.6
+  end: 52.6
+  label: "FIVE DECADES"
+  rows:
+    - "RECORDED SINCE THE 1960s"
+    - "IDENTIFIED IN 2014"
+
+- id: s11
+  kind: still
+  start: 52.6
+  end: 56.6
+  label: "WHAT THE PAPER DOES NOT SAY"
+  text: "It names the animal. It does not say what the call is for."
+
+- id: s12
+  kind: finale
+  start: 56.6
+  end: 60.0
+  rows:
+    - "FIFTY YEARS OF TAPE"
+    - "ONE ANIMAL"
+  note: "ep018 · Biology Letters 10 (4), 2014"

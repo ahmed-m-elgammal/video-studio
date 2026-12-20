@@ -1,0 +1,110 @@
+# ep020 · twelve shots over 60 seconds.
+# The money shot is the pair of cards: two reports, one contract, two stamps.
+
+- id: s01
+  kind: stat
+  start: 0.0
+  end: 3.4
+  label: "THE NUMBER"
+  value: "35 Hz"
+  caption: "THE FREQUENCY ON THE HUMMING"
+
+- id: s02
+  kind: still
+  start: 3.4
+  end: 8.0
+  label: "BELOW HEARING"
+  text: "At the bottom of what a person can hear. People described it as a feeling more than a sound."
+
+- id: s03
+  kind: title
+  start: 8.0
+  end: 13.4
+  label: "2011"
+  display: "WINDSOR"
+  sub: "An intermittent low hum, hours at a time"
+
+- id: s04
+  kind: title
+  start: 13.4
+  end: 19.6
+  label: "THE FIRST STUDY"
+  display: "SEISMOMETERS"
+  sub: "Natural Resources Canada, 2011: Zug Island"
+
+- id: s05
+  kind: timeline
+  start: 19.6
+  end: 25.0
+  label: "THE SECOND STUDY"
+  ticks: 6
+  from_label: "FEB 2013"
+  to_label: "APR 2013"
+  note: "TWO ARRAYS"
+
+- id: s06
+  kind: spectrum
+  start: 25.0
+  end: 31.0
+  label: "WHAT THE ARRAYS HEARD"
+  at: 0.42
+  peak: "30-35 Hz"
+  axis: "INFRASOUND, 2013"
+
+- id: s07
+  kind: card
+  start: 31.0
+  end: 38.0
+  label: "REPORT ONE"
+  title: "Scientific Research to Characterize and Localize the Windsor Hum"
+  authors: "Silber and Brown, University of Western Ontario"
+  venue: "Final report to DFAIT"
+  date: "2013-2014"
+  stamp: "NOT THE MILL"
+
+- id: s08
+  kind: card
+  start: 38.0
+  end: 44.6
+  label: "REPORT TWO"
+  title: "Investigation of the Windsor Hum"
+  authors: "Novak, Charbonneau, D'Angela, University of Windsor"
+  venue: "Final report to DFAIT"
+  date: "2013-2014"
+  stamp: "THE MILL"
+
+- id: s09
+  kind: lines
+  start: 44.6
+  end: 48.6
+  label: "THE RECORD"
+  rows:
+    - "TWO REPORTS"
+    - "ONE CONTRACT"
+    - "OPPOSITE ANSWERS"
+
+- id: s10
+  kind: title
+  start: 48.6
+  end: 52.6
+  label: "APRIL 2020"
+  display: "THE FURNACES STOP"
+  sub: "U.S. Steel idles Zug Island"
+
+- id: s11
+  kind: stat
+  start: 52.6
+  end: 56.6
+  label: "THE LEAD RESEARCHER"
+  value: "99%"
+  caption: "I CONSIDER IT SOLVED"
+
+- id: s12
+  kind: finale
+  start: 56.6
+  end: 60.0
+  rows:
+    - "ONE REPORT SAYS THE MILL"
+    - "ONE SAYS NOT THE MILL"
+    - "THE MILL WENT QUIET"
+  note: "ep020 · Government of Canada · NPR · CBC"

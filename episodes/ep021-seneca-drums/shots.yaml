@@ -1,0 +1,95 @@
+# ep021 · eleven shots over 60 seconds.
+# The number that carries the film is 176: years between the story and the survey.
+# The turn is the two-card sequence: the story on one card, the survey on the next.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 4.0
+  from: 0
+  to: 176
+  settle: 0.6
+  unit: "YEARS"
+
+- id: s02
+  kind: title
+  start: 4.0
+  end: 9.6
+  label: "1850 TO NOW"
+  display: "THE LAKE GUN"
+  sub: "Seneca Lake, New York"
+
+- id: s03
+  kind: card
+  start: 9.6
+  end: 14.6
+  label: "THE STORY"
+  title: "The Lake Gun"
+  authors: "James Fenimore Cooper"
+  venue: "The Parthenon, New York"
+  date: "1850"
+  stamp: "FICTION"
+
+- id: s04
+  kind: still
+  start: 14.6
+  end: 24.0
+  label: "WHAT HE WROTE"
+  text: "A sound resembling the explosion of a heavy piece of artillery, that can be accounted for by none of the known laws of nature."
+
+- id: s05
+  kind: title
+  start: 24.0
+  end: 31.0
+  label: "2019"
+  display: "THE SURVEY"
+  sub: "Sonar, sent down to map the shipwrecks"
+
+- id: s06
+  kind: stat
+  start: 31.0
+  end: 36.6
+  label: "THE BOTTOM"
+  value: "CRATERED"
+  caption: "POCKMARKS OF UNKNOWN ORIGIN"
+
+- id: s07
+  kind: lines
+  start: 36.6
+  end: 42.6
+  label: "SEPTEMBER 2025"
+  rows:
+    - "14 CRATERS SAMPLED"
+    - "INSIDE AND OUTSIDE"
+
+- id: s08
+  kind: stat
+  start: 42.6
+  end: 48.6
+  label: "METHANE"
+  value: "SAME"
+  caption: "INSIDE THE CRATERS AS OUTSIDE"
+
+- id: s09
+  kind: still
+  start: 48.6
+  end: 54.0
+  label: "WHAT THAT SUGGESTS"
+  text: "Not a steady leak. Possibly a bubble building in the sediment, then letting go at once."
+
+- id: s10
+  kind: lines
+  start: 54.0
+  end: 57.0
+  label: "AND THE SOUND"
+  rows:
+    - "NOT HEARD BY THE TEAM"
+
+- id: s11
+  kind: finale
+  start: 57.0
+  end: 60.0
+  rows:
+    - "THE LAKEBED IS CRATERED"
+    - "THE GUN IS UNRECORDED"
+  note: "ep021 · Cooper 1850 · Cornell 2025 · Zenodo 2026"

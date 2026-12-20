@@ -1,0 +1,44 @@
+# ep020: the Windsor Hum. Written from the two government-funded reports, and the
+# shutdown that settled what the reports could not.
+number: 20
+slug: windsor-hum
+title: "The Windsor Hum"
+
+description: |
+  From 2011 a low-frequency hum ran through Windsor, Ontario at about 35 hertz. Two university teams were paid to find it under one government contract. One named the steel mill across the river. The other said its own measurements did not support the mill. Then, in 2020, the furnaces went quiet and the hum went with them.
+
+tags:
+  - windsor hum
+  - infrasound
+  - zug island
+  - low frequency noise
+  - canada
+  - detroit
+  - unexplained sounds
+  - acoustics
+  - science documentary
+
+sources:
+  - gac-summary
+  - npr-2020
+  - cbc-2020
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 020"
+  right: "THE WINDSOR HUM"
+
+thumbnail: ""

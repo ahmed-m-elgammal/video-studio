@@ -1,0 +1,42 @@
+# ep018: the bio-duck. Written from the 2014 Biology Letters paper that named the animal.
+number: 18
+slug: bio-duck
+title: "The Bio-Duck"
+
+description: |
+  Submarine crews named it in the 1960s: a quacking series of pulses under the Southern Ocean, recorded for five decades with no animal attached to it. In 2014 a paper in Biology Letters put two tags on two Antarctic minke whales and closed the case. The sound has an owner now. What it is for is still open.
+
+tags:
+  - bio duck
+  - antarctic minke whale
+  - southern ocean
+  - whale song
+  - unexplained sounds
+  - bioacoustics
+  - submarine sonar
+  - marine biology
+  - science documentary
+
+sources:
+  - risch-2014
+  - biol-letters-issue
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 018"
+  right: "THE BIO-DUCK"
+
+thumbnail: ""
