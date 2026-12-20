@@ -51,7 +51,7 @@
   label: "THE DETECTION"
   value: "15σ"
   caption: "AT BEST"
-  resolve: true
+  resolve: false
   bar:
     value: 1.0
     note: "one spectral line, two telescopes"
@@ -182,7 +182,7 @@
   label: "THE AUTHORS' REPLY"
   value: "5σ"
   caption: "THE OTHER TELESCOPE'S LINE"
-  resolve: true
+  resolve: false
   bar:
     value: 0.5
     note: "the JCMT feature, against its own baseline"

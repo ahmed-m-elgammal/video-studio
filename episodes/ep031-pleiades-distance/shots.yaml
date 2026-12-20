@@ -52,7 +52,7 @@
   label: "EVERY OTHER METHOD"
   value: "430"
   caption: "LIGHT-YEARS"
-  resolve: true
+  resolve: false
   bar:
     value: 0.9
     note: "the consensus before the satellite"
@@ -147,7 +147,7 @@
   label: "THE ANSWER"
   value: "443"
   caption: "LIGHT-YEARS, TO ONE PER CENT"
-  resolve: true
+  resolve: false
   bar:
     value: 0.97
     note: "agreement with the pre-satellite value"
@@ -162,7 +162,7 @@
   label: "HIPPARCOS"
   value: "118,000"
   caption: "STARS IN FOUR YEARS"
-  resolve: true
+  resolve: false
   bar:
     value: 1.0
     note: "one cluster came out wrong"

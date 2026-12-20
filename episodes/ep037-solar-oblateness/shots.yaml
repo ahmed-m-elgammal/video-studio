@@ -30,7 +30,7 @@
   label: "1967"
   value: "5.0"
   caption: "± 0.7, IN UNITS OF 10^-5"
-  resolve: true
+  resolve: false
   bar:
     value: 0.5
     note: "equatorial minus polar radius, over radius"
@@ -67,7 +67,7 @@
   label: "THE CONSEQUENCE"
   value: "8%"
   caption: "OF EINSTEIN'S PERIHELION"
-  resolve: true
+  resolve: false
   bar:
     value: 0.08
     note: "the discrepancy the shape would imply"
@@ -130,7 +130,7 @@
   label: "THE ANSWER"
   value: "9.02"
   caption: "PARTS PER MILLION"
-  resolve: true
+  resolve: false
   bar:
     value: 0.18
     note: "+/- 0.72, measured at 617 nanometres"
@@ -160,7 +160,7 @@
   label: "THE DIFFERENCE"
   value: "5x"
   caption: "SMALLER"
-  resolve: true
+  resolve: false
   bar:
     value: 0.2
     note: "the modern value against the 1967 one"

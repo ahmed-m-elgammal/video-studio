@@ -146,7 +146,7 @@
   label: "THE CONSTANT"
   value: "2ωR/c"
   caption: "3.099 x 10^-6"
-  resolve: true
+  resolve: false
   bar:
     value: 1.0
     note: "a fit to six points, not a mechanism"

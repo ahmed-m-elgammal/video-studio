@@ -55,7 +55,7 @@
   label: "THE RATE"
   value: "2"
   caption: "PULSES A SECOND"
-  resolve: true
+  resolve: false
   env:
     light:
       x: 0.5
@@ -149,7 +149,7 @@
   label: "THE RATE, DAY TWO"
   value: "1"
   caption: "PULSE EVERY TWO OR THREE SECONDS"
-  resolve: true
+  resolve: false
   camera:
     move: drift
     amount: 0.014
@@ -198,7 +198,7 @@
   label: "8 JULY 2004"
   value: "18:30"
   caption: "IT STOPPED"
-  resolve: true
+  resolve: false
   # The content is the event: nothing moves on it.
   camera:
     move: hold

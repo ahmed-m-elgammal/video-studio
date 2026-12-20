@@ -13,7 +13,7 @@
   label: "THE DEBRIS"
   value: "1"
   caption: "MICRON ACROSS"
-  resolve: true
+  resolve: false
   bar:
     value: 0.05
     note: "one fiftieth the width of a human hair"
@@ -171,7 +171,7 @@
   label: "THE COLLISION"
   value: "200"
   caption: "KILOMETRES EACH, BEFORE IMPACT"
-  resolve: true
+  resolve: false
   bar:
     value: 1.0
     note: "two icy bodies, inside a ring of debris"
@@ -186,7 +186,7 @@
   label: "THE CLOUD NOW"
   value: "1"
   caption: "AU, WIDER THAN EARTH'S ORBIT"
-  resolve: true
+  resolve: false
   bar:
     value: 0.8
     note: "spread by radiation pressure"
@@ -200,7 +200,7 @@
   label: "HOW OFTEN"
   value: "1"
   caption: "IN TWO HUNDRED THOUSAND YEARS"
-  resolve: true
+  resolve: false
   bar:
     value: 0.1
     note: "in this system"

@@ -52,7 +52,7 @@
   label: "THE PROFILE"
   value: "0.5"
   caption: "KELVIN DEEP, 19 MEGAHERTZ WIDE"
-  resolve: true
+  resolve: false
   bar:
     value: 0.5
     note: "a flattened absorption profile"
@@ -88,7 +88,7 @@
   label: "AGAINST THE MODELS"
   value: "x2"
   caption: "DEEPER THAN ANY PREDICTION"
-  resolve: true
+  resolve: false
   bar:
     value: 1.0
     note: "the largest prediction, doubled"
@@ -166,7 +166,7 @@
   label: "THE VERDICT"
   value: "95.3%"
   caption: "CONFIDENCE THE PROFILE IS NOT THE SKY"
-  resolve: true
+  resolve: false
   bar:
     value: 0.953
     note: "the EDGES best fit, rejected"

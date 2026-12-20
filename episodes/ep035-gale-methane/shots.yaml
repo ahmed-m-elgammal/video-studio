@@ -136,7 +136,7 @@
   label: "THE UPPER LIMIT"
   value: "0.05"
   caption: "PARTS PER BILLION"
-  resolve: true
+  resolve: false
   bar:
     value: 0.05
     note: "for the whole atmosphere it could see"
@@ -151,7 +151,7 @@
   label: "AGAINST THE ROVER"
   value: "10-100x"
   caption: "LOWER"
-  resolve: true
+  resolve: false
   bar:
     value: 0.9
     note: "than the previously reported detections"

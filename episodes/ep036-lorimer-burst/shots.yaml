@@ -53,7 +53,7 @@
   label: "THE DURATION"
   value: "< 5"
   caption: "MILLISECONDS"
-  resolve: true
+  resolve: false
   bar:
     value: 0.05
     note: "shorter than the receiver's own window"
@@ -68,7 +68,7 @@
   label: "THE SURVEY"
   value: "480"
   caption: "HOURS OF OBSERVATIONS"
-  resolve: true
+  resolve: false
   bar:
     value: 1.0
     note: "searched again, for bursts"
@@ -134,7 +134,7 @@
   label: "THE DISTANCE"
   value: "< 1"
   caption: "GIGAPARSEC"
-  resolve: true
+  resolve: false
   bar:
     value: 0.9
     note: "three degrees from the Small Magellanic Cloud"
@@ -149,7 +149,7 @@
   label: "THE FOLLOW-UP"
   value: "90"
   caption: "HOURS, NO SECOND BURST"
-  resolve: true
+  resolve: false
   bar:
     value: 0.0
     note: "no further bursts seen"
