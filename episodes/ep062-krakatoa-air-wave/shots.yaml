@@ -125,7 +125,6 @@
   label: "THE FARTHEST REPORT"
   value: "3,080 mi"
   caption: "RODRIGUEZ, SOUTH-WEST OF KRAKATOA"
-  resolve: true
   camera:
     move: push
     amount: 0.03

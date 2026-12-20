@@ -11,7 +11,6 @@
   label: "THE TOW"
   value: "1 MILE"
   caption: "OF ANTENNA BEHIND THE AIRCRAFT"
-  resolve: true
   camera:
     keys:
       - [0.0, 0, 0, 1.1]
@@ -66,7 +65,6 @@
   label: "THE TEST"
   value: "5,000 ft"
   caption: "DOWN, THEN BACK TO CRUISE"
-  resolve: true
   camera:
     move: push
     amount: 0.035

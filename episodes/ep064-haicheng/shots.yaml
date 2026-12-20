@@ -27,7 +27,6 @@
   label: "THE USGS ESTIMATE"
   value: "150,000"
   caption: "DEATHS AND INJURIES AVOIDED"
-  resolve: true
   camera:
     move: push
     amount: 0.04
