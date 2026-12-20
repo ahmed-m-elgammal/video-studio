@@ -51,7 +51,7 @@ Primordial stars were ruled out. So were known radio sources.[^nasa-ruled-out]
 
 ## L09 · 00:42.0
 
-Not enough radio galaxies either. Pack them in like sardines.[^ucsb-sardines]
+Pack them in like sardines. There would be no space left.[^ucsb-sardines]
 
 ## L10 · 00:47.5
 
