@@ -100,16 +100,23 @@
     parallax: 0.35
 
 - id: s05
-  kind: progress
+  kind: lines
   start: 22.2
   end: 27.6
   label: "THE TRACK"
-  segments: 12
-  caption: "TWELVE YEARS, ONE SOURCE"
-  foot: "Only one series of calls recorded at a time, with no overlap"
+  # A bar filling to twelve cells read as a process at ninety percent, which is
+  # the one thing this line is not saying. The claim is a count of sources, so
+  # the shot is the count.
+  rows:
+    - "ONE SOURCE"
+    - "TWELVE YEARS"
+    - "NEVER TWO CALLS AT ONCE"
+  type:
+    enter: rise
+    stagger: 0.14
   camera:
     move: drift
-    amount: 0.016
+    amount: 0.014
 
 - id: s06
   kind: stat
@@ -117,11 +124,8 @@
   end: 33.6
   label: "ONE SEASON'S TRACK"
   value: "11,062 km"
-  caption: "THE LONGEST OF THE TWELVE"
+  caption: "THE LONGEST OF THE TWELVE; THE SHORTEST WAS 708 KM"
   resolve: true
-  bar:
-    value: 1.0
-    note: "The shortest was 708 km"
   camera:
     move: push
     amount: 0.02
