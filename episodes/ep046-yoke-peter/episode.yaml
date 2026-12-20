@@ -45,4 +45,9 @@ hud:
   left: "RECORD 046"
   right: "YOKE PETER"
 
+motion:
+  # The fine grain and the gate weave. Without this block the film renders with
+  # the old grain and the per-shot `grain` knob does nothing.
+  texture: film
+
 thumbnail: ""

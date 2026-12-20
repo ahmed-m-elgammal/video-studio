@@ -44,4 +44,9 @@ hud:
   left: "RECORD 041"
   right: "HEARD ISLAND"
 
+motion:
+  # The fine grain and the gate weave. Without this block the film renders with
+  # the old grain and the per-shot `grain` knob does nothing.
+  texture: film
+
 thumbnail: ""
