@@ -992,6 +992,15 @@ function shotSpectrum(s, p) {
       size: 28, family: MONO, tracking: 4, color: COL.dim, align: "center",
     });
   }
+  /* `foot`: a plain statement of what the picture is. A drawn floor is a
+     diagram of a band, not a recording of one, and the frame has to say so. */
+  if (s.foot) {
+    const footText = String(s.foot).toUpperCase();
+    const footSize = fitSize(footText, W - 180, 26, { family: MONO, tracking: 4 });
+    text(footText, x0, base + 252, {
+      size: footSize, family: MONO, tracking: 4, color: COL.dim, alpha: appear(p, 0.3),
+    });
+  }
   if (s.band) {
     const bx0 = x0 + (x1 - x0) * (s.band.from || 0.2);
     const bx1 = x0 + (x1 - x0) * (s.band.to || 0.8);
@@ -1116,10 +1125,6 @@ function shotCardPaper(s, p) {
   const h = 112 + rows.length * 58 + 56 + (s.authors ? 54 : 0) + (s.venue ? 48 : 0) + (s.date ? 48 : 0) + 60 + stampBand;
   const enter = (s.type && s.type.enter) || "rise";
   const cx = x + w / 2, cy = y + h / 2;
-  /* The title's entrance is measured in seconds, not in a fraction of the shot:
-     a card that opens a film has to have its words up inside the first third of
-     a second, and a fraction of a five-second card is a second and a half. */
-  const span = Math.max(0.001, s.end - s.start);
 
   const plate = arrival(p, 0.02, 0.3, "cut").a;
   if (plate > 0) {
@@ -1138,14 +1143,11 @@ function shotCardPaper(s, p) {
     ctx.restore();
   }
 
-  const titleAt = 0.02 / span;
-  const titlePer = 0.03 / span;
-  const titleDur = 0.18 / span;
   rows.forEach((row, k) => {
-    arriveText(row, x + pad, y + pad + 40 + k * 58, titleOpts, arrival(p, titleAt + k * titlePer, titleDur, enter));
+    arriveText(row, x + pad, y + pad + 40 + k * 58, titleOpts, arrival(p, 0.07 + k * 0.045, 0.24, enter));
   });
   let cursor = y + pad + 40 + rows.length * 58 + 40;
-  const ruleP = clamp01((p - (titleAt + rows.length * titlePer)) / (0.15 / span));
+  const ruleP = clamp01((p - (0.07 + rows.length * 0.045)) / 0.3);
   if (ruleP > 0) rule(x + pad, cursor, x + pad + (w - pad * 2) * EASES.out(ruleP), cursor, COL.faint, 1);
   cursor += 56;
   if (s.authors) {

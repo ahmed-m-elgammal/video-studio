@@ -19,6 +19,9 @@
   venue: "New Scientist"
   date: "1 September 2004"
   paper: true
+  # Set, not faded: this card is the hook, so it has to be readable at 300ms.
+  type:
+    enter: cut
   camera:
     move: push
     amount: 0.03
