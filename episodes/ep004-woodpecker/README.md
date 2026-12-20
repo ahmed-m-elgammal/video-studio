@@ -4,4 +4,4 @@
 
 **State:** written, sourced and shot-listed. One key frame rendered at 1080x1920 for review; the full episode has not been rendered.
 
-**The figure it turns on:** 10 Hz. The power figure is given as "tens of megawatts" because that is what the contemporary record says; the widely repeated "10 MW" is an effective-radiated-power estimate that includes antenna gain, and the on-air sources disagree with each other.
+**The figure it turns on:** 10 Hz. The power line says ten megawatts radiated, not tens of megawatts transmitted: the contemporary record only estimates what would have been needed, and the technical history gives 10 MW as an effective radiated power that includes the antenna gain, with the transmitter output far lower. The shot carries the word ESTIMATED.

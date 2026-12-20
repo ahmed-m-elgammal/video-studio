@@ -43,7 +43,7 @@ Governments complained to the ITU. Manufacturers sold blankers. The taps kept co
 
 ## L06 · 00:27.4
 
-Tens of megawatts.[^ww-power]
+Ten megawatts, radiated.[^coldwar-duga][^ww-power]
 
 ## L07 · 00:29.5
 

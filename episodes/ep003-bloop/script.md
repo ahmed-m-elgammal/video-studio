@@ -31,7 +31,7 @@ Nobody knew what it was. So the sound became the name.[^noaa-bloop-fact]
 
 ## L05 · 00:20.9
 
-The animal theory was never serious, NOAA says. It travelled anyway.[^wired-dziak]
+The animal theory was never serious, a NOAA scientist said. It travelled anyway.[^wired-dziak]
 
 ## L06 · 00:26.6
 

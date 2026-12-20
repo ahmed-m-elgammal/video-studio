@@ -1,6 +1,6 @@
-# Sources: ep002 · The Bloop
+# Sources: ep003 · The Bloop
 
-The four sources behind the eleven lines, in the order episode.yaml cites them.
+The four sources behind the twelve lines, in the order episode.yaml cites them.
 Each entry names the claims it carries, so a reader can check one sentence
 without reading the whole record.
 

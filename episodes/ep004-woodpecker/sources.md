@@ -1,6 +1,6 @@
 # Sources: ep004 · The Russian Woodpecker
 
-The five sources behind the eleven lines, in the order episode.yaml cites them.
+The five sources behind the twelve lines, in the order episode.yaml cites them.
 Two are the contemporary record, written while the signal was still on the air;
 two are the reference accounts of what the site was; one is a compiled technical
 history that separates the figures other retellings merge.
@@ -15,9 +15,9 @@ URL: https://www.worldradiohistory.com/UK/Wireless-World/70s/Wireless-World-1977
 
 ### ww-power
 
-Claim: Monitoring station engineers agreed the powers involved were in the tens of megawatts; the BBC's chief engineer of External Broadcasting was reported to have estimated 20 or 40 MW or more. The article records an estimate, not a measurement, and no transmitter output figure was public.
+Claim: The February 1977 report gives no measurement of transmitted power, only estimates: that "tens of megawatts would be needed", and the BBC's chief engineer of External Broadcasting putting it at 20 or 40 MW or more. The film therefore does not print tens of megawatts as transmitter output. What it says is ten megawatts radiated, which is the figure the compiled technical history gives as an effective radiated power estimate that includes the enormous antenna gain, with the transmitter's own output far lower. The two sources are cited together on that line precisely because they disagree about what the number describes, and the film takes the narrower one.
 
-Source: "Mystery Soviet over-the-horizon tests", Wireless World, February 1977, p. 53.
+Source: "Mystery Soviet over-the-horizon tests", Wireless World, February 1977, p. 53; read against the power section of coldwar.tech's Duga account.
 
 URL: https://www.worldradiohistory.com/UK/Wireless-World/70s/Wireless-World-1977-02.pdf
 
