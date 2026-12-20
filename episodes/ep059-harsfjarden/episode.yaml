@@ -52,6 +52,7 @@ rate: "+8%"
 # pixel. Nothing else in this file changes.
 motion:
   texture: film
+  grain: 0.035
 
 hud:
   left: "RECORD 059"

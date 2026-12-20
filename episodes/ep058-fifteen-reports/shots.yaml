@@ -16,7 +16,7 @@
   date: "Released 2005"
   paper: true
   type:
-    enter: rise
+    enter: cut
   transition:
     in: dissolve
     dur: 0.35

@@ -13,7 +13,7 @@
     - "30 SEPTEMBER 1960 · OPERATIONAL"
     - "5 OCTOBER 1960 · FALSE ALARM"
   type:
-    enter: rise
+    enter: cut
     stagger: 0.12
   camera:
     move: drift

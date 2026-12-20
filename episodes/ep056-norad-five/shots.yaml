@@ -18,7 +18,7 @@
     - "3 JUNE 1980"
     - "6 JUNE 1980"
   type:
-    enter: rise
+    enter: cut
     stagger: 0.05
   camera:
     move: drift

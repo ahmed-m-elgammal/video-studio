@@ -13,8 +13,8 @@
   display: "3:47"
   grow: true
   type:
-    enter: mask
-    label_enter: track
+    enter: cut
+    label_enter: cut
   camera:
     move: push
     amount: 0.035
