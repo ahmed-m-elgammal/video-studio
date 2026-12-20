@@ -104,10 +104,10 @@
   kind: card
   start: 48.1
   end: 52.9
-  label: THE PAPER
+  label: THE PAPER - MONTHLY NOTICES
   title: Identifying the source of perytons at the Parkes radio telescope
   authors: E. Petroff, E. F. Keane, E. D. Barr and others
-  venue: Monthly Notices of the Royal Astronomical Society 451, 3933
+  venue: MNRAS 451, 3933
   date: '2015'
   stamp: SOLVED
 - id: s13
