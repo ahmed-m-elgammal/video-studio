@@ -1,31 +1,54 @@
 # ep071 · ten shots over 60 seconds, one per narration line.
+#
+# The hook is the signature: the name that appeared over the state news in 1985,
+# set as large as the frame allows for the two seconds the line gets. Then the
+# four minutes. The room is the one human presence, drawn at a desk because the
+# story is four people and a home computer in a flat.
 
 - id: s01
-  kind: counter
+  kind: title
   start: 0.0
   end: 2.4
-  from: 0
-  to: 4
-  settle: 0.5
-  unit: "MINUTES"
+  label: "ON THE EVENING NEWS"
+  display: "SOLIDARNOŚĆ TORUŃ"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+  # Two seconds: the name arrives and nothing else moves.
+  camera:
+    move: hold
 
 - id: s02
-  kind: title
+  kind: stat
   start: 2.4
   end: 6.1
   label: "14 SEPTEMBER 1985"
-  display: "TORUŃ"
-  sub: "Northern Poland"
+  value: "4 MINUTES"
+  caption: "ON STATE TELEVISION"
+  resolve: true
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s03
-  kind: lines
+  kind: figure
   start: 6.1
   end: 14.2
+  # The room: four people, a Spectrum, and a desk.
   label: "THE ROOM"
-  rows:
-    - "TWO ASTRONOMERS"
-    - "A MATHEMATICIAN"
-    - "ONE SPECTRUM COMPUTER"
+  scene: desk
+  pose: seated
+  x: 0.52
+  height: 430
+  ground: 1330
+  camera:
+    move: drift
+    amount: 0.016
+    parallax: 0.3
 
 - id: s04
   kind: lines
@@ -36,6 +59,12 @@
     - "EIGHT PARTS"
     - "A SMALL TELEVISION"
     - "A LONG AERIAL"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s05
   kind: still
@@ -43,6 +72,12 @@
   end: 30.5
   label: "WHAT WENT ON SCREEN"
   text: "Dość podwyżek cen, kłamstw i represji. Solidarność Toruń."
+  type:
+    enter: mask
+  grain: 0.02
+  camera:
+    move: push
+    amount: 0.02
 
 - id: s06
   kind: spectrum
@@ -52,10 +87,15 @@
   at: 0.42
   peak: "TORUŃ"
   axis: "ONE TRANSMITTER'S FOOTPRINT"
+  reveal: true
+  reveal_at: 0.4
+  bins: 220
   band:
     from: 0.1
     to: 0.78
     label: "OLD TOWN, BARRACKS, SECURITY POLICE"
+  camera:
+    move: hold
 
 - id: s07
   kind: timeline
@@ -63,9 +103,13 @@
   end: 44.5
   label: "TWO EMISSIONS"
   ticks: 2
+  head: true
   from_label: "14 SEPTEMBER"
   to_label: "26 SEPTEMBER"
   note: "ARRESTED THE SAME NIGHT"
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s08
   kind: stat
@@ -74,6 +118,10 @@
   label: "THE SENTENCE"
   value: "1-1.5 YEARS"
   caption: "ALL SUSPENDED"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s09
   kind: stat
@@ -82,6 +130,8 @@
   label: "22 JULY 1986"
   value: "AMNESTY"
   caption: "THE CASE WAS DISCONTINUED"
+  camera:
+    move: hold
 
 - id: s10
   kind: finale
@@ -91,3 +141,13 @@
     - "THE CONVICTION WAS ERASED"
     - "THE FOUR MINUTES WERE NOT"
   note: "ep071 · Encyklopedia Solidarności"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02

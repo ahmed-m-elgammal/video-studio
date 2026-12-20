@@ -1,13 +1,29 @@
 # ep070 · ten shots over 60 seconds, one per narration line.
+#
+# The hook is the record itself: the smudge of interference at the very start of
+# an intrusion, with the figure the whole case rested on sitting on it. The
+# court's opinion is the object that closes the film. The convicted man is the
+# one human presence, at the moment the story stops being about a transmitter.
 
 - id: s01
-  kind: counter
+  kind: spectrum
   start: 0.0
   end: 3.2
-  from: 0
-  to: 167
-  settle: 0.55
-  unit: "HUNDREDTHS OF A SECOND"
+  label: "THE START OF EVERY INTRUSION"
+  at: 0.08
+  peak: "1.67 s"
+  axis: "FUZZ, THEN FULL POWER"
+  reveal: true
+  reveal_at: 0.32
+  bins: 220
+  band:
+    from: 0.02
+    to: 0.16
+    label: "STEP-UP"
+  # The spike is at the left edge because that is where it happened: the first
+  # second and a half of the intrusion, before the message.
+  camera:
+    move: hold
 
 - id: s02
   kind: title
@@ -16,6 +32,21 @@
   label: "6 SEPTEMBER 1987"
   display: "SATELLITE"
   sub: "Three religious messages, several broadcasters"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  camera:
+    move: push
+    amount: 0.035
+    parallax: 0.4
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.78
+      strength: 0.08
 
 - id: s03
   kind: lines
@@ -26,6 +57,12 @@
     - "SEVERAL BROADCASTERS"
     - "ADULT PROGRAMMING"
     - "THE PLAYBOY CHANNEL"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s04
   kind: stat
@@ -37,19 +74,27 @@
   bar:
     value: 1.0
     note: "Nineteen hundred pages of transcript"
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s05
-  kind: spectrum
+  kind: stat
   start: 20.4
   end: 26.4
-  label: "THE START OF EVERY INTRUSION"
-  at: 0.12
-  peak: "1.67 s"
-  axis: "FUZZ, THEN FULL POWER"
-  band:
-    from: 0.02
-    to: 0.16
-    label: "STEP-UP"
+  label: "EVERY INTRUSION"
+  value: "1.67 s"
+  caption: "OF FUZZ, BEFORE FULL POWER"
+  resolve: true
+  # The figure the conviction rested on, as a reading being taken.
+  camera:
+    move: push
+    amount: 0.03
+  env:
+    ticks:
+      y: 0.56
+      count: 30
+      alpha: 0.09
 
 - id: s06
   kind: lines
@@ -60,6 +105,12 @@
     - "A TRANSMITTER CLIMBS TO FULL POWER"
     - "EACH ONE IN ITS OWN TIME"
     - "NEVER VARYING BY 1/100 SECOND"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s07
   kind: lines
@@ -70,14 +121,29 @@
     - "1.66 SECONDS"
     - "1.67 SECONDS"
     - "1.68 SECONDS"
+  type:
+    enter: rise
+    stagger: 0.18
+  # The argument tightens on three numbers a hundredth apart.
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s08
-  kind: stat
+  kind: figure
   start: 44.3
   end: 50.3
-  label: "18 U.S.C. § 1367"
-  value: "FIRST"
-  caption: "CONVICTION UNDER THE NEW LAW"
+  # The man the measurement was used against.
+  label: "THE FIRST CONVICTION UNDER THE NEW LAW"
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 460
+  ground: 1450
+  camera:
+    move: drift
+    amount: 0.016
+    parallax: 0.3
 
 - id: s09
   kind: card
@@ -89,6 +155,19 @@
   venue: "940 F.2d 653"
   date: "14 August 1991"
   stamp: "AFFIRMED"
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: pull
+    amount: 0.025
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.46
+      r: 0.6
+      strength: 0.07
 
 - id: s10
   kind: finale
@@ -98,3 +177,13 @@
     - "THE FINGERPRINT WAS MEASURED"
     - "THE HAND WAS INFERRED"
   note: "ep070 · 940 F.2d 653"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02

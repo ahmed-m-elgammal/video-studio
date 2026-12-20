@@ -38,6 +38,15 @@ bgm_gain: 0.28
 voice: en-US-AndrewMultilingualNeural
 rate: "+8%"
 
+# The film's texture, the same setting the pilot ships with: `film` is finer
+# grain than the original look, cycled over three tiles so the pattern does not
+# repeat on a visible period, plus a gate weave under a pixel. Shots override the
+# amplitude where the frame is mostly empty.
+motion:
+  texture: film
+  grain: 0.035
+  weave: 0.5
+
 hud:
   left: "RECORD 073"
   right: "BRAGANÇA"

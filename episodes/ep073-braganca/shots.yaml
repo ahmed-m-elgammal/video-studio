@@ -1,29 +1,52 @@
 # ep073 · ten shots over 60 seconds, one per narration line.
+#
+# The hook is the name that should not have been on that channel: TV do Nordeste,
+# where RTP had been, for one night. The ten years it interrupted lands second.
+# The young people who made it are the one human presence, at the point where the
+# story stops being about a transmitter.
 
 - id: s01
-  kind: counter
+  kind: title
   start: 0.0
   end: 2.1
-  from: 0
-  to: 10
-  settle: 0.5
-  unit: "YEARS"
+  label: "A TEST CARD, THEN A NAME"
+  display: "TV DO NORDESTE"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+  # Two seconds: the name, and nothing else moves.
+  camera:
+    move: hold
 
 - id: s02
-  kind: title
+  kind: stat
   start: 2.1
   end: 7.9
-  label: "BRAGANÇA"
-  display: "THE RELAY"
-  sub: "A private retransmitter, paid for by the town"
+  label: "THE PRIVATE RELAY"
+  value: "10 YEARS"
+  caption: "CARRYING RTP INTO BRAGANÇA"
+  resolve: true
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s03
-  kind: title
+  kind: timeline
   start: 7.9
   end: 14.2
-  label: "12 FEBRUARY 1990"
-  display: "CHANNEL TWO"
-  sub: "Just after the nine o'clock news"
+  label: "THE SECOND CHANNEL"
+  ticks: 2
+  head: true
+  from_label: "RTP"
+  to_label: "TV DO NORDESTE"
+  note: "JUST AFTER THE NINE O'CLOCK NEWS"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s04
   kind: still
@@ -31,6 +54,12 @@
   end: 23.1
   label: "THE PROMISE"
   text: "TV do Nordeste. Every Monday, after nine."
+  type:
+    enter: mask
+  grain: 0.02
+  camera:
+    move: drift
+    amount: 0.018
 
 - id: s05
   kind: lines
@@ -41,6 +70,12 @@
     - "LOCAL NEWS"
     - "PRESS CONFERENCES"
     - "A FOOTBALL RESULT"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s06
   kind: lines
@@ -50,13 +85,29 @@
   rows:
     - "A FEUD INSIDE ONE PARTY"
     - "THE CIVIL GOVERNOR RESIGNED"
+  type:
+    enter: rise
+    stagger: 0.18
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s07
-  kind: still
+  kind: figure
   start: 34.1
   end: 40.8
+  # The people who made it: young people, and a region that had been forgotten.
   label: "THE ANSWER"
-  text: "Young people, protesting that the region had been forgotten."
+  scene: dark
+  pose: standing
+  x: 0.44
+  height: 480
+  ground: 1400
+  grain: 0.022
+  camera:
+    move: drift
+    amount: 0.016
+    parallax: 0.3
 
 - id: s08
   kind: stat
@@ -65,6 +116,9 @@
   label: "THE SEIZURE"
   value: "THE RELAY"
   caption: "DISMANTLED AFTER A COMPLAINT FROM RTP"
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s09
   kind: card
@@ -76,6 +130,19 @@
   venue: "Assembleia da República"
   date: "27 March 1990"
   stamp: "ASKED"
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: pull
+    amount: 0.025
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.46
+      r: 0.6
+      strength: 0.07
 
 - id: s10
   kind: finale
@@ -85,3 +152,13 @@
     - "THE BROADCAST LASTED ONE NIGHT"
     - "WHAT THEY TOOK HAD BEEN THERE TEN YEARS"
   note: "ep073 · Assembleia da República, 1990"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

@@ -1,25 +1,50 @@
-# ep066 · ten shots over 60 seconds.
-# The number that carries the film is 15,400 square kilometres. The turn is the
-# ship report from below and the satellite image from above, and then the gap
-# between the record and the cause.
+# ep066 · ten shots over 60 seconds, one per narration line.
+#
+# The hook is the hole in the record: a big zero. Mariners had reported milky
+# seas since the seventeenth century and nobody had ever photographed one from
+# above, so the film opens on the absence and then on the area that finally
+# filled it. The officer of the Lima is the human presence: his sentence is the
+# only view anyone had until the satellite.
 
 - id: s01
-  kind: counter
+  kind: stat
   start: 0.0
   end: 4.6
+  label: "MILKY SEAS, PHOTOGRAPHED FROM ABOVE"
+  value: "0"
+  caption: "OBSERVATIONS, BEFORE 2005"
+  resolve: true
+  # Nothing moves: the film opens on an absence and holds on it.
+  camera:
+    move: hold
+  grain: 0.022
+
+- id: s02
+  kind: counter
+  start: 4.6
+  end: 12.0
   from: 0
   to: 15400
   settle: 0.8
   unit: "SQUARE KILOMETRES"
   label: "ONE NIGHT, ONE PATCH OF OCEAN"
-
-- id: s02
-  kind: title
-  start: 4.6
-  end: 12.0
-  label: "25 JANUARY 1995"
-  display: "THE MILKY SEA"
-  sub: "Northwestern Indian Ocean, off Somalia"
+  # The area arrives as the explanation of the zero.
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    horizon:
+      y: 0.62
+      alpha: 0.12
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.8
+      strength: 0.08
 
 - id: s03
   kind: still
@@ -27,6 +52,20 @@
   end: 19.0
   label: "THE SS LIMA"
   text: "The ship was completely surrounded by a sea of milky-white colour, from horizon to horizon."
+  type:
+    enter: mask
+  grain: 0.02
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.35
+  env:
+    horizon:
+      y: 0.58
+      alpha: 0.1
+    mass:
+      y: 0.76
+      edge: 0.14
 
 - id: s04
   kind: stat
@@ -35,22 +74,41 @@
   label: "THE LOGBOOKS"
   value: "235"
   caption: "CASES REPORTED SINCE 1915"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s05
-  kind: stat
+  kind: figure
   start: 26.0
   end: 31.0
-  label: "FROM ABOVE"
-  value: "0"
-  caption: "OBSERVATIONS, BEFORE 2005"
+  # The one person in the film: a man at a rail, looking at a sea that had never
+  # been seen from above. Small, far off, because the ocean is the subject.
+  label: "NOBODY HAD PHOTOGRAPHED IT FROM ABOVE"
+  scene: dark
+  pose: standing
+  x: 0.58
+  height: 300
+  ground: 1480
+  camera:
+    move: drift
+    amount: 0.016
+    parallax: 0.25
 
 - id: s06
-  kind: title
+  kind: timeline
   start: 31.0
   end: 38.0
-  label: "DEFENSE METEOROLOGICAL SATELLITE PROGRAM"
-  display: "THREE NIGHTS"
-  sub: "A low-light sensor built to watch cloud"
+  label: "A MILITARY WEATHER SATELLITE"
+  ticks: 3
+  head: true
+  from_label: "NIGHT ONE"
+  to_label: "NIGHT THREE"
+  note: "BUILT TO WATCH CLOUD, AT NIGHT"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s07
   kind: stat
@@ -59,6 +117,10 @@
   label: "THE SECOND NIGHT"
   value: "17,700 km²"
   caption: "LARGER THAN THE FIRST"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.035
 
 - id: s08
   kind: stat
@@ -67,6 +129,9 @@
   label: "THE CAUSE"
   value: "BACTERIA"
   caption: "THE WORKING HYPOTHESIS"
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s09
   kind: lines
@@ -77,6 +142,12 @@
     - "A FLASH LASTS A SECOND"
     - "THIS GLOWED FOR THREE NIGHTS"
     - "UNIFORM, HORIZON TO HORIZON"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s10
   kind: finale
@@ -86,3 +157,13 @@
     - "THE GLOW STANDS"
     - "THE SEA SPARKLE DOES NOT"
   note: "ep066 · PNAS 102, 2005"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

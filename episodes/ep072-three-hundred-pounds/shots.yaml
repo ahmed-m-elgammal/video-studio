@@ -1,13 +1,22 @@
 # ep072 · ten shots over 60 seconds, one per narration line.
+#
+# The hook is the price: three hundred pounds for a television transmitter in
+# 1984, which is the number that does not fit. The waveband comes next, then the
+# Government's own answer about how such a thing is traced. The dark room at the
+# end is the one human presence: the station that stopped transmitting.
 
 - id: s01
-  kind: counter
+  kind: stat
   start: 0.0
   end: 3.0
-  from: 0
-  to: 300
-  settle: 0.55
-  unit: "POUNDS"
+  label: "A TELEVISION TRANSMITTER, 1984"
+  value: "£300"
+  caption: "AND A STATION ON THE AIR"
+  resolve: true
+  camera:
+    move: push
+    amount: 0.035
+  grain: 0.024
 
 - id: s02
   kind: title
@@ -16,6 +25,24 @@
   label: "1984"
   display: "BIRMINGHAM"
   sub: "A pirate television station"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.14
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: push
+    amount: 0.035
+    parallax: 0.4
+  env:
+    light:
+      x: 0.5
+      y: 0.36
+      r: 0.78
+      strength: 0.08
 
 - id: s03
   kind: spectrum
@@ -25,10 +52,15 @@
   at: 0.5
   peak: "BBC TWO"
   axis: "AFTER CLOSEDOWN"
+  reveal: true
+  reveal_at: 0.4
+  bins: 240
   band:
     from: 0.3
     to: 0.7
     label: "THE BBC'S OWN WAVEBAND"
+  camera:
+    move: hold
 
 - id: s04
   kind: lines
@@ -39,6 +71,12 @@
     - "FEATURE FILMS"
     - "POP VIDEOS"
     - "TAPED FROM LOCAL SHOPS"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s05
   kind: stat
@@ -50,6 +88,9 @@
   bar:
     value: 0.67
     note: "A £300 transmitter, three-hour tapes, nobody in the room"
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s06
   kind: card
@@ -61,6 +102,19 @@
   venue: "House of Lords"
   date: "13 February 1984"
   stamp: "ASKED"
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: push
+    amount: 0.028
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.44
+      r: 0.6
+      strength: 0.07
 
 - id: s07
   kind: still
@@ -68,22 +122,42 @@
   end: 44.8
   label: "THE ANSWER"
   text: "The source of an illegal television broadcast can be traced by the use of radio direction-finding equipment. This can only be done, however, while the station remains on the air."
+  type:
+    enter: mask
+  grain: 0.02
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s08
-  kind: still
+  kind: lines
   start: 44.8
   end: 51.6
   label: "THE MINISTER"
-  text: "It is difficult to detect television transmissions of a pirate nature, especially if the broadcasts are for fairly short periods and take place at irregular intervals."
+  rows:
+    - "SHORT PERIODS"
+    - "IRREGULAR INTERVALS"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s09
-  kind: lines
+  kind: figure
   start: 51.6
   end: 55.9
-  label: "THE STATION"
-  rows:
-    - "A FEW BROADCASTS"
-    - "THEN NOTHING"
+  # The station after it stopped: the method only works while someone is on air.
+  label: "A FEW BROADCASTS, THEN NOTHING"
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 400
+  ground: 1500
+  grain: 0.026
+  camera:
+    move: hold
 
 - id: s10
   kind: finale
@@ -93,3 +167,13 @@
     - "THE METHOD WORKS"
     - "IT NEEDS THE TRANSMITTER TO STAY ON"
   note: "ep072 · Hansard, 13 February 1984"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02
