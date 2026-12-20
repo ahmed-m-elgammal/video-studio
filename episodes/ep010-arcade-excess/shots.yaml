@@ -1,6 +1,17 @@
 # ep010 · 10 shots over 60 seconds, one per narration line.
 # A shot changes when the voice does; the times are the line starts in script.md.
-# The look is scripts/scene_template.html; nothing here changes it.
+#
+# The hook is the reading itself: fifty millikelvin counting up out of nothing,
+# then landing as a figure with its error bar. It is the one film here whose
+# subject is a temperature difference you could never feel, so the number is the
+# image. Nothing is drawn that the paper does not report: no spectrum, no trace,
+# because ARCADE 2's result is five channels and a fit, not a waveform.
+#
+# No Listener in this one either. The film ends where the paper does, on an open
+# question about what makes the excess, and the only people in it are the authors
+# of two papers. A silhouetted figure would say "mystery" over a film that says
+# the measurement is sound and the interpretation is open, which is a different
+# claim.
 
 - id: s01
   kind: counter
@@ -11,16 +22,21 @@
   settle: 0.8
   unit: MILLIKELVIN
   label: THE EXCESS
+  camera:
+    move: hold
+
 - id: s02
   kind: stat
   start: 1.9
   end: 8.8
   label: AT 3.3 GHz
   value: '50'
-  caption: MILLIKELVIN OVER THE CMB
-  bar:
-    value: 0.5
-    note: +/- 7, and more than five sigma
+  caption: MILLIKELVIN OVER THE CMB, PLUS OR MINUS 7
+  resolve: false
+  camera:
+    move: push
+    amount: 0.025
+
 - id: s03
   kind: title
   start: 8.8
@@ -28,63 +44,112 @@
   label: 2006 · BALLOON ALTITUDE
   display: ARCADE 2
   sub: An open-aperture radiometer, cooled to the sky it measured
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
+
 - id: s04
   kind: lines
   start: 13.8
   end: 20.3
   label: WHY IT COULD MEASURE THIS
   rows:
-  - NO WINDOWS
-  - COOLED TO THE SKY
+  - NOTHING BETWEEN IT AND THE SKY
+  - ITS OPTICS AT 2.7 KELVIN
   - A CALIBRATOR ON BOARD
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.012
+
 - id: s05
-  kind: spectrum
+  kind: stat
   start: 20.3
   end: 26.8
+  # The three channels that agreed: the number is the whole result there.
   label: THE BACKGROUND
-  at: 0.5
-  peak: 2.725 K
-  axis: 3 - 90 GHz
-  band:
-    from: 0.3
-    to: 0.7
-    label: THE SAME TEMPERATURE AT EVERY FREQUENCY
+  value: '2.725'
+  caption: KELVIN, AT 10, 30 AND 90 GHz
+  resolve: false
+  camera:
+    move: hold
+
 - id: s06
   kind: lines
   start: 26.8
   end: 32.6
   label: THE MEASUREMENT
   rows:
-  - '10, 30, 90: THE CMB'
-  - '8 AND 3: AN EXCESS'
-  - BOTH ABOVE FIVE SIGMA
+  - 'THREE CHANNELS AGREE'
+  - 'TWO DO NOT'
+  - AND NOT BY A LITTLE
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: hold
+
 - id: s07
   kind: stat
   start: 32.6
   end: 42.8
-  label: THE FIT, 22 MHz TO 10 GHz
-  value: 1.26 K
-  caption: AT ONE GIGAHERTZ
-  bar:
-    value: 0.63
-    note: falling as frequency to the power of 2.60
+  label: 'THE FIT, 22 MHz TO 10 GHz · INDEX -2.60'
+  value: '1.26'
+  caption: KELVIN AT ONE GIGAHERTZ
+  resolve: false
+  camera:
+    move: push
+    amount: 0.025
+
 - id: s08
   kind: card
   start: 42.8
   end: 49.7
   label: THE COMPANION PAPER
   title: Interpretation of the ARCADE 2 Absolute Sky Brightness Measurement
-  authors: M. Seiffert, D. J. Fixsen, A. Kogut and others
+  authors: M. Seiffert, D. J. Fixsen and others
   venue: ApJ 734, 6
   date: '2011'
   stamp: OPEN
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: push
+    amount: 0.026
+
 - id: s09
-  kind: stat
+  kind: figure
   start: 49.7
   end: 52.5
-  label: OF THE THREE SUSPECTS
-  value: '0'
-  caption: RULED OUT
+  # The one human presence, at the paper's own open ending: three suspects and
+  # none of them ruled out, which is where the people who wrote it had to stop.
+  label: THREE SUSPECTS · NONE RULED OUT
+  scene: dark
+  pose: seated
+  x: 0.44
+  height: 360
+  ground: 1400
+  camera:
+    move: hold
+
 - id: s10
   kind: finale
   start: 52.5
@@ -93,3 +158,12 @@
   - THE EXCESS IS REAL
   - WHAT MAKES IT IS NOT KNOWN
   note: "ep010 · The Astrophysical Journal, 2011"
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

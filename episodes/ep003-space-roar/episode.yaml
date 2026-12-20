@@ -50,6 +50,10 @@ bgm_gain: 0.28
 voice: en-US-AndrewMultilingualNeural
 rate: "+8%"
 
+motion:
+  texture: film
+  grain: 0.035
+
 hud:
   left: "RECORD 003"
   right: "THE SPACE ROAR"

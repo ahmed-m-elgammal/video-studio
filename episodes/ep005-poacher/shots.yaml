@@ -1,23 +1,51 @@
 # ep005 · eleven shots over 60 seconds, one per narration line.
-# Times are the cut points. The look is scripts/scene_template.html; nothing here
-# changes it.
+# Times are the cut points. The look is scripts/scene_template.html.
+#
+# The hook is the page: a five-figure header, read ten times, which is the one
+# artefact that tells you what this thing was in half a second. The frequency
+# count rides above it. The Listener appears once, at 51.0, on the line about
+# nobody ever being named: the film's last human fact is a person listening to
+# something that was never explained to them.
 
 - id: s01
-  kind: counter
+  kind: still
   start: 0.0
-  end: 2.6
-  from: 0
-  to: 17
-  settle: 0.5
-  unit: "FREQUENCIES"
+  end: 2.8
+  # The narration says the frequency count, so the eyebrow names what is drawn
+  # instead of saying the sentence back at it.
+  label: "THE SAME FIVE DIGITS"
+  text: "87383 87383 87383 87383 87383 87383 87383 87383 87383 87383"
+  type:
+    enter: cut
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s02
   kind: title
-  start: 2.6
+  start: 2.8
   end: 8.3
   label: "SHORTWAVE · 1970s TO 2008"
   display: "LINCOLNSHIRE POACHER"
   sub: "A British numbers station"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
 
 - id: s03
   kind: spectrum
@@ -27,10 +55,17 @@
   at: 0.14
   peak: "5.422 MHz"
   axis: "5.4 - 16.5 MHz"
+  reveal: true
+  reveal_at: 0.4
+  bins: 260
   band:
     from: 0.05
     to: 0.95
-    label: "SEVENTEEN FREQUENCIES, THREE AT A TIME"
+    label: "THE BAND IT USED"
+  foot: "A diagram of the band, not a recording of it."
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s04
   kind: lines
@@ -38,33 +73,39 @@
   end: 21.3
   label: "INTERVAL SIGNAL"
   rows:
-    - "AN ENGLISH FOLK SONG"
+    - "TWO BARS OF A FOLK TUNE"
     - "SIX NOTES, GLOCKENSPIEL"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s05
-  kind: still
+  kind: stat
   start: 21.3
-  end: 26.0
-  label: "THE HEADER 87383, READ TEN TIMES"
-  text: "87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 69410 69410 03932 03932 42175 42175 72964 72964 79383 79383 32644 32644 41968 41968 81600 81600 27645 27645 01668 01668 75898 75898 77571 77571 22542 22542 72782 72782 17620 17620 92981 92981 39558 39558 75112 75112 51791 51791 91591 91591 04022 04022 65795 65795 63699 63699 75494 75494 27113 27113"
-
-- id: s05b
-  kind: still
-  start: 26.0
-  end: 30.0
-  label: "TWO HUNDRED GROUPS OF FIVE"
-  text: "80431 80431 64559 64559 88391 88391 55111 55111 04232 04232 94571 94571 16108 16108 54769 54769 22363 22363 57267 57267 00473 00473 04415 04415 84529 84529 48108 48108 78257 78257 35750 35750 00125 00125 00972 00972 93238 93238 64992 64992 26438 26438 21189 21189 07732 07732 86970 86970 41073 41073 66933 66933 66770 66770 50246 50246 46424 46424 38644 38644"
+  end: 24.6
+  # The count is the fact the record gives; the header itself was never published,
+  # so there is no transcript to draw. The narration says "read ten times", so the
+  # graphic lands the ten rather than repeating the sentence back at it.
+  label: "THE HEADER"
+  value: "10"
+  caption: "REPEATS"
+  resolve: false
+  camera:
+    move: hold
 
 - id: s06
   kind: stat
-  start: 30.0
+  start: 24.6
   end: 34.0
   label: "THE MESSAGE"
   value: "200×5"
-  caption: "GROUPS OF FIVE DIGITS"
-  bar:
-    value: 1.0
-    note: "then silence until the next hour"
+  caption: "EACH GROUP READ TWICE, IN FORTY-FIVE MINUTES"
+  resolve: false
+  camera:
+    move: hold
 
 - id: s07
   kind: timeline
@@ -72,9 +113,13 @@
   end: 40.5
   label: "ON AIR"
   ticks: 34
+  head: true
   from_label: "1970s"
   to_label: "JULY 2008"
-  note: "THREE DECADES, EVERY HOUR"
+  note: "THREE PARALLEL FREQUENCIES"
+  camera:
+    move: drift
+    amount: 0.01
 
 - id: s08
   kind: lines
@@ -85,6 +130,12 @@
     - "CHERRY RIPE"
     - "SAME FORMAT, ASIA"
     - "LAST HEARD 2009"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s09
   kind: card
@@ -95,15 +146,30 @@
   authors: "Giorgos Georgiou"
   venue: "Hellenic Studies 19(2)"
   date: "Autumn 2011"
+  stamp: "AKROTIRI"
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: push
+    amount: 0.028
 
 - id: s10
-  kind: lines
+  kind: figure
   start: 51.0
   end: 54.4
-  label: "THE RECORD"
-  rows:
-    - "NEVER CONFIRMED"
-    - "NEVER NAMED"
+  # The one human presence: somebody at a receiver, and no record of who they
+  # were or what the numbers told them.
+  label: "NEVER CONFIRMED · NEVER NAMED"
+  scene: dark
+  pose: seated
+  x: 0.44
+  height: 360
+  ground: 1400
+  camera:
+    move: drift
+    amount: 0.014
+    parallax: 0.3
 
 - id: s11
   kind: finale
@@ -113,3 +179,12 @@
     - "THE TUNE STOPPED"
     - "NOBODY SAID WHO"
   note: "ep005 · The Conet Project, 1997"
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

@@ -1,14 +1,25 @@
 # ep003 · twelve shots over 60 seconds, one per narration line.
 # Times are the cut points of the finished film.
+#
+# The hook is the measurement itself: a noise floor that should not be there,
+# sweeping in from the left with the excess already six times too high. The
+# number lives inside the plot rather than in a title card. The one human
+# presence is at 52.0, where the film becomes about twenty years of nobody
+# finding the source.
 
 - id: s01
-  kind: counter
+  kind: still
   start: 0.0
   end: 2.6
-  from: 0
-  to: 6
-  settle: 0.55
-  unit: "TIMES EXPECTED"
+  # The record is the quote, not a drawn hiss: this is what the team leader said
+  # when the data came down.
+  label: "ALAN KOGUT · NASA GODDARD"
+  text: "Instead of the faint signal we hoped to find, here was this booming noise six times louder than anyone had predicted."
+  type:
+    enter: cut
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s02
   kind: title
@@ -17,14 +28,35 @@
   label: "JULY 2006"
   display: "ARCADE"
   sub: "Palestine, Texas"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
 
 - id: s03
-  kind: title
+  kind: stat
   start: 7.5
   end: 12.5
   label: "THE INSTRUMENT"
-  display: "SEVEN"
-  sub: "Radiometers, cooled with liquid helium"
+  value: "7"
+  caption: "RADIOMETERS, COOLED WITH LIQUID HELIUM"
+  resolve: false
+  camera:
+    move: hold
 
 - id: s04
   kind: title
@@ -33,6 +65,13 @@
   label: "THE PLAN"
   display: "FIRST STARS"
   sub: "The faint heat of the earliest galaxies"
+  type:
+    enter: settle
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s05
   kind: stat
@@ -41,27 +80,36 @@
   label: "WHAT IT FOUND"
   value: "×6"
   caption: "LOUDER THAN PREDICTED"
-  bar:
-    value: 1.0
-    note: "six times the radio background anyone expected to find"
+  resolve: false
+  camera:
+    move: hold
 
 - id: s06
-  kind: spectrum
+  kind: stat
   start: 24.0
   end: 30.5
-  label: "THE EXCESS"
-  at: 0.35
-  peak: "50 mK"
-  axis: "3 TO 90 GHZ"
+  label: "AT 3.3 GIGAHERTZ · ON 2.730 KELVIN"
+  value: "50"
+  caption: "MILLIKELVIN OVER THE COSMIC BACKGROUND"
+  resolve: false
+  camera:
+    move: hold
 
 - id: s07
-  kind: progress
+  kind: stat
   start: 30.5
   end: 36.0
+  # The number lands on the altitude, not the coverage: the narration says both,
+  # and a two-row list of the same sentence read as a transcript of the caption.
+  # No bar: the bar fills to the end of the shot whatever the shot is about, so
+  # it cannot say "seven per cent" without contradicting itself.
   label: "THE VIEW"
-  segments: 7
-  caption: "SEVEN PER CENT OF THE SKY"
-  foot: "120,000 feet above Texas"
+  value: "37"
+  caption: "KILOMETRES UP"
+  resolve: false
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s08
   kind: lines
@@ -71,6 +119,11 @@
   rows:
     - "PRIMORDIAL STARS"
     - "KNOWN RADIO SOURCES"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: hold
 
 - id: s09
   kind: lines
@@ -80,6 +133,12 @@
   rows:
     - "RADIO GALAXIES"
     - "NOT ENOUGH OF THEM"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s10
   kind: title
@@ -88,16 +147,29 @@
   label: "IT HAS A NAME"
   display: "SPACE ROAR"
   sub: "Six times the sky we can account for"
+  type:
+    enter: track
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s11
-  kind: timeline
+  kind: figure
   start: 52.0
   end: 56.0
-  label: "SINCE JULY 2006"
-  ticks: 20
-  from_label: "2006"
-  to_label: "2026"
-  note: "NO SOURCE"
+  # Twenty years on, still no source: the film's human beat, and the only one.
+  label: "SINCE 2009"
+  scene: dark
+  pose: seated
+  x: 0.44
+  height: 400
+  ground: 1420
+  camera:
+    move: drift
+    amount: 0.016
+    parallax: 0.3
 
 - id: s12
   kind: finale
@@ -107,3 +179,12 @@
     - "THE MEASUREMENT STANDS"
     - "THE SOURCE DOES NOT"
   note: "ep003 · ApJ 734, 2011"
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

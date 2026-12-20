@@ -1,15 +1,26 @@
 # ep004 · twelve shots over 60 seconds. Cut points sit on the line starts, so
 # each shot arrives with its sentence.
+#
+# The hook is what the signal did to everyone else: the whole shortwave band
+# under a ten-hertz hammer, with the rate inside the picture. The taps then get
+# drawn as a train, and the antenna arrives at 36.1 with one person at its foot,
+# because a hundred and fifty metres means nothing without a body next to it.
 
 - id: s01
-  kind: counter
+  kind: burst
   start: 0.0
   end: 2.8
-  from: 0
-  to: 10
-  settle: 0.55
-  unit: "HERTZ"
-  label: "SIGNAL"
+  # The hook is the tap itself: ten marks landing in a single second, and the
+  # count printed under them. Nothing drawn that was not counted. The eyebrow
+  # names the second the marks occupy; the narration already says the rate, so
+  # the label does not repeat it.
+  label: "ONE SECOND OF TAPPING"
+  count: 10
+  columns: 10
+  stagger: 0.06
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s02
   kind: title
@@ -18,28 +29,56 @@
   label: "JULY 1976"
   display: "THE WOODPECKER"
   sub: "A signal nobody claimed"
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
+    horizon:
+      y: 0.72
+      alpha: 0.12
 
 - id: s03
-  kind: progress
+  kind: lines
   start: 8.3
   end: 14.8
   label: "THE TAP"
-  segments: 10
-  caption: "THE SOUND THAT NAMED IT"
-  foot: "Sharp, hollow, and on top of whatever you were listening to"
+  rows:
+    - "A PULSE, NOT A VOICE"
+    - "EVERY TENTH OF A SECOND"
+    - "IT LANDED ON EVERY SERVICE"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s04
-  kind: spectrum
+  kind: timeline
   start: 14.8
   end: 22.1
+  # The band it occupied, not a curve through data nobody published: the range
+  # Intruder Watch placed it in, and the reason it landed on everything.
   label: "WHERE IT LANDED"
-  at: 0.5
-  peak: "THE SIGNAL"
-  axis: "SHORTWAVE, 3-30 MHz"
-  band:
-    from: 0.1
-    to: 0.72
-    label: "EVERY SERVICE ON THE BAND"
+  ticks: 18
+  head: true
+  from_label: "5 MHz"
+  to_label: "22 MHz"
+  note: "THE RANGE MONITORS LOGGED IN 1977"
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s05
   kind: lines
@@ -50,17 +89,23 @@
     - "COMPLAINTS TO THE ITU"
     - "BLANKERS IN RECEIVERS"
     - "THE TAPS KEPT COMING"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s06
   kind: stat
   start: 27.4
   end: 29.5
-  label: "POWER"
+  label: "POWER · ANTENNA GAIN INCLUDED"
   value: "10"
-  caption: "MEGAWATTS, RADIATED, ESTIMATED"
-  bar:
-    value: 1.0
-    note: "effective radiated power, antenna gain included; the transmitter output was far lower"
+  caption: "MEGAWATTS, RADIATED"
+  resolve: false
+  camera:
+    move: hold
 
 - id: s07
   kind: title
@@ -68,15 +113,42 @@
   end: 36.1
   label: "IT WAS A RADAR"
   display: "DUGA"
-  sub: "Over the horizon"
+  sub: "Over the horizon, built to catch a launch"
+  grow: true
+  type:
+    enter: settle
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.035
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.7
+      strength: 0.07
+    mass:
+      y: 0.78
+      edge: 0.16
 
 - id: s08
-  kind: stat
+  kind: figure
   start: 36.1
   end: 41.1
-  label: "CHERNOBYL-2"
-  value: "150"
-  caption: "METRES TALL, 700 LONG"
+  # The wall of steel, with one person standing at the foot of it: the scale is
+  # the point, and a hundred and fifty metres needs a body next to it.
+  label: "CHERNOBYL-2 · 150 METRES"
+  scene: antenna
+  pose: standing
+  x: 0.26
+  height: 300
+  ground: 1330
+  camera:
+    move: drift
+    amount: 0.016
+    parallax: 0.3
 
 - id: s09
   kind: lines
@@ -86,6 +158,15 @@
   rows:
     - "IT RECEIVED"
     - "IT NEVER TRANSMITTED"
+  type:
+    enter: rise
+    stagger: 0.2
+  # The turn in the film, and the one breath in it.
+  transition:
+    in: veil
+    dur: 0.4
+  camera:
+    move: hold
 
 - id: s10
   kind: lines
@@ -96,6 +177,12 @@
     - "TRANSMITTER · LIUBECH"
     - "RECEIVER · CHERNOBYL-2"
     - "60 KM APART"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s11
   kind: timeline
@@ -103,9 +190,13 @@
   end: 56.6
   label: "THE END"
   ticks: 13
+  head: true
   from_label: "1976"
   to_label: "1989"
   note: "SILENT"
+  camera:
+    move: drift
+    amount: 0.01
 
 - id: s12
   kind: finale
@@ -115,3 +206,12 @@
     - "THIRTEEN YEARS OF TAPS"
     - "EVERY ONE A SEARCHLIGHT"
   note: "ep004 · Wireless World, 1977"
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02
