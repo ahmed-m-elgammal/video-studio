@@ -82,6 +82,25 @@ function wrap(str, maxWidth, o) {
 }
 
 /* Shrink the font size until the string fits maxWidth on one line. */
+/* drawResolved advances by the sum of its character widths, which is wider than
+   measuring the same string in one pass. Fitting with fitSize therefore fitted
+   against a narrower number than the one drawn, and a long value ran off the
+   frame for the whole hold. This measures the way the drawing does. */
+function measureResolved(str, o) {
+  let w = 0;
+  for (const c of String(str).split("")) w += measure(c, o);
+  return w;
+}
+
+function fitResolved(str, maxWidth, size, o) {
+  let s = size;
+  while (s > 12) {
+    if (measureResolved(str, Object.assign({}, o, { size: s })) <= maxWidth) return s;
+    s -= 2;
+  }
+  return 12;
+}
+
 function fitSize(str, maxWidth, size, o) {
   let s = size;
   while (s > 12) {
@@ -522,8 +541,52 @@ function cueFits(text) {
   return captionRows(text).length <= CAPTION.maxLines;
 }
 
+/* A full stop ends a sentence unless it is not one. Cutting on a decimal point,
+   an initial or an abbreviation put "3" at the start of a cue and left
+   "982. 002" on screen, which reads as a film that does not know its own
+   numbers. Only narration goes through here; a shot's own text field does not. */
+const ABBREVIATION =
+  /\b(?:nos|vol|pp|ed|eds|dr|mr|mrs|ms|st|mt|fig|cf|al|jr|sr|inc|ltd|co|corp|vs|approx|est|ch|chap|sec|para|ref|rep|sen|gov|col|gen|lt|sgt|capt|prof|rev|hon|dept|univ|etc)\.$/i;
+/* "no" is only an abbreviation when a number follows it: "No. 5", never
+   "the answer was no." */
+const NUMBERED_NO = /\bno\.$/i;
+const SINGLE_CAPITAL = /\b[A-Z]\.$/;
+const ACRONYM = /\b(?:[A-Za-z]\.){2,}$/;
+
 function sentences(text) {
-  return (String(text).match(/[^.!?]+[.!?]*/g) || [text]).map((s) => s.trim()).filter(Boolean);
+  const str = String(text);
+  const parts = [];
+  let start = 0;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+    if (ch !== "." && ch !== "!" && ch !== "?") continue;
+    /* Runs stay together: "?!" is one stop and an ellipsis is one stop. */
+    let end = i + 1;
+    while (end < str.length && (str[end] === "." || str[end] === "!" || str[end] === "?")) end++;
+    const before = str.slice(start, end).trim();
+    const after = str.slice(end);
+    const next = after.trimStart().charAt(0);
+    if (ch === ".") {
+      /* A character straight after the stop means it is inside a word, which
+         covers "7.3", "982.002", "U.S." and "e.g." from the inside. */
+      const glued = after.length > 0 && !/^\s/.test(after);
+      const numberedNo = NUMBERED_NO.test(before) && /^\d/.test(next);
+      if (
+        glued ||
+        numberedNo ||
+        SINGLE_CAPITAL.test(before) ||
+        ACRONYM.test(before) ||
+        ABBREVIATION.test(before)
+      ) {
+        continue;
+      }
+    }
+    if (before) parts.push(before);
+    start = end;
+  }
+  const rest = str.slice(start).trim();
+  if (rest) parts.push(rest);
+  return parts.filter(Boolean);
 }
 
 function clauses(sentence) {
@@ -635,7 +698,9 @@ function drawResolved(str, x, y, opts, p, at, dur) {
     const q = clamp01((p - ti) / 0.16);
     const e = EASES.out(q);
     const digit = /[0-9]/.test(ch);
-    const shown = digit && e < 1 ? String((Number(ch) + Math.round((1 - e) * 3)) % 10) : ch;
+    /* Count up to the digit, never above it. The old roll started three above
+       and counted down, so 200 read 300 and a range read as two wrong numbers. */
+    const shown = digit && e < 1 ? String(Math.round(e * Number(ch))) : ch;
     ctx.save();
     ctx.globalAlpha = digit ? 0.25 + 0.75 * e : e;
     ctx.translate(0, (1 - e) * 16);
@@ -722,7 +787,11 @@ function shotTitleTyped(s, p) {
 }
 
 function shotCounter(s, p) {
-  const value = Math.round(s.from + (s.to - s.from) * easeOut(p / (s.settle || 0.75)));
+  /* settle is a fraction of the shot, not a duration. Above about 0.85 the count
+     is still climbing when the shot cuts, so the number on screen is not the
+     number in the record and never becomes it. */
+  const settle = Math.min(0.85, Math.max(0.05, s.settle === undefined ? 0.75 : Number(s.settle)));
+  const value = Math.round(s.from + (s.to - s.from) * easeOut(p / settle));
   text(String(value), 90, 820, {
     size: 300, weight: "700", family: MONO, tracking: -6, alpha: appear(p, 0.02),
   });
@@ -772,7 +841,7 @@ function shotProgress(s, p) {
 }
 
 function shotStat(s, p) {
-  const size = fitSize(s.value, 900, 260, { weight: "700", family: MONO });
+  const size = (s.resolve ? fitResolved : fitSize)(s.value, 900, 260, { weight: "700", family: MONO });
   if (s.resolve) {
     drawResolved(s.value, 90, 800, { size: size, weight: "700", family: MONO }, p, 0.04, 0.34);
   } else {

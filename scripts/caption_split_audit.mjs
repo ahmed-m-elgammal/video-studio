@@ -130,7 +130,14 @@ try {
         results.push({ episode: rows[i].episode, line: rows[i].line, text: rows[i].text, now: a, fixed: b });
       }
     }
-    return { total: rows.length, changed: results.length, results };
+    /* Independent of the reference splitter: a cue that starts on a digit, or
+       that contains a digit-period-space-digit, is a broken number on screen. */
+    /* A number broken by a space is the fault, unambiguously. A cue that
+       merely starts with a digit is usually a legitimate "72 seconds". */
+    const brokenPattern = (cues) => cues.filter((c) => /\d\.\s\d/.test(c)).length;
+    const brokenNow = rows.reduce((n, r, i) => n + brokenPattern(current[i]), 0);
+    const brokenFixed = rows.reduce((n, r, i) => n + brokenPattern(fixed[i]), 0);
+    return { total: rows.length, changed: results.length, results, broken_now: brokenNow, broken_fixed: brokenFixed };
   }, lines);
 } finally {
   await browser.close();
@@ -153,6 +160,8 @@ process.stdout.write(
       lines_with_a_cue_starting_on_a_numeral: visible.length,
       episodes_affected: Object.keys(byEpisode).length,
       per_episode: byEpisode,
+      broken_cues_now: report.broken_now,
+      broken_cues_with_fixed_rules: report.broken_fixed,
       changed: report.results,
     },
     null,
