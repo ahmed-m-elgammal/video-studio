@@ -100,8 +100,8 @@
   scene: dark
   pose: standing
   x: 0.4
-  height: 520
-  ground: 1520
+  height: 500
+  ground: 1420
   grain: 0.024
   camera:
     move: drift

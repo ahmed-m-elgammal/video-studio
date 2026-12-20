@@ -191,7 +191,7 @@
   start: 47.0
   end: 53.0
   label: "WHAT THE REPORT RULES OUT"
-  value: "0"
+  value: "NONE"
   caption: "DIRECT VOLCANIC ACTIVITY"
   resolve: true
   # Nothing moves: the finding is an absence, and the frame should sit with it.

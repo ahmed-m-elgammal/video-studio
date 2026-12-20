@@ -90,7 +90,7 @@
   pose: standing
   x: 0.58
   height: 300
-  ground: 1480
+  ground: 1420
   camera:
     move: drift
     amount: 0.016

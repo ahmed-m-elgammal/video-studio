@@ -110,7 +110,7 @@
   kind: spectrum
   start: 37.0
   end: 44.0
-  label: "THE SPECTRUM"
+  label: "THE SPECTRUM · DRAWN, NOT RECORDED"
   at: 0.45
   axis: "400-1000 NANOMETRES"
   reveal: true
