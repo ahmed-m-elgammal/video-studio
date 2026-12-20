@@ -104,7 +104,7 @@
   label: "THE INSTRUMENT"
   value: "ACS"
   caption: "AND NOMAD, ON THE ORBITER"
-  resolve: true
+  resolve: false
   bar:
     value: 1.0
     note: "more sensitive than anything on the surface"

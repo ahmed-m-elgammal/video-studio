@@ -167,7 +167,7 @@
   label: "THE UPPER LIMITS"
   value: "NONE"
   caption: "DETECTED ABOVE THE CLOUDS"
-  resolve: true
+  resolve: false
   bar:
     value: 0.0
     note: "discrepant with the reported detection"

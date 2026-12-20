@@ -82,7 +82,7 @@
   label: "REACH"
   value: "PACIFIC"
   caption: "RECORDED ACROSS THE WHOLE OCEAN"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.03

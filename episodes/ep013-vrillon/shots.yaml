@@ -154,7 +154,7 @@
   label: "THE INDEPENDENT BROADCASTING AUTHORITY"
   value: "FIRST"
   caption: "OF ITS KIND IN BRITAIN"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.035

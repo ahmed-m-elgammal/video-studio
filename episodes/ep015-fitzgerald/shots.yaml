@@ -121,7 +121,7 @@
   label: "THE LAST WORDS ANYONE HEARD"
   value: "HOLDING OUR OWN"
   caption: "CAPTAIN ERNEST McSORLEY"
-  resolve: true
+  resolve: false
   grain: 0.022
   camera:
     move: hold

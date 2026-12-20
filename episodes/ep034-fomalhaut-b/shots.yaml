@@ -105,7 +105,7 @@
   label: "SPITZER"
   value: "NONE"
   caption: "INFRARED HEAT DETECTED"
-  resolve: true
+  resolve: false
   bar:
     value: 0.0
     note: "a planet of that size should have glowed"

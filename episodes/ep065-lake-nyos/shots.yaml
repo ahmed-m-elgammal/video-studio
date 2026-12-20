@@ -195,7 +195,7 @@
   label: "WHAT THE REPORT RULES OUT"
   value: "NONE"
   caption: "DIRECT VOLCANIC ACTIVITY"
-  resolve: true
+  resolve: false
   # Nothing moves: the finding is an absence, and the frame should sit with it.
   camera:
     move: hold

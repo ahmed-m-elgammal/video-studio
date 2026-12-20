@@ -175,7 +175,7 @@
   label: "JUNO, OCTOBER 2013"
   value: "NONE"
   caption: "DETECTED, MILLIMETRES PER SECOND"
-  resolve: true
+  resolve: false
   bar:
     value: 0.0
     note: "the formula had nothing to say"

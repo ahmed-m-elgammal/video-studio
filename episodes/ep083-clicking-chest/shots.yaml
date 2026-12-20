@@ -46,7 +46,7 @@
   # sounds were written down. It resolves digit by digit, like a reading.
   value: "1937"
   caption: "THE NOISE THE SIGN IS NAMED AFTER"
-  resolve: true
+  resolve: false
   camera:
     move: push
     amount: 0.045
