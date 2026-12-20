@@ -227,9 +227,15 @@ you can see it, it is too big.
 
 Grain at one pixel per noise pixel was tried and reverted. It looks finer on a
 still frame and it costs everything: the same sixty seconds rendered forty times
-larger, because a codec spends its bits on noise before anything else. Two screen
-pixels per noise pixel is the smallest that still reads as grain and not as a
-filter, and it is what ships.
+larger, because a codec spends its bits on noise before anything else.
+
+What ships is 0.035, two screen pixels per noise pixel, held for two frames. The
+hold matters as much as the size: grain that changes every frame is the most
+expensive thing a codec can be asked to encode, and every one of these films is
+re-encoded down to the ~24 MB upload copy a viewer actually sees, where grain
+turns to mud first. Measured on a flat black patch of EP001, the grain spans 7
+luma levels in the master and 6 in the upload copy, so it survives the re-encode
+almost intact. Judge grain on that copy, never on the master.
 
 ## Composition, and the budget
 
