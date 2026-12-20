@@ -157,8 +157,8 @@ a label under it, and both read as a progress bar. The restraint rule won.
 - `spectrum` — with `reveal: true` the noise floor sweeps in from the left and
   the spike rises as the sweep reaches it, instead of the floor being present
   from frame one.
-- `record` — with `annotate` the circle is drawn on rather than faded in, and
-  the margin note lands with weight.
+- `record` — with `circle: true` the circle is drawn on by hand rather than
+  faded in, and with `land: true` the margin note lands with weight.
 - `timeline` — with `head: true` a playhead rides the fill.
 
 ## Archival material
@@ -169,20 +169,36 @@ landing line by line, and the stamp arriving last with a short impact. Paper is
 straight in the reader's mind and slightly off in the world; that is the whole
 difference between a document and a rectangle.
 
-Annotations (`annotate`) are a list on `record` and `card`:
+A mark on a record is one annotation, made of flat keys rather than a list:
 
 ```yaml
-annotate:
-  - text: "Wow!"
-    at: 0.55            # when it lands
-    x: 0.62             # where, as a fraction of the frame
-    y: 0.34
-    connector: true     # draw a line from the note to the target
+margin_note: "Wow!"     # the words, written by hand
+note_at: 0.66           # when the hand starts writing
+note_x: 0.58            # how far in from the left, as a fraction of the frame
+note_size: 88           # optional, px
+note_color: "#e9e7e2"   # optional, defaults to the accent red
+land: true              # the note lands with weight instead of fading in
+circle: true            # a hand-drawn circle around the column
+circle_at: 0.3          # when the hand starts the circle
+draw_on: true           # the rows draw themselves on, top to bottom
+cell: 108               # row pitch, px
+paper: true             # the sheet plate: edge, lift, cut corner
 ```
 
-A connector is the primitive for "these two things are connected": it draws
-itself from the note to the target with a node at each end, so the line arrives
-as an act of pointing rather than as a piece of furniture.
+There is no `annotate` key and no `connector`, in this system or in the
+template. A shot that asks for either renders with no note and no error, so
+grep your shot lists for both before you render.
+
+Two rules that come from getting them wrong:
+
+A graphic that is drawn rather than measured has to say so on the frame. A
+hand-built envelope is a diagram, not a recording, and the difference matters
+on a channel whose promise is that the record is the story. `trace` and
+`spectrum` both take `foot` for exactly this sentence.
+
+A card takes a push, not a rack. The card already fills the frame, so a rack
+carries its title off the left edge and its venue line off the right. Save the
+rack for a record or a list with somewhere to rack to.
 
 ## Transitions
 
@@ -247,7 +263,7 @@ Restraint is enforced as a budget per shot:
 
 - one camera move;
 - one entrance mode across the shot's type, not a different one per row;
-- at most two annotated elements;
+- at most two marks on any one record;
 - a shot under 2 seconds gets no camera move at all (there is no time for a
   move to read, and a 1.9-second push is a jolt);
 - the first element does not arrive before 0.05 of the shot, and the last lands
@@ -255,8 +271,22 @@ Restraint is enforced as a budget per shot:
 
 ## What generalises
 
-Every episode is the same eleven-ish shots over sixty seconds built from the
-same kinds, so the system generalises by construction rather than by porting:
-the primitives are asked for in `shots.yaml`, and an episode that asks for
-nothing is unchanged. The work of applying it to the other eighty-four is
-editing shot lists, not code.
+The mechanics generalise. The shape does not, and must not.
+
+What carries across is the restraint: the palette, the margins, the caption
+band, the rule that nothing arrives before 0.05 and everything has landed by
+0.85, the ban on showing off. The primitives are asked for in `shots.yaml`, so
+an episode that asks for nothing renders unchanged, and adding the system to a
+film is editing a shot list, not writing code.
+
+What must not carry across is the structure. EP001 opens on the printout
+because the printout is the most arresting thing in that story. A series where
+every film opens on a document, then reads it, then comments on it, is a
+template, and a template is what a viewer scrolls past. Each film needs the one
+thing in its own record that would stop a stranger: a document, a recording, a
+face, a place, a contradiction, a number that does not fit. Find that thing
+first, then build the opening around it.
+
+The test for every film, asked honestly: if this were the only one somebody
+ever saw, would the first second hold them? And then: is this the same answer I
+gave last time? Same answer every time means copies, not a series.
