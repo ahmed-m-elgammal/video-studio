@@ -1,0 +1,91 @@
+# ep025 · ten shots over 60 seconds, one per narration line.
+# The number that carries the film is 184 song types in three years.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 4.2
+  from: 0
+  to: 184
+  settle: 0.7
+  unit: "SONGS"
+
+- id: s02
+  kind: title
+  start: 4.2
+  end: 10.4
+  label: "THREE YEARS"
+  display: "SPITSBERGEN"
+  sub: "Bowhead whales, Balaena mysticetus"
+
+- id: s03
+  kind: timeline
+  start: 10.4
+  end: 17.4
+  label: "THE RECORDER"
+  ticks: 36
+  from_label: "FRAM STRAIT"
+  to_label: "DUTY CYCLE"
+  note: "ON, OFF, ON"
+
+- id: s04
+  kind: lines
+  start: 17.4
+  end: 23.2
+  label: "THE TWO SINGERS"
+  rows:
+    - "HUMPBACK"
+    - "BOWHEAD"
+
+- id: s05
+  kind: progress
+  start: 23.2
+  end: 29.8
+  label: "ONE SONG TYPE"
+  segments: 4
+  caption: "AT MOST A FEW MONTHS"
+  foot: "Then it is replaced"
+
+- id: s06
+  kind: lines
+  start: 29.8
+  end: 35.4
+  label: "THE PATTERN"
+  rows:
+    - "A NEW SONG MID-SEASON"
+    - "AND AGAIN THE NEXT YEAR"
+
+- id: s07
+  kind: still
+  start: 35.4
+  end: 42.0
+  label: "THE OBVIOUS ANSWER"
+  text: "Population expansion, or whales arriving from populations that sea ice no longer keeps apart."
+
+- id: s08
+  kind: stat
+  start: 42.0
+  end: 47.8
+  label: "WHAT IT LEAVES OUT"
+  value: "SHIFTING"
+  caption: "WITHIN A SEASON, AND BETWEEN YEARS"
+
+- id: s09
+  kind: card
+  start: 47.8
+  end: 54.0
+  label: "THE PAPER"
+  title: "Extreme diversity in the songs of Spitsbergen's bowhead whales"
+  authors: "K. M. Stafford · C. Lydersen · Ø. Wiig · K. M. Kovacs"
+  venue: "Biology Letters 14 (4) 20180056"
+  date: "4 April 2018"
+  stamp: "OPEN"
+
+- id: s10
+  kind: finale
+  start: 54.0
+  end: 60.0
+  rows:
+    - "THE SONGS ARE COUNTED"
+    - "WHY SO MANY IS NOT SETTLED"
+  note: "ep025 · Biology Letters 14 (4), 2018"

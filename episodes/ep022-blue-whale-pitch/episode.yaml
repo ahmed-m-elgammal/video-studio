@@ -1,0 +1,43 @@
+# ep022: the blue whale song is falling in pitch, worldwide, and no hypothesis
+# in the paper accounts for it. Written from McDonald et al. 2009.
+
+number: 22
+slug: blue-whale-pitch
+title: "Thirty-One Percent"
+
+description: |
+  Blue whale song is measured in units and phrases that hold their shape for decades. One thing about it does not hold: the pitch. Offshore California the song is 31 percent lower than it was in the 1960s, and seven of the world's ten known song types are sliding down too. The 2009 paper that measured the slide tested every explanation on offer and found that none of them fits.
+
+tags:
+  - blue whale
+  - whale song
+  - bioacoustics
+  - ocean acoustics
+  - unexplained sounds
+  - marine biology
+  - pitch
+  - science documentary
+
+sources:
+  - mcdonald-2009
+  - esr-abstract
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 022"
+  right: "THIRTY-ONE PERCENT"
+
+thumbnail: ""
