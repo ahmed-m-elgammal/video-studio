@@ -87,6 +87,8 @@ REQUIRED_SHOT_KEYS = ("id", "kind", "start", "end")
 # CRF 16 pass over a near-black film with static type comes out around 0.5 Mbps
 # because there is almost nothing in it to spend bits on.
 MASTER_AUDIO = "256k"
+SILENT_FLOOR_DB = -50.0
+
 REVIEW_ENCODE = {
     "scale": "720:1280",
     "crf": "30",
@@ -587,6 +589,7 @@ def make_master(render_file: Path, mix_wav: Path, target: Path) -> Path:
     )
     if not target.exists() or target.stat().st_size < 1024:
         raise RenderError(f"The master produced no usable file at {target}.")
+    require_audio(target, "the master")
     return target
 
 
@@ -609,6 +612,7 @@ def make_review(render_file: Path, target: Path) -> Path:
     )
     if not target.exists() or target.stat().st_size < 1024:
         raise RenderError(f"The review copy produced no usable file at {target}.")
+    require_audio(target, "the review copy")
     return target
 
 
@@ -641,6 +645,48 @@ def probe_json(path: Path) -> dict:
         return json.loads(result.stdout)
     except ValueError:
         return {}
+
+
+
+def audio_streams(path: Path) -> list[dict]:
+    """Every audio stream the file actually carries, read from the file."""
+    info = probe_json(path)
+    return [s for s in (info.get("streams") or []) if s.get("codec_name") and not s.get("width")]
+
+
+def require_audio(path: Path, what: str) -> None:
+    """A finished film has sound.
+
+    The engine does not fail when the audio it is handed is missing: it writes
+    the frames, prints ok, exits 0 and leaves a silent file behind. So every
+    stage that is supposed to carry audio asks the file it just produced
+    whether it has any, instead of trusting the exit code.
+    """
+    if not path.exists():
+        raise RenderError(f"{what} produced no file at {path}.")
+    if not audio_streams(path):
+        raise RenderError(
+            f"{what} at {path} has no audio stream, so it is a silent film. "
+            f"This is almost always a mix that was never built: the engine "
+            f"writes a silent file and exits 0 when its --audio input is "
+            f"missing. Regenerate out/audio and render again."
+        )
+
+
+def mean_volume_db(path: Path) -> float | None:
+    """The file's mean level in dBFS, or None when it cannot be measured."""
+    result = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-nostats", "-i", str(path),
+         "-af", "volumedetect", "-f", "null", "-"],
+        capture_output=True, text=True,
+    )
+    for line in result.stderr.splitlines():
+        if "mean_volume:" in line:
+            try:
+                return float(line.split("mean_volume:")[1].split("dB")[0].strip())
+            except (IndexError, ValueError):
+                return None
+    return None
 
 
 def render_command(
@@ -784,7 +830,16 @@ def render_episode(
         silent = silent_track(float(episode["duration"]), audio_dir / "silence.wav")
         final_audio = mix(engine_dir, silent, episode, audio_dir / "mix.wav")
 
+    level = mean_volume_db(final_audio)
+    if level is None or level < SILENT_FLOOR_DB:
+        raise RenderError(
+            f"The audio mix at {final_audio} is silent or unreadable "
+            f"(mean {level} dB, floor {SILENT_FLOOR_DB} dB). Rendering it "
+            f"would produce a silent film, so this stops here."
+        )
+
     render(engine_dir, scene, final_audio, episode, render_file, fps)
+    require_audio(render_file, "the frame render")
 
     print("  writing the master")
     make_master(render_file, final_audio, master)
