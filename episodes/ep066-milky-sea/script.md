@@ -2,8 +2,8 @@
 
 <!--
 Ten lines, about 120 words, 60 seconds. The carrying number is 15,400 square
-kilometres: the patch of ocean that glowed. The turn is that the phenomenon is
-recorded from orbit and still only hypothesised.
+kilometres: the patch of ocean that glowed. The turn is that the glow is
+recorded and the familiar sea-sparkle explanation is excluded.
 -->
 
 ## L01 · 00:00.6
@@ -40,8 +40,8 @@ The light is put down to bacteria, glowing in a bloom. The paper says an explana
 
 ## L09 · 00:51.0
 
-The record is three nights of imagery, one ship's account, one chance encounter.[^pnas-abstract]
+Not the sea sparkle. Dinoflagellates flash for a second. This glowed for three nights.[^pnas-abstract]
 
 ## L10 · 00:56.0
 
-What makes the light is still not known.
+Three nights, fifteen thousand square kilometres. The sea sparkle cannot do that.

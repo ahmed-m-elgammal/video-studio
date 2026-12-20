@@ -3,7 +3,7 @@
 <!--
 Eleven lines, about 105 words, 60 seconds. The carrying number is one cubic
 kilometre of carbon dioxide, checked against the ninety centimetres the lake
-level fell. The turn is that the gas is measured and the trigger is not.
+level fell. The turn is that the gas is measured and the eruption never happened.
 -->
 
 ## L01 · 00:00.6
@@ -44,8 +44,8 @@ The gas was magmatic, held in the bottom water, then released.[^usgs-summary]
 
 ## L10 · 00:47.0
 
-The report is clear on one point: no direct volcanic activity was involved.[^usgs-summary]
+No eruption. The report says it plainly: no direct volcanic activity was involved.[^usgs-summary]
 
 ## L11 · 00:53.0
 
-What set it off, it could not establish.[^usgs-summary]
+The cubic kilometre is measured, against a shoreline that dropped ninety centimetres. The eruption is the part that never happened.

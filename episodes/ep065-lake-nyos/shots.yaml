@@ -85,13 +85,13 @@
   rows:
     - "NO VOLCANIC ERUPTION"
     - "NO DIRECT VOLCANIC ACTIVITY"
-    - "AN UNDETERMINED TRIGGER"
+    - "THE GAS CAME FROM MAGMATIC SOURCES"
 
 - id: s11
   kind: finale
   start: 53.0
   end: 60.0
   rows:
-    - "THE GAS IS MEASURED"
-    - "THE TRIGGER IS NOT"
+    - "THE CUBIC KILOMETRE STANDS"
+    - "THE ERUPTION DOES NOT"
   note: "ep065 · USGS Open-File Report 87-97, 1987"

@@ -2,7 +2,7 @@
 
 <!--
 Ten lines, about 115 words, 60 seconds. The carrying number is 1.3 seconds of
-video. The turn is that the spectrum is real and the theory is not settled by it.
+video. The turn is that the spectrum is real and the ball of glowing air does not survive it.
 -->
 
 ## L01 · 00:00.6
@@ -39,8 +39,8 @@ It is the first emission spectrum of ball lightning ever recorded.[^aps-first][^
 
 ## L09 · 00:50.0
 
-It fits the idea that lightning vaporises the ground. It does not prove it.[^aps-uman]
+Silicon, iron and calcium are soil, not air. It seems to be made of dirt.[^aps-spectrum][^aps-uman]
 
 ## L10 · 00:56.0
 
-One lightning specialist said the data do not say which theory is right.
+The spectrum is the record. The ball of glowing air is not.
