@@ -113,21 +113,21 @@
     amount: 0.012
 
 - id: s07
-  kind: lines
+  kind: figure
   start: 26.0
   end: 30.0
-  label: "WHAT IT FOUND"
-  rows:
-    - "NO METHANE"
-    - "BOTH HEMISPHERES"
-    - "APRIL TO AUGUST 2018"
-  type:
-    enter: rise
-    stagger: 0.16
+  label: "TGO, 2019"
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 430
+  ground: 1420
+  # The turn: the people who looked down at the whole planet.
   camera:
     move: drift
-    amount: 0.014
+    amount: 0.016
   grain: 0.026
+
 
 - id: s08
   kind: stat

@@ -144,19 +144,20 @@
     amount: 0.014
 
 - id: s09
-  kind: lines
+  kind: figure
   start: 34.0
   end: 38.5
-  label: "THE INDEPENDENT ANALYSIS"
-  rows:
-    - "SAME DATA, RE-EXTRACTED"
-    - "UPPER LIMITS ONLY"
-  type:
-    enter: rise
-    stagger: 0.2
+  label: "THE SECOND TEAM"
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 430
+  ground: 1420
+  # The turn: the people who re-extracted the same data.
   camera:
     move: drift
     amount: 0.016
+
 
 - id: s10
   kind: stat

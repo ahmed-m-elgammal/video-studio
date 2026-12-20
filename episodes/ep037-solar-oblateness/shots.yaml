@@ -108,19 +108,20 @@
     amount: 0.012
 
 - id: s07
-  kind: title
+  kind: figure
   start: 25.0
   end: 29.5
-  label: "2025"
-  display: "SDO"
-  sub: "Measuring the limb from orbit"
-  type:
-    enter: mask
-    stagger: 0.08
+  label: "THE OBSERVERS, 1967 - 2025"
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 430
+  ground: 1420
+  # The turn: fifty years of people measuring the Sun again.
   camera:
-    move: push
-    amount: 0.04
-    parallax: 0.3
+    move: drift
+    amount: 0.016
+
 
 - id: s08
   kind: stat

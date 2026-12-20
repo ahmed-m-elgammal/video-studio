@@ -140,24 +140,24 @@
     amount: 0.012
 
 - id: s09
-  kind: lines
+  kind: figure
   start: 35.5
   end: 39.5
-  label: "WHAT IT SAW"
-  rows:
-    - "NO DIP"
-    - "NOT A SHALLOWER ONE"
-    - "NONE"
-  type:
-    enter: rise
-    stagger: 0.2
-  # The turn: the second instrument finds nothing at all.
+  label: "SARAS 3, 2022"
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 430
+  ground: 1420
+  # The turn: the people who pointed a second radiometer at the same sky.
+  camera:
+    move: drift
+    amount: 0.016
   transition:
     in: veil
     dur: 0.35
-  camera:
-    move: hold
   grain: 0.026
+
 
 - id: s10
   kind: stat
