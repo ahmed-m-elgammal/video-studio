@@ -7,36 +7,34 @@
 # sitting in the dark in front of a set that is no longer entirely theirs.
 
 - id: s01
-  kind: finale
+  kind: stat
   start: 0.0
   end: 2.9
-  label: "THE INTERRUPTION · 17:10"
-  rows:
-    - "ALL YOUR WEAPONS OF EVIL"
-    - "MUST BE DESTROYED"
-  grain: 0.022
-  type:
-    enter: cut
-  camera:
-    move: hold
-
-- id: s02
-  kind: stat
-  start: 2.9
-  end: 8.3
   label: "THE LARGEST FINE AVAILABLE, 1977"
   value: "£200"
   caption: "WIRELESS TELEGRAPHY ACT 1949"
   resolve: true
-  bar:
-    value: 1.0
-    note: "the whole penalty for seizing a British transmitter"
+  grain: 0.02
+  camera:
+    move: hold
+
+- id: s02
+  kind: finale
+  start: 2.9
+  end: 8.3
+  label: "THE INTERRUPTION · 17:10"
+  rows:
+    - "ALL YOUR WEAPONS OF EVIL"
+    - "MUST BE DESTROYED"
   transition:
     in: dissolve
     dur: 0.4
+  type:
+    enter: mask
+    stagger: 0.12
   camera:
     move: push
-    amount: 0.045
+    amount: 0.03
   env:
     light:
       x: 0.5
