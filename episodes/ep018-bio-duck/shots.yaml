@@ -67,6 +67,7 @@
   end: 13.6
   label: "A DUCK ON SONAR"
   display: "BIO-DUCK"
+  sub: "Five to twelve pulses, 3.1 seconds"
   grow: true
   type:
     enter: mask
