@@ -1116,14 +1116,6 @@ function shotCardPaper(s, p) {
   const h = 112 + rows.length * 58 + 56 + (s.authors ? 54 : 0) + (s.venue ? 48 : 0) + (s.date ? 48 : 0) + 60 + stampBand;
   const enter = (s.type && s.type.enter) || "rise";
   const cx = x + w / 2, cy = y + h / 2;
-  /* A card that opens the film has to be written on by the time the first
-     frame is judged, which is 0.3s in. Its title lands inside the first tenth of
-     the shot when the shot starts at zero. Every other card keeps the original,
-     slower build: a card at 44 seconds is a document being read, not a hook. */
-  const opening = Number(s.start) === 0;
-  const rowAt = opening ? 0.012 : 0.07;
-  const rowStep = opening ? 0.008 : 0.045;
-  const rowDur = opening ? 0.05 : 0.24;
 
   const plate = arrival(p, 0.02, 0.3, "cut").a;
   if (plate > 0) {
@@ -1143,10 +1135,10 @@ function shotCardPaper(s, p) {
   }
 
   rows.forEach((row, k) => {
-    arriveText(row, x + pad, y + pad + 40 + k * 58, titleOpts, arrival(p, rowAt + k * rowStep, rowDur, enter));
+    arriveText(row, x + pad, y + pad + 40 + k * 58, titleOpts, arrival(p, 0.07 + k * 0.045, 0.24, enter));
   });
   let cursor = y + pad + 40 + rows.length * 58 + 40;
-  const ruleP = clamp01((p - (rowAt + rows.length * rowStep)) / 0.3);
+  const ruleP = clamp01((p - (0.07 + rows.length * 0.045)) / 0.3);
   if (ruleP > 0) rule(x + pad, cursor, x + pad + (w - pad * 2) * EASES.out(ruleP), cursor, COL.faint, 1);
   cursor += 56;
   if (s.authors) {
