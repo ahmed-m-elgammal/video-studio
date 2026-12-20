@@ -1,24 +1,56 @@
-# ep050 · twelve shots over 60 seconds.
+# ep050 · thirteen shots over 60 seconds.
+#
+# The hook is the last thing anybody heard from her: a log entry on paper, alone
+# on the frame, before the depth arrives to explain what happened next. The film
+# then holds two documents apart from each other, the 1980 report and the 2000
+# one, because the distance between them is the story.
+#
+# The Listener appears once, at the search a union paid for in 1994. That is the
+# only moment in the story where somebody acted on the record rather than wrote
+# it, and it is where the film turns.
 
 - id: s01
-  kind: counter
+  kind: card
   start: 0.0
   end: 3.4
-  from: 0
-  to: 4200
-  settle: 0.9
-  unit: "METRES"
-  label: "WHERE SHE WAS FOUND"
+  label: "LAST TRANSMISSION"
+  title: "1019Z. Hove to, force 11, thirty-foot waves."
+  authors: "The Derbyshire's last radio message"
+  venue: "M.V. Derbyshire, ore carrier"
+  date: "9 September 1980"
+  stamp: "LAST"
+  paper: true
+  # A card used as the hook is set rather than faded: its rows arrive as
+  # fractions of the shot, so a slow entrance leaves frame one blank.
+  type:
+    enter: cut
+  transition:
+    in: dissolve
+    dur: 0.45
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.42
+      r: 0.72
+      strength: 0.08
 
 - id: s02
-  kind: timeline
+  kind: counter
   start: 3.4
   end: 8.6
-  label: "FOURTEEN YEARS"
-  ticks: 14
-  from_label: "1980"
-  to_label: "1994"
-  note: "FOUND"
+  from: 0
+  to: 4200
+  # settle is a fraction of the shot: 1.2 stopped the count at 4,098.
+  settle: 0.8
+  unit: "METRES"
+  label: "WHERE SHE WAS FOUND"
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s03
   kind: title
@@ -26,14 +58,38 @@
   end: 14.0
   label: "SEPTEMBER 1980"
   display: "DERBYSHIRE"
-  sub: "Ore/bulk/ore carrier, four years old"
+  sub: "An ore carrier, four years old, Quebec to Japan"
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.78
+      strength: 0.08
+    horizon:
+      y: 0.72
+      alpha: 0.12
 
 - id: s04
-  kind: still
+  kind: timeline
   start: 14.0
   end: 19.4
-  label: "LAST RADIO MESSAGE, 1019Z"
-  text: "Hove to in a violent storm, force 11 wind, thirty-foot waves. Then no more transmissions."
+  label: "THE LAST DAY"
+  ticks: 5
+  head: true
+  from_label: "0300 HOVE TO"
+  to_label: "1019"
+  note: "LAST MESSAGE SENT"
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s05
   kind: stat
@@ -47,32 +103,70 @@
     note: "The largest British ship ever lost at sea"
 
 - id: s06
-  kind: still
+  kind: card
   start: 22.8
-  end: 31.8
-  label: "THE 1980 REPORT"
-  text: "The evidence available does not support any firmer conclusion. But the main reason for water entering the bow was found to be the crew's failure to secure the foredeck hatch lid."
+  end: 26.6
+  label: "THE FIRST INQUIRY"
+  title: "The loss of the M.V. Derbyshire, first formal investigation"
+  authors: "No firmer conclusion was supported"
+  venue: "1980"
+  stamp: "SERIOUS NEGLIGENCE"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: pull
+    amount: 0.018
+    parallax: 0.25
 
 - id: s07
   kind: lines
-  start: 31.8
-  end: 34.8
-  label: "THE IMPUTATION"
+  start: 26.6
+  end: 31.8
+  label: "WHAT IT SAID"
   rows:
-    - "SERIOUS NEGLIGENCE, AGAINST THE CREW"
+    - "A LID LEFT UNSECURED ON THE FOREDECK"
+    - "THE CREW'S FAILURE"
+    - "SERIOUS NEGLIGENCE"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s08
-  kind: card
-  start: 34.8
-  end: 39.4
-  label: "THE SEARCH"
-  title: "Report of the Re-opened Formal Investigation into the loss of the M.V. Derbyshire"
-  authors: "High Court, Admiralty"
-  venue: "Formal Investigation, re-opened"
-  date: "2000"
-  stamp: "RE-OPENED"
+  kind: counter
+  start: 31.8
+  end: 34.8
+  from: 0
+  to: 20
+  settle: 1.0
+  unit: "YEARS"
+  label: "THE FINDING STOOD"
+  camera:
+    move: hold
 
 - id: s09
+  kind: figure
+  start: 34.8
+  end: 39.4
+  label: "1994, THE SEARCH"
+  # The people who went looking, and found her. This is the turn in the film.
+  scene: dark
+  pose: standing
+  x: 0.5
+  height: 420
+  ground: 1420
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
+
+- id: s10
   kind: lines
   start: 39.4
   end: 46.8
@@ -81,8 +175,14 @@
     - "No. 1 HATCH COVERS COLLAPSED INWARDS"
     - "No. 2 AND No. 3 THE SAME, IN TURN"
     - "THE CREW'S LID NOT THE CAUSE"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.014
 
-- id: s10
+- id: s11
   kind: stat
   start: 46.8
   end: 51.4
@@ -92,17 +192,25 @@
   bar:
     value: 1.0
     note: "Beyond the collapse strength of the forward covers, even at zero speed"
-
-- id: s11
-  kind: progress
-  start: 51.4
-  end: 56.2
-  label: "THE RULE"
-  segments: 2
-  caption: "42 kPa REQUIRED, 83 RECOMMENDED"
-  foot: "Minimum forward hatch cover strength under ILLC 66, and what the report asked for"
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s12
+  kind: title
+  start: 51.4
+  end: 56.2
+  label: "WHAT THE REPORT ASKED FOR"
+  display: "TWICE"
+  sub: "42 kPa under the 1966 Load Line Convention, 83 for forward covers"
+  type:
+    enter: settle
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: hold
+
+- id: s13
   kind: finale
   start: 56.2
   end: 60.0
@@ -110,3 +218,13 @@
     - "TWO INQUIRIES, ONE SHIP"
     - "OPPOSITE VERDICTS"
   note: "ep050 · Re-opened Formal Investigation, 2000"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02
