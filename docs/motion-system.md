@@ -290,3 +290,84 @@ first, then build the opening around it.
 The test for every film, asked honestly: if this were the only one somebody
 ever saw, would the first second hold them? And then: is this the same answer I
 gave last time? Same answer every time means copies, not a series.
+
+## The rules the range settled
+
+These came out of building and auditing eighty-five films. They are not style
+preferences. Each one was a fault that shipped or nearly shipped.
+
+**A graphic must not assert a quantity the record does not give.** A bar that
+fills to full under a caption about seven of fourteen, a spike drawn at the
+middle of an axis while labelled three quarters along, five digits repeated ten
+times under a caption about seventeen frequencies: these are worse than no
+graphic, because the viewer reads the picture as the record. If the number is
+not in the sources, the shot does not carry a number.
+
+**Where a drawn thing stands in for something that is not a measurement,
+replace it rather than relabel it.** A hand-built envelope is not a recording.
+Adding the word "diagram" keeps the picture and removes the lie, which is the
+right move when the shape is the point; but if the shape is invented to look
+like data, the answer is a different shot, not a disclaimer.
+
+**A trace that is drawn says so on the frame.** `trace` and `spectrum` both take
+`foot` for exactly this sentence: "A diagram of the band, not a recording of
+it." It is set in the same dim mono as the axis labels, under the graphic, and
+it is not optional on anything illustrative.
+
+**A resolved stat and a counter are for things that legitimately count.** A
+fixed number is a `stat`. A value that resolves or counts up is an animation
+about change, and it is only honest when the thing it depicts changed. A
+measurement that arrived at one value gets set, not rolled, because a roll
+implies a sequence of readings the record does not contain.
+
+**The desk scene is the exception; dark or standing is the default.** The lit
+sheet is the brightest object in a near-black film and it pulls the eye off the
+type. `figure` with `scene: desk` is right where the person is reading the
+record that the shot is about. Everywhere else, dark and standing.
+
+**The Listener belongs wherever the record has a person doing something.** The
+test is not "is there a person in this story" but "is there a person in the
+record doing something": the observers who went back and could not find it
+again, the people who timed twenty-two thousand explosions. Where the finding
+is that no single human was the cause, there is no human turn to point at and he
+is correctly absent. Omitting him for that reason is a judgment; omitting him
+because the shot list ran out of room is a gap.
+
+## The four engine faults, and what each one looks like
+
+Recognise these by the frame, not by the code. All four were found on rendered
+films rather than in review.
+
+**A roll that shows 300 on its way to 200.** `drawResolved` started each digit
+three above its target and counted down, so "200" read "300" and "15-20" read
+"27 53" for the first second of the shot. A digit that starts above its value is
+a wrong number held long enough to screenshot. It now counts up and cannot
+exceed the target. Set `resolve: false` on any stat where the passing values
+would be materially wrong.
+
+**A resolved stat fitted against the wrong measurement.** `fitSize` measured the
+whole string once; `drawResolved` advances by the sum of its character widths,
+which is wider. A value could therefore pass the fit and still run off the frame
+for the whole hold. `fitResolved` measures the way the drawing does. If a
+resolved figure touches the right edge, this is why.
+
+**A counter whose settle is a fraction of the shot.** `settle` is not a duration.
+At 1.4 the count reaches 0.977 of its target at the cut, so the number the film
+is about never appears. Clamped to 0.85, which also gives the final value a
+moment to be read. A count that lands on the last frame is not a number anyone
+can read.
+
+**A caption splitter that breaks inside a number.** `sentences()` cut at every
+full stop, so a decimal, an initial or an abbreviation split a line: a cue could
+begin with a stray "3" and a cue could read "982. 002 megahertz". It now keeps a
+stop that has a character straight after it, a single capital, an acronym, and
+the usual abbreviation list. Measured over all 977 narration lines with
+`scripts/caption_split_audit.mjs`: eighteen lines across fifteen films before,
+none after.
+
+Two habits that found all of these. Judge a shot at the **end of its hold**, not
+in the middle of its animation, and judge an entrance at **0.3s**. And measure
+text with the renderer's own font metrics (`scripts/measure_text.mjs --list`)
+rather than looking at a frame: a line is either too wide or it is not, and the
+list is also the only way to prove a text slot drew at all rather than silently
+drawing nothing.
