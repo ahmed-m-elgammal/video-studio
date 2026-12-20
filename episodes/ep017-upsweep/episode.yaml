@@ -1,0 +1,42 @@
+# ep017: the Upsweep. Written from the NOAA PMEL catalogue entry for the sound.
+number: 17
+slug: upsweep
+title: "The Upsweep"
+
+description: |
+  Since August 1991 a NOAA hydrophone array in the deep Pacific has recorded a train of upward-sweeping sounds: loud enough to be recorded across the whole ocean, back every spring and every autumn, fading year on year, and still listed by the people who record it as unresolved. This is what the catalogue actually says.
+
+tags:
+  - upsweep
+  - noaa
+  - hydrophone
+  - ocean sounds
+  - unexplained sounds
+  - pmel
+  - underwater acoustics
+  - deep sea
+  - science documentary
+
+sources:
+  - pmel-upsweep
+  - pmel-sounds
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 017"
+  right: "THE UPSWEEP"
+
+thumbnail: ""

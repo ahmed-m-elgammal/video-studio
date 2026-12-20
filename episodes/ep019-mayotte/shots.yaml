@@ -1,0 +1,111 @@
+# ep019 · thirteen shots over 60 seconds.
+# The number that carries the film is 820 metres, and it arrives twice: at the
+# top as the question, and at 41 s as the answer.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.4
+  from: 0
+  to: 820
+  settle: 0.6
+  unit: "METRES"
+
+- id: s02
+  kind: title
+  start: 3.4
+  end: 8.4
+  label: "2018"
+  display: "NOT THERE"
+  sub: "The height of a volcano that did not exist yet"
+
+- id: s03
+  kind: title
+  start: 8.4
+  end: 13.6
+  label: "10 MAY 2018"
+  display: "MAYOTTE"
+  sub: "North Mozambique Channel, Indian Ocean"
+
+- id: s04
+  kind: spectrum
+  start: 13.6
+  end: 19.6
+  label: "THE SIGNALS"
+  at: 0.5
+  peak: "VLP"
+  axis: "LONG DURATION, VERY LOW FREQUENCY"
+
+- id: s05
+  kind: stat
+  start: 19.6
+  end: 26.6
+  label: "IN ONE YEAR"
+  value: "7,000"
+  caption: "EARTHQUAKES · 407 SLOW SIGNALS"
+
+- id: s06
+  kind: stat
+  start: 26.6
+  end: 31.6
+  label: "THE ISLAND"
+  value: "SINKING"
+  caption: "MEASURED BY SATELLITE"
+
+- id: s07
+  kind: lines
+  start: 31.6
+  end: 37.0
+  label: "NO INSTRUMENTS AT THE SITE"
+  rows:
+    - "RECORDED FROM A DISTANCE"
+    - "GLOBAL NETWORKS, NOT LOCAL ONES"
+
+- id: s08
+  kind: title
+  start: 37.0
+  end: 41.0
+  label: "MAY 2019"
+  display: "THE SURVEY"
+  sub: "A ship maps the seafloor"
+
+- id: s09
+  kind: stat
+  start: 41.0
+  end: 45.4
+  label: "ON THE BOTTOM"
+  value: "820 m"
+  caption: "A NEW EDIFICE"
+
+- id: s10
+  kind: stat
+  start: 45.4
+  end: 50.6
+  label: "SIZE"
+  value: "5 km³"
+  caption: "THE LARGEST SUBMARINE ERUPTION EVER DOCUMENTED"
+
+- id: s11
+  kind: stat
+  start: 50.6
+  end: 54.0
+  label: "DEPTH"
+  value: ">55 km"
+  caption: "WHERE THE MAGMA STARTED"
+
+- id: s12
+  kind: stat
+  start: 54.0
+  end: 57.2
+  label: "DRAINED"
+  value: "1.3 km³"
+  caption: "FROM A RESERVOIR 25-35 KM DOWN"
+
+- id: s13
+  kind: finale
+  start: 57.2
+  end: 60.0
+  rows:
+    - "THE SIGNAL WAS THE BIRTH"
+    - "IT TOOK A YEAR TO SEE IT"
+  note: "ep019 · Nature Geoscience, 2020 and 2021"
