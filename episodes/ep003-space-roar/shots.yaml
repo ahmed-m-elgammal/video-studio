@@ -16,7 +16,7 @@
   label: "ALAN KOGUT · NASA GODDARD"
   text: "Instead of the faint signal we hoped to find, here was this booming noise six times louder than anyone had predicted."
   type:
-    enter: mask
+    enter: cut
   camera:
     move: push
     amount: 0.025
@@ -32,7 +32,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.04
@@ -68,7 +68,7 @@
   type:
     enter: settle
     label_enter: track
-    stagger: 0.12
+    stagger: 0.08
   camera:
     move: push
     amount: 0.03
@@ -151,7 +151,7 @@
   type:
     enter: track
     label_enter: track
-    stagger: 0.12
+    stagger: 0.08
   camera:
     move: push
     amount: 0.03

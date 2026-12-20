@@ -48,7 +48,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.04
@@ -124,7 +124,7 @@
   end: 49.7
   label: THE COMPANION PAPER
   title: Interpretation of the ARCADE 2 Absolute Sky Brightness Measurement
-  authors: M. Seiffert, D. J. Fixsen, A. Kogut and others
+  authors: M. Seiffert, D. J. Fixsen and others
   venue: ApJ 734, 6
   date: '2011'
   stamp: OPEN
@@ -136,13 +136,17 @@
     amount: 0.026
 
 - id: s09
-  kind: stat
+  kind: figure
   start: 49.7
   end: 52.5
-  label: OF THE THREE SUSPECTS
-  value: '0'
-  caption: RULED OUT
-  resolve: true
+  # The one human presence, at the paper's own open ending: three suspects and
+  # none of them ruled out, which is where the people who wrote it had to stop.
+  label: THREE SUSPECTS · NONE RULED OUT
+  scene: desk
+  pose: seated
+  x: 0.44
+  height: 360
+  ground: 1340
   camera:
     move: hold
 

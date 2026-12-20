@@ -16,7 +16,7 @@
   # that is what the receiver sees.
   points: [1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0]
   steps: true
-  draw: 0.35
+  draw: 0.2
   baseline: 1000
   height: 300
   caption: "THE CHANNEL MARKER"
@@ -37,7 +37,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.04
@@ -79,7 +79,7 @@
   type:
     enter: settle
     label_enter: track
-    stagger: 0.12
+    stagger: 0.08
   camera:
     move: push
     amount: 0.035

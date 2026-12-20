@@ -14,7 +14,7 @@
   label: "SEVENTEEN FREQUENCIES"
   text: "87383 87383 87383 87383 87383 87383 87383 87383 87383 87383"
   type:
-    enter: mask
+    enter: cut
   camera:
     move: push
     amount: 0.03
@@ -30,7 +30,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.04

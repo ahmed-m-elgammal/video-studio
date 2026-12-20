@@ -19,7 +19,7 @@
   # invented sample values, because the paper gives the shape and not a trace.
   label: "FORTY-SIX TIMES"
   shape: decay
-  draw: 0.35
+  draw: 0.12
   baseline: 1020
   height: 300
   caption: "MILLISECONDS LONG, SWEPT DOWNWARD"
@@ -175,7 +175,7 @@
   end: 52.9
   label: "THE PAPER - MONTHLY NOTICES"
   title: Identifying the source of perytons at the Parkes radio telescope
-  authors: E. Petroff, E. F. Keane, E. D. Barr and others
+  authors: E. Petroff, E. F. Keane and others
   venue: MNRAS 451, 3933
   date: '2015'
   stamp: SOLVED

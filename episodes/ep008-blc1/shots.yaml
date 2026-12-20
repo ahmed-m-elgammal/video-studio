@@ -16,7 +16,7 @@
   peak: 982.002 MHz
   axis: 960 - 1087 MHz
   reveal: true
-  reveal_at: 0.45
+  reveal_at: 0.3
   bins: 240
   band:
     from: 0.42
@@ -37,7 +37,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.04
@@ -163,7 +163,7 @@
   label: THE PAPER
   title: Analysis of the Breakthrough Listen signal of interest blc1 with a technosignature verification
     framework
-  authors: S. Z. Sheikh, S. Smith, D. C. Price and others
+  authors: S. Z. Sheikh, S. Smith and others
   venue: Nature Astronomy 5, 1153
   date: 25 October 2021
   stamp: LOCAL

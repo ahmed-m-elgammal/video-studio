@@ -49,6 +49,7 @@ rate: "+8%"
 
 motion:
   texture: film
+  grain: 0.035
 
 hud:
   left: "RECORD 006"
