@@ -14,12 +14,12 @@
   kind: timeline
   start: 0.0
   end: 2.6
-  label: "THE RECORDING"
+  label: "TWENTY-SIX HOURS ON THE RECORDER"
   ticks: 26
   head: true
   from_label: "30 SEPTEMBER"
   to_label: "1 OCTOBER 0739"
-  note: "TWENTY-SIX HOURS"
+  note: "THE RECORDING ENDS HERE"
   transition:
     in: dissolve
     dur: 0.35

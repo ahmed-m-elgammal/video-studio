@@ -14,14 +14,16 @@
   start: 0.0
   end: 3.4
   label: "LAST TRANSMISSION"
-  title: "1019Z. Hove to in a violent storm, force 11 wind, thirty-foot waves."
+  title: "1019Z. Hove to, force 11, thirty-foot waves."
   authors: "The Derbyshire's last radio message"
   venue: "M.V. Derbyshire, ore carrier"
   date: "9 September 1980"
   stamp: "LAST"
   paper: true
+  # A card used as the hook is set rather than faded: its rows arrive as
+  # fractions of the shot, so a slow entrance leaves frame one blank.
   type:
-    enter: rise
+    enter: cut
   transition:
     in: dissolve
     dur: 0.45
