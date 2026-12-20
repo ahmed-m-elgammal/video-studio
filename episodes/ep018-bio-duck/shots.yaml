@@ -31,6 +31,7 @@
   height: 340
   caption: "FIVE TO TWELVE PULSES"
   axis: "50-300 Hz"
+  foot: "A diagram of the series, not the recording itself"
   transition:
     in: dissolve
     dur: 0.35

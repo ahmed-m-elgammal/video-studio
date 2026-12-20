@@ -26,6 +26,7 @@
   height: 280
   caption: "SEVEN LETTERS"
   axis: "2 AUGUST 1947"
+  foot: "A diagram of the keying, not the recording itself"
   grain: 0.022
   camera:
     move: hold

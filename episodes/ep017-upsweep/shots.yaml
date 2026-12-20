@@ -19,6 +19,7 @@
   height: 300
   caption: "EACH ELEMENT SWEEPS UPWARD"
   axis: "A FEW SECONDS EACH"
+  foot: "A diagram of the train, not the recording itself"
   grain: 0.022
   camera:
     move: hold
