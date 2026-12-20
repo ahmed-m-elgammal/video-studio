@@ -52,9 +52,9 @@
   end: 14.8
   label: "THE TAP"
   rows:
-    - "SHARP. HOLLOW."
-    - "TEN IN EVERY SECOND"
-    - "IT LANDED ON BROADCASTS, AIRCRAFT, SHIPS"
+    - "A PULSE, NOT A VOICE"
+    - "EVERY TENTH OF A SECOND"
+    - "IT LANDED ON EVERY SERVICE"
   type:
     enter: rise
     stagger: 0.16

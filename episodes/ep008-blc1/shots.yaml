@@ -59,8 +59,8 @@
   end: 13.3
   label: ONE NARROW CHANNEL
   rows:
-  - 982.002 MEGAHERTZ
-  - DRIFTING A TENTH OF A HERTZ PER SECOND
+  - ONE CHANNEL, NOT A BAND
+  - AND IT WAS MOVING
   type:
     enter: rise
     stagger: 0.18
@@ -101,9 +101,9 @@
   end: 25.3
   label: THE TEST
   rows:
-  - 'ON TARGET: PRESENT'
-  - 'OFF TARGET: ABSENT'
-  - ONE OF THEM IS REAL
+  - 'THE DISH LOOKS: THERE'
+  - 'THE DISH LOOKS AWAY: GONE'
+  - ONE OF THOSE IS A SIGNAL
   type:
     enter: rise
     stagger: 0.14

@@ -69,8 +69,8 @@
   end: 18.0
   label: "WHAT HAPPENED"
   rows:
-    - "EVERY CANDIDATE FADED"
-    - "THIS ONE GOT STRONGER"
+    - "THE OTHERS WENT QUIET"
+    - "THIS ONE DID NOT"
   type:
     enter: rise
     stagger: 0.2
@@ -160,7 +160,7 @@
   label: "THE ANSWER"
   rows:
     - "NOT EXTRATERRESTRIAL"
-    - "ALL HYPE AND NOISE"
+    - "THE DAY AFTER THE STORY BROKE"
   type:
     enter: rise
     stagger: 0.2
@@ -177,9 +177,9 @@
   end: 56.0
   label: "WHAT IS LEFT"
   rows:
-    - "CHANCE"
-    - "TELESCOPE NOISE"
-    - "A FAULT IN THE INSTRUMENT"
+    - "RANDOM CHANCE"
+    - "COSMIC NOISE"
+    - "A GLITCH IN THE TECHNOLOGY"
   type:
     enter: rise
     stagger: 0.14

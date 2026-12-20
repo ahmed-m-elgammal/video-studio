@@ -90,7 +90,7 @@
   end: 22.0
   label: "THE STORY"
   rows:
-    - "IT LAUNCHES THE MISSILES"
+    - "A SWITCH NOBODY PRESSES"
     - "ON A DEAD HAND TRIGGER"
   type:
     enter: rise
@@ -160,7 +160,7 @@
   draw: 0.55
   baseline: 1080
   height: 240
-  caption: "HOLDS THE FREQUENCY OPEN"
+  caption: "ONE CYCLE, AGAIN"
   axis: "THE SAME CYCLE, STILL RUNNING"
   foot: "A diagram of the shape, not the recording itself."
   camera:

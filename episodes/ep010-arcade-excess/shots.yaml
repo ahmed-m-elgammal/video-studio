@@ -69,8 +69,8 @@
   end: 20.3
   label: WHY IT COULD MEASURE THIS
   rows:
-  - NO WINDOWS
-  - COOLED TO THE SKY
+  - NOTHING BETWEEN IT AND THE SKY
+  - ITS OPTICS AT 2.7 KELVIN
   - A CALIBRATOR ON BOARD
   type:
     enter: rise
@@ -97,9 +97,9 @@
   end: 32.6
   label: THE MEASUREMENT
   rows:
-  - '10, 30, 90: THE CMB'
-  - '8 AND 3: AN EXCESS'
-  - BOTH ABOVE FIVE SIGMA
+  - 'THREE CHANNELS AGREE'
+  - 'TWO DO NOT'
+  - AND NOT BY A LITTLE
   type:
     enter: rise
     stagger: 0.14

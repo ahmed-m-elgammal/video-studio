@@ -71,7 +71,7 @@
   end: 21.3
   label: "INTERVAL SIGNAL"
   rows:
-    - "AN ENGLISH FOLK SONG"
+    - "TWO BARS OF A FOLK TUNE"
     - "SIX NOTES, GLOCKENSPIEL"
   type:
     enter: rise
@@ -102,7 +102,7 @@
   end: 34.0
   label: "THE MESSAGE · 45 MINUTES"
   value: "200×5"
-  caption: "GROUPS OF FIVE DIGITS, EACH READ TWICE"
+  caption: "EACH GROUP READ TWICE, IN FORTY-FIVE MINUTES"
   resolve: true
   camera:
     move: hold
