@@ -5,11 +5,12 @@
  * A line is either too wide for the frame or it is not, and looking at a frame
  * at the wrong moment gives a false positive while looking at a sample gives a
  * false negative. This wraps the canvas text calls, seeks to the end of each
- * shot's hold, and reports every string whose transformed bounding box leaves
- * the frame.
+ * shot's hold. By default it reports the strings whose transformed bounding box
+ * leaves the frame; with --list it reports every string it drew, which is how
+ * you prove a text slot is implemented rather than merely accepted.
  *
  *   node scripts/measure_text.mjs --scene out/scene/index.html \
- *        --times 2.4,6.1,13.3 --engine .engine [--margin 90]
+ *        --times 2.4,6.1,13.3 --engine .engine [--margin 90] [--list]
  */
 
 import fs from "node:fs";
@@ -27,6 +28,10 @@ const engineDir = path.resolve(arg("engine", path.join(process.cwd(), ".engine")
 const width = Number(arg("width", "1080"));
 const height = Number(arg("height", "1920"));
 const margin = Number(arg("margin", "0"));
+/* `--list` prints every string with its box, not only the ones that overrun.
+   Absence of an overrun is not evidence that a field drew: a slot that is not
+   implemented and a slot that draws correctly produce the same empty report. */
+const listAll = process.argv.includes("--list");
 const times = String(arg("times", "0"))
   .split(",")
   .map((v) => Number(v))
@@ -149,6 +154,18 @@ try {
       const top = Math.min(...corners.map((p) => p[1]));
       const bottom = Math.max(...corners.map((p) => p[1]));
       const bad = left < margin - 0.5 || right > width - margin + 0.5;
+      if (listAll) {
+        report.strings = report.strings || [];
+        report.strings.push({
+          t,
+          text: call.s,
+          font: call.font,
+          left: Math.round(left),
+          right: Math.round(right),
+          top: Math.round(top),
+          bottom: Math.round(bottom),
+        });
+      }
       if (bad) {
         report.overruns.push({
           t,
