@@ -22,6 +22,7 @@
   at: 0.54
   bins: 220
   axis: "ALTITUDE, KILOMETRES"
+  foot: "A diagram of the scan, not the recording itself"
   reveal: true
   reveal_at: 0.38
   # The sweep is the move; the frame holds so the scan is the only thing moving.

@@ -101,6 +101,7 @@
   at: 0.52
   peak: "250 Hz"
   axis: "TWO TONES"
+  foot: "A diagram of the two tones, not a recording of them"
   bins: 200
   reveal: true
   reveal_at: 0.42

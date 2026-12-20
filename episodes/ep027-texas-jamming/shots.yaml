@@ -22,6 +22,7 @@
   at: 0.52
   peak: "L1"
   axis: "1575 MHz"
+  foot: "A diagram of the band, not a recording of it"
   bins: 220
   reveal: true
   reveal_at: 0.4

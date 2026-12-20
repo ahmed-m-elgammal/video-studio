@@ -88,6 +88,7 @@
   at: 0.16
   peak: "CH 14"
   axis: "MARINE VHF"
+  foot: "A diagram of the channel, not a recording of it"
   bins: 160
   reveal: true
   reveal_at: 0.45
