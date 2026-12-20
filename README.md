@@ -20,7 +20,7 @@ Every story has to clear one test before it gets written: **would a channel in t
 
 ## The records
 
-Twenty-one films, sixty seconds each. Each opens on one number and closes on the split between what was recorded and what was claimed about it.
+Eighty-five films, sixty seconds each. Each opens on one number and closes on the split between what was recorded and what was claimed about it.
 
 - **ep001 · The Wow! Signal** — opens on *72 seconds.* — closes on *The record stands. The signal does not.*
 - **ep002 · UVB-76: The Buzzer** — opens on *4625 kilohertz.* — closes on *The buzz continues. The doomsday story does not.*
@@ -43,6 +43,70 @@ Twenty-one films, sixty seconds each. Each opens on one number and closes on the
 - **ep019 · The Volcano That Was Not There** — opens on *Eight hundred and twenty metres.* — closes on *One point three cubic kilometres of it drained out of a reservoir twenty-five to thirty-five kilometres down.*
 - **ep020 · The Windsor Hum** — opens on *Thirty-five hertz.* — closes on *Ninety-nine percent, the lead researcher said. He considers it solved.*
 - **ep021 · The Seneca Drums** — opens on *One hundred and seventy-six years.* — closes on *None of the researchers heard the gun.*
+- **ep022 · The Echo Three Seconds Late** — opens on *Three seconds.* — closes on *The echo is in the log. The probe is not.*
+- **ep023 · The 150-Kilometre Echo** — opens on *One hundred and fifty kilometres.* — closes on *The cause is named. The riddle is not closed.*
+- **ep024 · The KGB's Numbers Tape** — opens on *Seventy-three groups.* — closes on *The format is on tape. The sender is an inference.*
+- **ep025 · The Twenty Minute Idler** — opens on *Twenty minutes.* — closes on *It is not dead air. It is a machine keeping time.*
+- **ep026 · Two Events in the Ice** — opens on *Two events.* — closes on *The events are real. The particle is not proven.*
+- **ep027 · The Jammer Nobody Found** — opens on *Three hundred kilometres.* — closes on *The jamming is in the data. The jammer is not.*
+- **ep028 · The Mayday With No Boat** — opens on *Eight times.* — closes on *The call is on the tape. The boat is not.*
+- **ep029 · The Three Day Mystery** — opens on *Three days.* — closes on *The pulses stopped. The carrier came back empty.*
+- **ep030 · The Flyby Anomaly** — opens on *Three point nine two millimetres per second.* — closes on *The six measurements stand. The rule does not.*
+- **ep031 · Three Hundred and Ninety Light-Years** — opens on *Three hundred and ninety light-years.* — closes on *The cluster is 443 light-years away. The satellite's 390 was not.*
+- **ep032 · Seventy-Eight Megahertz** — opens on *Seventy-eight megahertz.* — closes on *A dip was recorded. The first stars were not in it.*
+- **ep033 · Twenty Parts per Billion** — opens on *Twenty parts per billion.* — closes on *The line survived. The quantity did not.*
+- **ep034 · One Micron** — opens on *One micron.* — closes on *Something was photographed. It was not a planet.*
+- **ep035 · The Spike at Gale Crater** — opens on *Seven parts per billion.* — closes on *The spike is in the data. The planet-wide methane is not.*
+- **ep036 · Thirty Janskys** — opens on *Thirty janskys.* — closes on *The burst was real. The one-off was not.*
+- **ep037 · Fifty Parts per Million** — opens on *Fifty parts per million.* — closes on *A shape was measured. A crack in relativity was not.*
+- **ep038 · Fifty-Two Hertz** — opens on *Fifty-two hertz.* — closes on *The track is real. The whale is not identified.*
+- **ep039 · The Dusk Chorus** — opens on *Two point six kilohertz.* — closes on *The chorus is located. The singer is not named.*
+- **ep040 · The Singing Iceberg** — opens on *Sixteen hours.* — closes on *The tremor is on the record. What sings inside the ice is a probable source.*
+- **ep041 · Heard Island** — opens on *Fifty-seven hertz.* — closes on *The sound crossed the planet. The thermometer stopped in 2006.*
+- **ep042 · Thirty-One Percent** — opens on *Thirty-one percent.* — closes on *The drop is in the recordings. The reason is not.*
+- **ep043 · Three Thousand Kilometres** — opens on *Three thousand kilometres.* — closes on *The permit draws ten kilometres. The ocean carried it three thousand.*
+- **ep044 · Twenty-Two Thousand Explosions** — opens on *Twenty-two thousand explosions.* — closes on *The eruption was heard in full. The sounds are not fully explained.*
+- **ep045 · Eighty-Five Seconds** — opens on *Eighty-five seconds.* — closes on *The hydrophones heard it. Nobody saw the slope fail.*
+- **ep046 · Yoke Peter** — opens on *Eighteen thousand.* — closes on *So did the aeroplane.*
+- **ep047 · The Interval** — opens on *Two thousand five hundred and fifty.* — closes on *One missed grease. An interval that made it fatal.*
+- **ep048 · Seven Degrees** — opens on *Seven degrees.* — closes on *The aeroplane had seven degrees. It needed nine.*
+- **ep049 · Three of Thirty-Four** — opens on *Thirty-four.* — closes on *Thirty-four aboard. Three came home.*
+- **ep050 · Frame 65** — opens on *Four thousand two hundred metres.* — closes on *Two inquiries. One ship. Opposite verdicts.*
+- **ep051 · Four Minutes** — opens on *Four minutes.* — closes on *One man slept. The company was blamed.*
+- **ep052 · The Open Scuttle** — opens on *Twenty-six hours.* — closes on *The recording survived. The ship did not.*
+- **ep053 · The Permit** — opens on *Two hundred and twenty-six.* — closes on *A valve was missing. A permit was signed.*
+- **ep054 · The Moscow Signal** — opens on *Thirteen microwatts per square centimetre.* — closes on *The exposure is in the record. The purpose is not.*
+- **ep055 · The Vela Zoo** — opens on *Several hundred.* — closes on *The flash got a verdict. The zoo never did.*
+- **ep056 · Five Times in Eight Months** — opens on *Five times.* — closes on *The signal was in the system. The raid was not.*
+- **ep057 · Cobra Mist** — opens on *One point four million pounds.* — closes on *The cost is itemised. The interference is not.*
+- **ep058 · Fifteen Reports** — opens on *Fifteen.* — closes on *Fifteen reports went out. The file held a hundred and twenty-two.*
+- **ep059 · 3:47** — opens on *Three minutes, forty-seven seconds.* — closes on *The propeller has a name. The ping does not.*
+- **ep060 · The Moon Over Thule** — opens on *Five days.* — closes on *The echo was real. The attack was not.*
+- **ep061 · One Mile** — opens on *One mile.* — closes on *The estimate was wrong. The measurement moved the bombers.*
+- **ep062 · Seven Passages** — opens on *Seven times.* — closes on *No microphone existed. The sound is testimony. The wave is a record.*
+- **ep063 · The Trimline** — opens on *One thousand seven hundred and twenty feet.* — closes on *The trimline is surveyed. The wave is inferred.*
+- **ep064 · One Hundred and Fifty Thousand** — opens on *One hundred and fifty thousand.* — closes on *The foreshocks did most of the work.*
+- **ep065 · One Cubic Kilometre** — opens on *One cubic kilometre.* — closes on *What set it off, it could not establish.*
+- **ep066 · The Milky Sea** — opens on *Fifteen thousand four hundred square kilometres.* — closes on *What makes the light is still not known.*
+- **ep067 · Above the Storm** — opens on *Two hundred and fifty kilometres.* — closes on *The reports were a century old. The picture is thirty-seven years old.*
+- **ep068 · One Point Three Seconds** — opens on *One point three seconds.* — closes on *One lightning specialist said the data do not say which theory is right.*
+- **ep069 · The Devil's Kettle** — opens on *One hundred and twenty-three cubic feet per second.* — closes on *It was never run.*
+- **ep070 · 1.67 Seconds** — opens on *One point six seven seconds.* — closes on *The fingerprint was measured. The hand was inferred.*
+- **ep071 · Solidarity Toruń** — opens on *Four minutes.* — closes on *The conviction was erased. The four minutes were not.*
+- **ep072 · Three Hundred Pounds** — opens on *Three hundred pounds.* — closes on *The method works. It needs the transmitter to stay on.*
+- **ep073 · Bragança** — opens on *Ten years.* — closes on *The broadcast lasted one night. What they took had been there ten years.*
+- **ep074 · Ztohoven** — opens on *Three years.* — closes on *The explosion was fake. The panic never happened.*
+- **ep075 · Eight Hours** — opens on *Eight hours.* — closes on *They took the station off the air. They were the only thing keeping it on.*
+- **ep076 · Channel Seven** — opens on *Four years.* — closes on *The ship was the argument. The land was the evidence.*
+- **ep077 · The Pirate in Malmö** — opens on *Thirty minutes.* — closes on *The song is on the record. The transmitter is not.*
+- **ep078 · Half a Second** — opens on *Nought point six seconds.* — closes on *The paper stops there.*
+- **ep079 · The Spot** — opens on *Twenty-two hertz.* — closes on *The call is common. The animal has no name.*
+- **ep080 · Ninety-Two Hertz** — opens on *Nine hundred and forty-seven hours.* — closes on *The hum is recorded. What it is for is not known.*
+- **ep081 · One Hundred and Eighty-Four** — opens on *One hundred and eighty-four songs.* — closes on *The songs are counted. Why there are so many is not settled.*
+- **ep082 · The Alphabet** — opens on *Eight thousand seven hundred and nineteen.* — closes on *The structure is in the paper. The alphabet is in the headline.*
+- **ep083 · The Clicking Chest** — opens on *Nineteen thirty-seven.* — closes on *The click is on tape. What it was, the title still asks.*
+- **ep084 · A Loud Splashing Sound** — opens on *Almost two weeks.* — closes on *The sound is in the record. The cause never was.*
+- **ep085 · One Hundred Milliseconds** — opens on *Under one hundred milliseconds.* — closes on *The call is documented. The bird is not named.*
 
 The unit is an episode. An episode is a folder. Everything about it lives in that folder and nothing about any other episode does: the narration, the timings, the shot list, the sources, the render. To make the next film you copy the shape of the last one and change the story. Nothing else in the repo moves.
 
