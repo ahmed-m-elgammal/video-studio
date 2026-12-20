@@ -1,0 +1,102 @@
+# ep024 · eleven shots over 60 seconds, one per narration line.
+# The number that carries the film is 16 hours: one tremor episode.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.2
+  from: 0
+  to: 16
+  settle: 0.55
+  unit: "HOURS"
+
+- id: s02
+  kind: title
+  start: 3.2
+  end: 9.4
+  label: "ANTARCTICA"
+  display: "NEUMAYER BASE"
+  sub: "Dronning Maud Land, East Antarctica"
+
+- id: s03
+  kind: stat
+  start: 9.4
+  end: 15.0
+  label: "FROM THE SOURCE"
+  value: "820 km"
+  caption: "HOW FAR THE TREMOR WAS RECORDED"
+
+- id: s04
+  kind: spectrum
+  start: 15.0
+  end: 20.8
+  label: "WHAT IT LOOKED LIKE"
+  at: 0.28
+  peak: "0.5-6 Hz"
+  axis: "FREQUENCY"
+  band:
+    from: 0.16
+    to: 0.44
+    label: "MORE THAN 30 OVERTONES"
+
+- id: s05
+  kind: lines
+  start: 20.8
+  end: 26.4
+  label: "THE VOLCANO SIGNATURE"
+  rows:
+    - "NARROW PEAKS"
+    - "FREQUENCY GLIDING"
+
+- id: s06
+  kind: still
+  start: 26.4
+  end: 32.0
+  label: "NO VOLCANO"
+  text: "The same spectrogram a volcano makes. A source that was moving across the coast instead."
+
+- id: s07
+  kind: progress
+  start: 32.0
+  end: 37.2
+  label: "FREQUENCY-WAVENUMBER ANALYSIS"
+  segments: 4
+  caption: "THE SOURCE IS TRAVELLING"
+  foot: "A single moving source explains the array's readings"
+
+- id: s08
+  kind: title
+  start: 37.2
+  end: 43.4
+  label: "THE SOURCE"
+  display: "ICEBERG B-09A"
+  sub: "Travelling along the coast of eastern Antarctica"
+
+- id: s09
+  kind: lines
+  start: 43.4
+  end: 49.4
+  label: "THE MOST PROBABLE MECHANISM"
+  rows:
+    - "FLUID FLOW INSIDE THE ICE"
+    - "TUNNELS AND CREVASSES"
+
+- id: s10
+  kind: card
+  start: 49.4
+  end: 56.4
+  label: "THE DOCUMENT"
+  title: "Singing Icebergs"
+  authors: "Müller · Schlindwein · Eckstaller · Miller"
+  venue: "Science 310 (5752), 1299"
+  date: "25 November 2005"
+  stamp: "PROBABLE SOURCE"
+
+- id: s11
+  kind: finale
+  start: 56.4
+  end: 60.0
+  rows:
+    - "THE TREMOR IS ON THE RECORD"
+    - "WHAT SINGS INSIDE IT IS A GUESS"
+  note: "ep024 · Science 310, 2005"

@@ -1,0 +1,48 @@
+# ep027: seismic airguns heard across an ocean basin. Written from the 2004 JASA
+# paper on two years of recordings at the Mid-Atlantic Ridge, and the federal
+# register notice that sets the mitigation distances for the same kind of array.
+# Every value here is read by the renderer and the publisher.
+
+number: 27
+slug: airguns
+title: "Three Thousand Kilometres"
+
+description: |
+  Six hydrophones moored along the Mid-Atlantic Ridge in 1999 were meant to record whales. They also recorded seismic airguns, in summer, from surveys more than three thousand kilometres away. The permit for one such survey draws its 160-decibel mitigation line at seven to ten kilometres. Both numbers are in the record, and they are not measuring the same thing.
+
+tags:
+  - seismic airguns
+  - ocean noise
+  - mid-atlantic ridge
+  - hydrophone
+  - marine mammals
+  - acoustics
+  - noaa
+  - geophysical survey
+  - underwater sound
+  - science documentary
+
+sources:
+  - nieukirk-2004
+  - nieukirk-full
+  - nsf-permit
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 027"
+  right: "THREE THOUSAND KILOMETRES"
+
+thumbnail: ""

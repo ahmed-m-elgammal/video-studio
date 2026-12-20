@@ -1,0 +1,104 @@
+# ep023 · eleven shots over 60 seconds, one per narration line.
+# The number that carries the film is 2.6 kilohertz: the peak of the chorus.
+
+- id: s01
+  kind: stat
+  start: 0.0
+  end: 3.2
+  label: "THE CHORUS"
+  value: "2.6 kHz"
+  caption: "PEAK FREQUENCY, BERMUDA RISE"
+
+- id: s02
+  kind: spectrum
+  start: 3.2
+  end: 9.6
+  label: "A BAND OF NOISE"
+  at: 0.62
+  peak: "2-2.6 kHz"
+  axis: "FREQUENCY"
+  band:
+    from: 0.5
+    to: 0.76
+    label: "ABOUT 1 kHz WIDE"
+
+- id: s03
+  kind: still
+  start: 9.6
+  end: 16.0
+  label: "WHERE IT HAS BEEN HEARD"
+  text: "Perth Canyon. Maui. The Hopin Basin off Taiwan. Minamitorishima. The Canary Islands. The Atlantic, the Pacific and the Indian Ocean."
+
+- id: s04
+  kind: timeline
+  start: 16.0
+  end: 21.4
+  label: "EVERY EVENING"
+  ticks: 6
+  from_label: "SUNSET"
+  to_label: "+3 HOURS"
+  note: "THEN SILENCE"
+
+- id: s05
+  kind: title
+  start: 21.4
+  end: 28.4
+  label: "AUGUST 2024"
+  display: "BERMUDA"
+  sub: "64 hydrophones on one vertical line, 7 km offshore"
+
+- id: s06
+  kind: stat
+  start: 28.4
+  end: 34.0
+  label: "WHERE IT CAME FROM"
+  value: "890 m"
+  caption: "3.5 KILOMETRES FROM THE ARRAY"
+
+- id: s07
+  kind: lines
+  start: 34.0
+  end: 39.6
+  label: "TWO AT ONCE"
+  rows:
+    - "BOTH ON THE SAME CONTOUR"
+    - "BOTH HELD IN PLACE"
+
+- id: s08
+  kind: stat
+  start: 39.6
+  end: 45.4
+  label: "THE OLD ANSWER"
+  value: "RULED OUT"
+  caption: "NOT A MIGRATING SCATTERING LAYER"
+
+- id: s09
+  kind: stat
+  start: 45.4
+  end: 51.4
+  label: "ONE SOUND INSIDE THE CHORUS"
+  value: "1.2 ms"
+  caption: "144 dB AT ONE METRE"
+  bar:
+    value: 0.5
+    note: "1,300 detections in 45 minutes"
+
+- id: s10
+  kind: card
+  start: 51.4
+  end: 56.6
+  label: "THE DOCUMENT"
+  title: "Deep-water choruses originate from slope-associated biological aggregations"
+  authors: "Duane · Caspers · Freeman"
+  venue: "Scientific Reports 16, 38324"
+  date: "19 November 2026"
+  stamp: "SPECIES UNRESOLVED"
+
+- id: s11
+  kind: finale
+  start: 56.6
+  end: 60.0
+  rows:
+    - "THE CHORUS IS LOCATED"
+    - "THE SINGER IS NOT NAMED"
+  note: "ep023 · Scientific Reports 16, 2026"

@@ -1,0 +1,90 @@
+# ep029 · ten shots over 60 seconds, one per narration line.
+# The number that carries the film is 85 seconds: the length of the signal.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.2
+  from: 0
+  to: 85
+  settle: 0.55
+  unit: "SECONDS"
+
+- id: s02
+  kind: title
+  start: 3.2
+  end: 10.0
+  label: "12 MARCH 2024"
+  display: "ASCENSION ISLAND"
+  sub: "Two hydrophone triads, listening for nuclear tests"
+
+- id: s03
+  kind: stat
+  start: 10.0
+  end: 16.2
+  label: "THE SIGNAL"
+  value: "85 s / 45 s"
+  caption: "NORTH TRIAD, THEN SOUTH"
+
+- id: s04
+  kind: stat
+  start: 16.2
+  end: 23.6
+  label: "THE BEARING"
+  value: "38.8°"
+  caption: "TOWARD THE IVORY COAST, 1,809 KILOMETRES AWAY"
+
+- id: s05
+  kind: timeline
+  start: 23.6
+  end: 30.8
+  label: "TWO DAYS LATER"
+  ticks: 2
+  from_label: "12 MARCH"
+  to_label: "14 MARCH"
+  note: "FOUR CABLES BROKEN"
+
+- id: s06
+  kind: still
+  start: 30.8
+  end: 37.6
+  label: "THE CANYON"
+  text: "Trou Sans Fond, 107 kilometres offshore from Abidjan. Over 300 metres deep, about a kilometre wide, with slopes of 25 to 35 degrees."
+
+- id: s07
+  kind: lines
+  start: 37.6
+  end: 44.8
+  label: "WHAT THE LAND HEARD"
+  rows:
+    - "GHANA · NOTHING"
+    - "IVORY COAST · NOTHING"
+
+- id: s08
+  kind: progress
+  start: 44.8
+  end: 50.6
+  label: "ONE EVENT, NOT A TRAIN"
+  segments: 17
+  caption: "NOTHING IN THE EIGHT DAYS EITHER SIDE"
+  foot: "Template matching across the whole recording period"
+
+- id: s09
+  kind: card
+  start: 50.6
+  end: 56.4
+  label: "THE DOCUMENT"
+  title: "Hydroacoustic signals recorded by CTBTO network suggest a possible submarine landslide in Trou Sans Fond Canyon, offshore Ivory Coast, March 2024"
+  authors: "Ingale · Parnell-Turner · Fan · Talling · Neasham"
+  venue: "Seismological Research Letters 96 (4)"
+  date: "26 March 2025"
+  stamp: "LIKELY"
+
+- id: s10
+  kind: finale
+  start: 56.4
+  end: 60.0
+  rows:
+    - "THE SIGNAL FITS A LANDSLIDE"
+    - "THE SLIDE WAS NEVER SEEN"
+  note: "ep029 · SRL 96, 2025"
