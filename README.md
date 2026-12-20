@@ -2,6 +2,22 @@
 
 A studio for one channel: short vertical films about real things, made from a story, with the record of what is true kept next to the film.
 
+## The rule
+
+Every episode is about a signal somebody actually recorded and nobody has explained. A real measurement, from a real instrument, with a primary document behind it. That is the whole premise and it does not bend.
+
+Two things hold every film up, and both have to be there before it is written. **One number**, because a number is what a viewer can hold: 72 seconds, 4625 kilohertz, six times louder than predicted, 58 seconds observed. And **the document**, because the film argues from the paper, the press release or the log rather than from the retelling. An episode with a mood and no number is a vibe. An episode with a number and no document is a rumour.
+
+The trap in this niche is the ending where the answer is that we may never know. It is cheap, every channel in this space does it, and it is not true often enough to carry a film. So the films here do not end there. They end on the split between what was recorded and what was claimed about it:
+
+- The measurement stands. The source does not.
+- The candidate stands. The claim does not.
+- The buzz continues. The doomsday story does not.
+
+That split is the format. The middle of the film spends its time taking a popular explanation apart, and the last frame is the thing that can still be observed. It also sets what is out of scope: a story with a settled answer is not an episode, which is why the Bloop was cut, and a story whose only content is that it is unexplained is not an episode either.
+
+Every story has to clear one test before it gets written: **would a channel in this niche already have made this, the same way?** If yes, it is not ours to make. Find the one that is adjacent to the obvious one and take that instead.
+
 The unit is an episode. An episode is a folder. Everything about it lives in that folder and nothing about any other episode does: the narration, the timings, the shot list, the sources, the render. To make the next film you copy the shape of the last one and change the story. Nothing else in the repo moves.
 
 ```
