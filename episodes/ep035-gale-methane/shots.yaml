@@ -1,16 +1,27 @@
 # ep035 · thirteen shots over 60 seconds, one per narration line.
-# A shot changes when the voice does; the times are the line starts in script.md.
-# The look is scripts/scene_template.html; nothing here changes it.
+# Times are the cut points of the finished film. The narration is fixed; the
+# pictures are cut to it.
+#
+# The hook is the announcement: a rover on Mars reporting a spike in methane.
+# The film then draws the spike, and puts the orbiter's empty reading against it,
+# ending with the two readings that cannot both be right.
 
 - id: s01
-  kind: counter
+  kind: card
   start: 0.0
   end: 3.0
-  from: 0
-  to: 7
-  settle: 0.5
-  unit: "PARTS PER BILLION"
-  label: "THE SPIKE"
+  label: "THE ANNOUNCEMENT"
+  title: "NASA Rover Finds Active, Ancient Organic Chemistry on Mars"
+  authors: "NASA"
+  venue: "reporting Webster et al., Science"
+  date: "16 December 2014"
+  # The word the whole film turns on, stamped on the announcement itself.
+  stamp: "A SPIKE"
+  paper: true
+  type:
+    enter: cut
+  camera:
+    move: hold
 
 - id: s02
   kind: title
@@ -19,16 +30,38 @@
   label: "LATE 2013"
   display: "GALE CRATER"
   sub: "Curiosity, sniffing the air"
+  type:
+    enter: mask
+    label_enter: track
+  camera:
+    move: push
+    amount: 0.045
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
 
 - id: s03
-  kind: lines
+  kind: trace
   start: 7.5
   end: 12.0
+  # The spike, drawn: a sharp rise, four readings, and a fall back to a tenth of
+  # the level inside two months.
   label: "THE MEASUREMENTS"
-  rows:
-    - "FOUR SAMPLES IN TWO MONTHS"
-    - "AVERAGE: 7 PPBV"
-    - "BEFORE AND AFTER: A TENTH"
+  points: [0.08, 0.08, 0.08, 0.1, 1, 0.1, 0.08, 0.08, 0.08]
+  baseline: 1090
+  height: 330
+  draw: 0.66
+  peak: "7 ppb"
+  caption: "FOUR SAMPLES IN TWO MONTHS"
+  axis: "BEFORE AND AFTER, A TENTH OF THAT"
+  foot: "A diagram of the four samples, not a recording"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s04
   kind: still
@@ -36,6 +69,17 @@
   end: 17.0
   label: "WHAT IT IMPLIES"
   text: "A gas that sharp and that brief needs a local source. Something is releasing methane near the rover."
+  type:
+    enter: mask
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.74
+      strength: 0.07
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s05
   kind: title
@@ -44,6 +88,12 @@
   label: "2019"
   display: "TRACE GAS ORBITER"
   sub: "ExoMars, looking down at the whole planet"
+  type:
+    enter: mask
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
 
 - id: s06
   kind: stat
@@ -52,9 +102,13 @@
   label: "THE INSTRUMENT"
   value: "ACS / NOMAD"
   caption: "ON THE ORBITER"
+  resolve: true
   bar:
     value: 1.0
     note: "more sensitive than anything on the surface"
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s07
   kind: lines
@@ -65,6 +119,13 @@
     - "NO METHANE"
     - "BOTH HEMISPHERES"
     - "APRIL TO AUGUST 2018"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
+  grain: 0.026
 
 - id: s08
   kind: stat
@@ -73,9 +134,13 @@
   label: "THE UPPER LIMIT"
   value: "0.05"
   caption: "PARTS PER BILLION"
+  resolve: true
   bar:
     value: 0.05
     note: "for the whole atmosphere it could see"
+  camera:
+    move: push
+    amount: 0.022
 
 - id: s09
   kind: stat
@@ -84,34 +149,54 @@
   label: "AGAINST THE ROVER"
   value: "10-100x"
   caption: "LOWER"
+  resolve: true
   bar:
     value: 0.9
     note: "than the previously reported detections"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s10
-  kind: lines
+  kind: title
   start: 38.0
   end: 42.0
-  label: "WHAT WOULD RECONCILE IT"
-  rows:
-    - "A PROCESS THAT DESTROYS METHANE FAST"
-    - "FASTER THAN IT CAN SPREAD"
+  label: "ONE READING"
+  display: "FAST"
+  sub: "A process that destroys methane faster than it can spread"
+  type:
+    enter: settle
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s11
-  kind: lines
+  kind: title
   start: 42.0
   end: 47.0
   label: "THE OTHER READING"
-  rows:
-    - "A LOCAL SOURCE"
-    - "INVISIBLE FROM ABOVE"
+  display: "LOCAL"
+  sub: "A source the sky above it cannot see"
+  type:
+    enter: settle
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s12
-  kind: still
+  kind: lines
   start: 47.0
   end: 52.0
   label: "THE TWO READINGS"
-  text: "Curiosity measures the air at its own wheels. The orbiter measures the air above everything. They do not agree."
+  rows:
+    - "7 PARTS PER BILLION, AT THE WHEELS"
+    - "NOTHING, FROM ABOVE EVERYTHING"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s13
   kind: finale
@@ -121,3 +206,13 @@
     - "THE SPIKE IS IN THE DATA"
     - "THE PLANET-WIDE METHANE IS NOT"
   note: "ep035 · Science, 2014 / Nature, 2019"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02

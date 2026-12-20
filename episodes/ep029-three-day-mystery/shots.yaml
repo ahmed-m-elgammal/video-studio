@@ -1,14 +1,30 @@
-# ep029 · fourteen shots over 60 seconds.
-# The carrying number is three: the days it was on the air.
+# ep029 · fourteen shots over 60 seconds, one per narration line.
+# Times are the cut points of the finished film. The narration is fixed; the
+# pictures are cut to it.
+#
+# The hook is the signal itself: a carrier that taps, drawn as it arrives. The
+# three days are the axis it was recorded on, not a title card. The film then
+# explains the number, and the log it came from is the object at the turn.
 
 - id: s01
-  kind: counter
+  kind: trace
   start: 0.0
   end: 2.6
-  from: 0
-  to: 3
-  settle: 0.5
-  unit: "DAYS"
+  # A carrier switching on and off about twice a second. The shape is the log's
+  # description of it, held as flat segments because a pulse is on or off, and
+  # the gaps are uneven because a recording is not a metronome.
+  points: [0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0]
+  steps: true
+  baseline: 1080
+  height: 320
+  draw: 0.35
+  # Labelled as the log describes it, not as a printout: there is no recording
+  # of this signal in the record, only the words of the monitor who heard it.
+  caption: "ABOUT TWO PULSES A SECOND"
+  axis: "HEARD ON 6, 7 AND 8 JULY 2004"
+  foot: "A diagram of the signal, not a recording"
+  camera:
+    move: hold
 
 - id: s02
   kind: title
@@ -17,6 +33,19 @@
   label: "6 JULY 2004"
   display: "8625 kHz"
   sub: "A pulsing carrier"
+  type:
+    enter: mask
+    label_enter: track
+  camera:
+    move: push
+    amount: 0.045
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
 
 - id: s03
   kind: stat
@@ -25,6 +54,16 @@
   label: "THE RATE"
   value: "2 / s"
   caption: "PULSES, ABOUT TWICE A SECOND"
+  resolve: true
+  env:
+    light:
+      x: 0.5
+      y: 0.36
+      r: 0.7
+      strength: 0.07
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s04
   kind: title
@@ -33,6 +72,21 @@
   label: "BEHIND IT"
   display: "GYU"
   sub: "A Royal Navy station in Gibraltar"
+  type:
+    enter: rise
+  env:
+    light:
+      x: 0.46
+      y: 0.4
+      r: 0.72
+      strength: 0.08
+    horizon:
+      y: 0.66
+      alpha: 0.12
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.4
 
 - id: s05
   kind: spectrum
@@ -41,18 +95,35 @@
   label: "THE NEIGHBOUR"
   at: 0.62
   peak: "8625.5"
-  axis: "kHz"
-  band:
-    from: 0.58
-    to: 0.66
-    label: "GYU, TELETYPE, ALL DAY"
+  axis: "kHz · NOT A RECORDING"
+  bins: 240
+  reveal: true
+  reveal_at: 0.45
+  camera:
+    move: drift
+    amount: 0.018
 
 - id: s06
-  kind: still
+  kind: card
   start: 20.0
   end: 24.8
-  label: "THE DIFFERENCE"
-  text: "GYU was there all day. This was gone by eight that night, half a kilohertz away."
+  label: "THE LOG"
+  title: "Three Day Mystery"
+  authors: "Brian Rogers"
+  venue: "Mystery Signals of the Short Wave"
+  date: "July 2004"
+  # The verdict on the document: it was not the station next door.
+  stamp: "NOT GYU"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.3
+  camera:
+    move: push
+    amount: 0.02
+    parallax: 0.25
 
 - id: s07
   kind: title
@@ -61,6 +132,11 @@
   label: "DAY TWO"
   display: "SLOWER"
   sub: "Same strength, pulse rate falling"
+  type:
+    enter: settle
+  camera:
+    move: push
+    amount: 0.035
 
 - id: s08
   kind: stat
@@ -69,6 +145,10 @@
   label: "THE RATE, DAY TWO"
   value: "1 / 2-3 s"
   caption: "ONE PULSE EVERY TWO OR THREE SECONDS"
+  resolve: true
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s09
   kind: lines
@@ -79,6 +159,19 @@
     - "SOUTH LONDON"
     - "BRISTOL"
     - "GERMANY"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.4
+  env:
+    light:
+      x: 0.5
+      y: 0.34
+      r: 0.78
+      strength: 0.06
 
 - id: s10
   kind: title
@@ -87,6 +180,11 @@
   label: "DAY THREE"
   display: "BACK TO TWO"
   sub: "Then slower again by evening"
+  type:
+    enter: settle
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s11
   kind: stat
@@ -95,20 +193,47 @@
   label: "8 JULY 2004"
   value: "18:30"
   caption: "IT STOPPED"
+  resolve: true
+  # The content is the event: nothing moves on it.
+  camera:
+    move: hold
+  grain: 0.022
 
 - id: s12
-  kind: still
+  kind: trace
   start: 46.4
   end: 51.4
   label: "THE ANALYSIS"
-  text: "Two pulses, joined at the edge: the tap noise is where they meet."
+  # Two pulses, joined at the edge: the tap noise sits in the seam between them.
+  points: [0, 1, 1, 0.34, 1, 1, 0]
+  steps: true
+  baseline: 1120
+  height: 300
+  draw: 0.58
+  caption: "TWO PULSES, JOINED AT THE EDGE"
+  axis: "AS THE ANALYST DESCRIBED IT"
+  foot: "A diagram of the two pulses, not a recording"
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s13
-  kind: still
+  kind: figure
   start: 51.4
   end: 55.6
-  label: "THE VERDICT"
-  text: "The analyst who studied it said he found them a real mystery."
+  # The one human presence in the film: the analyst at his desk, after the
+  # signal has gone. He is here because this is the line where the record stops
+  # being a signal and becomes somebody's judgement about it.
+  label: "ENIGMA 2000, 2004"
+  scene: dark
+  pose: seated
+  x: 0.44
+  height: 440
+  ground: 1420
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
 
 - id: s14
   kind: finale
@@ -118,3 +243,13 @@
     - "THE PULSES STOPPED"
     - "THE CARRIER CAME BACK EMPTY"
   note: "ep029 · ENIGMA log, July 2004"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02
