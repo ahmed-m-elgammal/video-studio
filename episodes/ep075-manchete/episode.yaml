@@ -1,0 +1,46 @@
+# ep075: TV Manchete, São Paulo, 11 December 1998.
+# Every value here is read by the renderer and the publisher.
+
+number: 75
+slug: manchete
+title: "Eight Hours"
+
+description: |
+  On 11 December 1998 the staff of TV Manchete in São Paulo walked into their own transmission tower and took the network off the air for about eight hours. They had not been paid since September. A Brazilian concession is revoked if a station stays dark more than forty-eight hours, so the same people who took the signal were the ones keeping it alive. By May the network had been sold, and the debt went with the concession.
+
+tags:
+  - rede manchete
+  - brazil 1998
+  - tv manchete
+  - broadcast intrusion
+  - sao paulo
+  - labour dispute
+  - folha de sao paulo
+  - television history
+  - media history
+  - science documentary
+
+sources:
+  - folha-1998-12-14
+  - folha-1998-12-24
+  - folha-cronologia
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 075"
+  right: "EIGHT HOURS"
+
+thumbnail: ""

@@ -1,0 +1,47 @@
+# ep076: Arutz Sheva, Channel Seven, convicted in Jerusalem, 20 October 2003.
+# Every value here is read by the renderer and the publisher.
+
+number: 76
+slug: channel-seven
+title: "Channel Seven"
+
+description: |
+  For four years Arutz Sheva, Channel Seven, broadcast across Israel from a ship and from hilltop sites in the West Bank without a licence. The ship was the argument. The court found the broadcasts came from the land and from inside the coastal waters, convicted ten people, and fined them almost two hundred thousand dollars. In 2006 a ministerial pardon erased four of the convictions, so that the men could bid for a licence.
+
+tags:
+  - arutz sheva
+  - channel 7
+  - israel 2003
+  - pirate radio
+  - broadcast intrusion
+  - jerusalem magistrates court
+  - west bank
+  - offshore radio
+  - media law
+  - science documentary
+
+sources:
+  - arutz-judgment
+  - haaretz-2003
+  - inn-2003
+  - ynet-pardon
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 076"
+  right: "CHANNEL SEVEN"
+
+thumbnail: ""

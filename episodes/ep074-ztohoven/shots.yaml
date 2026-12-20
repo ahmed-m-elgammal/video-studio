@@ -1,0 +1,89 @@
+# ep074 · ten shots over 60 seconds, one per narration line.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 2.8
+  from: 0
+  to: 3
+  settle: 0.5
+  unit: "YEARS"
+
+- id: s02
+  kind: stat
+  start: 2.8
+  end: 9.5
+  label: "THE CHARGE"
+  value: "3 YEARS"
+  caption: "SPREADING A FALSE ALARM"
+
+- id: s03
+  kind: title
+  start: 9.5
+  end: 17.3
+  label: "17 JUNE 2007"
+  display: "PANORAMA"
+  sub: "Czech Television, morning programme"
+
+- id: s04
+  kind: lines
+  start: 17.3
+  end: 24.4
+  label: "THE INTRUSION"
+  rows:
+    - "SEVEN ARTISTS"
+    - "ONE CAMERA FEED"
+    - "A MUSHROOM CLOUD"
+
+- id: s05
+  kind: still
+  start: 24.4
+  end: 29.2
+  label: "WHAT VIEWERS SAW"
+  text: "A nuclear explosion over the Giant Mountains, in the middle of a holiday forecast."
+
+- id: s06
+  kind: stat
+  start: 29.2
+  end: 36.6
+  label: "WHAT THE PROSECUTOR ASKED FOR"
+  value: "200 HOURS"
+  caption: "OF COMMUNITY SERVICE"
+
+- id: s07
+  kind: card
+  start: 36.6
+  end: 44.4
+  label: "THE RULING"
+  title: "Okresní soud, Trutnov"
+  authors: "Scaremongering, Article 199"
+  venue: "Seven defendants"
+  date: "25 March 2008"
+  stamp: "NOT GUILTY"
+
+- id: s08
+  kind: timeline
+  start: 44.4
+  end: 51.4
+  label: "THE CASE"
+  ticks: 3
+  from_label: "2007"
+  to_label: "2009"
+  note: "OVERTURNED, THEN REDUCED"
+
+- id: s09
+  kind: stat
+  start: 51.4
+  end: 56.6
+  label: "THE OUTCOME"
+  value: "NO PENALTY"
+  caption: "NO OFFENCE FOUND"
+
+- id: s10
+  kind: finale
+  start: 56.6
+  end: 60.0
+  rows:
+    - "THE EXPLOSION WAS FAKE"
+    - "THE PANIC NEVER HAPPENED"
+  note: "ep074 · IRIS 2008-5, ČT24 2009"
