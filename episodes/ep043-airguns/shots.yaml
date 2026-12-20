@@ -12,8 +12,8 @@
   start: 0.0
   end: 3.2
   label: "THE RECORDING"
-  value: "over 3,000 km"
-  caption: "AIRGUN PULSES AT THE MID-ATLANTIC MOORINGS"
+  value: "3,000"
+  caption: "KILOMETRES: THE AIRGUN PULSES AT THE MOORINGS"
   resolve: true
   bar:
     # 6.9-10.4 km against 3,000 km: the permit's zone at the same scale as the
@@ -41,7 +41,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   env:
     # A measuring rule: the shot is about the instrument and where it sat.
     ticks:
@@ -136,8 +136,8 @@
   start: 35.2
   end: 41.6
   label: "THE MITIGATION ZONE"
-  value: "6.9-10.4 km"
-  caption: "MODELLED DISTANCE TO 160 dB, 6,600 CUBIC INCHES"
+  value: "6.9-10.4"
+  caption: "KILOMETRES TO 160 dB, MODELLED, 6,600 CUBIC INCHES"
   resolve: true
   camera:
     move: push
@@ -184,7 +184,7 @@
   label: "THE DOCUMENT"
   title: "Low-frequency whale and seismic airgun sounds recorded in the mid-Atlantic Ocean"
   authors: "Nieukirk · Stafford · Mellinger · Dziak · Fox"
-  venue: "Journal of the Acoustical Society of America 115 (4), 1832"
+  venue: "JASA 115 (4), 1832"
   date: "April 2004"
   stamp: "MEASURED"
   paper: true

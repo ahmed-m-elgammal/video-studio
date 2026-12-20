@@ -7,16 +7,16 @@
 # analyst is in it once, at the desk where the record was read.
 
 - id: s01
-  kind: lines
+  kind: title
   start: 0.0
   end: 3.2
-  label: "WHAT THE RECORD SAID"
-  rows:
-    - "THE SIGNATURE OF A VOLCANO"
-    - "AND NO VOLCANO"
+  # The kicker is the first half of the contradiction and the display line is
+  # the second, so the frame states it before the voice does.
+  label: "THE SIGNATURE OF A VOLCANO"
+  display: "AND NO VOLCANO"
   type:
-    enter: rise
-    stagger: 0.18
+    enter: cut
+    label_enter: cut
   camera:
     move: push
     amount: 0.025

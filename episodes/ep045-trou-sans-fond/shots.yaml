@@ -29,7 +29,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   env:
     light:
       x: 0.5
@@ -52,8 +52,8 @@
   start: 10.0
   end: 16.2
   label: "THE SIGNAL"
-  value: "85 s / 45 s"
-  caption: "NORTH TRIAD, THEN SOUTH"
+  value: "85 s"
+  caption: "ON THE NORTH TRIAD; 45 SECONDS ON THE SOUTH"
   resolve: true
   camera:
     move: push
@@ -139,7 +139,7 @@
   label: "THE DOCUMENT"
   title: "Hydroacoustic signals recorded by CTBTO network suggest a possible submarine landslide in Trou Sans Fond Canyon, offshore Ivory Coast, March 2024"
   authors: "Ingale · Parnell-Turner · Fan · Talling · Neasham"
-  venue: "Seismological Research Letters 96 (4)"
+  venue: "Seismological Research Letters 96"
   date: "26 March 2025"
   stamp: "LIKELY"
   paper: true

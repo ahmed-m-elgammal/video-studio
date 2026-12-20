@@ -41,7 +41,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   env:
     light:
       x: 0.5
@@ -121,8 +121,8 @@
   start: 35.6
   end: 41.6
   label: "THE RANGE"
-  value: "18,000 km"
-  caption: "NEARLY HALFWAY ROUND THE EARTH"
+  value: "18,000"
+  caption: "KILOMETRES, NEARLY HALFWAY ROUND THE EARTH"
   resolve: true
   camera:
     move: push
@@ -151,7 +151,7 @@
   label: "THE DOCUMENT"
   title: "The Heard Island Feasibility Test"
   authors: "Munk · Spindel · Baggeroer · Birdsall"
-  venue: "Journal of the Acoustical Society of America 96 (4), 2330-2342"
+  venue: "JASA 96 (4), 2330-2342"
   date: "October 1994"
   stamp: "FEASIBLE"
   paper: true

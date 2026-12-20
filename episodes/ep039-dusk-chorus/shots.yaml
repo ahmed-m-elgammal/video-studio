@@ -14,9 +14,12 @@
   display: "THE DEEP OCEAN"
   sub: "A band of noise about a kilohertz wide"
   type:
+    # The hook lands inside the first third of a second: a slow mask on the
+    # opening line is a grey smudge exactly when the frame has to hold someone.
     enter: mask
+    dur: 0.06
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   env:
     # Dusk over open water: the light sits on the horizon and the sea is the
     # dark mass in front of it.
@@ -134,12 +137,16 @@
     amount: 0.012
 
 - id: s08
-  kind: stat
+  kind: lines
   start: 39.6
   end: 45.4
   label: "THE OLD ANSWER"
-  value: "RULED OUT"
-  caption: "NOT A MIGRATING SCATTERING LAYER"
+  rows:
+    - "THE MIGRATING LAYER"
+    - "IS NOT THE SOURCE"
+  type:
+    enter: rise
+    stagger: 0.16
   camera:
     move: hold
 

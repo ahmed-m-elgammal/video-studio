@@ -39,7 +39,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   env:
     light:
       x: 0.5
@@ -112,16 +112,21 @@
     amount: 0.014
 
 - id: s07
-  kind: progress
+  kind: figure
   start: 35.0
   end: 40.6
-  label: "THE SMALL ONES"
-  segments: 8
-  caption: "TRACKING THE LEADING EDGE OF A FLOW"
-  foot: "Water trapped under the flow, flashing to steam as the lava advanced"
+  # The people who looked: every bang timed and placed, then matched against the
+  # lava mapped on the bottom.
+  label: "THE SMALL ONES, TRACKED"
+  scene: desk
+  pose: seated
+  x: 0.38
+  height: 380
+  ground: 1330
   camera:
     move: drift
-    amount: 0.012
+    amount: 0.018
+    parallax: 0.3
 
 - id: s08
   kind: spectrum
@@ -160,8 +165,8 @@
   end: 57.0
   label: "THE DOCUMENT"
   title: "Explosive processes during the 2015 eruption of Axial Seamount, as recorded by seafloor hydrophones"
-  authors: "Caplan-Auerbach · Dziak · Haxel · Bohnenstiehl · Garcia"
-  venue: "Geochemistry, Geophysics, Geosystems 18 (4), 1761-1774"
+  authors: "Caplan-Auerbach and four others"
+  venue: "G3 18 (4), 1761-1774"
   date: "12 April 2017"
   stamp: "PARTLY EXPLAINED"
   paper: true

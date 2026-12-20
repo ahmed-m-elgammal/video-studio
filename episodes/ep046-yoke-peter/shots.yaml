@@ -13,8 +13,9 @@
   label: "LAST TRANSMISSION, 0951"
   display: "DID YOU GET MY —"
   type:
-    enter: mask
-    label_enter: track
+    # On the first frame the sentence is simply there.
+    enter: cut
+    label_enter: cut
   # The content is already the event: nothing moves.
   camera:
     move: hold
@@ -36,8 +37,8 @@
   start: 8.2
   end: 12.4
   label: "WHERE IT ENDED"
-  value: "A WINDOW CORNER"
-  caption: "THE SKIN FAILED IN FATIGUE"
+  value: "FATIGUE"
+  caption: "AT THE CORNER OF A WINDOW"
   camera:
     move: push
     amount: 0.02
@@ -187,18 +188,33 @@
     amount: 0.015
 
 - id: s13
-  kind: timeline
+  kind: card
   start: 51.0
   end: 54.8
-  label: "THREE MONTHS"
-  ticks: 11
-  head: true
-  from_label: "10 JAN 1954"
-  to_label: "8 APR 1954"
-  note: "NAPLES"
+  # The report the film has been quoting since the first line, on the frame
+  # where the second aeroplane is named.
+  label: "THE DOCUMENT"
+  title: "Report of the Court of Inquiry into the Accidents to Comet G-ALYP and Comet G-ALYY"
+  authors: "Court of Inquiry, Civil Aviation"
+  venue: "Ministry of Transport, HMSO"
+  date: "1955"
+  stamp: "FATIGUE"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
   camera:
-    move: drift
-    amount: 0.012
+    move: pull
+    amount: 0.02
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.46
+      r: 0.6
+      strength: 0.07
 
 - id: s14
   kind: finale

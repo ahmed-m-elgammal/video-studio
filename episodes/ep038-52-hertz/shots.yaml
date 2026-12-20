@@ -42,7 +42,7 @@
   type:
     enter: mask
     label_enter: track
-    stagger: 0.14
+    stagger: 0.08
   camera:
     move: push
     amount: 0.045
@@ -123,8 +123,8 @@
   start: 27.6
   end: 33.6
   label: "ONE SEASON'S TRACK"
-  value: "11,062 km"
-  caption: "THE LONGEST OF THE TWELVE; THE SHORTEST WAS 708 KM"
+  value: "11,062"
+  caption: "KILOMETRES, THE LONGEST OF THE TWELVE; THE SHORTEST WAS 708"
   resolve: true
   camera:
     move: push
