@@ -41,11 +41,11 @@
   end: 14.2
   # The room: four people, a Spectrum, and a desk.
   label: "THE ROOM"
-  scene: desk
+  scene: dark
   pose: seated
-  x: 0.52
+  x: 0.5
   height: 430
-  ground: 1330
+  ground: 1400
   camera:
     move: drift
     amount: 0.016
