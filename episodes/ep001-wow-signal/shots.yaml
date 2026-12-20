@@ -128,7 +128,10 @@
   label: "SIGNAL TO NOISE"
   value: "×30"
   caption: "THE BACKGROUND NOISE"
-  resolve: true
+  # Off deliberately. The roll starts each digit three above its target, so
+  # this figure reads ×63 and then ×33 before it settles. On a measured ratio
+  # that is a wrong number held long enough to screenshot, not an animation.
+  resolve: false
   bar:
     value: 1.0
     note: "U, the peak value, is 30 to 31 times the noise"
