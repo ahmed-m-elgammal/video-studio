@@ -20,7 +20,7 @@ Every story has to clear one test before it gets written: **would a channel in t
 
 ## The records
 
-Eighty-five films, sixty seconds each. Each opens on one number and closes on the split between what was recorded and what was claimed about it.
+Eighty-four films, sixty seconds each. Each opens on one number and closes on the split between what was recorded and what was claimed about it.
 
 - **ep001 · The Wow! Signal** — opens on *72 seconds.* — closes on *The record stands. The signal does not.*
 - **ep002 · UVB-76: The Buzzer** — opens on *4625 kilohertz.* — closes on *The buzz continues. The doomsday story does not.*
@@ -105,7 +105,6 @@ Eighty-five films, sixty seconds each. Each opens on one number and closes on th
 - **ep081 · One Hundred and Eighty-Four** — opens on *One hundred and eighty-four songs.* — closes on *The songs are counted. Why there are so many is not settled.*
 - **ep082 · The Alphabet** — opens on *Eight thousand seven hundred and nineteen.* — closes on *The structure is in the paper. The alphabet is in the headline.*
 - **ep083 · The Clicking Chest** — opens on *Nineteen thirty-seven.* — closes on *The click is on tape. What it was, the title still asks.*
-- **ep084 · A Loud Splashing Sound** — opens on *Almost two weeks.* — closes on *The sound is in the record. The cause never was.*
 - **ep085 · One Hundred Milliseconds** — opens on *Under one hundred milliseconds.* — closes on *The call is documented. The bird is not named.*
 
 The unit is an episode. An episode is a folder. Everything about it lives in that folder and nothing about any other episode does: the narration, the timings, the shot list, the sources, the render. To make the next film you copy the shape of the last one and change the story. Nothing else in the repo moves.

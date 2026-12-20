@@ -14,7 +14,7 @@ Source: W. A. Watkins, M. A. Daher, J. E. George and D. Rodriguez, "Twelve years
 tracking 52-Hz whale calls from a unique source in the North Pacific", Deep-Sea
 Research Part I: Oceanographic Research Papers 51 (2004) 1889-1901.
 
-URL: https://doi.org/10.1016/j.dsr.2004.08.006
+URL: https://www.sciencedirect.com/science/article/abs/pii/S0967063704001682
 
 ### watkins-abstract
 
