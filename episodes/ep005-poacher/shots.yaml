@@ -1,9 +1,11 @@
 # ep005 · eleven shots over 60 seconds, one per narration line.
 # Times are the cut points. The look is scripts/scene_template.html.
 #
-# The hook is the page: a five-figure header, read ten times, which is the one
-# artefact that tells you what this thing was in half a second. The frequency
-# count rides above it. The Listener appears once, at 51.0, on the line about
+# The hook is the page: the same five digits filling the field, which is the one
+# artefact that tells you what this thing was in half a second. The field is
+# texture, not a count, because the line under it is about frequencies and the
+# header's ten readings are a different fact, landed later as a number. The
+# Listener appears once, at 51.0, on the line about
 # nobody ever being named: the film's last human fact is a person listening to
 # something that was never explained to them.
 
@@ -12,11 +14,15 @@
   start: 0.0
   end: 2.8
   # The narration says the frequency count, so the eyebrow names what is drawn
-  # instead of saying the sentence back at it.
+  # instead of saying the sentence back at it. Thirty copies fill the field and
+  # run past a glance, so nothing here can be counted against seventeen, and the
+  # header's ten readings are not shown here at all. The block lands whole, so
+  # the wall is there at 0.3 s and not a single row of it.
   label: "THE SAME FIVE DIGITS"
-  text: "87383 87383 87383 87383 87383 87383 87383 87383 87383 87383"
+  text: "87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383 87383"
   type:
     enter: cut
+    stagger: 0
   camera:
     move: push
     amount: 0.03
