@@ -992,6 +992,15 @@ function shotSpectrum(s, p) {
       size: 28, family: MONO, tracking: 4, color: COL.dim, align: "center",
     });
   }
+  /* `foot`: a plain statement of what the picture is. A drawn floor is a
+     diagram of a band, not a recording of one, and the frame has to say so. */
+  if (s.foot) {
+    const footText = String(s.foot).toUpperCase();
+    const footSize = fitSize(footText, W - 180, 26, { family: MONO, tracking: 4 });
+    text(footText, x0, base + 252, {
+      size: footSize, family: MONO, tracking: 4, color: COL.dim, alpha: appear(p, 0.3),
+    });
+  }
   if (s.band) {
     const bx0 = x0 + (x1 - x0) * (s.band.from || 0.2);
     const bx1 = x0 + (x1 - x0) * (s.band.to || 0.8);

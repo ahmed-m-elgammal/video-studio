@@ -116,6 +116,8 @@
   reveal: true
   reveal_at: 0.4
   bins: 240
+  # The floor is drawn, not measured. Say it on the frame.
+  foot: "A diagram of the band, not a recording of it"
   band:
     from: 0.34
     to: 0.66
