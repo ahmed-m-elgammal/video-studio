@@ -74,15 +74,15 @@
   end: 56.0
   label: "WHAT THE RECORD HOLDS"
   rows:
-    - "THREE NIGHTS OF IMAGERY"
-    - "ONE SHIP'S ACCOUNT"
-    - "ONE CHANCE ENCOUNTER, EVER"
+    - "A FLASH LASTS A SECOND"
+    - "THIS GLOWED FOR THREE NIGHTS"
+    - "UNIFORM, HORIZON TO HORIZON"
 
 - id: s10
   kind: finale
   start: 56.0
   end: 60.0
   rows:
-    - "THE GLOW IS RECORDED"
-    - "WHAT MAKES IT IS NOT"
+    - "THE GLOW STANDS"
+    - "THE SEA SPARKLE DOES NOT"
   note: "ep066 · PNAS 102, 2005"

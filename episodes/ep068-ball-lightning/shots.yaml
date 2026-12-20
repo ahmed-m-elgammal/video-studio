@@ -77,7 +77,7 @@
   start: 50.0
   end: 56.0
   label: "WHAT IT DOES NOT DO"
-  text: "It fits the idea that lightning vaporises the ground. It does not prove it."
+  text: "Silicon, iron and calcium are soil, not air. The glow carried all three."
 
 - id: s10
   kind: finale
@@ -85,5 +85,5 @@
   end: 60.0
   rows:
     - "THE SPECTRUM STANDS"
-    - "THE THEORY DOES NOT"
+    - "THE BALL OF AIR DOES NOT"
   note: "ep068 · Phys. Rev. Lett. 112, 2014"
