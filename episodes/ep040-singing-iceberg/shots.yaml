@@ -1,22 +1,35 @@
 # ep040 · eleven shots over 60 seconds, one per narration line.
 # The number that carries the film is 16 hours: one tremor episode.
+#
+# The hook is the contradiction. A block of ice produced the exact signature a
+# volcano produces, and there was no volcano: the film opens on that pair of
+# statements and lets the sixteen hours arrive as the explanation of it. The
+# analyst is in it once, at the desk where the record was read.
 
 - id: s01
-  kind: counter
+  kind: title
   start: 0.0
   end: 3.2
-  from: 0
-  to: 16
-  settle: 0.55
-  unit: "HOURS"
+  # The kicker is the first half of the contradiction and the display line is
+  # the second, so the frame states it before the voice does.
+  label: "THE SIGNATURE OF A VOLCANO"
+  display: "AND NO VOLCANO"
+  type:
+    enter: cut
+    label_enter: cut
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s02
-  kind: title
+  kind: stat
   start: 3.2
   end: 9.4
-  label: "ANTARCTICA"
-  display: "NEUMAYER BASE"
-  sub: "Dronning Maud Land, East Antarctica"
+  label: "ONE EPISODE"
+  value: "16 HOURS"
+  caption: "ON THE SEISMOGRAPHS OF NEUMAYER BASE"
+  camera:
+    move: hold
 
 - id: s03
   kind: stat
@@ -25,6 +38,9 @@
   label: "FROM THE SOURCE"
   value: "820 km"
   caption: "HOW FAR THE TREMOR WAS RECORDED"
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s04
   kind: spectrum
@@ -32,12 +48,18 @@
   end: 20.8
   label: "WHAT IT LOOKED LIKE"
   at: 0.28
-  peak: "0.5-6 Hz"
+  peak: "6 Hz"
   axis: "FREQUENCY"
+  foot: "A diagram of the spectrum, not a recording of it."
+  bins: 200
+  reveal: true
   band:
     from: 0.16
     to: 0.44
-    label: "MORE THAN 30 OVERTONES"
+    label: "FUNDAMENTALS, 0.5 TO 6 HZ"
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s05
   kind: lines
@@ -46,14 +68,31 @@
   label: "THE VOLCANO SIGNATURE"
   rows:
     - "NARROW PEAKS"
-    - "FREQUENCY GLIDING"
+    - "A PITCH THAT SLIDES"
+    - "MORE THAN 30 OVERTONES"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s06
-  kind: still
+  kind: figure
   start: 26.4
   end: 32.0
-  label: "NO VOLCANO"
-  text: "The same spectrogram a volcano makes. A source that was moving across the coast instead."
+  # The one human presence: the analyst at the desk with the record, working
+  # out that the thing that made it was moving.
+  label: "IT WAS TRAVELLING"
+  scene: desk
+  pose: seated
+  x: 0.34
+  height: 380
+  ground: 1330
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.3
 
 - id: s07
   kind: progress
@@ -61,8 +100,11 @@
   end: 37.2
   label: "FREQUENCY-WAVENUMBER ANALYSIS"
   segments: 4
-  caption: "THE SOURCE IS TRAVELLING"
+  caption: "THE SOURCE WAS MOVING"
   foot: "A single moving source explains the array's readings"
+  camera:
+    move: push
+    amount: 0.02
 
 - id: s08
   kind: title
@@ -71,6 +113,22 @@
   label: "THE SOURCE"
   display: "ICEBERG B-09A"
   sub: "Travelling along the coast of eastern Antarctica"
+  type:
+    enter: mask
+    label_enter: track
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.78
+      strength: 0.08
+    horizon:
+      y: 0.72
+      alpha: 0.1
+  camera:
+    move: push
+    amount: 0.035
+    parallax: 0.35
 
 - id: s09
   kind: lines
@@ -80,6 +138,12 @@
   rows:
     - "FLUID FLOW INSIDE THE ICE"
     - "TUNNELS AND CREVASSES"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s10
   kind: card
@@ -91,6 +155,22 @@
   venue: "Science 310 (5752), 1299"
   date: "25 November 2005"
   stamp: "PROBABLE SOURCE"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: pull
+    amount: 0.025
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.46
+      r: 0.6
+      strength: 0.07
 
 - id: s11
   kind: finale
@@ -100,3 +180,12 @@
     - "THE TREMOR IS ON THE RECORD"
     - "WHAT SINGS INSIDE IT IS A GUESS"
   note: "ep040 · Science 310, 2005"
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

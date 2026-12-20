@@ -1,22 +1,63 @@
 # ep041 · eleven shots over 60 seconds, one per narration line.
 # The number that carries the film is 57 hertz.
+#
+# The hook is the choice of frequency: a tone put deliberately between the two
+# mains hums, so that it could be picked out of the noise of the whole planet.
+# The film opens on that notch and then goes out to the ocean and the range.
 
 - id: s01
-  kind: counter
+  kind: spectrum
   start: 0.0
   end: 3.0
-  from: 0
-  to: 57
-  settle: 0.5
-  unit: "HERTZ"
+  label: "JANUARY 1991"
+  # A tone with a place kept clear for it on both sides.
+  at: 0.5
+  peak: "57 Hz"
+  axis: "FREQUENCY"
+  foot: "A diagram of the frequency, not a recording of it."
+  bins: 200
+  band:
+    from: 0.42
+    to: 0.58
+    label: "THE TONE"
+  env:
+    light:
+      x: 0.5
+      y: 0.5
+      r: 0.7
+      strength: 0.06
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.3
 
 - id: s02
   kind: title
   start: 3.0
   end: 9.6
-  label: "JANUARY 1991"
+  label: "THE SOUTHERN INDIAN OCEAN"
   display: "HEARD ISLAND"
-  sub: "Southern Indian Ocean, 50 km from the source array"
+  sub: "Fifty kilometres from the source array"
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  env:
+    light:
+      x: 0.5
+      y: 0.6
+      r: 0.7
+      strength: 0.09
+    horizon:
+      y: 0.62
+      alpha: 0.12
+    mass:
+      y: 0.82
+      edge: 0.14
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.4
 
 - id: s03
   kind: stat
@@ -25,31 +66,42 @@
   label: "THE SOURCE"
   value: "221 dB"
   caption: "AT ONE METRE, FIVE SOURCES AT A TIME"
-  bar:
-    value: 1.0
-    note: "Ten sources on the array; five fired together"
+  camera:
+    move: push
+    amount: 0.02
 
 - id: s04
-  kind: spectrum
+  kind: lines
   start: 16.4
   end: 22.4
-  label: "THE FREQUENCY"
-  at: 0.44
-  peak: "57 Hz"
-  axis: "CHOSEN TO MISS 50 AND 60 HZ MAINS HUM"
-  band:
-    from: 0.38
-    to: 0.5
-    label: "THE TONE"
+  label: "WHY FIFTY-SEVEN"
+  rows:
+    - "CLEAR OF 50 HZ"
+    - "CLEAR OF 60 HZ"
+    - "IN BETWEEN THE MAINS HUM"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s05
-  kind: progress
+  kind: figure
   start: 22.4
   end: 28.8
+  # The one human presence: a listening site, one of sixteen, waiting for a
+  # sound that left the southern Indian Ocean.
   label: "SIXTEEN SITES"
-  segments: 16
-  caption: "ATLANTIC · PACIFIC · INDIAN · SOUTHERN"
-  foot: "Set up by scientists in six countries, alongside US Navy stations"
+  scene: dark
+  pose: seated
+  x: 0.62
+  height: 400
+  ground: 1440
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.3
 
 - id: s06
   kind: stat
@@ -58,16 +110,20 @@
   label: "TRAVEL TIME"
   value: "3.5 h"
   caption: "BERMUDA AND WHIDBEY ISLAND, BOTH AT 18 MM"
+  camera:
+    move: push
+    amount: 0.02
 
 - id: s07
-  kind: timeline
+  kind: stat
   start: 35.6
   end: 41.6
   label: "THE RANGE"
-  ticks: 18
-  from_label: "HEARD ISLAND"
-  to_label: "18,000 km"
-  note: "NEARLY HALFWAY ROUND"
+  value: "18,000"
+  caption: "KILOMETRES, NEARLY HALFWAY ROUND THE EARTH"
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s08
   kind: lines
@@ -78,6 +134,12 @@
     - "35 TRANSMISSIONS"
     - "10-METRE SEAS"
     - "ARRAY LOST"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s09
   kind: card
@@ -86,16 +148,41 @@
   label: "THE DOCUMENT"
   title: "The Heard Island Feasibility Test"
   authors: "Munk · Spindel · Baggeroer · Birdsall"
-  venue: "Journal of the Acoustical Society of America 96 (4), 2330-2342"
+  venue: "JASA 96 (4), 2330-2342"
   date: "October 1994"
   stamp: "FEASIBLE"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: pull
+    amount: 0.025
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.46
+      r: 0.6
+      strength: 0.07
 
 - id: s10
-  kind: still
+  kind: lines
   start: 52.4
   end: 57.2
   label: "WHAT FOLLOWED"
-  text: "Acoustic Thermometry of Ocean Climate ran from 1996. The transmissions formally ended in 2006, when the marine mammal permits that allowed them expired."
+  rows:
+    - "1996 · ATOC BEGINS"
+    - "2006 · THE PERMITS EXPIRE"
+    - "THE TRANSMISSIONS STOP"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s11
   kind: finale
@@ -105,3 +192,12 @@
     - "THE SOUND CROSSED THE PLANET"
     - "THE THERMOMETER STOPPED IN 2006"
   note: "ep041 · JASA 96, 1994 · ATOC 1996-2006"
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

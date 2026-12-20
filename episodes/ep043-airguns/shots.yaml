@@ -1,15 +1,34 @@
 # ep043 · eleven shots over 60 seconds, one per narration line.
-# The number that carries the film is 3,000 km, set against a mitigation distance
-# measured in single kilometres.
+# The number that carries the film is 3,000 km, set against a mitigation
+# distance measured in single kilometres.
+#
+# The hook is the disproportion, drawn to scale. The whole width of the frame is
+# the distance the airguns were recorded from; the permit's 160-decibel line is
+# the red sliver at the left of it. A viewer can see the size of the gap before
+# a word of it is spoken.
 
 - id: s01
-  kind: counter
+  kind: stat
   start: 0.0
   end: 3.2
-  from: 0
-  to: 3000
-  settle: 0.6
-  unit: "KILOMETRES"
+  label: "THE RECORDING"
+  value: "3,000"
+  caption: "KILOMETRES: THE AIRGUN PULSES AT THE MOORINGS"
+  bar:
+    # 6.9-10.4 km against 3,000 km: the permit's zone at the same scale as the
+    # distance the same pulses were recorded over.
+    value: 0.0033
+    note: "The permit's 160 dB line: 6.9 to 10.4 km"
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.7
+      strength: 0.06
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.3
 
 - id: s02
   kind: title
@@ -18,6 +37,25 @@
   label: "FEBRUARY 1999"
   display: "THE MID-ATLANTIC RIDGE"
   sub: "Six autonomous hydrophones, moored to listen for whales"
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  env:
+    # A measuring rule: the shot is about the instrument and where it sat.
+    ticks:
+      y: 0.7
+      count: 36
+      alpha: 0.1
+    light:
+      x: 0.5
+      y: 0.36
+      r: 0.72
+      strength: 0.07
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.35
 
 - id: s03
   kind: lines
@@ -25,10 +63,16 @@
   end: 17.2
   label: "TWO YEARS OF TAPE"
   rows:
-    - "BLUE WHALE · 18 Hz MOAN"
-    - "FIN WHALE · 22 Hz PULSES"
-    - "MINKE-LIKE · 30 Hz TRAIN"
-    - "A DOWNSWEEP ABOVE 30 Hz"
+    - "BLUE WHALE · 18 HZ MOAN"
+    - "FIN WHALE · 22 HZ PULSES"
+    - "MINKE-LIKE · 30 HZ TRAIN"
+    - "A DOWNSWEEP ABOVE 30 HZ"
+  type:
+    enter: rise
+    stagger: 0.1
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s04
   kind: spectrum
@@ -38,18 +82,32 @@
   at: 0.2
   peak: "AIRGUN"
   axis: "LOW FREQUENCY, EVERY SUMMER"
+  foot: "A diagram of where it arrived, not a recording of it."
+  bins: 220
+  reveal: true
   band:
     from: 0.1
     to: 0.34
     label: "SURVEY BAND"
+  camera:
+    move: drift
+    amount: 0.018
 
 - id: s05
-  kind: stat
+  kind: lines
   start: 23.0
   end: 29.0
-  label: "DISTANCE FROM THE MOORINGS"
-  value: "over 3,000 km"
-  caption: "RECORDED FREQUENTLY, PARTICULARLY IN SUMMER"
+  label: "THE MOORINGS HEARD THEM"
+  rows:
+    - "RECORDED FREQUENTLY"
+    - "PARTICULARLY IN SUMMER"
+    - "FROM OVER 3,000 KM"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s06
   kind: title
@@ -58,33 +116,64 @@
   label: "THE SOURCE"
   display: "36 AIRGUNS"
   sub: "A towed array, fired at the seabed to image the rock below"
+  type:
+    enter: mask
+    label_enter: track
+  env:
+    light:
+      x: 0.5
+      y: 0.42
+      r: 0.7
+      strength: 0.07
+  camera:
+    move: push
+    amount: 0.035
+    parallax: 0.3
 
 - id: s07
   kind: stat
   start: 35.2
   end: 41.6
   label: "THE MITIGATION ZONE"
-  value: "6.9-10.4 km"
-  caption: "MODELLED DISTANCE TO 160 dB, 6,600 CUBIC INCHES"
-  bar:
-    value: 0.35
-    note: "The 180-dB shutdown radius was modelled at 1.1 to 1.7 km"
+  value: "6.9-10.4"
+  caption: "KILOMETRES TO 160 dB, MODELLED, 6,600 CUBIC INCHES"
+  camera:
+    move: push
+    amount: 0.02
 
 - id: s08
-  kind: still
+  kind: lines
   start: 41.6
   end: 47.0
   label: "WHAT THAT LINE DOES"
-  text: "Inside it the survey powers down or shuts down for marine mammals. The zone is calculated from a model of the array, not from a measurement of the ocean."
+  rows:
+    - "INSIDE IT, THE SURVEY SHUTS DOWN"
+    - "FOR MARINE MAMMALS"
+    - "180 dB AT 1.1 TO 1.7 KM"
+    - "THE ZONE IS MODELLED, NOT MEASURED"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s09
-  kind: progress
+  kind: figure
   start: 47.0
   end: 52.6
-  label: "WHAT ARRIVED INSTEAD"
-  segments: 3
-  caption: "THE SAME PULSES, 3,000 KILOMETRES AWAY"
-  foot: "Recorded frequently, summer after summer, on six moored hydrophones"
+  # The one human presence: the moorings were put there by somebody, to listen
+  # for whales, and what they heard was the survey.
+  label: "THE MOORINGS"
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 400
+  ground: 1440
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.3
 
 - id: s10
   kind: card
@@ -93,9 +182,25 @@
   label: "THE DOCUMENT"
   title: "Low-frequency whale and seismic airgun sounds recorded in the mid-Atlantic Ocean"
   authors: "Nieukirk · Stafford · Mellinger · Dziak · Fox"
-  venue: "Journal of the Acoustical Society of America 115 (4), 1832"
+  venue: "JASA 115 (4), 1832"
   date: "April 2004"
   stamp: "MEASURED"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.35
+  camera:
+    move: pull
+    amount: 0.02
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.46
+      r: 0.6
+      strength: 0.07
 
 - id: s11
   kind: finale
@@ -105,3 +210,12 @@
     - "THE PERMIT DRAWS TEN KILOMETRES"
     - "THE OCEAN CARRIED IT THREE THOUSAND"
   note: "ep043 · JASA 115, 2004 · Federal Register 2013"
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

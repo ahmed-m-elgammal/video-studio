@@ -1,22 +1,57 @@
 # ep044 · eleven shots over 60 seconds, one per narration line.
 # The number that carries the film is 22,000 explosions.
+#
+# The hook is the count. There is nothing in this record a viewer can picture -
+# the eruption is 1,700 metres under water, 500 kilometres offshore, and the
+# only witness was two hydrophones on the sea floor - so the film opens on the
+# number itself, held over the dark of the bottom, and gives the place second.
 
 - id: s01
-  kind: counter
+  kind: stat
   start: 0.0
   end: 3.4
-  from: 0
-  to: 22000
-  settle: 0.6
-  unit: "EXPLOSIONS"
+  label: "AUGUST 2015"
+  value: "22,000"
+  caption: "EXPLOSIONS COUNTED ON THE SEA FLOOR"
+  env:
+    # The bottom of the sea: light far above, the floor a dark mass in front.
+    light:
+      x: 0.5
+      y: 0.18
+      r: 0.8
+      strength: 0.08
+    mass:
+      y: 0.78
+      edge: 0.16
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.35
 
 - id: s02
   kind: title
   start: 3.4
   end: 10.2
-  label: "AUGUST 2015"
+  label: "500 KM OFF OREGON"
   display: "AXIAL SEAMOUNT"
-  sub: "Juan de Fuca Ridge, 500 km off Oregon"
+  sub: "Juan de Fuca Ridge, 1,700 metres down"
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  env:
+    light:
+      x: 0.5
+      y: 0.3
+      r: 0.8
+      strength: 0.08
+    horizon:
+      y: 0.74
+      alpha: 0.1
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.4
 
 - id: s03
   kind: stat
@@ -25,6 +60,9 @@
   label: "THE DEPTH"
   value: "1,700 m"
   caption: "TWO BROADBAND HYDROPHONES ON THE SEA FLOOR"
+  camera:
+    move: push
+    amount: 0.02
 
 - id: s04
   kind: lines
@@ -34,13 +72,28 @@
   rows:
     - "RECORDED IN REAL TIME"
     - "THE WHOLE MONTH-LONG ERUPTION"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s05
-  kind: still
+  kind: lines
   start: 22.8
   end: 29.0
   label: "WHAT MADE THE NOISE"
-  text: "Lava at up to 1,200 degrees meeting near-freezing seawater. The steam explosions are what the hydrophones heard."
+  rows:
+    - "LAVA AT 1,200 DEGREES"
+    - "NEAR-FREEZING SEAWATER"
+    - "THE STEAM DID THE REST"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s06
   kind: timeline
@@ -48,18 +101,30 @@
   end: 35.0
   label: "ONE MONTH, ONE COUNT"
   ticks: 30
+  head: true
   from_label: "DAY 1"
   to_label: "DAY 30"
   note: "22,000 EXPLOSIONS"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s07
-  kind: progress
+  kind: figure
   start: 35.0
   end: 40.6
-  label: "THE SMALL ONES"
-  segments: 8
-  caption: "TRACKING THE LEADING EDGE OF A FLOW"
-  foot: "Water trapped under the flow, flashing to steam as the lava advanced"
+  # The people who looked: every bang timed and placed, then matched against the
+  # lava mapped on the bottom.
+  label: "THE SMALL ONES, TRACKED"
+  scene: desk
+  pose: seated
+  x: 0.38
+  height: 380
+  ground: 1330
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
 
 - id: s08
   kind: spectrum
@@ -69,10 +134,12 @@
   at: 0.34
   peak: "BANG"
   axis: "A CRUST CRACKS, THE SEA GETS IN"
-  band:
-    from: 0.2
-    to: 0.5
-    label: "MOUNDS UP TO 30 METRES HIGH"
+  foot: "A diagram of the sound, not a recording of it."
+  bins: 200
+  reveal: true
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s09
   kind: lines
@@ -83,6 +150,12 @@
     - "BROADBAND, DIFFUSE"
     - "GAS-RICH, NOT GAS-POOR"
     - "THE ERUPTION ENDS"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s10
   kind: card
@@ -90,10 +163,26 @@
   end: 57.0
   label: "THE DOCUMENT"
   title: "Explosive processes during the 2015 eruption of Axial Seamount, as recorded by seafloor hydrophones"
-  authors: "Caplan-Auerbach · Dziak · Haxel · Bohnenstiehl · Garcia"
-  venue: "Geochemistry, Geophysics, Geosystems 18 (4), 1761-1774"
+  authors: "Caplan-Auerbach and four others"
+  venue: "G3 18 (4), 1761-1774"
   date: "12 April 2017"
   stamp: "PARTLY EXPLAINED"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: pull
+    amount: 0.025
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.46
+      r: 0.6
+      strength: 0.07
 
 - id: s11
   kind: finale
@@ -103,3 +192,12 @@
     - "THE ERUPTION WAS HEARD IN FULL"
     - "THE SOUNDS ARE NOT EXPLAINED"
   note: "ep044 · G3 18, 2017 · MBARI 2020"
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

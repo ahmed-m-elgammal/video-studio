@@ -1,13 +1,43 @@
 # ep039 · eleven shots over 60 seconds, one per narration line.
 # The number that carries the film is 2.6 kilohertz: the peak of the chorus.
+#
+# The hook is the hour, not the sound. This is the one film in the run whose
+# subject happens at a time of day, so it opens on the deep ocean at dusk with
+# the evening named in the kicker, and the measurement arrives second, on the
+# band itself. The film then walks down to the slope where the singers sit.
 
 - id: s01
-  kind: stat
+  kind: title
   start: 0.0
   end: 3.2
-  label: "THE CHORUS"
-  value: "2.6 kHz"
-  caption: "PEAK FREQUENCY, BERMUDA RISE"
+  label: "EVERY EVENING"
+  display: "THE DEEP OCEAN"
+  sub: "A band of noise about a kilohertz wide"
+  type:
+    # The hook lands inside the first third of a second: a slow mask on the
+    # opening line is a grey smudge exactly when the frame has to hold someone.
+    enter: mask
+    dur: 0.06
+    label_enter: track
+    stagger: 0.08
+  env:
+    # Dusk over open water: the light sits on the horizon and the sea is the
+    # dark mass in front of it.
+    light:
+      x: 0.5
+      y: 0.64
+      r: 0.62
+      strength: 0.1
+    horizon:
+      y: 0.64
+      alpha: 0.12
+    mass:
+      y: 0.8
+      edge: 0.14
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.4
 
 - id: s02
   kind: spectrum
@@ -15,37 +45,68 @@
   end: 9.6
   label: "A BAND OF NOISE"
   at: 0.62
-  peak: "2-2.6 kHz"
+  peak: "2.6 kHz"
   axis: "FREQUENCY"
+  foot: "A diagram of the band, not a recording of it."
+  bins: 220
+  reveal: true
+  reveal_at: 0.35
   band:
     from: 0.5
     to: 0.76
     label: "ABOUT 1 kHz WIDE"
+  camera:
+    move: drift
+    amount: 0.02
 
 - id: s03
-  kind: still
+  kind: lines
   start: 9.6
   end: 16.0
   label: "WHERE IT HAS BEEN HEARD"
-  text: "Perth Canyon. Maui. The Hopin Basin off Taiwan. Minamitorishima. The Canary Islands. The Atlantic, the Pacific and the Indian Ocean."
+  rows:
+    - "PERTH CANYON"
+    - "MAUI"
+    - "THE HOPIN BASIN, TAIWAN"
+    - "MINAMITORISHIMA"
+    - "THE CANARY ISLANDS"
+  type:
+    enter: rise
+    stagger: 0.09
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s04
   kind: timeline
   start: 16.0
   end: 21.4
-  label: "EVERY EVENING"
+  label: "ONE TO THREE HOURS"
   ticks: 6
+  head: true
   from_label: "SUNSET"
   to_label: "+3 HOURS"
-  note: "THEN SILENCE"
+  note: "THEN NOTHING UNTIL THE NEXT SUNSET"
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s05
-  kind: title
+  kind: figure
   start: 21.4
   end: 28.4
+  # The one human presence in the film: the people who hung sixty-four
+  # hydrophones on a line seven kilometres offshore and left them there.
   label: "AUGUST 2024"
-  display: "BERMUDA"
-  sub: "64 hydrophones on one vertical line, 7 km offshore"
+  scene: dark
+  pose: standing
+  x: 0.58
+  height: 470
+  ground: 1420
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.35
 
 - id: s06
   kind: stat
@@ -54,6 +115,9 @@
   label: "WHERE IT CAME FROM"
   value: "890 m"
   caption: "3.5 KILOMETRES FROM THE ARRAY"
+  camera:
+    move: push
+    amount: 0.02
 
 - id: s07
   kind: lines
@@ -61,16 +125,29 @@
   end: 39.6
   label: "TWO AT ONCE"
   rows:
-    - "BOTH ON THE SAME CONTOUR"
-    - "BOTH HELD IN PLACE"
+    - "TWO GROUPS"
+    - "ONE CONTOUR"
+    - "HELD IN PLACE"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s08
-  kind: stat
+  kind: lines
   start: 39.6
   end: 45.4
   label: "THE OLD ANSWER"
-  value: "RULED OUT"
-  caption: "NOT A MIGRATING SCATTERING LAYER"
+  rows:
+    - "THE MIGRATING LAYER"
+    - "IS NOT THE SOURCE"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: hold
 
 - id: s09
   kind: stat
@@ -79,9 +156,9 @@
   label: "ONE SOUND INSIDE THE CHORUS"
   value: "1.2 ms"
   caption: "144 dB AT ONE METRE"
-  bar:
-    value: 0.5
-    note: "1,300 detections in 45 minutes"
+  camera:
+    move: push
+    amount: 0.015
 
 - id: s10
   kind: card
@@ -93,6 +170,22 @@
   venue: "Scientific Reports 16, 38324"
   date: "19 November 2026"
   stamp: "SPECIES UNRESOLVED"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: pull
+    amount: 0.025
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.46
+      r: 0.6
+      strength: 0.07
 
 - id: s11
   kind: finale
@@ -102,3 +195,12 @@
     - "THE CHORUS IS LOCATED"
     - "THE SINGER IS NOT NAMED"
   note: "ep039 · Scientific Reports 16, 2026"
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

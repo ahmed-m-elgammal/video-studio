@@ -1,14 +1,36 @@
 # ep038 · eleven shots over 60 seconds, one per narration line.
 # The number that carries the film is 52 hertz.
+#
+# The hook is the pitch, not the whale. Everything else in the North Pacific
+# sings between 15 and 25 hertz, so the film opens on a call sitting out on its
+# own, past the bracket the other whales use, and the number lands on it as a
+# label. Nothing is known about the animal, so the film cannot show one; what it
+# can show is the gap between where the voice is and where it should be.
 
 - id: s01
-  kind: counter
+  kind: spectrum
   start: 0.0
   end: 3.0
-  from: 0
-  to: 52
-  settle: 0.55
-  unit: "HERTZ"
+  # The call out past the band every other whale in this ocean uses.
+  at: 0.74
+  peak: "52 Hz"
+  axis: "PITCH, HERTZ"
+  foot: "A diagram of the pitch, not a recording of it."
+  bins: 200
+  band:
+    from: 0.12
+    to: 0.3
+    label: "BLUE AND FIN WHALE BAND"
+  env:
+    light:
+      x: 0.5
+      y: 0.5
+      r: 0.7
+      strength: 0.06
+  camera:
+    move: push
+    amount: 0.035
+    parallax: 0.3
 
 - id: s02
   kind: title
@@ -17,19 +39,39 @@
   label: "1989"
   display: "THE NORTH PACIFIC"
   sub: "One call, above the band every other whale used"
+  type:
+    enter: mask
+    label_enter: track
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.045
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.8
+      strength: 0.08
+    horizon:
+      y: 0.7
+      alpha: 0.11
 
 - id: s03
-  kind: spectrum
+  kind: lines
   start: 9.2
   end: 15.4
-  label: "WHERE IT SAT"
-  at: 0.74
-  peak: "52 Hz"
-  axis: "PITCH, HERTZ"
-  band:
-    from: 0.12
-    to: 0.3
-    label: "BLUE AND FIN WHALE BAND"
+  label: "THE BAND"
+  rows:
+    - "BLUE WHALE · 15-25 HZ"
+    - "FIN WHALE · 15-25 HZ"
+    - "THIS CALL · 52 HZ"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s04
   kind: title
@@ -38,26 +80,54 @@
   label: "AFTER THE COLD WAR"
   display: "SOSUS"
   sub: "A submarine array, opened to biologists"
+  type:
+    enter: mask
+    label_enter: track
+  env:
+    # A measuring rule: this shot is about an instrument.
+    ticks:
+      y: 0.66
+      count: 32
+      alpha: 0.1
+    light:
+      x: 0.5
+      y: 0.34
+      r: 0.7
+      strength: 0.07
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.35
 
 - id: s05
-  kind: progress
+  kind: lines
   start: 22.2
   end: 27.6
   label: "THE TRACK"
-  segments: 12
-  caption: "TWELVE YEARS, ONE SOURCE"
-  foot: "Only one series of calls recorded at a time, with no overlap"
+  # A bar filling to twelve cells read as a process at ninety percent, which is
+  # the one thing this line is not saying. The claim is a count of sources, so
+  # the shot is the count.
+  rows:
+    - "ONE SOURCE"
+    - "TWELVE YEARS"
+    - "NEVER TWO CALLS AT ONCE"
+  type:
+    enter: rise
+    stagger: 0.14
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s06
   kind: stat
   start: 27.6
   end: 33.6
   label: "ONE SEASON'S TRACK"
-  value: "11,062 km"
-  caption: "THE LONGEST OF THE TWELVE"
-  bar:
-    value: 1.0
-    note: "The shortest was 708 km"
+  value: "11,062"
+  caption: "KILOMETRES, THE LONGEST OF THE TWELVE; THE SHORTEST WAS 708"
+  camera:
+    move: push
+    amount: 0.02
 
 - id: s07
   kind: timeline
@@ -65,9 +135,13 @@
   end: 38.8
   label: "WHEN IT CALLED"
   ticks: 7
+  head: true
   from_label: "AUGUST"
   to_label: "FEBRUARY"
   note: "MOST IN DECEMBER AND JANUARY"
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s08
   kind: stat
@@ -76,6 +150,10 @@
   label: "SEARCHED FOR"
   value: "NONE"
   caption: "NO SECOND CALL IN ANY NORTH PACIFIC ARRAY"
+  # An almost empty frame: the same grain as a full one reads as a wash.
+  grain: 0.022
+  camera:
+    move: hold
 
 - id: s09
   kind: card
@@ -87,16 +165,39 @@
   venue: "Deep-Sea Research I 51, 1889-1901"
   date: "2004"
   stamp: "SPECIES UNKNOWN"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.4
+  camera:
+    move: pull
+    amount: 0.025
+    parallax: 0.25
+  env:
+    light:
+      x: 0.5
+      y: 0.46
+      r: 0.6
+      strength: 0.07
 
 - id: s10
-  kind: lines
+  kind: figure
   start: 51.2
   end: 56.4
-  label: "WHAT THE PAPER OFFERS"
-  rows:
-    - "A MALFORMATION"
-    - "OR A HYBRID"
-    - "NO ANIMAL SEEN"
+  # The one human presence in the film: somebody has been listening to this
+  # voice for twelve years, and no animal has ever been seen.
+  label: "TWELVE YEARS"
+  scene: dark
+  pose: seated
+  x: 0.44
+  height: 430
+  ground: 1400
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.3
 
 - id: s11
   kind: finale
@@ -106,3 +207,12 @@
     - "THE TRACK IS REAL"
     - "THE WHALE IS NOT IDENTIFIED"
   note: "ep038 · Deep-Sea Research I 51, 2004"
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02
