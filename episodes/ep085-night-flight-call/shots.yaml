@@ -1,43 +1,106 @@
-# ep085 · ten shots over 60 seconds, one per narration line.
-# The number that carries the film is 100 milliseconds, the length of the call.
+# ep085 · ten shots over 60 seconds, cut to the narration.
+#
+# The hook is the recording, and it is the hook because of what is not in it: an
+# axis a second wide with one narrow event on it, drawing itself, and the whole
+# call is over in the first tenth of the axis. Nothing else in this film is
+# as strange as that proportion, so the film opens there and the number lands on
+# the image as its label. No title card, no counting number: the record is the
+# first thing, and 100 ms is the caption on it.
+#
+# From there the film follows the call outwards: the frequency it sits in, the
+# field it was recorded over, what two tones at once rule out, the station that
+# had never logged it, the species list that failed, the paper published as a
+# question, and what the call does and does not have. The Listener appears once,
+# at 11.2, at the foot of the mast: the person who was listening that autumn.
 
 - id: s01
-  kind: stat
+  kind: trace
   start: 0.0
   end: 4.0
-  label: "THE WHOLE CALL"
-  value: "100 ms"
-  caption: "LESS THAN A TENTH OF A SECOND"
+  label: "A NOCTURNAL FLIGHT CALL"
+  # The envelope is drawn, not measured, and the proportions are the point: a
+  # flat second with one narrow event on it, which is what 100 ms looks like on
+  # an axis that wide. A smooth hill would have made the call look four times
+  # longer than it is.
+  points: [0.04, 0.03, 0.05, 0.02, 0.04, 0.03, 0.06, 0.03, 0.02, 0.05,
+           0.04, 0.03, 0.02, 0.05, 0.03, 0.04, 0.02, 0.06, 0.18, 0.85,
+           1.0, 0.55, 0.12, 0.05, 0.03, 0.02, 0.04, 0.03, 0.05, 0.02,
+           0.04, 0.06, 0.03, 0.02, 0.05, 0.03, 0.04, 0.02, 0.05, 0.03]
+  # The record completes inside the first second and then holds: the frame is
+  # the finished recording for the rest of the shot, not a line still drawing.
+  draw: 0.22
+  baseline: 1180
+  height: 420
+  caption: "THE WHOLE CALL"
+  axis: "ONE SECOND"
+  # The number is a label on the record, not a title card before it.
+  peak: "UNDER 100 ms"
+  foot: "A diagram of the length, not the recording itself."
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.75
+      strength: 0.08
 
 - id: s02
   kind: spectrum
   start: 4.0
   end: 11.2
-  label: "TWO TONES AT ONCE"
-  at: 0.62
-  peak: "6-10 kHz"
-  axis: "THE NIGHT SKY"
+  # The call is two tones at once, and this kind draws one spike. So the shot
+  # claims only what the record says about where the call sits, not how many
+  # tones are in it: a band, and the call inside it.
+  label: "SIX TO TEN KILOHERTZ"
+  at: 0.6
+  peak: "THE CALL"
+  axis: "FREQUENCY"
+  reveal: true
+  reveal_at: 0.45
+  bins: 240
   band:
     from: 0.52
-    to: 0.78
-    label: "TWO TONES MEANS A SYRINX"
+    to: 0.74
+    label: "WHERE THE CALL SITS"
+  camera:
+    move: drift
+    amount: 0.018
 
 - id: s03
-  kind: title
+  kind: figure
   start: 11.2
   end: 18.0
+  # The one human presence: the person at the mast, in the field, in the dark,
+  # on a night in the autumn of 2012.
   label: "AUTUMN 2012"
-  display: "MINATITLAN"
-  sub: "Veracruz, Mexico: a microphone pointed up"
+  scene: antenna
+  pose: standing
+  x: 0.3
+  height: 430
+  ground: 1400
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.3
 
 - id: s04
   kind: lines
   start: 18.0
   end: 25.0
-  label: "WHAT TWO TONES RULE OUT"
+  label: "WHAT TWO TONES MEAN"
   rows:
-    - "A BAT"
-    - "A FLYING SQUIRREL"
+    - "A SYRINX"
+    - "A BIRD, NOT A BAT"
+  note: "Two tones at once means a syrinx."
+  type:
+    enter: rise
+    stagger: 0.22
+  camera:
+    move: drift
+    amount: 0.018
 
 - id: s05
   kind: stat
@@ -46,23 +109,43 @@
   label: "AT THE STATION"
   value: "NEW"
   caption: "A CALL TYPE NOT LOGGED BEFORE"
+  camera:
+    move: hold
 
 - id: s06
-  kind: progress
+  kind: title
   start: 29.6
   end: 35.6
   label: "THE CANDIDATES"
-  segments: 6
-  caption: "SPECIES THAT CROSS VERACRUZ"
-  foot: "Small passerines that migrate at night"
+  # The paper says there are a number of candidates and does not say how many,
+  # so this shot names the method and counts nothing. A row of ticks would have
+  # put a number on the species list that nobody published.
+  display: "KNOWN SPECIES"
+  sub: "That cross Veracruz, one at a time, against the call"
+  grow: true
+  type:
+    enter: rise
+    label_enter: track
+    stagger: 0.12
+  camera:
+    move: push
+    amount: 0.025
+    parallax: 0.25
 
 - id: s07
-  kind: stat
+  kind: lines
   start: 35.6
   end: 40.8
   label: "THE MATCH"
-  value: "NONE"
-  caption: "NO SPECIES FITS THE CALL"
+  rows:
+    - "SEVERAL COULD BE IT"
+    - "NONE MATCHED"
+  type:
+    enter: rise
+    stagger: 0.22
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s08
   kind: card
@@ -73,7 +156,26 @@
   authors: "W. R. Evans · M. Grosselet · G. Ruiz Michael"
   venue: "Huitzil 18 (1)"
   date: "2017"
+  # The authors published the call as a question, and the stamp says what the
+  # paper says about the bird.
   stamp: "UNIDENTIFIED"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.4
+  # The page leans in rather than racking: a card this wide has no room to
+  # magnify without cutting its own title.
+  camera:
+    move: push
+    amount: 0.028
+  env:
+    light:
+      x: 0.5
+      y: 0.46
+      r: 0.6
+      strength: 0.07
 
 - id: s09
   kind: lines
@@ -85,6 +187,12 @@
     - "AN HOUR OF THE NIGHT"
     - "A SHAPE ON THE SPECTROGRAM"
     - "NO NAME"
+  type:
+    enter: rise
+    stagger: 0.13
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s10
   kind: finale
@@ -94,3 +202,13 @@
     - "THE CALL IS DOCUMENTED"
     - "THE BIRD IS NOT NAMED"
   note: "ep085 · Huitzil 18 (1), 2017"
+  type:
+    enter: settle
+    stagger: 0.2
+  # The breath before the last line.
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02
