@@ -1,16 +1,28 @@
-# ep031 · thirteen shots over 60 seconds, one per narration line.
-# A shot changes when the voice does; the times are the line starts in script.md.
-# The look is scripts/scene_template.html; nothing here changes it.
+# ep031 · twelve shots over 60 seconds, one per narration line.
+# Times are the cut points of the finished film. The narration is fixed; the
+# pictures are cut to it.
+#
+# The hook is the announcement that closed the argument, because the argument is
+# the story: a satellite everybody trusted was wrong about the most famous
+# cluster in the sky, and it took a telescope the size of the Earth to show it.
+# The number arrives second, as the thing being corrected.
 
 - id: s01
-  kind: counter
+  kind: title
   start: 0.0
   end: 4.0
-  from: 0
-  to: 390
-  settle: 0.8
-  unit: "LIGHT-YEARS"
-  label: "THE HIPPARCOS DISTANCE"
+  # The hook is the number that does not fit: the best star-mapper ever flown
+  # put the most famous cluster in the sky 10 per cent too close.
+  label: "THE PLEIADES"
+  display: "390 LIGHT-YEARS"
+  sub: "Measured by Hipparcos, the best star-mapper yet flown"
+  grow: true
+  type:
+    enter: mask
+    stagger: 0.08
+    label_enter: track
+  camera:
+    move: hold
 
 - id: s02
   kind: title
@@ -19,6 +31,19 @@
   label: "1989 · EUROPEAN SPACE AGENCY"
   display: "HIPPARCOS"
   sub: "A satellite built to measure the distance to the stars"
+  type:
+    enter: settle
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
 
 - id: s03
   kind: stat
@@ -27,38 +52,62 @@
   label: "EVERY OTHER METHOD"
   value: "430"
   caption: "LIGHT-YEARS"
+  resolve: false
   bar:
     value: 0.9
     note: "the consensus before the satellite"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s04
-  kind: stat
+  kind: title
   start: 13.2
   end: 17.5
   label: "THE DISAGREEMENT"
-  value: "10%"
-  caption: "OF THE DISTANCE"
-  bar:
-    value: 0.1
-    note: "and the models could not absorb it"
+  display: "TEN PER CENT"
+  sub: "In the nearest young cluster in the sky"
+  type:
+    enter: settle
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s05
-  kind: lines
+  kind: figure
   start: 17.5
   end: 22.0
-  label: "TO FIT THE SATELLITE"
-  rows:
-    - "REWRITE STAR FORMATION"
-    - "OR INVENT NEW PHYSICS"
+  # The one human presence in the film, early, because this is where the cost
+  # lands: to keep the satellite's number, the people who study young stars had
+  # to change their models or invent physics.
+  label: "HIPPARCOS, 1989"
+  scene: dark
+  pose: seated
+  x: 0.44
+  height: 430
+  ground: 1420
+  transition:
+    in: dissolve
+    dur: 0.3
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
 
 - id: s06
-  kind: progress
+  kind: timeline
   start: 22.0
   end: 31.0
   label: "THE NETWORK"
-  segments: 10
-  caption: "TEN DISHES, HAWAII TO GERMANY"
-  foot: "the VLBA, Green Bank, Arecibo, Effelsberg"
+  ticks: 10
+  head: true
+  from_label: "HAWAII"
+  to_label: "GERMANY"
+  note: "TEN DISHES, ONE BASELINE"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s07
   kind: title
@@ -66,14 +115,30 @@
   end: 35.0
   label: "THE BASELINE"
   display: "THE EARTH"
-  sub: "Used as one telescope"
+  sub: "Used as one telescope, Hawaii to Germany"
+  type:
+    enter: settle
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s08
-  kind: still
+  kind: trace
   start: 35.0
   end: 40.5
-  label: "THE MEASUREMENT"
-  text: "Parallax: the same star, measured against the background six months apart. The team put the precision at the thickness of a coin in Los Angeles, seen from New York."
+  # The measurement itself: the cluster's apparent position swinging against the
+  # background as the Earth goes round, read for a year and a half.
+  points: [0.5, 0.95, 0.5, 0.05, 0.5, 0.95, 0.5]
+  baseline: 1080
+  height: 330
+  draw: 0.6
+  caption: "THE CLUSTER'S PARALLAX"
+  axis: "A YEAR AND A HALF, SIX MONTHS APART"
+  foot: "A diagram of the shift, not a recording"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s09
   kind: stat
@@ -82,9 +147,13 @@
   label: "THE ANSWER"
   value: "443"
   caption: "LIGHT-YEARS, TO ONE PER CENT"
+  resolve: false
   bar:
     value: 0.97
     note: "agreement with the pre-satellite value"
+  camera:
+    move: push
+    amount: 0.025
 
 - id: s10
   kind: stat
@@ -93,9 +162,13 @@
   label: "HIPPARCOS"
   value: "118,000"
   caption: "STARS IN FOUR YEARS"
+  resolve: false
   bar:
     value: 1.0
     note: "one cluster came out wrong"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s11
   kind: lines
@@ -106,6 +179,12 @@
     - "ONE SATELLITE"
     - "ONE CLUSTER"
     - "ONE WRONG NUMBER"
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s12
   kind: finale
@@ -115,3 +194,13 @@
     - "THE CLUSTER IS 443 LIGHT-YEARS AWAY"
     - "THE SATELLITE'S 390 WAS WRONG"
   note: "ep031 · Science 345, 2014"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02

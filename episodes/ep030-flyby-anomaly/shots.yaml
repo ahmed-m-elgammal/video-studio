@@ -1,16 +1,29 @@
 # ep030 · twelve shots over 60 seconds, one per narration line.
-# A shot changes when the voice does; the times are the line starts in script.md.
-# The look is scripts/scene_template.html; nothing here changes it.
+# Times are the cut points of the finished film. The narration is fixed; the
+# pictures are cut to it.
+#
+# The hook is the anomaly itself: a step in a velocity trace, the spacecraft
+# coming out of the encounter faster than it went in. The number is the height
+# of that step. The film then walks the six flybys, the formula that fit them,
+# and the three that killed it.
 
 - id: s01
-  kind: counter
+  kind: trace
   start: 0.0
   end: 4.0
-  from: 0
-  to: 3.92
-  settle: 0.55
-  unit: "MILLIMETRES PER SECOND"
-  label: "THE CHANGE IN SPEED"
+  # Before the flyby, after the flyby. A change that is a step, not a curve:
+  # the spacecraft left at a different speed and stayed at it.
+  points: [0, 0, 0, 0, 1, 1, 1, 1]
+  steps: true
+  baseline: 1080
+  height: 330
+  draw: 0.07
+  peak: "3.92 mm/s"
+  caption: "THE CHANGE ACROSS THE ENCOUNTER"
+  axis: "8 DECEMBER 1990, GALILEO"
+  foot: "A diagram of the change, not a recording"
+  camera:
+    move: hold
 
 - id: s02
   kind: title
@@ -19,6 +32,20 @@
   label: "8 DECEMBER 1990"
   display: "GALILEO"
   sub: "A flyby of Earth, 960 kilometres above it"
+  type:
+    enter: mask
+    stagger: 0.08
+    label_enter: track
+  camera:
+    move: push
+    amount: 0.045
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
 
 - id: s03
   kind: lines
@@ -29,6 +56,12 @@
     - "EARTH'S SHAPE"
     - "THE MOON"
     - "THE SUN"
+  type:
+    enter: rise
+    stagger: 0.18
+  camera:
+    move: drift
+    amount: 0.018
 
 - id: s04
   kind: timeline
@@ -36,9 +69,13 @@
   end: 19.5
   label: "SIX FLYBYS"
   ticks: 6
+  head: true
   from_label: "1990"
   to_label: "2005"
   note: "EACH ONE OFF BY MILLIMETRES"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s05
   kind: lines
@@ -51,6 +88,19 @@
     - "CASSINI"
     - "ROSETTA"
     - "MESSENGER"
+  type:
+    enter: rise
+    stagger: 0.1
+  env:
+    light:
+      x: 0.5
+      y: 0.34
+      r: 0.76
+      strength: 0.06
+  camera:
+    move: drift
+    amount: 0.02
+    parallax: 0.4
 
 - id: s06
   kind: card
@@ -58,17 +108,36 @@
   end: 30.5
   label: "THE PAPER"
   title: "Anomalous Orbital-Energy Changes Observed during Spacecraft Flybys of Earth"
-  authors: "J. D. Anderson · J. K. Campbell · J. E. Ekelund · J. Ellis · J. F. Jordan"
+  authors: "J. D. Anderson · J. K. Campbell and others"
   venue: "Physical Review Letters 100, 091102"
   date: "3 March 2008"
   stamp: "SIX FOR SIX"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.3
+  camera:
+    move: push
+    amount: 0.02
+    parallax: 0.25
 
 - id: s07
-  kind: still
+  kind: lines
   start: 30.5
   end: 35.5
-  label: "THE FORMULA"
-  text: "The change in speed, divided by the speed, equals a constant times the difference between two cosines: the incoming and the outgoing directions, measured against Earth's axis."
+  label: "THE FORMULA USED"
+  rows:
+    - "EARTH'S SPIN"
+    - "EARTH'S RADIUS"
+    - "THE SPEED OF LIGHT"
+  type:
+    enter: mask
+    stagger: 0.16
+  camera:
+    move: push
+    amount: 0.03
 
 - id: s08
   kind: stat
@@ -77,18 +146,27 @@
   label: "THE CONSTANT"
   value: "2ωR/c"
   caption: "3.099 x 10^-6"
+  resolve: false
   bar:
     value: 1.0
-    note: "Earth's spin, Earth's radius, the speed of light"
+    note: "a fit to six points, not a mechanism"
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s09
-  kind: lines
+  kind: title
   start: 39.5
   end: 44.0
   label: "AFTER 2005"
-  rows:
-    - "ROSETTA, TWICE MORE"
-    - "NO CHANGE"
+  display: "NO CHANGE"
+  sub: "Rosetta flew past Earth twice more"
+  type:
+    enter: settle
+    stagger: 0.08
+  camera:
+    move: push
+    amount: 0.035
 
 - id: s10
   kind: stat
@@ -97,16 +175,30 @@
   label: "JUNO, OCTOBER 2013"
   value: "NONE"
   caption: "DETECTED, MILLIMETRES PER SECOND"
+  resolve: true
   bar:
     value: 0.0
     note: "the formula had nothing to say"
+  camera:
+    move: hold
 
 - id: s11
-  kind: still
+  kind: figure
   start: 48.0
   end: 52.5
-  label: "WHAT IS LEFT"
-  text: "Six flybys changed speed, in a pattern that fit. Three later flybys did not change speed at all. The pattern was a fit, not a mechanism."
+  # The one human presence in the film, at the point where the story stops being
+  # about spacecraft and becomes about the people left holding a rule that
+  # failed: six measurements, one formula, no mechanism.
+  label: "THE RULE, 2008 - 2013"
+  scene: dark
+  pose: seated
+  x: 0.46
+  height: 430
+  ground: 1420
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
 
 - id: s12
   kind: finale
@@ -116,3 +208,13 @@
     - "THE SIX MEASUREMENTS STAND"
     - "THE RULE DOES NOT"
   note: "ep030 · Physical Review Letters, 2008"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02

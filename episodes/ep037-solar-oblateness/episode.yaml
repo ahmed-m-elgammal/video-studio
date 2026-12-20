@@ -41,6 +41,13 @@ bgm_gain: 0.28
 voice: en-US-AndrewMultilingualNeural
 rate: "+8%"
 
+# The film\'s texture: fine grain over three cycled tiles, plus a gate weave
+# under a pixel. `off` is the look the film had before the motion system.
+motion:
+  texture: film
+  grain: 0.035
+  weave: 0.5
+
 hud:
   left: "RECORD 037"
   right: "THE SUN"

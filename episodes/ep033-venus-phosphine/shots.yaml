@@ -1,16 +1,26 @@
 # ep033 · thirteen shots over 60 seconds, one per narration line.
-# A shot changes when the voice does; the times are the line starts in script.md.
-# The look is scripts/scene_template.html; nothing here changes it.
+# Times are the cut points of the finished film. The narration is fixed; the
+# pictures are cut to it.
+#
+# The hook is the line itself: one feature in a millimetre spectrum, with the
+# number it implied under the axis. The film is a document and its correction,
+# so the paper and the addendum are both on screen as objects, and the headline
+# sits between them.
 
 - id: s01
-  kind: counter
+  kind: spectrum
   start: 0.0
   end: 3.5
-  from: 0
-  to: 20
-  settle: 0.6
-  unit: "PARTS PER BILLION"
-  label: "THE CLAIM"
+  label: "THE DETECTION"
+  at: 0.54
+  peak: "PHOSPHINE"
+  axis: "MILLIMETRE WAVELENGTH"
+  foot: "A diagram of the line, not a recording of it"
+  bins: 260
+  reveal: true
+  reveal_at: 0.12
+  camera:
+    move: hold
 
 - id: s02
   kind: title
@@ -19,6 +29,20 @@
   label: "SEPTEMBER 2020"
   display: "VENUS"
   sub: "A line in the millimetre band, above the clouds"
+  type:
+    enter: mask
+    stagger: 0.08
+    label_enter: track
+  camera:
+    move: push
+    amount: 0.045
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
 
 - id: s03
   kind: stat
@@ -27,9 +51,13 @@
   label: "THE DETECTION"
   value: "15σ"
   caption: "AT BEST"
+  resolve: false
   bar:
     value: 1.0
     note: "one spectral line, two telescopes"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s04
   kind: lines
@@ -39,13 +67,34 @@
   rows:
     - "ON EARTH, MADE BY MICROBES"
     - "VENUS SHOULD NOT MAKE IT"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.016
 
 - id: s05
-  kind: still
+  kind: card
   start: 18.0
   end: 23.0
   label: "THE PAPER"
-  text: "Phosphine could come from unknown chemistry, or, by analogy with Earth, from life. The authors wrote it as one possibility among several."
+  title: "Phosphine gas in the cloud decks of Venus"
+  authors: "J. S. Greaves · A. M. S. Richards · W. Bains and others"
+  venue: "Nature Astronomy 5, 655-664"
+  date: "2021"
+  # The paper's own hedge, stamped on the paper: life was one option in a list.
+  stamp: "ONE POSSIBILITY"
+  paper: true
+  type:
+    enter: rise
+  transition:
+    in: dissolve
+    dur: 0.3
+  camera:
+    move: push
+    amount: 0.02
+    parallax: 0.25
 
 - id: s06
   kind: title
@@ -54,6 +103,13 @@
   label: "THE HEADLINES"
   display: "LIFE"
   sub: "One word, taken out of the sentence"
+  type:
+    enter: cut
+    stagger: 0.08
+    label_enter: cut
+  # The word is the event: nothing moves on it.
+  camera:
+    move: hold
 
 - id: s07
   kind: card
@@ -65,6 +121,13 @@
   venue: "Nature Astronomy"
   date: "16 July 2021"
   stamp: "RECALIBRATED"
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: push
+    amount: 0.018
+    parallax: 0.25
 
 - id: s08
   kind: lines
@@ -74,15 +137,28 @@
   rows:
     - "STANDARD ALMA PROCEDURE"
     - "UNSUITED TO A TARGET THIS BRIGHT"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s09
-  kind: lines
+  kind: figure
   start: 34.0
   end: 38.5
-  label: "THE INDEPENDENT ANALYSIS"
-  rows:
-    - "SAME DATA, RE-EXTRACTED"
-    - "UPPER LIMITS ONLY"
+  label: "THE SECOND TEAM"
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 430
+  ground: 1420
+  # The turn: the people who re-extracted the same data.
+  camera:
+    move: drift
+    amount: 0.016
+
 
 - id: s10
   kind: stat
@@ -91,9 +167,13 @@
   label: "THE UPPER LIMITS"
   value: "NONE"
   caption: "DETECTED ABOVE THE CLOUDS"
+  resolve: true
   bar:
     value: 0.0
     note: "discrepant with the reported detection"
+  camera:
+    move: hold
+  grain: 0.026
 
 - id: s11
   kind: stat
@@ -102,16 +182,31 @@
   label: "THE AUTHORS' REPLY"
   value: "5σ"
   caption: "THE OTHER TELESCOPE'S LINE"
+  resolve: false
   bar:
     value: 0.5
     note: "the JCMT feature, against its own baseline"
+  camera:
+    move: push
+    amount: 0.022
 
 - id: s12
-  kind: still
+  kind: trace
   start: 48.0
   end: 52.5
-  label: "THE SPLIT"
-  text: "The feature is still in the JCMT data. The twenty parts per billion came from an instrument whose calibration had to be revised."
+  # What survived: a feature in one telescope's data, five deviations clear of
+  # its own baseline, with the quantity that was quoted from it gone.
+  label: "WHAT SURVIVED"
+  points: [0.12, 0.2, 0.1, 0.16, 0.08, 1, 0.14, 0.09, 0.18, 0.11]
+  baseline: 1090
+  height: 320
+  draw: 0.62
+  peak: "5σ"
+  caption: "THE JCMT FEATURE, AGAINST ITS BASELINE"
+  foot: "A diagram of the feature, not a recording"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s13
   kind: finale
@@ -121,3 +216,13 @@
     - "THE LINE SURVIVED"
     - "THE QUANTITY DID NOT"
   note: "ep033 · Nature Astronomy, 2021"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02

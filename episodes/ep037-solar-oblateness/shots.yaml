@@ -1,27 +1,42 @@
 # ep037 · thirteen shots over 60 seconds, one per narration line.
-# A shot changes when the voice does; the times are the line starts in script.md.
-# The look is scripts/scene_template.html; nothing here changes it.
+# Times are the cut points of the finished film. The narration is fixed; the
+# pictures are cut to it.
+#
+# The hook is the paper that claimed the crack: a 1967 measurement of the Sun's
+# shape, stamped with what it would have cost relativity. The film then follows
+# fifty years of people measuring the same limb.
 
 - id: s01
-  kind: counter
+  kind: card
   start: 0.0
   end: 3.0
-  from: 0
-  to: 50
-  settle: 0.5
-  unit: "PARTS PER MILLION"
-  label: "THE OBLATENESS"
+  label: "THE CLAIM"
+  title: "Solar Oblateness and General Relativity"
+  authors: "R. H. Dicke · H. Mark Goldenberg"
+  venue: "Physical Review Letters 18, 313"
+  date: "27 February 1967"
+  # What the measurement would have cost, stamped on the paper that made it.
+  stamp: "THE CRACK"
+  paper: true
+  type:
+    enter: cut
+  camera:
+    move: hold
 
 - id: s02
   kind: stat
   start: 3.0
   end: 8.0
   label: "1967"
-  value: "5.0 ± 0.7"
-  caption: "x 10^-5"
+  value: "5.0"
+  caption: "± 0.7, IN UNITS OF 10^-5"
+  resolve: false
   bar:
     value: 0.5
     note: "equatorial minus polar radius, over radius"
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s03
   kind: title
@@ -30,6 +45,20 @@
   label: "THE INSTRUMENT"
   display: "A ROTATING TELESCOPE"
   sub: "Princeton, then a better site in California"
+  type:
+    enter: mask
+    stagger: 0.08
+    label_enter: track
+  camera:
+    move: push
+    amount: 0.04
+    parallax: 0.3
+  env:
+    light:
+      x: 0.5
+      y: 0.38
+      r: 0.8
+      strength: 0.09
 
 - id: s04
   kind: stat
@@ -38,9 +67,13 @@
   label: "THE CONSEQUENCE"
   value: "8%"
   caption: "OF EINSTEIN'S PERIHELION"
+  resolve: false
   bar:
     value: 0.08
     note: "the discrepancy the shape would imply"
+  camera:
+    move: push
+    amount: 0.022
 
 - id: s05
   kind: still
@@ -48,6 +81,17 @@
   end: 21.0
   label: "WHY IT MATTERED"
   text: "Mercury's perihelion precession was general relativity's first triumph. An oblateness this large would move it by eight per cent of the predicted amount."
+  type:
+    enter: mask
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.74
+      strength: 0.07
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s06
   kind: timeline
@@ -55,17 +99,29 @@
   end: 25.0
   label: "FIFTY YEARS OF MEASUREMENT"
   ticks: 10
+  head: true
   from_label: "1967"
   to_label: "2025"
   note: "THE ERROR BARS FELL"
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s07
-  kind: title
+  kind: figure
   start: 25.0
   end: 29.5
-  label: "2025"
-  display: "SDO"
-  sub: "Measuring the limb from orbit"
+  label: "THE OBSERVERS, 1967 - 2025"
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 430
+  ground: 1420
+  # The turn: fifty years of people measuring the Sun again.
+  camera:
+    move: drift
+    amount: 0.016
+
 
 - id: s08
   kind: stat
@@ -74,9 +130,13 @@
   label: "THE ANSWER"
   value: "9.02"
   caption: "PARTS PER MILLION"
+  resolve: false
   bar:
     value: 0.18
     note: "+/- 0.72, measured at 617 nanometres"
+  camera:
+    move: push
+    amount: 0.02
 
 - id: s09
   kind: lines
@@ -86,6 +146,12 @@
   rows:
     - "FIFTY PARTS PER MILLION"
     - "NINE PARTS PER MILLION"
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s10
   kind: stat
@@ -94,9 +160,13 @@
   label: "THE DIFFERENCE"
   value: "5x"
   caption: "SMALLER"
+  resolve: false
   bar:
     value: 0.2
     note: "the modern value against the 1967 one"
+  camera:
+    move: push
+    amount: 0.022
 
 - id: s11
   kind: still
@@ -104,6 +174,11 @@
   end: 45.5
   label: "WHAT DID IT"
   text: "Bright magnetic patches near the limb inflate the apparent oblateness. Remove them and the Sun is as round as a uniformly rotating star should be."
+  type:
+    enter: mask
+  camera:
+    move: drift
+    amount: 0.012
 
 - id: s12
   kind: lines
@@ -113,6 +188,12 @@
   rows:
     - "THE SHAPE WAS MEASURED"
     - "THE CRACK IS NOT THERE"
+  type:
+    enter: settle
+    stagger: 0.22
+  camera:
+    move: drift
+    amount: 0.014
 
 - id: s13
   kind: finale
@@ -122,3 +203,13 @@
     - "THE 1967 MEASUREMENT WAS REAL"
     - "THE CRACK IN RELATIVITY WAS NOT"
   note: "ep037 · PRL 1967 / A&A 2025"
+  grain: 0.018
+  type:
+    enter: settle
+    stagger: 0.22
+  transition:
+    in: veil
+    dur: 0.45
+  camera:
+    move: pull
+    amount: 0.02
