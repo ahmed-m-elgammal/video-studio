@@ -937,13 +937,17 @@ function shotRecord(s, p) {
       ctx.globalAlpha = alpha;
       // The margin note sits under the column, where nothing else is drawn.
       // `note_x` moves it in from the right edge for shots that rack in.
-      ctx.translate(W * (s.note_x === undefined ? 0.694 : Number(s.note_x)), top + chars.length * cell + 40);
+      const noteY = s.note_y === undefined ? top + chars.length * cell + 40 : top + Number(s.note_y);
+      ctx.translate(W * (s.note_x === undefined ? 0.694 : Number(s.note_x)), noteY);
       ctx.rotate(-0.1);
       ctx.scale(impact, impact);
+      /* A note is a mark on a document. In the display face at title weight it
+         reads as a title laid over the page, which is a different claim. */
       text(s.margin_note, 0, 0, {
-        size: s.note_size === undefined ? 88 : Number(s.note_size),
-        weight: "700",
-        family: SANS,
+        size: s.note_size === undefined ? 72 : Number(s.note_size),
+        weight: "400",
+        family: MONO,
+        tracking: 2,
         color: s.note_color || COL.accent,
       });
       ctx.restore();
@@ -1002,8 +1006,8 @@ function shotSpectrum(s, p) {
     });
   }
   if (s.band) {
-    const bx0 = x0 + (x1 - x0) * (s.band.from || 0.2);
-    const bx1 = x0 + (x1 - x0) * (s.band.to || 0.8);
+    const bx0 = x0 + (x1 - x0) * (s.band.from === undefined ? 0.2 : Number(s.band.from));
+    const bx1 = x0 + (x1 - x0) * (s.band.to === undefined ? 0.8 : Number(s.band.to));
     rule(bx0, base + 130, bx1, base + 130, COL.dim, 2);
     rule(bx0, base + 118, bx0, base + 142, COL.dim, 2);
     rule(bx1, base + 118, bx1, base + 142, COL.dim, 2);

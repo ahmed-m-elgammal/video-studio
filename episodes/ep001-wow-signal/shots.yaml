@@ -13,19 +13,14 @@
   end: 2.6
   chars: "6EQUJ5"
   values: [6, 14, 26, 30, 19, 5]
-  top: 560
-  cell: 108
+  top: 520
+  cell: 122
   paper: true
   reveal: 0
   # The number lands on the sheet, in the hand's place, as the explanation.
-  land: true
-  note_at: 0.34
-  note_x: 0.26
-  note_size: 170
-  note_color: "#e9e7e2"
-  # The number only: the caption underneath already says the sentence, and the
-  # same two words twice in one frame is sloppy.
-  margin_note: "72"
+  # No annotation. The caption says "72 seconds", so the page cannot also
+  # carry 72 without saying it twice, and a hand-written 72 is a mark the
+  # record does not contain. The sheet stands; the caption explains it.
   # Out of the field and into the sheet, then a slow lean in.
   transition:
     in: dissolve
@@ -110,7 +105,7 @@
   start: 21.3
   end: 29.8
   label: "FREQUENCY"
-  at: 0.5
+  at: 0.74
   peak: "1420 MHz"
   axis: "1400-1427 MHz"
   reveal: true
@@ -119,8 +114,8 @@
   # The floor is drawn, not measured. Say it on the frame.
   foot: "A diagram of the band, not a recording of it"
   band:
-    from: 0.34
-    to: 0.66
+    from: 0.0
+    to: 1.0
     label: "RADIO ASTRONOMY BAND"
   camera:
     move: drift
