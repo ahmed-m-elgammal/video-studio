@@ -44,8 +44,8 @@
   start: 10.5
   end: 17.0
   label: "THE COVERAGE"
-  value: "160°"
-  caption: "FOUR SECTORS OF AZIMUTH"
+  value: "160"
+  caption: "DEGREES OF AZIMUTH, IN FOUR SECTORS"
   resolve: true
   bar:
     value: 0.44

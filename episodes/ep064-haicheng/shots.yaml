@@ -44,8 +44,8 @@
   start: 10.6
   end: 17.0
   label: "HAICHENG, LIAONING"
-  value: "M 7.3"
-  caption: "AT 19:36 LOCAL TIME"
+  value: "7.3"
+  caption: "MAGNITUDE, AT 19:36 LOCAL TIME"
   resolve: true
   camera:
     move: push
