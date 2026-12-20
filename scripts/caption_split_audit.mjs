@@ -116,14 +116,22 @@ try {
       return parts.filter(Boolean);
     }
 
+    /* The legacy splitter, so the audit still reports what the fix changed now
+       that the fix is in the template. Without this the comparison is between
+       the new splitter and itself and always reads zero. */
+    const legacySentences = (text) =>
+      (String(text).match(/[^.!?]+[.!?]*/g) || [text]).map((x) => x.trim()).filter(Boolean);
+
     const original = window.sentences;
     window.sentences = fixedSentences;
     const fixed = rows.map((r) => window.buildCues(r.text));
+    window.sentences = legacySentences;
+    const legacy = rows.map((r) => window.buildCues(r.text));
     window.sentences = original;
 
     const results = [];
     for (let i = 0; i < rows.length; i++) {
-      const a = current[i];
+      const a = legacy[i];
       const b = fixed[i];
       const same = a.length === b.length && a.every((c, j) => c === b[j]);
       if (!same) {
