@@ -1,0 +1,105 @@
+# ep044 · eleven shots over 60 seconds, one per narration line.
+# The number that carries the film is 22,000 explosions.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.4
+  from: 0
+  to: 22000
+  settle: 0.6
+  unit: "EXPLOSIONS"
+
+- id: s02
+  kind: title
+  start: 3.4
+  end: 10.2
+  label: "AUGUST 2015"
+  display: "AXIAL SEAMOUNT"
+  sub: "Juan de Fuca Ridge, 500 km off Oregon"
+
+- id: s03
+  kind: stat
+  start: 10.2
+  end: 17.2
+  label: "THE DEPTH"
+  value: "1,700 m"
+  caption: "TWO BROADBAND HYDROPHONES ON THE SEA FLOOR"
+
+- id: s04
+  kind: lines
+  start: 17.2
+  end: 22.8
+  label: "A FIRST"
+  rows:
+    - "RECORDED IN REAL TIME"
+    - "THE WHOLE MONTH-LONG ERUPTION"
+
+- id: s05
+  kind: still
+  start: 22.8
+  end: 29.0
+  label: "WHAT MADE THE NOISE"
+  text: "Lava at up to 1,200 degrees meeting near-freezing seawater. The steam explosions are what the hydrophones heard."
+
+- id: s06
+  kind: timeline
+  start: 29.0
+  end: 35.0
+  label: "ONE MONTH, ONE COUNT"
+  ticks: 30
+  from_label: "DAY 1"
+  to_label: "DAY 30"
+  note: "22,000 EXPLOSIONS"
+
+- id: s07
+  kind: progress
+  start: 35.0
+  end: 40.6
+  label: "THE SMALL ONES"
+  segments: 8
+  caption: "TRACKING THE LEADING EDGE OF A FLOW"
+  foot: "Water trapped under the flow, flashing to steam as the lava advanced"
+
+- id: s08
+  kind: spectrum
+  start: 40.6
+  end: 46.0
+  label: "THE LARGE ONES"
+  at: 0.34
+  peak: "BANG"
+  axis: "A CRUST CRACKS, THE SEA GETS IN"
+  band:
+    from: 0.2
+    to: 0.5
+    label: "MOUNDS UP TO 30 METRES HIGH"
+
+- id: s09
+  kind: lines
+  start: 46.0
+  end: 51.8
+  label: "THE LAST DAYS"
+  rows:
+    - "BROADBAND, DIFFUSE"
+    - "GAS-RICH, NOT GAS-POOR"
+    - "THE ERUPTION ENDS"
+
+- id: s10
+  kind: card
+  start: 51.8
+  end: 57.0
+  label: "THE DOCUMENT"
+  title: "Explosive processes during the 2015 eruption of Axial Seamount, as recorded by seafloor hydrophones"
+  authors: "Caplan-Auerbach · Dziak · Haxel · Bohnenstiehl · Garcia"
+  venue: "Geochemistry, Geophysics, Geosystems 18 (4), 1761-1774"
+  date: "12 April 2017"
+  stamp: "PARTLY EXPLAINED"
+
+- id: s11
+  kind: finale
+  start: 57.0
+  end: 60.0
+  rows:
+    - "THE ERUPTION WAS HEARD IN FULL"
+    - "THE SOUNDS ARE NOT EXPLAINED"
+  note: "ep044 · G3 18, 2017 · MBARI 2020"

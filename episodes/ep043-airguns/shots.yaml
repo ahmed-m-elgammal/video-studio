@@ -1,0 +1,107 @@
+# ep043 · eleven shots over 60 seconds, one per narration line.
+# The number that carries the film is 3,000 km, set against a mitigation distance
+# measured in single kilometres.
+
+- id: s01
+  kind: counter
+  start: 0.0
+  end: 3.2
+  from: 0
+  to: 3000
+  settle: 0.6
+  unit: "KILOMETRES"
+
+- id: s02
+  kind: title
+  start: 3.2
+  end: 10.0
+  label: "FEBRUARY 1999"
+  display: "THE MID-ATLANTIC RIDGE"
+  sub: "Six autonomous hydrophones, moored to listen for whales"
+
+- id: s03
+  kind: lines
+  start: 10.0
+  end: 17.2
+  label: "TWO YEARS OF TAPE"
+  rows:
+    - "BLUE WHALE · 18 Hz MOAN"
+    - "FIN WHALE · 22 Hz PULSES"
+    - "MINKE-LIKE · 30 Hz TRAIN"
+    - "A DOWNSWEEP ABOVE 30 Hz"
+
+- id: s04
+  kind: spectrum
+  start: 17.2
+  end: 23.0
+  label: "WHAT ELSE ARRIVED"
+  at: 0.2
+  peak: "AIRGUN"
+  axis: "LOW FREQUENCY, EVERY SUMMER"
+  band:
+    from: 0.1
+    to: 0.34
+    label: "SURVEY BAND"
+
+- id: s05
+  kind: stat
+  start: 23.0
+  end: 29.0
+  label: "DISTANCE FROM THE MOORINGS"
+  value: "over 3,000 km"
+  caption: "RECORDED FREQUENTLY, PARTICULARLY IN SUMMER"
+
+- id: s06
+  kind: title
+  start: 29.0
+  end: 35.2
+  label: "THE SOURCE"
+  display: "36 AIRGUNS"
+  sub: "A towed array, fired at the seabed to image the rock below"
+
+- id: s07
+  kind: stat
+  start: 35.2
+  end: 41.6
+  label: "THE MITIGATION ZONE"
+  value: "6.9-10.4 km"
+  caption: "MODELLED DISTANCE TO 160 dB, 6,600 CUBIC INCHES"
+  bar:
+    value: 0.35
+    note: "The 180-dB shutdown radius was modelled at 1.1 to 1.7 km"
+
+- id: s08
+  kind: still
+  start: 41.6
+  end: 47.0
+  label: "WHAT THAT LINE DOES"
+  text: "Inside it the survey powers down or shuts down for marine mammals. The zone is calculated from a model of the array, not from a measurement of the ocean."
+
+- id: s09
+  kind: progress
+  start: 47.0
+  end: 52.6
+  label: "WHAT ARRIVED INSTEAD"
+  segments: 3
+  caption: "THE SAME PULSES, 3,000 KILOMETRES AWAY"
+  foot: "Recorded frequently, summer after summer, on six moored hydrophones"
+
+- id: s10
+  kind: card
+  start: 52.6
+  end: 56.6
+  label: "THE DOCUMENT"
+  title: "Low-frequency whale and seismic airgun sounds recorded in the mid-Atlantic Ocean"
+  authors: "Nieukirk · Stafford · Mellinger · Dziak · Fox"
+  venue: "Journal of the Acoustical Society of America 115 (4), 1832"
+  date: "April 2004"
+  stamp: "MEASURED"
+
+- id: s11
+  kind: finale
+  start: 56.6
+  end: 60.0
+  rows:
+    - "THE PERMIT DRAWS TEN KILOMETRES"
+    - "THE OCEAN CARRIED IT THREE THOUSAND"
+  note: "ep043 · JASA 115, 2004 · Federal Register 2013"

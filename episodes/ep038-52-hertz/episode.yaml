@@ -1,0 +1,47 @@
+# ep038: the 52-hertz whale. Written from the 2004 Deep-Sea Research paper and the
+# Woods Hole account of the same work.
+# Every value here is read by the renderer and the publisher.
+
+number: 38
+slug: 52-hertz
+title: "Fifty-Two Hertz"
+
+description: |
+  In 1989 Woods Hole biologists heard a whale call at 52 hertz, well above the 15 to 25 hertz that blue and fin whales use. When the Cold War ended the Navy opened its SOSUS hydrophones, and one call was tracked across the North Pacific for twelve years: always one source, never two at once. The species was never identified.
+
+tags:
+  - 52 hertz whale
+  - sosus
+  - whale song
+  - underwater acoustics
+  - hydrophone
+  - north pacific
+  - woods hole
+  - bioacoustics
+  - unexplained sounds
+  - science documentary
+
+sources:
+  - watkins-2004
+  - watkins-abstract
+  - whoi-52hz
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 038"
+  right: "FIFTY-TWO HERTZ"
+
+thumbnail: ""

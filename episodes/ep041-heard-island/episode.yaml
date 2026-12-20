@@ -1,0 +1,47 @@
+# ep041: the Heard Island Feasibility Test, January 1991. Written from the 1994
+# JASA paper by the experiment's authors, with the ATOC epilogue for what came after.
+# Every value here is read by the renderer and the publisher.
+
+number: 41
+slug: heard-island
+title: "Heard Island"
+
+description: |
+  In January 1991 a ship off Heard Island in the southern Indian Ocean lowered an array of acoustic sources and fired a coded 57-hertz tone. Sixteen receiving sites around the world heard it, some at 18,000 kilometres, after three and a half hours in the water. The test worked. It was the first step in a plan to measure the ocean's temperature by timing sound across it, and the sound stopped in 2006.
+
+tags:
+  - heard island
+  - acoustic thermometry
+  - atoc
+  - underwater acoustics
+  - sofar channel
+  - walter munk
+  - ocean climate
+  - hydrophone
+  - cold war science
+  - science documentary
+
+sources:
+  - munk-1994
+  - dushaw-hift
+  - dushaw-atoc
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 041"
+  right: "HEARD ISLAND"
+
+thumbnail: ""

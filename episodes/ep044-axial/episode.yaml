@@ -1,0 +1,46 @@
+# ep044: the 2015 eruption of Axial Seamount, heard as it happened. Written from the
+# 2017 G3 paper and MBARI's account of the same analysis.
+# Every value here is read by the renderer and the publisher.
+
+number: 44
+slug: axial
+title: "Twenty-Two Thousand Explosions"
+
+description: |
+  In 2015 Axial Seamount, 500 kilometres off Oregon and 1,700 metres down, became the first submarine volcano to erupt with hydrophones listening. Two of them recorded the whole month: 22,000 explosions, each one timed and placed, then matched to the lava flows mapped on the seafloor. The eruption is on tape. What each kind of sound actually is, is still being worked out.
+
+tags:
+  - axial seamount
+  - submarine volcano
+  - hydrophone
+  - juan de fuca ridge
+  - ocean observatories initiative
+  - underwater sound
+  - volcanology
+  - lava
+  - acoustics
+  - science documentary
+
+sources:
+  - caplan-2017
+  - mbari-2020
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "28"
+language: en
+
+style: lemmino-noir-dossier
+duration: 60
+aspect: "9:16"
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "RECORD 044"
+  right: "TWENTY-TWO THOUSAND"
+
+thumbnail: ""
