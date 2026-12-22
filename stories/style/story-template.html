@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <title>story scene</title>
 <style>
+  @font-face { font-family: "Archivo Black"; src: url("fonts/ArchivoBlack-400.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Inter"; src: url("fonts/Inter-700.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Inter"; src: url("fonts/Inter-800.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Space Mono"; src: url("fonts/SpaceMono-700.woff2") format("woff2"); font-weight: 700; }
   html, body { margin: 0; padding: 0; background: #E9EEF2; overflow: hidden; }
   svg { display: block; }
 </style>
@@ -11,319 +15,801 @@
 <body>
 <div id="stage"></div>
 <script>
-/* Story-lane scene renderer: one character, a prop library, flat colour, no texture.
-   Everything is a function of the beat index, so the same beat draws the same pixels. */
+/* Story-lane scene renderer, v2.
+   One character rig, a procedural prop library, flat colour, no texture.
+   Every value is a function of the beat and (when there is one) of t, so the same
+   beat draws the same pixels twice: no clocks, no Math.random, one seeded LCG. */
 
 const W = 1080, H = 1920;
-const C = {
-  bg: "#E9EEF2", grid: "#DCE5EB",
-  ink: "#141414", outline: "#1B1B1B",
-  red: "#E8402A", redDark: "#C22E1C",
-  paper: "#FFFFFF", paperEdge: "#C9D3D9",
-  green: "#8FBF6B", greenDark: "#6E9B4E", band: "#D9C08A",
-  navy: "#33404D", glass: "#CFE1EC",
-  brown: "#8B5E3C", brownDark: "#6E472C",
-  water: "#B9D3E4", rain: "#A9C0CF",
-  grey: "#9AA7AF",
-};
 
-/* One squiggle, drawn once. Both documents carry the same path, because the whole
-   beat is that the two signatures are the same hand. */
-const SIGNATURE = `<path d="M 0 0 C 40 -60, 70 30, 110 -20 C 150 -70, 180 10, 220 -30 C 250 -60, 275 -40, 300 -55 C 330 -72, 350 -40, 380 -60" fill="none" stroke="#141414" stroke-width="11" stroke-linecap="round"/>`;
+const C = {
+  bg: "#EFF3F5", bgCool: "#E6EDF1", bgWarm: "#FBFBFA",
+  grid: "#DFE7EC", gridBold: "#D3DEE5",
+  ink: "#11151A", outline: "#14181D", ink10: "#1B2027",
+  red: "#F0402B", redDark: "#C22C1B", redDeep: "#8E1B10", redLight: "#FF6E52",
+  money: "#7CBF63", moneyDark: "#4E8F3E", moneyLight: "#A8D98F",
+  band: "#E8C25A", bandDark: "#C39A34",
+  navy: "#2B3A47", navyDark: "#1B2630", navyLight: "#3E5263",
+  glass: "#B9D6E6", glassDark: "#93B7CB",
+  water: "#9CC4DB", waterDeep: "#7BA9C4", waterLight: "#CBE3EF",
+  paper: "#FFFFFF", paperEdge: "#C6D2D9", rule: "#E3EAEF", ruleDark: "#CBD6DD",
+  brown: "#8B5E3C", brownDark: "#5A3922", brownLight: "#AC7B54", stitch: "#EBD8BB",
+  grey: "#93A1A9", greyLight: "#BDC9D0", greyDark: "#6C7A83",
+  gold: "#F2C64B", night: "#1E2B35", nightMid: "#2A3A46", nightSoft: "#3A4C59",
+  sand: "#EFD9A8", sea: "#7FB4CE",
+};
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const g = (inner, style) => `<g${style ? ` style="${style}"` : ""}>${inner}</g>`;
-const shadow = (inner, dx = 16, dy = 16, col = C.outline) =>
+const lerp = (a, b, p) => a + (b - a) * p;
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+const easeOut = (p) => 1 - Math.pow(1 - p, 3);
+const easeInOut = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const easeOutBack = (p) => { const c = 1.70158; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+
+/* One squiggle, drawn once. Both documents carry the same path, because the whole
+   beat is that the two signatures are the same hand. */
+const SIGNATURE = `<path d="M 0 0 C 40 -60, 70 30, 110 -20 C 150 -70, 180 10, 220 -30 C 250 -60, 275 -40, 300 -55 C 330 -72, 350 -40, 380 -60" fill="none" stroke="#11151A" stroke-width="9" stroke-linecap="round"/>`;
+
+/* the chunky offset outline, one filter, so it can never drift out of register */
+const offset = (inner, dx = 18, dy = 18, col = C.outline) =>
   `<g style="filter: drop-shadow(${dx}px ${dy}px 0 ${col})">${inner}</g>`;
 
-function grid() {
-  let out = `<rect x="0" y="0" width="${W}" height="${H}" fill="${C.bg}"/>`;
-  for (let x = 0; x <= W; x += 54) out += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="${C.grid}" stroke-width="2"/>`;
-  for (let y = 0; y <= H; y += 54) out += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${C.grid}" stroke-width="2"/>`;
+/* ---------------- stage: ground, grid, light, depth ---------------- */
+
+function grid(par = 0) {
+  const off = par;
+  let out = `<rect x="0" y="0" width="${W}" height="${H}" fill="${C.bg}"/><g opacity="0.6">`;
+  for (let x = -60; x <= W + 60; x += 45) out += `<line x1="${x + off}" y1="0" x2="${x + off}" y2="${H}" stroke="${C.grid}" stroke-width="1.6"/>`;
+  for (let y = -60; y <= H + 60; y += 45) out += `<line x1="0" y1="${y + off}" x2="${W}" y2="${y + off}" stroke="${C.grid}" stroke-width="1.6"/>`;
+  return out + "</g>";
+}
+
+/* a floor plane: the horizon, a soft stage pool and a foreground band, so a
+   figure has somewhere to stand instead of floating on a pattern */
+function floor(horizon = 1240, poolX = 540, poolRx = 520, tone = "#DFE8EE") {
+  let bands = "";
+  for (let i = 1; i <= 6; i++) {
+    const y = horizon + Math.pow(i, 1.7) * 9;
+    bands += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${C.gridBold}" stroke-width="2" opacity="${0.55 - i * 0.06}"/>`;
+  }
+  return `<rect x="0" y="${horizon}" width="${W}" height="${H - horizon}" fill="${tone}"/>` + bands +
+    `<line x1="0" y1="${horizon}" x2="${W}" y2="${horizon}" stroke="${C.gridBold}" stroke-width="3" opacity="0.9"/>` +
+    glow(poolX, horizon + 200, poolRx * 1.5, 440, C.bgWarm, 0.9, "pool" + Math.round(horizon));
+}
+
+/* a soft flat light pool: a radial gradient, not a hard ellipse, so it has no
+   visible edge to trip the eye */
+function glow(x, y, rx, ry, colour, op = 0.9, id = "gl") {
+  return `<defs><radialGradient id="${id}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="${colour}" stop-opacity="${op}"/>
+      <stop offset="62%" stop-color="${colour}" stop-opacity="${op * 0.85}"/>
+      <stop offset="100%" stop-color="${colour}" stop-opacity="0"/>
+    </radialGradient></defs>
+    <ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${id})"/>`;
+}
+
+function contact(x, y, rx, ry = rx * 0.26, op = 0.16) {
+  return `<ellipse cx="${x}" cy="${y + ry * 0.5}" rx="${rx}" ry="${ry}" fill="${C.ink}" opacity="${op * 0.55}"/>
+          <ellipse cx="${x}" cy="${y}" rx="${rx * 0.62}" ry="${ry * 0.62}" fill="${C.ink}" opacity="${op}"/>`;
+}
+
+/* one grade over the whole frame: it is what stops a set of flat shapes reading
+   as stickers on paper */
+function grade(colour = "#2A4A5E", op = 0.08) {
+  return `<rect x="0" y="0" width="${W}" height="${H}" fill="${colour}" opacity="${op}"/>`;
+}
+
+function vignette(strength = 0.1) {
+  return `<defs><radialGradient id="vig" cx="50%" cy="46%" r="72%">
+      <stop offset="55%" stop-color="#11151A" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#11151A" stop-opacity="${strength}"/>
+    </radialGradient></defs><rect x="0" y="0" width="${W}" height="${H}" fill="url(#vig)"/>`;
+}
+
+/* the small rounded time chip, chrome, never moves with the camera */
+function chip(text, x = 800, y = 1756) {
+  return `<g transform="translate(${x} ${y})">
+    <rect x="0" y="0" width="212" height="92" rx="30" fill="${C.outline}"/>
+    <circle cx="34" cy="46" r="7" fill="${C.red}"/>
+    <text x="122" y="62" text-anchor="middle" font-family="Space Mono, monospace" font-size="40" font-weight="700" fill="${C.paper}" letter-spacing="1">${esc(text)}</text>
+  </g>`;
+}
+
+/* a number card: white slab, ink rule, one big number, one small label */
+function numberCard(value, sub, x = 540, y = 430, s = 1, rot = -2) {
+  const body = `<rect x="-232" y="-146" width="464" height="292" rx="42" fill="${C.paper}" stroke="${C.outline}" stroke-width="10"/>
+    <rect x="-232" y="34" width="464" height="6" fill="${C.ruleDark}"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Archivo Black, Inter, sans-serif" font-size="158" fill="${C.ink}" letter-spacing="-4">${esc(value)}</text>
+    <text x="0" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="34" font-weight="800" fill="${C.greyDark}" letter-spacing="2.5">${esc(sub)}</text>`;
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${offset(body, 20, 20)}</g>`;
+}
+
+function label(text, x, y, size = 30, fill = C.ink, anchor = "middle", weight = 800, family = "Inter, sans-serif") {
+  return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${family}" font-size="${size}" font-weight="${weight}" fill="${fill}">${esc(text)}</text>`;
+}
+
+/* a flat radiating spark, for the frame a card lands */
+function spark(x, y, r = 90, op = 0.9) {
+  let out = "";
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 + 0.4;
+    out += `<line x1="${x + Math.cos(a) * r * 0.55}" y1="${y + Math.sin(a) * r * 0.55}"
+              x2="${x + Math.cos(a) * r}" y2="${y + Math.sin(a) * r}"
+              stroke="${C.ink}" stroke-width="9" stroke-linecap="round" opacity="${op}"/>`;
+  }
   return out;
 }
 
 /* ---------------- the character ----------------
-   Hips at (0,0), up is negative y. Every pose is joint coordinates, so a new pose
-   is a few numbers, not a new drawing. */
+   Hips at (0,0), up is negative y. A pose is twelve pairs of numbers: two
+   shoulders, two elbows, two hands, two hips, two knees, two feet.
+   Proportions are cartoon: a head 200 across on a body 620 tall. */
 
-function face(kind, look = 0) {
-  const eyes = `<circle cx="${-24 + look}" cy="-306" r="9.5" fill="${C.ink}"/>
-                <circle cx="${22 + look}" cy="-306" r="9.5" fill="${C.ink}"/>`;
-  const brows = `<path d="M ${-36 + look} -326 L ${-14 + look} -329" stroke="${C.ink}" stroke-width="7" stroke-linecap="round" fill="none"/>
-                 <path d="M ${10 + look} -329 L ${32 + look} -326" stroke="${C.ink}" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+function face(kind, look = 0, blink = 0, blush = 0) {
+  const ex1 = -25 + look, ex2 = 23 + look;
+  let eyes;
+  if (blink > 0.5) {
+    eyes = `<path d="M ${ex1 - 12} -306 Q ${ex1} -295 ${ex1 + 12} -306" stroke="${C.ink}" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M ${ex2 - 12} -306 Q ${ex2} -295 ${ex2 + 12} -306" stroke="${C.ink}" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+  } else if (kind === "shock") {
+    eyes = `<circle cx="${ex1}" cy="-306" r="14" fill="${C.ink}"/><circle cx="${ex2}" cy="-306" r="14" fill="${C.ink}"/>
+            <circle cx="${ex1 + 4}" cy="-311" r="4.5" fill="${C.paper}"/><circle cx="${ex2 + 4}" cy="-311" r="4.5" fill="${C.paper}"/>`;
+  } else if (kind === "squint") {
+    eyes = `<path d="M ${ex1 - 13} -308 Q ${ex1} -319 ${ex1 + 13} -308" stroke="${C.ink}" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <path d="M ${ex2 - 13} -308 Q ${ex2} -319 ${ex2 + 13} -308" stroke="${C.ink}" stroke-width="8" stroke-linecap="round" fill="none"/>`;
+  } else {
+    eyes = `<ellipse cx="${ex1}" cy="-306" rx="10.5" ry="12" fill="${C.ink}"/>
+            <ellipse cx="${ex2}" cy="-306" rx="10.5" ry="12" fill="${C.ink}"/>
+            <circle cx="${ex1 + 3.5}" cy="-311" r="3.6" fill="${C.paper}"/>
+            <circle cx="${ex2 + 3.5}" cy="-311" r="3.6" fill="${C.paper}"/>`;
+  }
+
+  const brows = kind === "worry"
+    ? `<path d="M ${ex1 - 15} -333 Q ${ex1} -340 ${ex1 + 14} -326" stroke="${C.ink}" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+       <path d="M ${ex2 - 14} -326 Q ${ex2} -340 ${ex2 + 15} -333" stroke="${C.ink}" stroke-width="7.5" stroke-linecap="round" fill="none"/>`
+    : kind === "shock"
+    ? `<path d="M ${ex1 - 16} -339 Q ${ex1} -348 ${ex1 + 15} -341" stroke="${C.ink}" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+       <path d="M ${ex2 - 15} -341 Q ${ex2} -348 ${ex2 + 16} -339" stroke="${C.ink}" stroke-width="7.5" stroke-linecap="round" fill="none"/>`
+    : `<path d="M ${ex1 - 15} -331 L ${ex1 + 14} -334" stroke="${C.ink}" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+       <path d="M ${ex2 - 14} -334 L ${ex2 + 15} -331" stroke="${C.ink}" stroke-width="7.5" stroke-linecap="round" fill="none"/>`;
+
   const mouths = {
-    smile: `M -20 -282 Q ${look} -258 20 -282`,
-    flat:  `M -16 -276 L 18 -276`,
-    open:  `M -18 -284 Q ${look} -252 18 -284 Q ${look} -268 -18 -284 Z`,
+    smile: `<path d="M -22 -283 Q ${look} -253 22 -283" stroke="${C.ink}" stroke-width="9" stroke-linecap="round" fill="none"/>`,
+    flat:  `<path d="M -18 -276 L 20 -276" stroke="${C.ink}" stroke-width="9" stroke-linecap="round" fill="none"/>`,
+    worry: `<path d="M -19 -271 Q ${look} -285 19 -271" stroke="${C.ink}" stroke-width="9" stroke-linecap="round" fill="none"/>`,
+    open:  `<path d="M -20 -286 Q ${look} -248 20 -286 Q ${look} -266 -20 -286 Z" fill="${C.ink}"/>`,
+    shock: `<ellipse cx="${look * 0.5}" cy="-266" rx="15" ry="20" fill="${C.ink}"/>`,
   };
-  const mouth = kind === "open"
-    ? `<path d="${mouths.open}" fill="${C.ink}"/>`
-    : `<path d="${mouths[kind] || mouths.smile}" stroke="${C.ink}" stroke-width="8" stroke-linecap="round" fill="none"/>`;
-  return `<ellipse cx="0" cy="-296" rx="60" ry="52" fill="${C.paper}"/>${brows}${eyes}${mouth}`;
+
+  const cheeks = blush
+    ? `<ellipse cx="${-46 + look}" cy="-284" rx="17" ry="10" fill="${C.red}" opacity="${0.32 * blush}"/>
+       <ellipse cx="${46 + look}" cy="-284" rx="17" ry="10" fill="${C.red}" opacity="${0.32 * blush}"/>`
+    : "";
+
+  return `<ellipse cx="0" cy="-294" rx="62" ry="54" fill="${C.paper}"/>${cheeks}${brows}${eyes}${mouths[kind] || mouths.smile}`;
+}
+
+/* a sneaker: white upper, dark sole, two lace bars, sitting flat */
+function shoe(foot, angle, far = false) {
+  const [fx, fy] = foot;
+  const up = far ? "#DDE3E7" : C.paper;
+  return `<g transform="translate(${fx} ${fy}) rotate(${angle})">
+    <path d="M -54 -6 Q -56 -34 -30 -36 L 30 -36 Q 58 -36 62 -6 L 62 14 L -54 14 Z" fill="${up}" stroke="${C.ink}" stroke-width="6"/>
+    <rect x="-58" y="10" width="124" height="26" rx="12" fill="${C.ink}"/>
+    <path d="M -38 -12 L 4 -12 M -36 0 L 12 0" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 40 -22 L 58 -6" stroke="${C.ink}" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  </g>`;
+}
+
+/* a hand: mitten, thumb, two finger lines. Big enough to read at a glance. */
+function hand(pt, rot = 0, far = false) {
+  const fill = far ? "#DDE3E7" : C.paper;
+  return `<g transform="translate(${pt[0]} ${pt[1]}) rotate(${rot})">
+    <path d="M -27 -22 Q -40 2 -26 22 Q -6 38 20 28 Q 40 20 36 -4 Q 32 -26 8 -28 Q -14 -30 -27 -22 Z" fill="${fill}" stroke="${C.ink}" stroke-width="6"/>
+    <path d="M 30 4 Q 46 12 40 26 Q 32 34 18 26" fill="${fill}" stroke="${C.ink}" stroke-width="6"/>
+    <path d="M 2 -24 L 4 10 M 18 -22 L 20 8" stroke="${C.ink}" stroke-width="4" opacity="0.35"/>
+  </g>`;
 }
 
 function character(p) {
   const {
-    x = 540, y = 1240, s = 1, rot = 0,
-    armL = [[-58, -190], [-96, -70], [-104, 20]],
-    armR = [[58, -190], [96, -70], [104, 20]],
-    legL = [[-34, -26], [-52, 80], [-62, 168]],
-    legR = [[34, -26], [52, 80], [62, 168]],
-    faceKind = "smile", look = 0, headTilt = 0,
+    x = 540, y = 1240, s = 1, rot = 0, tilt = 0,
+    armL = [[-60, -186], [-98, -66], [-106, 26]],
+    armR = [[60, -186], [98, -66], [106, 26]],
+    legL = [[-30, -8], [-56, 86], [-64, 178]],
+    legR = [[30, -8], [56, 86], [64, 178]],
+    faceKind = "smile", look = 0, headTilt = 0, blink = 0, blush = 0, shadowOn = true,
+    outfit = { main: C.red, dark: C.redDark, light: C.redLight, deep: C.redDeep, trim: C.paper },
+    coat = false,
   } = p;
-
-  const shoe = (foot, angle) => {
-    const [fx, fy] = foot;
-    return `<g transform="translate(${fx} ${fy}) rotate(${angle})">
-      <rect x="-46" y="-16" width="96" height="46" rx="21" fill="${C.paper}"/>
-      <rect x="-46" y="18" width="96" height="15" rx="7" fill="${C.ink}"/>
-      <path d="M -16 -4 L 20 -4" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/>
-    </g>`;
-  };
 
   const limb = (pts, colour, width) =>
     `<polyline points="${pts.map((q) => q.join(",")).join(" ")}" fill="none" stroke="${colour}"
       stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
 
-  const hand = (pt) => `<circle cx="${pt[0]}" cy="${pt[1]}" r="25" fill="${C.paper}"/>`;
+  const cuff = (pt, prev, colour) => {
+    const a = Math.atan2(pt[1] - prev[1], pt[0] - prev[0]) * 180 / Math.PI;
+    return `<g transform="translate(${pt[0]} ${pt[1]}) rotate(${a})">
+      <rect x="-30" y="-26" width="26" height="52" rx="11" fill="${colour}" stroke="${C.ink}" stroke-width="5"/></g>`;
+  };
 
-  /* Far limbs first, in a darker tone, so a standing figure reads as two legs and
-     two arms rather than one column. */
-  const farArm = limb([armL[0], armL[1], armL[2]], "#B32A19", 46) + hand(armL[2]);
-  const farLeg = limb([legL[0], legL[1], legL[2]], "#050505", 54) + shoe(legL[2], -10);
-  const nearArm = limb([armR[0], armR[1], armR[2]], C.red, 46) + hand(armR[2]);
-  const nearLeg = limb([legR[0], legR[1], legR[2]], "#171717", 54) + shoe(legR[2], 8);
+  const farArm = limb([armL[0], armL[1], armL[2]], outfit.dark, 46) + cuff(armL[2], armL[1], outfit.deep) + hand(armL[2], -6, true);
+  const farLeg = limb([legL[0], legL[1], legL[2]], "#39434B", 50) + shoe(legL[2], -8, true);
+  const nearArm = limb([armR[0], armR[1], armR[2]], outfit.main, 46) + cuff(armR[2], armR[1], outfit.deep) + hand(armR[2], 6);
+  const nearLeg = limb([legR[0], legR[1], legR[2]], "#1A1F24", 50) + shoe(legR[2], 6);
+
+  const skirt = coat
+    ? `<path d="M -64 -70 L 64 -70 L 84 190 L -84 190 Z" fill="${outfit.main}"/>
+       <path d="M -64 -70 L -28 -70 L -38 190 L -84 190 Z" fill="${outfit.dark}"/>
+       <path d="M 2 -70 L 6 190" stroke="${outfit.dark}" stroke-width="6" opacity="0.6"/>
+       <circle cx="2" cy="20" r="7" fill="${outfit.light}"/><circle cx="2" cy="86" r="7" fill="${outfit.light}"/>
+       <path d="M -64 -70 L 64 -70 L 60 -96 L -60 -96 Z" fill="${outfit.dark}"/>`
+    : "";
+
+  const torso = `
+    ${skirt}
+    <path d="M -66 -148 Q -70 -212 -30 -220 L 30 -220 Q 70 -212 66 -148 L 62 -16 Q 60 4 40 4 L -40 4 Q -60 4 -62 -16 Z" fill="${outfit.main}"/>
+    <path d="M -66 -148 Q -70 -212 -30 -220 L -30 -6 L -40 4 Q -60 4 -62 -16 Z" fill="${outfit.dark}"/>
+    <path d="M 30 -220 Q 70 -212 66 -148 L 62 -16 Q 60 4 40 4 L 30 4 Z" fill="${outfit.light}" opacity="0.3"/>
+    <path d="M -42 -56 Q 0 -42 42 -56 L 44 -10 Q 0 4 -44 -10 Z" fill="${outfit.deep}" opacity="0.45"/>
+    <path d="M -22 -212 Q 0 -194 22 -212" fill="none" stroke="${outfit.deep}" stroke-width="7" stroke-linecap="round"/>
+    <path d="M -13 -204 L -17 -148" stroke="${outfit.trim}" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 13 -204 L 17 -148" stroke="${outfit.trim}" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="-18" cy="-144" r="8" fill="${outfit.trim}" stroke="${C.ink}" stroke-width="3"/>
+    <circle cx="18" cy="-144" r="8" fill="${outfit.trim}" stroke="${C.ink}" stroke-width="3"/>`;
+
+  const head = `
+    <g transform="rotate(${headTilt} 0 -298)">
+      <ellipse cx="0" cy="-266" rx="120" ry="104" fill="${outfit.dark}"/>
+      <ellipse cx="0" cy="-286" rx="102" ry="86" fill="${outfit.main}" opacity="0.55"/>
+      <circle cx="0" cy="-302" r="100" fill="${C.ink}"/>
+      <path d="M -80 -348 Q -34 -398 34 -384" fill="none" stroke="#2B333B" stroke-width="13" stroke-linecap="round"/>
+      ${face(faceKind, look, blink, blush)}
+    </g>`;
 
   const body = `
     ${farArm}
     ${farLeg}
-    <ellipse cx="0" cy="-206" rx="46" ry="28" fill="${C.redDark}"/>
-    <rect x="-64" y="-212" width="128" height="200" rx="46" fill="${C.red}"/>
-    <path d="M -16 -204 L -22 -158" stroke="${C.paper}" stroke-width="8" stroke-linecap="round"/>
-    <path d="M 16 -204 L 22 -158" stroke="${C.paper}" stroke-width="8" stroke-linecap="round"/>
-    <circle cx="-22" cy="-156" r="7" fill="${C.paper}"/>
-    <circle cx="22" cy="-156" r="7" fill="${C.paper}"/>
+    ${torso}
     ${nearLeg}
-    ${nearArm}
-    <g transform="rotate(${headTilt} 0 -300)">
-      <circle cx="0" cy="-302" r="98" fill="${C.ink}"/>
-      <path d="M -26 -390 L -44 -432" stroke="${C.ink}" stroke-width="11" stroke-linecap="round"/>
-      <path d="M 0 -398 L 2 -444" stroke="${C.ink}" stroke-width="11" stroke-linecap="round"/>
-      <path d="M 26 -390 L 46 -424" stroke="${C.ink}" stroke-width="11" stroke-linecap="round"/>
-      ${face(faceKind, look)}
-    </g>`;
+    ${head}
+    ${nearArm}`;
 
-  return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${rot})">${shadow(body, 18, 18)}</g>`;
+  return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${rot})">${shadowOn ? offset(body, 18, 18) : body}</g>`;
 }
 
 /* ---------------- props ---------------- */
 
-function moneyStack(x, y, w = 420, h = 190, layers = 4, rot = 0) {
+/* a fifty. Flat, but it carries the things the eye checks for: a portrait, the
+   value, a serial, a security thread and the corner guilloche. */
+function note(x, y, rot = 0, s = 1, label = "£50", shade = C.money) {
+  const body = `
+    <rect x="-80" y="-46" width="160" height="92" rx="9" fill="${shade}" stroke="${C.moneyDark}" stroke-width="4"/>
+    <rect x="-72" y="-38" width="144" height="76" rx="6" fill="none" stroke="${C.paper}" stroke-width="2" opacity="0.45"/>
+    <circle cx="-38" cy="0" r="23" fill="${C.moneyLight}" stroke="${C.moneyDark}" stroke-width="3"/>
+    <circle cx="-38" cy="-8" r="8.5" fill="${C.moneyDark}" opacity="0.75"/>
+    <path d="M -56 16 Q -38 2 -20 16 Z" fill="${C.moneyDark}" opacity="0.75"/>
+    <rect x="26" y="-32" width="5" height="64" fill="${C.paper}" opacity="0.5"/>
+    <text x="56" y="10" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="30" fill="${C.paper}">${esc(label)}</text>
+    <text x="56" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="${C.paper}" opacity="0.8">AH 447 19</text>
+    <path d="M -72 -30 Q -58 -38 -44 -30" fill="none" stroke="${C.paper}" stroke-width="3" opacity="0.6"/>
+    <path d="M 44 30 Q 56 38 70 30" fill="none" stroke="${C.paper}" stroke-width="3" opacity="0.6"/>`;
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${offset(body, 10, 10)}</g>`;
+}
+
+/* a bundle of notes, seen slightly from above so it reads as a solid block
+   rather than a green box: front edges, a top face, a side face, and the band
+   wrapped over all three */
+function moneyStack(x, y, w = 620, h = 300, layers = 12, rot = 0) {
+  const lh = h / layers, dx = 52, dy = -62;
   let out = "";
+  out += `<path d="M ${w / 2} ${-h} L ${w / 2 + dx} ${-h + dy} L ${w / 2 + dx} ${dy} L ${w / 2} 0 Z" fill="${C.moneyDark}"/>`;
+  out += `<rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" rx="4" fill="${C.moneyDark}"/>`;
   for (let i = layers - 1; i >= 0; i--) {
-    const yy = -i * (h / layers);
-    out += `<rect x="${-w / 2}" y="${yy - h / layers}" width="${w}" height="${h / layers - 6}" rx="10"
-              fill="${i % 2 ? C.green : "#97C674"}" stroke="${C.greenDark}" stroke-width="3"/>`;
-    out += `<rect x="${-w / 2 + 40}" y="${yy - h / layers}" width="34" height="${h / layers - 6}" fill="${C.band}"/>`;
-    out += `<rect x="${w / 2 - 74}" y="${yy - h / layers}" width="34" height="${h / layers - 6}" fill="${C.band}"/>`;
+    const yy = -i * lh - lh;
+    out += `<rect x="${-w / 2 + 4}" y="${yy + 2}" width="${w - 8}" height="${lh - 4}" fill="${i % 2 ? C.money : C.moneyLight}"/>`;
+    out += `<rect x="${-w / 2 + 4}" y="${yy + 1}" width="${w - 8}" height="${Math.min(4, lh * 0.3)}" fill="${C.paper}" opacity="0.65"/>`;
   }
-  return `<g transform="translate(${x} ${y}) rotate(${rot})">${shadow(out)}</g>`;
+  out += `<path d="M ${-w / 2} ${-h} L ${w / 2} ${-h} L ${w / 2 + dx} ${-h + dy} L ${-w / 2 + dx} ${-h + dy} Z" fill="${C.moneyLight}" stroke="${C.moneyDark}" stroke-width="3"/>`;
+  out += `<path d="M ${-w / 2 + 26} ${-h - 18} L ${w / 2 - 26} ${-h - 18} L ${w / 2 + dx - 26} ${-h + dy - 18} L ${-w / 2 + dx + 26} ${-h + dy - 18} Z" fill="${C.money}" stroke="${C.moneyDark}" stroke-width="3"/>`;
+  out += `<circle cx="${-w / 2 + dx + 96}" cy="${-h + dy - 2}" r="${Math.abs(dy) * 0.24}" fill="${C.moneyLight}" stroke="${C.moneyDark}" stroke-width="2.5"/>`;
+  out += `<text x="${w / 2 + dx - 120}" y="${-h + dy + 14}" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="${Math.abs(dy) * 0.5}" fill="${C.paper}">£50</text>`;
+  const bx = -w * 0.2;
+  out += `<path d="M ${bx - 19} ${-h - 18} L ${bx + 19} ${-h - 18} L ${bx + 19 + dx} ${-h + dy - 18} L ${bx - 19 + dx} ${-h + dy - 18} Z" fill="${C.band}" stroke="${C.bandDark}" stroke-width="3"/>`;
+  out += `<rect x="${bx - 19}" y="${-h - 18}" width="38" height="${h + 22}" fill="${C.band}" stroke="${C.bandDark}" stroke-width="3"/>`;
+  out += `<path d="M ${bx - 19} ${-h + 8} L ${bx + 19} ${-h + 8}" stroke="${C.bandDark}" stroke-width="3" opacity="0.7"/>`;
+  return `<g transform="translate(${x} ${y}) rotate(${rot})">${offset(out, 16, 16)}</g>`;
 }
 
-function note(x, y, rot = 0, s = 1, label = "£50") {
-  const body = `<rect x="-78" y="-44" width="156" height="88" rx="10" fill="${C.green}" stroke="${C.greenDark}" stroke-width="4"/>
-    <circle cx="0" cy="0" r="26" fill="none" stroke="${C.paper}" stroke-width="4" opacity="0.85"/>
-    <text x="0" y="12" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="26" font-weight="700" fill="${C.paper}">${esc(label)}</text>`;
-  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${shadow(body, 10, 10)}</g>`;
-}
-
+/* the wallet, open: two leaves, a spine, cash in one half and cards in the other.
+   Open is what makes it read as a wallet rather than a book at thumbnail size. */
 function wallet(x, y, rot = 0, s = 1) {
-  const body = `<rect x="-130" y="-84" width="260" height="168" rx="22" fill="${C.brown}" stroke="${C.brownDark}" stroke-width="4"/>
-    <path d="M -130 -20 L 130 -20" stroke="${C.brownDark}" stroke-width="6"/>
-    <rect x="-96" y="-64" width="120" height="40" rx="8" fill="#F2E7D2"/>
-    <rect x="52" y="-52" width="52" height="28" rx="6" fill="${C.paper}"/>`;
-  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${shadow(body)}</g>`;
+  const leaf = (dx, dy, rot2, fill, light) => `
+    <g transform="translate(${dx} ${dy}) rotate(${rot2})">
+      <path d="M -72 -84 Q -78 -92 -66 -92 L 62 -92 Q 74 -92 74 -80 L 74 72 Q 74 84 62 84 L -62 84 Q -74 84 -74 72 Z"
+            fill="${fill}" stroke="${C.brownDark}" stroke-width="5"/>
+      <path d="M -72 -84 Q -78 -92 -66 -92 L 62 -92 Q 74 -92 74 -80 L 74 -72 L -72 -72 Z" fill="${light}"/>
+    </g>`;
+  const cash = `
+    <g transform="translate(-34 -58) rotate(-7)">
+      <rect x="-58" y="-64" width="116" height="118" rx="7" fill="${C.money}" stroke="${C.moneyDark}" stroke-width="3.5"/>
+      <rect x="-46" y="-52" width="92" height="94" rx="4" fill="none" stroke="${C.paper}" stroke-width="2.5" opacity="0.45"/>
+      <circle cx="-20" cy="-14" r="17" fill="${C.moneyLight}" stroke="${C.moneyDark}" stroke-width="3"/>
+      <circle cx="-20" cy="-20" r="6.5" fill="${C.moneyDark}" opacity="0.7"/>
+      <text x="22" y="26" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="26" fill="${C.paper}">£50</text>
+    </g>`;
+  const body = `
+    ${leaf(-64, 4, -5, C.brown, C.brownLight)}
+    ${cash}
+    ${leaf(66, 0, 4, C.brownLight, "#C08F63")}
+    <path d="M 2 -88 L 2 84" stroke="${C.brownDark}" stroke-width="8"/>
+    <path d="M 18 -60 L 58 -60" stroke="${C.stitch}" stroke-width="4" stroke-linecap="round"/>
+    <rect x="18" y="-40" width="44" height="30" rx="4" fill="#3E5A6B" stroke="#2A404D" stroke-width="3"/>
+    <rect x="18" y="-4" width="44" height="30" rx="4" fill="${C.paper}" stroke="${C.paperEdge}" stroke-width="3"/>
+    <g stroke="${C.stitch}" stroke-width="3.5" stroke-linecap="round" opacity="0.85">
+      <path d="M -128 -80 L -128 78"/><path d="M 128 -84 L 128 74"/>
+      <path d="M -134 -64 L -122 -64"/><path d="M -134 -28 L -122 -28"/><path d="M -134 8 L -122 8"/>
+      <path d="M -134 44 L -122 44"/><path d="M -134 76 L -122 76"/>
+      <path d="M 122 -68 L 134 -68"/><path d="M 122 -32 L 134 -32"/><path d="M 122 4 L 134 4"/>
+      <path d="M 122 40 L 134 40"/><path d="M 122 72 L 134 72"/>
+    </g>`;
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${offset(body, 14, 14)}</g>`;
 }
 
-function van(x, y, s = 1) {
-  const body = `<rect x="-360" y="-230" width="720" height="330" rx="34" fill="${C.navy}"/>
-    <rect x="-300" y="-186" width="300" height="120" rx="14" fill="${C.glass}"/>
-    <rect x="30" y="-186" width="250" height="120" rx="14" fill="${C.glass}"/>
-    <rect x="-360" y="60" width="720" height="34" fill="#22303B"/>
-    <circle cx="-220" cy="110" r="58" fill="#1B242C"/><circle cx="-220" cy="110" r="22" fill="${C.grey}"/>
-    <circle cx="220" cy="110" r="58" fill="#1B242C"/><circle cx="220" cy="110" r="22" fill="${C.grey}"/>
-    <rect x="330" y="-120" width="34" height="40" rx="8" fill="#F4D35E"/>`;
-  return `<g transform="translate(${x} ${y}) scale(${s})">${shadow(body)}</g>`;
+/* a transit van, seen from the side, flat: panels, grille, lights, wheels */
+function van(x, y, s = 1, tone = C.navy) {
+  const body = `
+    <ellipse cx="-226" cy="152" rx="92" ry="18" fill="${C.ink}" opacity="0.22"/>
+    <ellipse cx="224" cy="152" rx="92" ry="18" fill="${C.ink}" opacity="0.22"/>
+    <rect x="-370" y="-250" width="740" height="330" rx="30" fill="${tone}"/>
+    <rect x="-370" y="-250" width="740" height="46" rx="22" fill="${C.navyLight}"/>
+    <path d="M -330 -206 L 330 -206" stroke="${C.navyDark}" stroke-width="4" opacity="0.5"/>
+    <rect x="-316" y="-186" width="286" height="126" rx="12" fill="${C.glass}" stroke="${C.navyDark}" stroke-width="5"/>
+    <path d="M -300 -70 L -256 -180" stroke="${C.glassDark}" stroke-width="7" stroke-linecap="round"/>
+    <rect x="-300" y="-186" width="60" height="126" fill="${C.paper}" opacity="0.14"/>
+    <rect x="26" y="-186" width="240" height="126" rx="12" fill="${C.glass}" stroke="${C.navyDark}" stroke-width="5"/>
+    <path d="M 40 -70 L 84 -180" stroke="${C.glassDark}" stroke-width="7" stroke-linecap="round"/>
+    <path d="M -6 -196 L -6 84" stroke="${C.navyDark}" stroke-width="6" opacity="0.7"/>
+    <rect x="-2" y="-30" width="34" height="12" rx="6" fill="${C.navyDark}"/>
+    <path d="M -370 44 L 370 44" stroke="${C.navyDark}" stroke-width="8" opacity="0.6"/>
+    <rect x="-370" y="66" width="740" height="26" fill="${C.navyDark}"/>
+    <rect x="300" y="-140" width="46" height="26" rx="8" fill="${C.gold}"/>
+    <rect x="300" y="-108" width="46" height="26" rx="8" fill="${C.gold}" opacity="0.6"/>
+    <rect x="-372" y="-96" width="26" height="46" rx="10" fill="${C.navyDark}"/>
+    <rect x="-66" y="18" width="132" height="42" rx="8" fill="${C.paper}" stroke="${C.navyDark}" stroke-width="4"/>
+    <text x="0" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="${C.ink}" letter-spacing="1">KV19 4RT</text>
+    <circle cx="-226" cy="98" r="66" fill="${C.ink}"/><circle cx="-226" cy="98" r="30" fill="${C.grey}"/><circle cx="-226" cy="98" r="11" fill="${C.greyDark}"/>
+    <circle cx="224" cy="98" r="66" fill="${C.ink}"/><circle cx="224" cy="98" r="30" fill="${C.grey}"/><circle cx="224" cy="98" r="11" fill="${C.greyDark}"/>
+    <path d="M -300 52 Q -226 12 -152 52" fill="none" stroke="${C.navyDark}" stroke-width="9" opacity="0.8"/>
+    <path d="M 150 52 Q 224 12 298 52" fill="none" stroke="${C.navyDark}" stroke-width="9" opacity="0.8"/>
+    <path d="M -292 100 L -292 132 M 290 100 L 290 132" stroke="${C.navyDark}" stroke-width="10" stroke-linecap="round"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})">${offset(body, 20, 20)}</g>`;
 }
 
-function rain(count = 70, seed = 7) {
-  let out = "";
+/* seeded noise: one LCG, so the same beat draws the same rain every time */
+function seeded(seed) {
   let v = seed;
-  const rnd = () => ((v = (v * 9301 + 49297) % 233280) / 233280);
+  return () => ((v = (v * 9301 + 49297) % 233280) / 233280);
+}
+
+/* rain in three depths: far is thin and pale, near is thick and dark, so the
+   weather has somewhere to be instead of sitting on the glass */
+function rain(seed = 11, layer = 0, count = 60, drift = 0) {
+  const rnd = seeded(seed + layer * 977);
+  const width = [1.3, 2, 3.4][layer];
+  const op = [0.22, 0.34, 0.48][layer];
+  const len = [80, 140, 220][layer];
+  const col = [C.waterLight, C.water, C.waterDeep][layer];
+  let out = "";
   for (let i = 0; i < count; i++) {
-    const x = rnd() * (W + 200) - 100, y = rnd() * H, len = 46 + rnd() * 60;
-    out += `<line x1="${x}" y1="${y}" x2="${x - 16}" y2="${y + len}" stroke="${C.rain}" stroke-width="3" opacity="0.75"/>`;
+    const x = rnd() * (W + 260) - 130;
+    const y = rnd() * (H + 240) - 120;
+    const l = len * (0.7 + rnd() * 0.6);
+    out += `<line x1="${x + drift}" y1="${y}" x2="${x - l * 0.1 + drift}" y2="${y + l}" stroke="${col}" stroke-width="${width}" stroke-linecap="round" opacity="${op}"/>`;
   }
   return out;
 }
 
-function puddle(x, y, rx = 420, ry = 90) {
-  return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${C.water}"/>
-          <ellipse cx="${x - 40}" cy="${y - 12}" rx="${rx * 0.55}" ry="${ry * 0.5}" fill="#CBE0EE"/>`;
-}
-
-function doc(x, y, w, h, rot = 0, opts = {}) {
-  const { label = "", stamp = "", sign = false, bars = 7 } = opts;
-  let inner = `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="12" fill="${C.paper}" stroke="${C.paperEdge}" stroke-width="4"/>`;
-  for (let i = 0; i < bars; i++) {
-    const bw = w * (0.52 + ((i * 37) % 30) / 100);
-    inner += `<rect x="${-w / 2 + 44}" y="${-h / 2 + 70 + i * (h - 190) / bars}" width="${bw}" height="12" rx="6" fill="#DDE4E8"/>`;
+function splashes(seed = 5, count = 26, yMin = 900, yMax = 1750) {
+  const rnd = seeded(seed);
+  let out = "";
+  for (let i = 0; i < count; i++) {
+    const x = rnd() * W, y = yMin + rnd() * (yMax - yMin), r = 3 + rnd() * 6;
+    out += `<ellipse cx="${x}" cy="${y}" rx="${r * 2.2}" ry="${r * 0.55}" fill="none" stroke="${C.waterDeep}" stroke-width="2.5" opacity="0.35"/>`;
+    out += `<path d="M ${x - 5} ${y - 4} L ${x - 9} ${y - 16} M ${x + 5} ${y - 4} L ${x + 9} ${y - 15}" stroke="${C.waterDeep}" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>`;
   }
-  if (label) inner += `<text x="${-w / 2 + 44}" y="${-h / 2 + 44}" font-family="DejaVu Sans, Arial" font-size="30" font-weight="700" fill="${C.ink}">${esc(label)}</text>`;
-  if (stamp) inner += `<g transform="rotate(-8 0 ${h / 2 - 120})">
-      <rect x="${-150}" y="${h / 2 - 190}" width="300" height="96" rx="10" fill="none" stroke="${C.red}" stroke-width="9"/>
-      <text x="0" y="${h / 2 - 122}" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="46" font-weight="700" fill="${C.red}">${esc(stamp)}</text></g>`;
-  if (sign) inner += `<g transform="translate(${-w / 2 + 60} ${h / 2 - 90}) scale(0.62)">${SIGNATURE}</g>`;
-  return `<g transform="translate(${x} ${y}) rotate(${rot})">${shadow(inner, 14, 14)}</g>`;
+  return out;
 }
 
-function magnifier(x, y, r = 120, rot = 0) {
-  const body = `<circle cx="0" cy="0" r="${r}" fill="${C.paper}" opacity="0.55" stroke="${C.outline}" stroke-width="16"/>
-    <rect x="${r - 6}" y="${r - 6}" width="150" height="34" rx="17" transform="rotate(40 ${r - 6} ${r - 6})" fill="${C.outline}"/>`;
-  return `<g transform="translate(${x} ${y}) rotate(${rot})">${shadow(body)}</g>`;
-}
-
-function chip(text, x = 812, y = 1772) {
-  return `<g transform="translate(${x} ${y})">
-    <rect x="0" y="0" width="196" height="86" rx="26" fill="${C.outline}"/>
-    <text x="98" y="58" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="42" font-weight="700" fill="${C.paper}">${esc(text)}</text>
+function puddle(x, y, rx = 430, ry = 96) {
+  return `<g>
+    <ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${C.waterDeep}" opacity="0.5"/>
+    <ellipse cx="${x - 6}" cy="${y - 4}" rx="${rx * 0.96}" ry="${ry * 0.92}" fill="${C.water}"/>
+    <ellipse cx="${x - 18}" cy="${y - 10}" rx="${rx * 0.8}" ry="${ry * 0.72}" fill="${C.waterLight}" opacity="0.5"/>
+    <ellipse cx="${x + rx * 0.4}" cy="${y + ry * 0.18}" rx="${rx * 0.18}" ry="${ry * 0.26}" fill="${C.waterDeep}" opacity="0.3"/>
+    <g fill="none" stroke="${C.paper}" stroke-width="3.5" opacity="0.7">
+      <ellipse cx="${x - 90}" cy="${y + 6}" rx="86" ry="21"/>
+      <ellipse cx="${x + 176}" cy="${y + 20}" rx="62" ry="15" opacity="0.6"/>
+    </g>
   </g>`;
 }
 
-function bigNumber(value, sub, x = 540, y = 470) {
-  const body = `<rect x="-230" y="-140" width="460" height="280" rx="40" fill="${C.paper}" stroke="${C.outline}" stroke-width="10"/>
-    <text x="0" y="30" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="150" font-weight="700" fill="${C.ink}">${esc(value)}</text>
-    <text x="0" y="100" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="38" font-weight="700" fill="${C.grey}">${esc(sub)}</text>`;
-  return `<g transform="translate(${x} ${y})">${shadow(body, 18, 18)}</g>`;
+/* the front face of the water, drawn over whatever is in the puddle, so a thing
+   in the water is actually in it */
+function waterFront(x, y, rx, ry) {
+  return `<path d="M ${x - rx} ${y} A ${rx} ${ry} 0 0 0 ${x + rx} ${y} Z" fill="${C.water}" opacity="0.62"/>
+          <path d="M ${x - rx} ${y} A ${rx} ${ry} 0 0 0 ${x + rx} ${y}" fill="none" stroke="${C.paper}" stroke-width="3" opacity="0.5"/>`;
 }
 
-/* ---------------- the four beats ---------------- */
+/* a document that decides something: letterhead, ruled lines, a signature line,
+   an optional stamp, a fold. Flat shading only. */
+function doc(x, y, w, h, rot = 0, opts = {}) {
+  const { label = "", stamp = "", sign = false, bars = 8, seal = false, accent = C.ink } = opts;
+  let inner = `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="10" fill="${C.paper}" stroke="${C.paperEdge}" stroke-width="4"/>`;
+  inner += `<path d="M ${-w / 2 + 6} ${-h / 2 + 6} L ${-w / 2 + 6} ${h / 2 - 40}" stroke="${C.paperEdge}" stroke-width="3" opacity="0.5"/>`;
+  inner += `<rect x="${-w / 2 + 40}" y="${-h / 2 + 38}" width="52" height="52" rx="8" fill="${accent}" opacity="0.9"/>`;
+  inner += `<path d="M ${-w / 2 + 54} ${-h / 2 + 78} L ${-w / 2 + 64} ${-h / 2 + 56} L ${-w / 2 + 74} ${-h / 2 + 72} L ${-w / 2 + 80} ${-h / 2 + 50}"
+             fill="none" stroke="${C.paper}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if (label) inner += `<text x="${-w / 2 + 108}" y="${-h / 2 + 62}" font-family="Inter, sans-serif" font-size="${Math.min(34, w / 14)}" font-weight="800" fill="${C.ink}" letter-spacing="1.5">${esc(label)}</text>`;
+  inner += `<path d="M ${-w / 2 + 40} ${-h / 2 + 108} L ${w / 2 - 40} ${-h / 2 + 108}" stroke="${C.ink}" stroke-width="5" opacity="0.85"/>`;
+  const top = -h / 2 + 150;
+  const step = (h - 300) / bars;
+  for (let i = 0; i < bars; i++) {
+    const bw = w * (i === bars - 1 ? 0.42 : 0.72 + ((i * 37) % 24) / 100);
+    inner += `<rect x="${-w / 2 + 44}" y="${top + i * step}" width="${bw}" height="11" rx="5.5" fill="${C.rule}"/>`;
+  }
+  if (sign) {
+    const sy = h / 2 - 108;
+    inner += `<path d="M ${-w / 2 + 50} ${sy + 34} L ${-w / 2 + 300} ${sy + 34}" stroke="${C.ink}" stroke-width="4" opacity="0.7"/>`;
+    inner += `<g transform="translate(${-w / 2 + 58} ${sy - 8}) scale(0.62)">${SIGNATURE}</g>`;
+    inner += `<text x="${-w / 2 + 50}" y="${sy + 66}" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="${C.greyDark}">SIGNED</text>`;
+  }
+  if (seal) inner += `<circle cx="${w / 2 - 90}" cy="${h / 2 - 96}" r="42" fill="none" stroke="${C.red}" stroke-width="7" opacity="0.8"/>
+    <circle cx="${w / 2 - 90}" cy="${h / 2 - 96}" r="30" fill="none" stroke="${C.red}" stroke-width="3" opacity="0.6"/>`;
+  if (stamp) inner += `<g transform="rotate(-9 ${w * 0.06} ${h * 0.06})">
+      <rect x="${-160 + w * 0.06}" y="${-58 + h * 0.06}" width="320" height="112" rx="10" fill="none" stroke="${C.red}" stroke-width="11"/>
+      <rect x="${-146 + w * 0.06}" y="${-44 + h * 0.06}" width="292" height="84" rx="6" fill="none" stroke="${C.red}" stroke-width="3" opacity="0.7"/>
+      <text x="${w * 0.06}" y="${h * 0.06 + 18}" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="52" fill="${C.red}" letter-spacing="1">${esc(stamp)}</text></g>`;
+  /* the fold: one flat band, so the paper has been somewhere */
+  inner += `<path d="M ${-w / 2 + 4} ${h / 2 - 6} L ${w / 2 - 4} ${h / 2 - 6} L ${w / 2 - 4} ${h / 2 - 26} L ${-w / 2 + 4} ${h / 2 - 26} Z" fill="${C.ink}" opacity="0.06"/>`;
+  return `<g transform="translate(${x} ${y}) rotate(${rot})">${offset(inner, 16, 16)}</g>`;
+}
+
+/* the photograph: a man and a boy on a beach, folded at one corner */
+function photo(x, y, w = 420, h = 330, rot = 0) {
+  const inner = `
+    <rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="6" fill="${C.paper}" stroke="${C.paperEdge}" stroke-width="4"/>
+    <rect x="${-w / 2 + 22}" y="${-h / 2 + 22}" width="${w - 44}" height="${h - 78}" fill="${C.sea}"/>
+    <rect x="${-w / 2 + 22}" y="${-h / 2 + 22}" width="${w - 44}" height="${(h - 78) * 0.42}" fill="${C.glass}"/>
+    <circle cx="${w / 2 - 92}" cy="${-h / 2 + 74}" r="34" fill="${C.gold}"/>
+    <rect x="${-w / 2 + 22}" y="${h / 2 - 150}" width="${w - 44}" height="94" fill="${C.sand}"/>
+    <path d="M ${-w / 2 + 22} ${h / 2 - 56} L ${w / 2 - 22} ${h / 2 - 56}" stroke="${C.paper}" stroke-width="5" opacity="0.7"/>
+    <g transform="translate(${-w * 0.16} ${h / 2 - 60})">
+      <circle cx="0" cy="-96" r="21" fill="${C.ink}"/>
+      <path d="M -22 -70 L 22 -70 L 30 4 L -30 4 Z" fill="${C.red}"/>
+      <path d="M -14 4 L -18 40 M 14 4 L 18 40" stroke="${C.ink}" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(${w * 0.14} ${h / 2 - 54})">
+      <circle cx="0" cy="-62" r="15" fill="${C.ink}"/>
+      <path d="M -16 -44 L 16 -44 L 21 4 L -21 4 Z" fill="${C.gold}"/>
+      <path d="M -10 4 L -13 26 M 10 4 L 13 26" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 18 -26 L 44 -40" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="50" cy="-44" rx="13" ry="9" fill="${C.redDark}"/>
+      <path d="M 56 -50 L 62 -60 M 50 -52 L 48 -62" stroke="${C.redDark}" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <path d="M ${-w / 2 + 22} ${h / 2 - 22} L ${w / 2 - 96} ${h / 2 - 22}" stroke="${C.ink}" stroke-width="3" opacity="0.25"/>
+    <path d="M ${w / 2 - 22} ${h / 2 - 22} L ${w / 2 - 22} ${-h / 2 + 22}" stroke="${C.ink}" stroke-width="3" opacity="0.2"/>`;
+  /* the folded corner: the paper turns back on itself */
+  const fold = `<path d="M ${w / 2 - 96} ${h / 2 - 22} L ${w / 2 - 22} ${h / 2 - 96} L ${w / 2 - 22} ${h / 2 - 22} Z" fill="${C.paperEdge}"/>
+    <path d="M ${w / 2 - 96} ${h / 2 - 22} L ${w / 2 - 22} ${h / 2 - 96}" stroke="${C.ink}" stroke-width="3" opacity="0.35"/>`;
+  return `<g transform="translate(${x} ${y}) rotate(${rot})">${offset(inner + fold, 16, 16)}</g>`;
+}
+
+/* a car in the rain: black, flat, one headlight on */
+function car(x, y, s = 1, light = true) {
+  const body = `
+    <path d="M -300 20 Q -300 -40 -240 -54 L -150 -70 Q -110 -130 -30 -134 L 90 -134 Q 170 -130 210 -70 L 288 -54 Q 320 -44 318 16 L 318 60 L -300 60 Z" fill="${C.night}"/>
+    <path d="M -140 -64 Q -104 -118 -30 -122 L 84 -122 Q 158 -118 196 -64 Z" fill="${C.glass}" opacity="0.85"/>
+    <path d="M -140 -64 L -140 -58 L 196 -58 L 196 -64 Z" fill="${C.nightMid}"/>
+    <path d="M -6 -122 L -6 -58" stroke="${C.nightMid}" stroke-width="8"/>
+    <path d="M -300 -6 L 318 -6" stroke="${C.nightMid}" stroke-width="7" opacity="0.9"/>
+    <rect x="-300" y="18" width="618" height="14" fill="${C.nightSoft}" opacity="0.8"/>
+    <rect x="150" y="-24" width="46" height="12" rx="6" fill="${C.grey}"/>
+    <circle cx="-206" cy="58" r="54" fill="${C.ink}"/><circle cx="-206" cy="58" r="22" fill="${C.grey}"/>
+    <circle cx="212" cy="58" r="54" fill="${C.ink}"/><circle cx="212" cy="58" r="22" fill="${C.grey}"/>
+    <rect x="-306" y="-40" width="34" height="26" rx="8" fill="${C.gold}"/>
+    <rect x="290" y="-40" width="30" height="24" rx="8" fill="${C.redDark}"/>`;
+  const beam = light ? `<path d="M -306 -30 L -520 -120 L -520 60 L -306 12 Z" fill="${C.gold}" opacity="0.22"/>` : "";
+  return `<g transform="translate(${x} ${y}) scale(${s})">${beam}${offset(body, 18, 18)}</g>`;
+}
+
+function keyCard(x, y, rot = 0, s = 1) {
+  const body = `<rect x="-70" y="-46" width="140" height="92" rx="9" fill="${C.paper}" stroke="${C.paperEdge}" stroke-width="4"/>
+    <rect x="-70" y="-32" width="140" height="26" fill="${C.navy}"/>
+    <rect x="-56" y="8" width="60" height="10" rx="5" fill="${C.ruleDark}"/>
+    <text x="52" y="26" text-anchor="middle" font-family="Space Mono, monospace" font-size="26" font-weight="700" fill="${C.ink}">214</text>`;
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${offset(body, 10, 10)}</g>`;
+}
+
+function ticket(x, y, rot = 0, s = 1) {
+  const body = `<rect x="-64" y="-88" width="128" height="176" rx="8" fill="#F6E7C6" stroke="${C.bandDark}" stroke-width="4"/>
+    <rect x="-52" y="-76" width="104" height="26" fill="${C.bandDark}"/>
+    <text x="0" y="20" text-anchor="middle" font-family="Space Mono, monospace" font-size="34" font-weight="700" fill="${C.ink}">4471</text>
+    <path d="M -46 42 L 46 42 M -46 58 L 30 58" stroke="${C.bandDark}" stroke-width="4" opacity="0.7"/>`;
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${offset(body, 10, 10)}</g>`;
+}
+
+function magnifier(x, y, r = 120, rot = 0, tilt = 40) {
+  const body = `<circle cx="0" cy="0" r="${r}" fill="${C.paper}" opacity="0.5" stroke="${C.outline}" stroke-width="16"/>
+    <path d="M ${r * 0.72} ${r * 0.72} L ${r * 1.5} ${r * 1.5}" stroke="${C.outline}" stroke-width="34" stroke-linecap="round"/>
+    <path d="M -${r * 0.5} -${r * 0.5} Q -${r * 0.7} -${r * 0.1} -${r * 0.5} ${r * 0.2}" fill="none" stroke="${C.paper}" stroke-width="10" opacity="0.9" stroke-linecap="round"/>`;
+  return `<g transform="translate(${x} ${y}) rotate(${rot})">${offset(body, 14, 14)}</g>`;
+}
+
+/* a barrier gate: post, striped arm. Reads as a gate at a glance, unlike a post. */
+function barrier(x, y, s = 1, arm = 1) {
+  const stripes = [];
+  for (let i = 0; i < 6; i++) {
+    if (i % 2) stripes.push(`<rect x="${20 + i * 44}" y="${-108}" width="44" height="26" fill="${C.red}"/>`);
+  }
+  const body = `<rect x="-24" y="${-190}" width="48" height="190" rx="8" fill="${C.grey}"/>
+    <rect x="-34" y="${-202}" width="68" height="26" rx="8" fill="${C.greyDark}"/>
+    <rect x="0" y="${-120}" width="${286}" height="26" rx="10" fill="${C.paper}" stroke="${C.greyDark}" stroke-width="3"/>
+    ${stripes.join("")}
+    <circle cx="0" cy="${-107}" r="16" fill="${C.greyDark}"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${arm})">${offset(body, 12, 12)}</g>`;
+}
+
+function gatePost(x, y, h = 420, s = 1) {
+  const body = `<rect x="-26" y="${-h}" width="52" height="${h}" rx="10" fill="${C.grey}"/>
+    <rect x="-40" y="${-h - 22}" width="80" height="30" rx="8" fill="${C.greyDark}"/>
+    <path d="M 26 ${-h + 90} L 190 ${-h + 60}" stroke="${C.grey}" stroke-width="18" stroke-linecap="round"/>
+    <path d="M 26 ${-h + 190} L 190 ${-h + 160}" stroke="${C.grey}" stroke-width="18" stroke-linecap="round"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})">${offset(body, 12, 12)}</g>`;
+}
+
+/* ---------------- the beats ----------------
+   Every frame: one dominant element, a ground contact, a depth layer in front of
+   the subject, one accent that is not the character's red, and a corner left
+   clear for the chip. */
 
 const SCENES = {
-  /* 1 · the wallet under the van, in the rain. 00:47 */
-  1: () => grid() + van(540, 600, 1.15) + rain(90, 11) +
-    puddle(620, 1520, 430, 94) +
-    wallet(536, 1424, -14, 0.62) +
+  /* 1 · the wallet under the van, in the rain. 00:55.5 */
+  1: () => grid() +
+    glow(150, 230, 560, 440, C.bgWarm, 1, "lamp1") +
+    floor(780, 540, 560) +
+    van(540, 560, 1.22) +
+    rain(11, 0, 150) + rain(11, 1, 90) +
+    contact(400, 1390, 270, 46, 0.14) +
+    puddle(400, 1272, 468, 130) +
+    wallet(400, 1226, -12, 1.24) +
+    waterFront(400, 1332, 430, 76) +
     character({
-      x: 700, y: 1330, s: 0.95, rot: -12,
-      armL: [[-58, -190], [-86, -60], [-64, 30]],
-      armR: [[58, -190], [-70, -40], [-200, 60]],
-      legL: [[-34, -26], [-84, 90], [-76, 192]],
-      legR: [[34, -26], [16, 100], [56, 200]],
-      faceKind: "flat", look: -10, headTilt: -6,
-    }) + chip("00:47"),
+      x: 806, y: 1440, s: 1.04, rot: -6,
+      armL: [[-60, -186], [-104, -84], [-96, 16]],
+      armR: [[60, -186], [112, -78], [146, 18]],
+      legL: [[-30, -8], [-64, 90], [-70, 180]],
+      legR: [[30, -8], [58, 94], [66, 184]],
+      faceKind: "worry", look: -16, headTilt: -11,
+    }) +
+    contact(806, 1656, 180, 34, 0.18) +
+    rain(11, 2, 34) + splashes(5, 22, 1150, 1820) +
+    grade("#22465C", 0.07) +
+    chip("00:55") + vignette(0.13),
 
-  /* 2 · eighty notes, counted. 01:12 */
-  2: () => grid() +
-    note(170, 640, -16, 1.0) + note(900, 560, 14, 0.95) + note(860, 880, -8, 0.8) + note(210, 900, 10, 0.75) +
-    moneyStack(540, 1520, 660, 320, 5) +
-    bigNumber("80", "NOTES · £50 EACH", 540, 420) +
+  /* 2 · eighty notes, counted. 01:12.6 */
+  2: () => grid() + floor(1210, 540, 580) +
+    note(150, 700, -17, 1.05) + note(940, 640, 15, 1.0) + note(900, 960, -9, 0.86) + note(190, 990, 11, 0.82) +
+    contact(540, 1614, 420, 54, 0.2) +
+    moneyStack(540, 1610, 700, 380, 12) +
     character({
-      x: 540, y: 1195, s: 0.95, rot: 0,
-      armL: [[-58, -190], [-104, -250], [-74, -330]],
-      armR: [[58, -190], [116, -246], [150, -320]],
-      legL: [[-34, -26], [-120, 20], [-176, 52]],
-      legR: [[34, -26], [-26, 34], [58, 66]],
-      faceKind: "smile", look: 0,
-    }) + chip("01:12"),
+      x: 540, y: 1168, s: 0.95, rot: 0,
+      armL: [[-60, -186], [-112, -250], [-82, -332]],
+      armR: [[60, -186], [120, -246], [156, -320]],
+      legL: [[-30, -8], [-104, 58], [-108, 168]],
+      legR: [[30, -8], [104, 58], [108, 168]],
+      faceKind: "smile", look: 0, blush: 0.6,
+    }) +
+    numberCard("80", "NOTES · £50 EACH", 540, 372, 1, -2) +
+    grade("#22465C", 0.04) +
+    chip("01:12") + vignette(0.08),
 
-  /* 3 · the dismissal. 03:41 */
-  3: () => grid() +
-    doc(640, 760, 720, 920, -4, { label: "KESTREL DISTRIBUTION", stamp: "DISMISSED", bars: 9 }) +
+  /* 3 · the dismissal. 03:40.4 */
+  3: () => grid() + floor(1500, 540, 620) +
+    contact(300, 1760, 200, 40, 0.16) +
+    contact(620, 1246, 300, 34, 0.1) +
+    doc(620, 760, 720, 940, -4, { label: "KESTREL DISTRIBUTION", stamp: "DISMISSED", bars: 9, seal: true }) +
     character({
-      x: 250, y: 1640, s: 0.8, rot: 0,
-      armL: [[-58, -190], [-98, -110], [-86, -16]],
-      armR: [[58, -190], [98, -110], [86, -16]],
-      faceKind: "flat", look: 6, headTilt: 8,
-    }) + chip("03:41"),
+      x: 268, y: 1560, s: 1.02, rot: 0,
+      armL: [[-60, -186], [-98, -104], [-86, -6]],
+      armR: [[60, -186], [106, -110], [98, -4]],
+      legL: [[-30, -8], [-60, 88], [-66, 180]],
+      legR: [[30, -8], [62, 88], [70, 180]],
+      faceKind: "flat", look: 9, headTilt: 7,
+    }) +
+    `<g transform="translate(452 1706) rotate(-12)">
+       <path d="M 96 8 Q 150 -26 196 -6 Q 240 12 268 46" fill="none" stroke="${C.navy}" stroke-width="11" stroke-linecap="round"/>
+       <rect x="-84" y="-36" width="168" height="106" rx="12" fill="${C.paper}" stroke="${C.paperEdge}" stroke-width="4"/>
+       <rect x="-84" y="-36" width="168" height="28" fill="${C.navy}"/>
+       <rect x="-68" y="6" width="86" height="11" rx="5" fill="${C.ruleDark}"/>
+       <rect x="-68" y="26" width="58" height="11" rx="5" fill="${C.ruleDark}"/>
+       <circle cx="52" cy="28" r="21" fill="${C.greyLight}"/>
+     </g>` +
+    grade("#22465C", 0.04) +
+    chip("03:40") + vignette(0.1),
 
   /* 4 · the two signatures. 01:44 */
-  4: () => grid() +
-    doc(320, 720, 470, 620, -6, { label: "PETTY CASH", sign: true, bars: 4 }) +
-    doc(780, 800, 470, 620, 5, { label: "DISMISSAL", sign: true, bars: 4 }) +
-    `<path d="M 386 942 Q 496 1032 606 1022" fill="none" stroke="${C.red}" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 18"/>
-     <circle cx="386" cy="942" r="12" fill="${C.red}"/><circle cx="606" cy="1022" r="12" fill="${C.red}"/>` +
+  4: () => grid() + floor(1300, 540, 620) +
+    contact(330, 1020, 210, 26, 0.09) + contact(772, 1112, 210, 26, 0.09) +
+    doc(330, 700, 470, 620, -7, { label: "PETTY CASH", sign: true, bars: 4 }) +
+    doc(772, 800, 470, 620, 6, { label: "DISMISSAL", sign: true, bars: 4 }) +
+    `<path d="M 372 928 Q 540 1010 700 1004" fill="none" stroke="${C.red}" stroke-width="8" stroke-linecap="round" stroke-dasharray="3 20"/>
+     <circle cx="372" cy="928" r="14" fill="${C.red}"/><circle cx="700" cy="1004" r="14" fill="${C.red}"/>` +
+    `<g transform="translate(690 1000)">
+       <circle cx="0" cy="0" r="150" fill="${C.paper}" opacity="0.42" stroke="${C.outline}" stroke-width="18"/>
+       <path d="M 108 108 L 214 214" stroke="${C.outline}" stroke-width="38" stroke-linecap="round"/>
+       <path d="M -76 -76 Q -104 -14 -76 34" fill="none" stroke="${C.paper}" stroke-width="12" opacity="0.9" stroke-linecap="round"/>
+     </g>` +
     character({
-      x: 540, y: 1700, s: 0.76, rot: 0,
-      armL: [[-58, -190], [-86, -110], [-70, -20]],
-      armR: [[58, -190], [120, -260], [168, -330]],
-      faceKind: "open", look: 4, headTilt: 0,
-    }) + chip("01:44"),
+      x: 340, y: 1660, s: 0.92, rot: 0,
+      armL: [[-60, -186], [-94, -104], [-78, -10]],
+      armR: [[60, -186], [130, -250], [180, -318]],
+      legL: [[-30, -8], [-60, 88], [-66, 180]],
+      legR: [[30, -8], [62, 88], [70, 180]],
+      faceKind: "shock", look: 8, headTilt: 4,
+    }) +
+    contact(340, 1848, 150, 30, 0.14) +
+    grade("#22465C", 0.04) +
+    chip("01:44") + vignette(0.09),
+
+  /* 5 · the photograph, folded at one corner. 01:57 */
+  5: () => `<rect x="0" y="0" width="${W}" height="${H}" fill="${C.night}"/>
+    <defs><clipPath id="screen"><rect x="40" y="50" width="1000" height="640" rx="34"/></clipPath></defs>
+    <rect x="40" y="50" width="1000" height="640" rx="34" fill="${C.nightMid}"/>
+    <g clip-path="url(#screen)">
+      <rect x="40" y="470" width="1000" height="220" fill="${C.nightSoft}" opacity="0.7"/>
+      <circle cx="196" cy="300" r="26" fill="${C.gold}" opacity="0.85"/>
+      <circle cx="196" cy="300" r="64" fill="${C.gold}" opacity="0.14"/>
+      <circle cx="196" cy="300" r="110" fill="${C.gold}" opacity="0.07"/>
+      <path d="M 190 330 L 186 470" stroke="${C.nightSoft}" stroke-width="10"/>
+      <circle cx="812" cy="256" r="20" fill="${C.gold}" opacity="0.7"/>
+      <circle cx="812" cy="256" r="56" fill="${C.gold}" opacity="0.12"/>
+      <path d="M 816 282 L 820 470" stroke="${C.nightSoft}" stroke-width="9"/>
+      <circle cx="612" cy="352" r="14" fill="${C.red}" opacity="0.7"/>
+      <circle cx="612" cy="352" r="44" fill="${C.red}" opacity="0.1"/>
+      <g opacity="0.5">${rain(23, 0, 60)}</g>
+      <g opacity="0.8">${rain(23, 1, 34)}</g>
+      <g fill="${C.waterLight}" opacity="0.4">
+        <ellipse cx="150" cy="520" rx="7" ry="11"/><ellipse cx="430" cy="180" rx="6" ry="9"/>
+        <ellipse cx="700" cy="560" rx="8" ry="12"/><ellipse cx="900" cy="150" rx="6" ry="9"/>
+        <ellipse cx="330" cy="380" rx="5" ry="8"/><ellipse cx="560" cy="470" rx="6" ry="9"/>
+      </g>
+    </g>
+    <rect x="40" y="50" width="1000" height="640" rx="34" fill="none" stroke="${C.nightSoft}" stroke-width="16"/>
+    <path d="M 0 700 L 1080 700" stroke="${C.nightSoft}" stroke-width="16"/>
+    <rect x="0" y="1640" width="${W}" height="280" fill="${C.nightSoft}"/>` +
+    glow(540, 900, 560, 300, "#3F5A6B", 0.65, "cabin") +
+    character({
+      x: 540, y: 1196, s: 1.14, rot: 0,
+      armL: [[-60, -186], [-150, -150], [-206, -96]],
+      armR: [[60, -186], [150, -150], [206, -96]],
+      legL: [[-30, -8], [-64, 90], [-70, 180]],
+      legR: [[30, -8], [64, 90], [70, 180]],
+      faceKind: "worry", look: -6, headTilt: -3,
+    }) +
+    photo(540, 1318, 690, 520, -4) +
+    `<g transform="translate(262 1552) rotate(24)"><rect x="-34" y="-10" width="86" height="260" rx="34" fill="${C.red}" stroke="${C.ink}" stroke-width="5"/></g>
+     <g transform="translate(818 1540) rotate(-22)"><rect x="-52" y="-10" width="86" height="260" rx="34" fill="${C.red}" stroke="${C.ink}" stroke-width="5"/></g>` +
+    hand([258, 1540], -24) + hand([822, 1528], 18) +
+    grade("#0E1C26", 0.08) +
+    chip("01:57") + vignette(0.18),
+
+  /* 6 · the man in the good coat at the gate. 02:34.7 */
+  6: () => `<rect x="0" y="0" width="${W}" height="${H}" fill="${C.nightMid}"/>
+    <g opacity="0.14">${grid(0).replace(/stroke="#DFE7EC"/g, 'stroke="#8FA6B4"')}</g>` +
+    floor(1000, 620, 600, C.night) +
+    glow(430, 1180, 620, 380, "#3C5361", 0.85, "gate") +
+    contact(720, 1016, 270, 32, 0.4) +
+    car(720, 902, 0.92, true) +
+
+    character({
+      x: 330, y: 1600, s: 0.94, rot: 0,
+      armL: [[-60, -186], [-96, -100], [-84, -2]],
+      armR: [[60, -186], [98, -104], [90, -4]],
+      legL: [[-30, -8], [-60, 88], [-66, 180]],
+      legR: [[30, -8], [62, 88], [70, 180]],
+      faceKind: "worry", look: 12, headTilt: 5,
+    }) +
+    character({
+      x: 640, y: 1560, s: 1.0, rot: 0, coat: true,
+      outfit: { main: C.navy, dark: C.navyDark, light: C.navyLight, deep: "#111820", trim: C.paper },
+      armL: [[-60, -186], [-90, -96], [-76, 6]],
+      armR: [[60, -186], [94, -100], [86, 4]],
+      faceKind: "flat", look: -8, headTilt: -3,
+    }) +
+    contact(330, 1782, 160, 30, 0.3) + contact(640, 1762, 180, 34, 0.3) +
+    rain(31, 0, 110) + rain(31, 1, 64) + rain(31, 2, 28) +
+    grade("#0E1C26", 0.08) +
+    chip("02:34") + vignette(0.22),
 };
 
 /* ---------------- motion ----------------
-   The beat as a function of time, so the same file that renders a still renders a
-   frame. Limbs interpolate between two joint sets, props fly in with a stagger,
-   the camera pushes, and the chrome does not move. */
-
-const PARAMS = new URLSearchParams(location.search);
-const T = PARAMS.get("t") === null ? null : Number(PARAMS.get("t"));
-const lerp = (a, b, p) => a + (b - a) * p;
-const easeOut = (p) => 1 - Math.pow(1 - p, 3);
-const lerpPts = (A, B, p) => A.map((q, i) => [lerp(q[0], B[i][0], p), lerp(q[1], B[i][1], p)]);
+   The beat as a function of t: the same file that renders a still renders a frame.
+   One forward action, nothing looped, nothing reads a clock. */
 
 function scene2m(t) {
-  const raise = easeOut(Math.min(1, Math.max(0, (t - 0.7) / 1.4)));
-  const armA = [[-58, -190], [-96, -104], [-92, -8]];
-  const armB = [[-58, -190], [-104, -250], [-74, -330]];
-  const armC = [[58, -190], [96, -104], [92, -8]];
-  const armD = [[58, -190], [116, -246], [150, -320]];
-  const faceKind = t < 1.4 ? "flat" : "smile";
+  const push = easeInOut(clamp01(t / 10));
+  const camS = 1 + 0.06 * push;
+  const camY = -14 * push;
 
-  const camS = 1 + 0.055 * easeOut(Math.min(1, t / 10));
+  /* the stack settles from frame zero, so the first frame is already moving */
+  const settle = 1 - easeOutBack(clamp01(t / 0.55));
+  const stackY = 1600 - 16 * settle;
 
-  const cardP = Math.min(1, Math.max(0, (t - 2.6) / 0.55));
-  const cardS = cardP <= 0 ? 0 : 0.78 + 0.22 * easeOut(cardP) + 0.05 * Math.sin(Math.PI * Math.min(1, cardP));
+  /* one forward action: the arms come up and stay up */
+  const raise = easeInOut(clamp01((t - 0.8) / 1.5));
+  const armA = [[-60, -186], [-96, -110], [-96, -14]];
+  const armB = [[-60, -186], [-112, -250], [-82, -332]];
+  const armC = [[60, -186], [96, -110], [96, -14]];
+  const armD = [[60, -186], [120, -246], [156, -320]];
+  const lerpPts = (A, B, p) => A.map((q, i) => [lerp(q[0], B[i][0], p), lerp(q[1], B[i][1], p)]);
 
+  const bob = 4 * Math.sin(t * 1.9) * raise;
+  const faceKind = t < 1.7 ? "flat" : "smile";
+  const blink = (t > 4.2 && t < 4.32) || (t > 7.65 && t < 7.77) ? 1 : 0;
+
+  /* four notes, staggered, each settling with a small overshoot */
   const notes = [
-    { x: 170, y: 640, r: -16, s: 1.0, at: 1.1, from: [-260, 320] },
-    { x: 900, y: 560, r: 14, s: 0.95, at: 1.5, from: [1360, 240] },
-    { x: 860, y: 880, r: -8, s: 0.8, at: 1.9, from: [1360, 1120] },
-    { x: 210, y: 900, r: 10, s: 0.75, at: 2.3, from: [-260, 1060] },
+    { x: 168, y: 612, r: -17, s: 1.0, at: 1.1, from: [-300, 360] },
+    { x: 910, y: 566, r: 15, s: 0.96, at: 1.6, from: [1420, 260] },
+    { x: 872, y: 892, r: -9, s: 0.82, at: 2.1, from: [1420, 1160] },
+    { x: 206, y: 918, r: 11, s: 0.78, at: 2.6, from: [-300, 1100] },
   ];
   let noteSvg = "";
   notes.forEach((n, i) => {
-    const p = easeOut(Math.min(1, Math.max(0, (t - n.at) / 0.9)));
+    const p = clamp01((t - n.at) / 0.85);
     if (p <= 0) return;
-    const x = lerp(n.from[0], n.x, p);
-    const y = lerp(n.from[1], n.y, p) + 8 * Math.sin(t * 1.6 + i);
-    noteSvg += note(x, y, n.r * (0.4 + 0.6 * p) + 4 * Math.sin(t * 0.9 + i), n.s);
+    const e = easeOutBack(p);
+    const x = lerp(n.from[0], n.x, e);
+    const y = lerp(n.from[1], n.y, e) + 7 * Math.sin(t * 1.7 + i * 1.3) * clamp01(p * 2);
+    noteSvg += note(x, y, n.r * (0.3 + 0.7 * e) + 3.5 * Math.sin(t * 0.9 + i), n.s);
   });
 
-  const card = cardP <= 0 ? "" : `<g transform="translate(540 420) scale(${cardS})">${shadow(
-    `<rect x="-230" y="-140" width="460" height="280" rx="40" fill="${C.paper}" stroke="${C.outline}" stroke-width="10"/>
-     <text x="0" y="30" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="150" font-weight="700" fill="${C.ink}">80</text>
-     <text x="0" y="100" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="38" font-weight="700" fill="${C.grey}">NOTES · £50 EACH</text>`,
-    18, 18)}</g>`;
+  /* the card lands at 3.0 and a flat spark goes off under it */
+  const cardP = clamp01((t - 3.0) / 0.5);
+  const cardS = cardP <= 0 ? 0 : 0.74 + 0.26 * easeOutBack(cardP);
+  const cardRot = -2 + 1.4 * Math.sin(Math.PI * clamp01(cardP)) * (1 - cardP);
+  const card = cardP <= 0 ? "" : numberCard("80", "NOTES · £50 EACH", 540, 400, cardS, cardRot);
+  const sparkP = clamp01((t - 3.0) / 0.4);
+  const sparkSvg = sparkP <= 0 || sparkP >= 1 ? "" :
+    `<g opacity="${1 - sparkP}" transform="translate(540 400) scale(${0.7 + sparkP * 0.9}) translate(-540 -400)">${spark(540, 400, 210)}</g>`;
 
-  const inner =
-    grid() + noteSvg + moneyStack(540, 1520, 660, 320, 5) + card +
+  const inner = grid(6 * push) + floor(1180 + camY, 540, 560) +
+    contact(540, 1614 + camY, 420, 54, 0.2) +
+    noteSvg +
+    moneyStack(540, stackY, 700, 380, 12) +
     character({
-      x: 540, y: 1195, s: 0.95, rot: 0,
+      x: 540, y: 1168 + bob, s: 0.95, rot: 0,
       armL: lerpPts(armA, armB, raise),
       armR: lerpPts(armC, armD, raise),
-      legL: [[-34, -26], [-120, 20], [-176, 52]],
-      legR: [[34, -26], [-26, 34], [58, 66]],
-      faceKind, look: 0,
-    });
+      legL: [[-30, -8], [-104, 58], [-108, 168]],
+      legR: [[30, -8], [104, 58], [108, 168]],
+      faceKind, look: 0, blush: 0.6 * raise, blink,
+    }) +
+    card + sparkSvg;
 
-  const secs = 67 + Math.floor(t);
+  const secs = 72 + Math.floor(t);
   const chipText = "01:" + String(secs % 60).padStart(2, "0");
-  return `<g transform="translate(540 1100) scale(${camS}) translate(-540 -1100)">${inner}</g>` + chip(chipText);
+  return `<g transform="translate(540 ${1100 + camY}) scale(${camS}) translate(-540 -1100)">${inner}</g>` +
+    chip(chipText) + vignette(0.08);
 }
 
-const n = Number(new URLSearchParams(location.search).get("scene") || "1");
+/* ---------------- bootstrap ---------------- */
+
+const PARAMS = new URLSearchParams(location.search);
+const n = Number(PARAMS.get("scene") || "1");
+const T = PARAMS.get("t") === null ? null : Number(PARAMS.get("t"));
 const body = (n === 2 && T !== null) ? scene2m(T) : (SCENES[n] || SCENES[1])();
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${body}</svg>`;
 document.getElementById("stage").innerHTML = svg;
