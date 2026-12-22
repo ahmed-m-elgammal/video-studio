@@ -60,7 +60,7 @@ Bernadette Shaw was the manager. She was in Portugal for a fortnight. She left o
 
 ## L13 · 01:48.4
 
-Two seniors worked nights at Ashgrove. Karl was the only one on that week. Nine years, and he wrote the rota.
+Two seniors covered nights at Ashgrove. Karl was the only one on that week. Nine years, and he wrote the rota.
 
 ## L14 · 01:57.9
 
@@ -112,52 +112,52 @@ Two supervisions in five years. Both satisfactory.
 
 ## L26 · 03:28.5
 
-The reference was in the file. They had not used the exemption.
+The reference was in the file. The home had not held it back.
 
-## L27 · 03:34.3
+## L27 · 03:34.7
 
 One paragraph. Seven words.
 
-## L28 · 03:36.7
+## L28 · 03:37.1
 
 Reliable. Not suitable for unsupervised night shifts.
 
-## L29 · 03:40.3
+## L29 · 03:40.8
 
 There was a box at the foot of the form. Would you re-employ this person. It was ticked no.
 
-## L30 · 03:49.0
+## L30 · 03:49.4
 
 Four of the six questions had been left blank.
 
-## L31 · 03:53.5
+## L31 · 03:53.9
 
 Under the box, the name of the person who had completed the form.
 
-## L32 · 03:59.7
+## L32 · 04:00.1
 
 K. Vane. Senior carer.
 
-## L33 · 04:02.1
+## L33 · 04:02.5
 
 Not the manager. Not the deputy. The man who had taken his shift.
 
-## L34 · 04:08.3
+## L34 · 04:08.7
 
 There was another box, at the top. Capacity in which you know the applicant.
 
-## L35 · 04:14.8
+## L35 · 04:15.3
 
 Karl had written: line manager.
 
-## L36 · 04:17.7
+## L36 · 04:18.1
 
 Karl had never managed him. He had never supervised a shift Danny worked. He had covered one.
 
-## L37 · 04:25.5
+## L37 · 04:25.9
 
 He had worked five years of unsupervised nights.
 
-## L38 · 04:29.6
+## L38 · 04:30.0
 
 He wanted to know which night Karl meant.

@@ -223,21 +223,21 @@
 - id: s26
   kind: still
   start: 208.5
-  end: 214.3
+  end: 214.7
   label: THE REFERENCE WAS IN THE FILE
-  text: They had not used the exemption.
+  text: The home had not held it back.
 - id: s27
   kind: counter
-  start: 214.3
-  end: 216.7
+  start: 214.7
+  end: 217.1
   label: ONE PARAGRAPH
   from: 0
   to: 7
   unit: WORDS
 - id: s28
   kind: card
-  start: 216.7
-  end: 220.3
+  start: 217.1
+  end: 220.8
   label: THE REFERENCE
   title: RELIABLE.
   authors: Not suitable for unsupervised night shifts.
@@ -246,59 +246,59 @@
   paper: true
 - id: s29
   kind: lines
-  start: 220.3
-  end: 229.0
+  start: 220.8
+  end: 229.4
   label: THE BOX AT THE FOOT
   rows:
   - WOULD YOU RE-EMPLOY THIS PERSON
   - 'NO'
 - id: s30
   kind: stat
-  start: 229.0
-  end: 233.5
+  start: 229.4
+  end: 233.9
   label: THE FORM
   value: 4 OF 6
   caption: QUESTIONS LEFT BLANK
 - id: s31
   kind: still
-  start: 233.5
-  end: 239.7
+  start: 233.9
+  end: 240.1
   label: UNDER THE BOX
   text: The name of the person who completed the form.
 - id: s32
   kind: stat
-  start: 239.7
-  end: 242.1
+  start: 240.1
+  end: 242.5
   label: COMPLETED BY
   value: K. VANE
   caption: SENIOR CARER
   resolve: true
 - id: s33
   kind: lines
-  start: 242.1
-  end: 248.3
+  start: 242.5
+  end: 248.7
   label: NOT THE MANAGER
   rows:
   - NOT THE DEPUTY
   - THE MAN WHO TOOK HIS SHIFT
 - id: s34
   kind: lines
-  start: 248.3
-  end: 254.8
+  start: 248.7
+  end: 255.3
   label: THE BOX AT THE TOP
   rows:
   - CAPACITY IN WHICH YOU KNOW THE APPLICANT
 - id: s35
   kind: stat
-  start: 254.8
-  end: 257.7
+  start: 255.3
+  end: 258.1
   label: WHAT KARL WROTE
   value: LINE MANAGER
   resolve: true
 - id: s36
   kind: lines
-  start: 257.7
-  end: 265.5
+  start: 258.1
+  end: 265.9
   label: NEVER
   rows:
   - NEVER MANAGED HIM
@@ -306,15 +306,15 @@
   - COVERED ONE
 - id: s37
   kind: stat
-  start: 265.5
-  end: 269.6
+  start: 265.9
+  end: 270.0
   label: FIVE YEARS
   value: '5'
   caption: OF UNSUPERVISED NIGHTS
 - id: s38
   kind: finale
-  start: 269.6
-  end: 276.0
+  start: 270.0
+  end: 277.0
   rows:
   - HE WANTED TO KNOW
   - WHICH NIGHT KARL MEANT
