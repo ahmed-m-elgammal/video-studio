@@ -8,9 +8,11 @@ with the sound off.
 ## Part one: the contradiction
 
 - **Cut:** 00:00.0 to 00:28.3 (28 seconds)
-- **First three seconds:** three rows land in time with the voice: **SEVEN WORDS
-  HE WAS NOT ALLOWED TO READ**, then **FIVE YEARS ON NIGHTS**, then **THE MAN WHO
-  TOOK HIS SHIFT**.
+- **First three seconds:** the first row lands with the first word, **SEVEN WORDS
+  HE WAS NOT ALLOWED TO READ**. The second row, **THE MAN WHO TOOK HIS SHIFT**,
+  lands at about five seconds and the third, **FIVE YEARS ON NIGHTS**, at about
+  nine. The rows are timed to the sentences, not to the first three seconds, and
+  the first three seconds are carried by the first row and the voice saying it.
 - **What is in it:** the hook, the promise ("this is what the reference said"), the
   man, the home, and the staffing: twenty-two residents, two carers on the floor.
 - **Why it ends there:** "two carers on the floor" is the fact part three spends,
@@ -19,11 +21,12 @@ with the sound off.
 
 ## Part two: the second reference
 
-- **Cut:** 02:02.9 to 02:36.2 (33 seconds)
+- **Cut:** 01:58.8 to 02:32.0 (33 seconds)
 - **First three seconds:** the number **1** locks with the caption **BOX FILLED**,
   as the voice says "it came back in two days with one box filled".
 - **What is in it:** the agency's copy of the same form, the same seven words, and
-  the woman at the agency saying she has seen that sentence before, from that home.
+  the woman at the agency reading from her file: that sentence, from that home,
+  two years old.
 - **Why it ends there:** it ends on "from that home", which is the first time the
   words are shown to be a house sentence rather than a judgement of a man.
 - **Shots:** s18 to s23.

@@ -8,9 +8,9 @@ the same look as the wallet pilot. The rule for the lane is in
 
 | Part | Folder | Title | Runtime | Ends on |
 | --- | --- | --- | --- | --- |
-| one | `ep104-reference-part-one` | Seven Words | 4:38 | The box Karl filled in: capacity in which you know the applicant, line manager. |
-| two | `ep105-reference-part-two` | Not Suitable | 4:25 | The home's answer to one question: you were on the unit that night. |
-| three | `ep106-reference-part-three` | Thirty Minutes | 4:27 | The same seven words, true about a unit and used about a man. |
+| one | `ep104-reference-part-one` | Seven Words | 4:36 | The box Karl filled in, line manager, and the question it leaves: which night did he mean. |
+| two | `ep105-reference-part-two` | Not Suitable | 4:15 | The home's answer to one question: you were on the unit that night. |
+| three | `ep106-reference-part-three` | Thirty Minutes | 4:32 | The same seven words, true about a unit and used about a man. |
 
 Numbering continues the lane, so these are ep104 to ep106 and the HUD reads STORY
 002: the wallet pilot is story one in this repo. If the pilot is a test rather than

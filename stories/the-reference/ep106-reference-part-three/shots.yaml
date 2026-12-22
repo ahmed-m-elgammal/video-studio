@@ -234,69 +234,77 @@
 - id: s30
   kind: lines
   start: 196.5
-  end: 205.6
+  end: 201.4
+  label: THE THIRTY MINUTES
+  rows:
+  - AND WHERE WERE YOU
+  - FOR THE THIRTY MINUTES
+- id: s31
+  kind: lines
+  start: 201.4
+  end: 210.5
   label: NINE YEARS
   rows:
   - I HAVE NINE YEARS
   - I HAVE FIVE, AND A REFERENCE
-- id: s31
-  kind: still
-  start: 205.6
-  end: 209.7
-  label: HE WENT BACK INSIDE
-  text: Karl said nothing else.
 - id: s32
   kind: still
-  start: 209.7
-  end: 216.3
+  start: 210.5
+  end: 214.6
+  label: HE WENT BACK INSIDE
+  text: Karl said nothing else.
+- id: s33
+  kind: still
+  start: 214.6
+  end: 221.2
   label: THE REFERENCE
   text: It was not changed. It is confidential, and it says what it says.
-- id: s33
+- id: s34
   kind: lines
-  start: 216.3
-  end: 224.5
+  start: 221.2
+  end: 229.4
   label: ASKED TO CORRECT IT
   rows:
   - ACCURATE AT THE TIME IT WAS GIVEN
-- id: s34
+- id: s35
   kind: lines
-  start: 224.5
-  end: 231.1
+  start: 229.4
+  end: 236.0
   label: ACCURATE ABOUT WHAT
   rows:
   - THE MATTER WAS CLOSED
-- id: s35
+- id: s36
   kind: lines
-  start: 231.1
-  end: 239.3
+  start: 236.0
+  end: 244.3
   label: TWO DOCUMENTS
   rows:
   - THE STAFFING NOTE WAS ABOUT A UNIT
   - THE REFERENCE WAS ABOUT HIM
   - THE SAME SEVEN WORDS
-- id: s36
+- id: s37
   kind: still
-  start: 239.3
-  end: 250.1
+  start: 244.3
+  end: 255.0
   label: 02:50, THE TWELFTH OF MARCH
   text: At home in Stockport, with a thermometer and a seven-year-old.
-- id: s37
+- id: s38
   kind: stat
-  start: 250.1
-  end: 255.4
+  start: 255.0
+  end: 260.3
   label: THIRTY MINUTES
   value: '30'
   caption: THE UNIT WAS UNSUPERVISED. THAT PART IS TRUE.
-- id: s38
+- id: s39
   kind: still
-  start: 255.4
-  end: 258.7
+  start: 260.3
+  end: 263.6
   label: HE WAS NOT IN THE BUILDING
   text: He was at home.
-- id: s39
+- id: s40
   kind: finale
-  start: 258.7
-  end: 267.0
+  start: 263.6
+  end: 272.0
   rows:
   - EVERY WORD TRUE
   - NONE OF THEM ABOUT HIM

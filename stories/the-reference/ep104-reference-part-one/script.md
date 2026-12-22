@@ -12,7 +12,7 @@ line carries a claim marker, and sources.md says why.
 
 ## L01 · 00:00.6
 
-He lost the job over seven words he was not allowed to read. He had worked nights on his own for five years. The man who wrote them had taken his shift.
+He lost the job over seven words he was not allowed to read. The man who wrote them had taken his shift. He had worked nights on his own for five years.
 
 ## L02 · 00:14.7
 
@@ -60,59 +60,59 @@ Bernadette Shaw was the manager. She was in Portugal for a fortnight. She left o
 
 ## L13 · 01:48.4
 
-The senior on shift that week was Karl Vane. Nine years at Ashgrove. He wrote the rota.
+Two seniors worked nights at Ashgrove. Karl was the only one on that week. Nine years, and he wrote the rota.
 
-## L14 · 01:56.2
+## L14 · 01:57.9
 
 On the twelfth of March, Karl had taken Danny's night shift. Nell had chickenpox and Danny could not leave her.
 
-## L15 · 02:05.3
+## L15 · 02:06.9
 
 Karl asked him to keep it off the rota. The overtime had to go through the manager, and the manager was in Portugal.
 
-## L16 · 02:15.6
+## L16 · 02:17.3
 
 The request went to Ashgrove on the Friday. It came back on the Monday.
 
-## L17 · 02:22.2
+## L17 · 02:23.9
 
-At four that afternoon Willowbrook sent three lines. We have received a reference we are not able to accept. We are withdrawing the conditional offer.
+At four that afternoon Willowbrook sent three lines. We have received a reference that records you as not suitable. We are withdrawing the conditional offer.
 
-## L18 · 02:33.3
+## L18 · 02:35.0
 
 The third line said: we wish you well. There was no name on the email.
 
-## L19 · 02:40.3
+## L19 · 02:42.0
 
 He rang recruitment at nine the next morning. He asked what the reference had said. He was told it was confidential.
 
-## L20 · 02:49.8
+## L20 · 02:51.5
 
 He asked Ashgrove for a copy. Bernadette said references are given in confidence.
 
-## L21 · 02:56.0
+## L21 · 02:57.7
 
 A reference is his personal data. He wrote one page and asked for everything the home held about him.
 
-## L22 · 03:04.7
+## L22 · 03:06.3
 
 A subject access request has to be answered within a calendar month.
 
-## L23 · 03:10.4
+## L23 · 03:12.1
 
 He posted it on the Tuesday, signed for.
 
-## L24 · 03:14.5
+## L24 · 03:16.2
 
 The envelope came on the twenty-eighth day. His contract, his training record, two supervision notes, and one more page.
 
-## L25 · 03:23.2
+## L25 · 03:24.8
 
 Two supervisions in five years. Both satisfactory.
 
-## L26 · 03:26.8
+## L26 · 03:28.5
 
-The reference was in the file. It is his personal data, so it had to be.
+The reference was in the file. They had not used the exemption.
 
 ## L27 · 03:34.3
 
@@ -160,4 +160,4 @@ He had worked five years of unsupervised nights.
 
 ## L38 · 04:29.6
 
-He wanted to know which one Karl meant.
+He wanted to know which night Karl meant.

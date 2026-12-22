@@ -14,8 +14,8 @@
   label: THE REFERENCE
   rows:
   - SEVEN WORDS HE WAS NOT ALLOWED TO READ
-  - FIVE YEARS ON NIGHTS
   - THE MAN WHO TOOK HIS SHIFT
+  - FIVE YEARS ON NIGHTS
   type:
     enter: rise
     stagger: 0.18
@@ -121,28 +121,28 @@
 - id: s13
   kind: stat
   start: 108.4
-  end: 116.2
-  label: THE SENIOR ON SHIFT
+  end: 117.9
+  label: THE NIGHT SENIOR
   value: KARL VANE
-  caption: NINE YEARS · HE WRITES THE ROTA
+  caption: THE ONLY ONE ON THAT WEEK · NINE YEARS
 - id: s14
   kind: stat
-  start: 116.2
-  end: 125.3
+  start: 117.9
+  end: 126.9
   label: THE SHIFT KARL TOOK
   value: 12 MARCH
   caption: NELL HAD CHICKENPOX
   resolve: true
 - id: s15
   kind: still
-  start: 125.3
-  end: 135.6
+  start: 126.9
+  end: 137.3
   label: WHAT KARL ASKED
   text: Keep it off the rota.
 - id: s16
   kind: timeline
-  start: 135.6
-  end: 142.2
+  start: 137.3
+  end: 143.9
   label: THE REQUEST
   ticks: 12
   from_label: FRIDAY
@@ -150,10 +150,10 @@
   head: true
 - id: s17
   kind: card
-  start: 142.2
-  end: 153.3
+  start: 143.9
+  end: 155.0
   label: MONDAY, 16:00
-  title: WE ARE NOT ABLE TO ACCEPT THE REFERENCE
+  title: A REFERENCE THAT RECORDS YOU AS NOT SUITABLE
   authors: WILLOWBROOK HOSPICE
   venue: EMAIL
   date: MONDAY
@@ -161,70 +161,71 @@
   paper: true
 - id: s18
   kind: lines
-  start: 153.3
-  end: 160.3
+  start: 155.0
+  end: 162.0
   label: THREE LINES
   rows:
+  - RECORDS YOU AS NOT SUITABLE
   - WE ARE WITHDRAWING THE CONDITIONAL OFFER
   - WE WISH YOU WELL
   - NO NAME ON THE EMAIL
 - id: s19
   kind: lines
-  start: 160.3
-  end: 169.8
+  start: 162.0
+  end: 171.5
   label: NINE THE NEXT MORNING
   rows:
   - WHAT DID IT SAY
   - IT IS CONFIDENTIAL
 - id: s20
   kind: lines
-  start: 169.8
-  end: 176.0
+  start: 171.5
+  end: 177.7
   label: ASHGROVE
   rows:
   - A COPY OF THE REFERENCE
   - REFERENCES ARE GIVEN IN CONFIDENCE
 - id: s21
   kind: title
-  start: 176.0
-  end: 184.7
+  start: 177.7
+  end: 186.3
   label: HIS OWN DATA
   display: SUBJECT ACCESS
   sub: Everything the home holds about him
 - id: s22
   kind: stat
-  start: 184.7
-  end: 190.4
+  start: 186.3
+  end: 192.1
   label: THE DEADLINE
   value: 1 MONTH
   caption: A CALENDAR MONTH, BY LAW
 - id: s23
   kind: still
-  start: 190.4
-  end: 194.5
+  start: 192.1
+  end: 196.2
   label: POSTED
   text: He posted it on the Tuesday, signed for.
 - id: s24
   kind: stat
-  start: 194.5
-  end: 203.2
+  start: 196.2
+  end: 204.8
   label: DAY 28
   value: '28'
   caption: 'THE ENVELOPE: CONTRACT, TRAINING, TWO SUPERVISIONS, ONE MORE PAGE'
   resolve: true
 - id: s25
   kind: lines
-  start: 203.2
-  end: 206.8
+  start: 204.8
+  end: 208.5
   label: TWO SUPERVISIONS IN FIVE YEARS
   rows:
   - BOTH SATISFACTORY
 - id: s26
   kind: still
-  start: 206.8
+  start: 208.5
   end: 214.3
   label: THE REFERENCE WAS IN THE FILE
-  text: It is his personal data, so it had to be.
+  text: They had not used the exemption.
 - id: s27
   kind: counter
   start: 214.3
@@ -316,5 +317,5 @@
   end: 276.0
   rows:
   - HE WANTED TO KNOW
-  - WHICH ONE KARL MEANT
+  - WHICH NIGHT KARL MEANT
   note: ep104 · part one of three

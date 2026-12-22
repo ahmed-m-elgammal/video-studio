@@ -31,7 +31,7 @@ language: en
 # lane's look is the cartoon rig in stories/style/, and wiring it in as a shot
 # kind is the open item, not something this folder can assume.
 style: lemmino-noir-dossier
-duration: 265
+duration: 255
 aspect: "9:16"
 
 motion:

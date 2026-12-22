@@ -41,128 +41,124 @@ Karl said: I know. Then he got in his car.
 
 ## L08 · 00:46.7
 
-Bernadette came back from Portugal on the Monday. She gave him a meeting in the office, with the door open.
+Bernadette gave him a meeting in the office, with the door open.
 
-## L09 · 00:55.8
+## L09 · 00:52.4
 
 He asked who had written the reference. She said the senior on shift had completed it, as she had asked him to.
 
-## L10 · 01:05.7
+## L10 · 01:02.4
 
 He asked whether she had read it before it went. She said: I was on leave.
 
-## L11 · 01:13.1
+## L11 · 01:09.8
 
 He asked whether she agreed with it. She said: I am not going to discuss a reference.
 
-## L12 · 01:20.9
+## L12 · 01:17.6
 
-The hospice would not say any more. The offer was withdrawn, and on their side that was the end of it.
+The hospice would not say any more. On their side, that was the end of it.
 
-## L13 · 01:30.4
+## L13 · 01:25.0
 
 The twenty-third of April came. He was still at Ashgrove, on nights, on eleven sixty.
 
-## L14 · 01:37.4
+## L14 · 01:32.0
 
-He applied to an agency in the next town. Northcare. Nights in a nursing home in Didsbury, three a week.
+He applied to an agency in the next town. Northcare. They had nights going in a nursing home in Didsbury, three a week.
 
-## L15 · 01:46.5
+## L15 · 01:42.4
 
 Northcare ran the same checks. Two references, one of them from the last employer.
 
-## L16 · 01:53.1
+## L16 · 01:48.9
 
 He put Ashgrove down again, because there is nothing else to put.
 
-## L17 · 01:58.8
+## L17 · 01:54.7
 
 The agency sent the same form. Six questions.
 
-## L18 · 02:02.9
+## L18 · 01:58.8
 
 It came back in two days with one box filled.
 
-## L19 · 02:07.8
+## L19 · 02:03.7
 
 Seven words.
 
-## L20 · 02:10.2
+## L20 · 02:06.1
 
 Pauline at Northcare rang him on the Thursday. She said: we cannot put you on nights.
 
-## L21 · 02:17.7
+## L21 · 02:13.5
 
 He asked why. She said: the reference says not suitable for unsupervised nights.
 
-## L22 · 02:23.8
+## L22 · 02:19.7
 
 He said: it is seven words. She said: I know. I have read it.
 
-## L23 · 02:30.4
+## L23 · 02:26.2
 
-Then she said: I have seen that sentence before. From that home.
+Then she said: that sentence is in our file. From that home.
 
-## L24 · 02:36.2
+## L24 · 02:32.0
 
 He asked her what it was about. She said she did not know.
 
-## L25 · 02:42.3
+## L25 · 02:38.2
 
-She said the last one was two years ago, and that carer is not on nights anywhere either.
+She said the file was two years old, and the carer it was about has not worked nights since.
 
-## L26 · 02:50.6
+## L26 · 02:46.8
 
 He read his file again, in the car park at Northcare.
 
-## L27 · 02:55.9
+## L27 · 02:52.2
 
 Forty-one pages. Contract. Training. Two supervisions. A letter about a uniform allowance.
 
-## L28 · 03:01.7
+## L28 · 02:57.9
 
 Page nineteen was a staffing note. One paragraph, dated the thirteenth of March.
 
-## L29 · 03:07.8
+## L29 · 03:04.1
 
 Night cover at Ashgrove is not suitable for unsupervised shifts pending review.
 
-## L30 · 03:13.6
+## L30 · 03:09.8
 
 Not a person. Cover. The shift itself.
 
-## L31 · 03:17.2
+## L31 · 03:13.5
 
 The review was done in April. The note stayed in the file.
 
-## L32 · 03:23.0
+## L32 · 03:19.2
 
 He went back through the file for anything dated the twelfth of March. There was nothing.
 
-## L33 · 03:30.4
+## L33 · 03:26.7
 
 Nothing about a resident. Nothing about an incident. Nothing about the unit.
 
-## L34 · 03:36.2
+## L34 · 03:32.4
 
 He wrote to the hospice once more and asked them to look at the file. The reply was one line: our decision was based on the reference we received.
 
-## L35 · 03:49.0
-
-He looked up Ashgrove's inspection report. Nine months old. Good in every category.
-
-## L36 · 03:55.2
+## L35 · 03:45.2
 
 He rang the home and asked for the handover log for that night. Handover logs are kept for a year, and they are internal.
 
-## L37 · 04:05.9
+## L36 · 03:56.0
 
 He asked what had happened on the twelfth of March. He was told: I am sorry, I cannot discuss a resident.
 
-## L38 · 04:15.4
+## L37 · 04:05.5
 
 He asked who was on the unit that night.
 
-## L39 · 04:19.9
+## L38 · 04:10.0
 
 The answer was: you were.

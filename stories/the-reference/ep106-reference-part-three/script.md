@@ -129,40 +129,44 @@ Danny said: put yourself on that rota, and you were alone on that unit with a ma
 
 ## L30 · 03:16.5
 
+Danny said: and where were you for the thirty minutes.
+
+## L31 · 03:21.4
+
 Karl said: I have nine years. Danny said: I have five, and a reference that says I cannot work nights.
 
-## L31 · 03:25.6
+## L32 · 03:30.5
 
 Karl said nothing else. He went back inside.
 
-## L32 · 03:29.7
+## L33 · 03:34.6
 
 The reference was not changed. It is confidential, and it says what it says.
 
-## L33 · 03:36.3
+## L34 · 03:41.2
 
 He asked Ashgrove to correct it. They said the reference was accurate at the time it was given.
 
-## L34 · 03:44.5
+## L35 · 03:49.4
 
 He asked what it was accurate about. He was told the matter was closed.
 
-## L35 · 03:51.1
+## L36 · 03:56.0
 
 The staffing note was about a unit. The reference was about him. Both said the same seven words.
 
-## L36 · 03:59.3
+## L37 · 04:04.3
 
 On the twelfth of March, at two fifty in the morning, he was at home in Stockport with a thermometer and a seven-year-old.
 
-## L37 · 04:10.1
+## L38 · 04:15.0
 
 The unit was unsupervised for thirty minutes. That part is true.
 
-## L38 · 04:15.4
+## L39 · 04:20.3
 
 He was not in the building.
 
-## L39 · 04:18.7
+## L40 · 04:23.6
 
 Seven words. Every one of them true. None of them about him.
