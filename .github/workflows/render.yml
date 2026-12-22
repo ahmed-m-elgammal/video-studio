@@ -71,6 +71,19 @@ jobs:
           sudo apt-get install -y -qq ffmpeg
           ffmpeg -version | head -1
 
+      # The frame probe asks the engine for its own playwright, so the pinned engine
+      # has to be in place before the determinism check, not only before the render.
+      - name: Prepare the engine
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "scripts")
+          import render_episode as render
+          render.require_tools()
+          render.engine_ready(render.REPO_ROOT / ".engine")
+          PY
+
       # A story part lives under stories/, a documentary episode under episodes/,
       # and the job does not care which it was handed.
       - name: Check the frame hashes
