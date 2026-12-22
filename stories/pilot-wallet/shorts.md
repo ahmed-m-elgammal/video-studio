@@ -12,35 +12,36 @@ off.
 ## Part one: the hook
 
 - **Cut:** 00:00.0 to 00:36.3 (36 seconds)
-- **First three seconds:** a counter climbs and locks on **4,000 POUNDS** while the
-  voice says "He found a wallet with 4,000 pounds in it."
+- **First three seconds:** the figure **£4,000** resolves on screen while the voice
+  says "He found a wallet with 4,000 pounds in it."
 - **What is in it:** the hook, the promise ("this is what was in the wallet"), the
   date and the place, the man, the yard.
 - **Why it ends there:** the last line is "He knew about thirty of them by name."
-  It is the quiet fact that pays off in part two, when nobody can vouch for him.
+  It is the quiet fact that pays off in part two, where not one of those people gives
+  a statement for him.
 - **Shots:** s01 to s05, ending on a shot boundary.
 
 ## Part two: the sentence
 
-- **Cut:** 03:03.2 to 03:28.4 (25 seconds)
+- **Cut:** 02:56.6 to 03:32.6 (36 seconds)
 - **First three seconds:** the display line **NO PROPERTY RECOVERED** arrives with
-  the voice.
-- **What is in it:** the phrase, the four thousand pounds handed over in front of a
-  camera, the phrase again, the fourteen days of footage, the hotel that cannot
-  discuss a guest.
+  the voice, on the line "The last line of it: no property was recovered."
+- **What is in it:** the sentence, the four thousand pounds handed over in front of a
+  camera, reading it out loud once in the kitchen, the fourteen days of footage, the
+  hotel that cannot discuss a guest.
 - **Why it ends there:** it ends on a door closing, which is the whole part.
-- **Shots:** s29 to s33.
+- **Shots:** s27 to s32.
 
 ## Part three: the question
 
-- **Cut:** 03:56.0 to 04:24.2 (28 seconds)
+- **Cut:** 04:01.6 to 04:36.4 (35 seconds)
 - **First three seconds:** the display line **WHO WAS AT THE GATE** arrives with the
   voice, "four minutes past eleven".
 - **What is in it:** his one question, the site manager who does not know, the note
-  nobody asked about, the corridor, and "You counted it in the rain."
+  nobody asked about, the corridor, "You counted it in the rain", and "I did."
 - **Why it ends there:** it ends on the answer, "I did", and the man walking down
   the stairs. That is the loop the long film closes and the short leaves open.
-- **Shots:** s39 to s43.
+- **Shots:** s39 to s44.
 
 ## What each short inherits, and what it does not
 

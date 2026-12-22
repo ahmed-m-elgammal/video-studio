@@ -1,7 +1,7 @@
 # ep102 · The Wallet, part two: narration
 
 <!--
-Forty-one lines, 270 seconds. The carrying fact is the sentence 'no property was recovered': the company's own record cannot see the wallet. The turn is the signature at the foot of the letter.
+Forty-two lines, 270 seconds. The carrying fact is the sentence 'no property was recovered': the company's own record cannot see the wallet. The turn is the signature at the foot of the letter, and it is recognition: part one put the name on the cash office door.
 -->
 
 ## L01 · 00:00.6
@@ -64,110 +64,110 @@ Tom read it twice at the kitchen table at six in the morning.
 
 Then he wrote three pages of his own.
 
-## L16 · 01:38.7
+## L16 · 01:38.4
+
+Two hundred and forty people worked that shift. Not one of them gave a statement for him.
+
+## L17 · 01:46.2
 
 The wallet. The puddle. The hotel. The call at twenty-two fifty. The man at the gate. The eighty notes.
 
-## L17 · 01:47.0
+## L18 · 01:54.5
 
 He named the room, two hundred and fourteen. He named the ticket, four four seven one.
 
-## L18 · 01:54.1
+## L19 · 02:01.6
 
 He posted it on the Friday. The appeal had to be in within five working days.
 
-## L19 · 02:01.2
+## L20 · 02:08.7
 
 He asked for the evidence they had used. It arrived after the appeal, not before it.
 
-## L20 · 02:08.6
+## L21 · 02:16.1
 
 It was heard nine days later, by phone, by a director he had never met. It lasted twenty minutes.
 
-## L21 · 02:16.9
+## L22 · 02:24.4
 
 The director asked one question about the wallet. What did the man look like.
 
-## L22 · 02:23.2
+## L23 · 02:30.7
 
 Tom said: about seventy, good coat, black car, no umbrella.
 
-## L23 · 02:28.2
+## L24 · 02:35.7
 
 The director said thank you. That was the end of the wallet.
 
-## L24 · 02:34.0
+## L25 · 02:41.5
 
 The outcome came by email on the Monday. Eleven lines. The dismissal was upheld.
 
-## L25 · 02:40.1
+## L26 · 02:47.6
 
 The outcome had a reference number and no signature.
 
-## L26 · 02:44.4
+## L27 · 02:51.9
 
 The last line of it: no property was recovered.
 
-## L27 · 02:49.4
+## L28 · 02:56.9
 
 That is the sentence Tom kept coming back to.
 
-## L28 · 02:54.0
+## L29 · 03:01.5
 
 He had handed four thousand pounds to a man at the gate, in front of a camera, at four minutes past eleven.
 
-## L29 · 03:03.5
-
-No property was recovered.
-
-## L30 · 03:06.5
+## L30 · 03:11.0
 
 He read it out loud in the kitchen once, to hear how it sounded.
 
-## L31 · 03:12.6
+## L31 · 03:17.3
 
 On the nineteenth day he asked for the gate footage. Retention is fourteen days.
 
-## L32 · 03:18.9
+## L32 · 03:23.6
 
 He rang the hotel. They could not discuss a guest.
 
-## L33 · 03:23.6
+## L33 · 03:28.3
 
 He rang the police. They said it was an employment matter.
 
-## L34 · 03:28.7
+## L34 · 03:33.4
 
 He was not in a union. Six years, and nobody had ever asked him to join one.
 
-## L35 · 03:36.2
+## L35 · 03:40.9
 
 His solicitor was a man above a carpet shop who did conveyancing, and on Thursdays, employment.
 
-## L36 · 03:43.3
+## L36 · 03:48.0
 
 He read the two pages in four minutes and put them down.
 
-## L37 · 03:48.5
+## L37 · 03:53.2
 
 He said: they have not accused you of taking money. They have accused you of being there.
 
-## L38 · 03:55.8
+## L38 · 04:00.5
 
 Which is a different thing, and harder to answer.
 
-## L39 · 04:00.1
+## L39 · 04:04.8
 
 Tom said: I was there. At the gate. At four minutes past eleven. Giving it back.
 
-## L40 · 04:07.2
+## L40 · 04:11.9
 
 The solicitor turned the letter over and read the bottom of the second page.
 
-## L41 · 04:13.8
+## L41 · 04:18.5
 
 There was a name.
 
-## L42 · 04:16.6
+## L42 · 04:21.3
 
 G. Ashworth. Director.

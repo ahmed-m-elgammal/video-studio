@@ -1,6 +1,6 @@
 # ep102 · No Property Recovered
 
-Part two of three. 4:25. Forty-two lines.
+Part two of three. 4:30. Forty-two lines.
 
 The dismissal letter, the door log, the appeal that lasts twenty minutes, and the
 one sentence the company's own record ends on.
@@ -14,4 +14,4 @@ one sentence the company's own record ends on.
 State: script and shot list written, source gate passing, shot coverage checked,
 frames rendered and looked at. No full render and no upload.
 
-Short: 03:03.2 to 03:28.4. See `../shorts.md`.
+Short: 02:56.6 to 03:32.6. See `../shorts.md`.

@@ -15,9 +15,9 @@ film is cut into a short afterwards.
 
 | Part | Folder | Title | Runtime | Ends on |
 | --- | --- | --- | --- | --- |
-| one | `ep101-wallet-part-one` | The Wallet | 4:30 | His name goes back with the money. |
-| two | `ep102-wallet-part-two` | No Property Recovered | 4:25 | A signature he has never seen: G. Ashworth, Director. |
-| three | `ep103-wallet-part-three` | Four Four Seven One | 4:52 | The dismissal was unfair. The wallet is not in the judgment. |
+| one | `ep101-wallet-part-one` | The Wallet | 4:35 | Nobody asked him about the wallet. Not once. |
+| two | `ep102-wallet-part-two` | No Property Recovered | 4:30 | A name he has walked past for six years: G. Ashworth, Director. |
+| three | `ep103-wallet-part-three` | Four Four Seven One | 4:55 | The dismissal was unfair. The wallet is not in the judgment. |
 
 The hook Ali approved is the first line of part one, word for word, and the second
 line is the one he approved with it. The three parts carry one thread each: eighty
