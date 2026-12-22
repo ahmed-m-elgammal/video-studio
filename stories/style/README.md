@@ -108,3 +108,41 @@ The prototype is a standalone scene, not yet a shot kind. Wiring it in means:
 
 That is one to two days of work, and it is the only path here that stays inside
 the repo's own rules: data in, frames out, same pixels twice.
+
+## v2: what changed, and what it still cannot do
+
+Ali's note after the first pass was that the visuals should look better. Same rig,
+same determinism, same character. What changed in `story-template.html`:
+
+- **A ground.** Every scene now has a floor plane, a horizon, a soft light pool and
+  contact shadows that sit under the object rather than beside it. Nothing floats.
+- **Depth layers.** Background grid, midground props, the figure, then weather or
+  frame furniture in front of it. Rain is three depths at three weights. The car
+  scene has a windscreen with rain on the glass and streetlights behind it.
+- **Props with the detail the story turns on.** The wallet is open, with cash in one
+  leaf and cards in the other. The bundle has a top face, a side face and a band
+  wrapped over all three, so it reads as notes rather than a green box. The
+  documents carry a letterhead, a fold, a seal and one signature path reused twice.
+  The photograph has a folded corner and the crab in the boy's hand.
+- **A real figure.** Separated legs, sneakers with soles and laces, hands with a
+  thumb and knuckles, sleeve cuffs, a hood, drawstrings with toggles. Six faces:
+  flat, smile, worry, open, shock, squint, plus a blink.
+- **Type with a typeface.** Archivo Black for numbers, Inter for labels, Space Mono
+  for the chip, all three in `fonts/` so the render is the same on any machine.
+- **One grade over the frame**, so a set of flat shapes stops reading as stickers.
+
+Two new beats prove the range: the photograph in the car (night, interior, two
+light sources) and the man at the gate (two figures in one shot, a car with a
+headlight, a coat).
+
+What still looks cheap, and should be said out loud:
+
+- **The figure cannot turn.** Front and slight three-quarter only. Every beat is
+  staged to camera.
+- **Hands are mittens.** Good at a glance, wrong for a close-up on fingers.
+- **The wallet and the notes are still icon-level.** They read at thumbnail size;
+  they do not survive a two-second close-up.
+- **Rain is lines and water is flat colour.** Convincing weather needs a different
+  renderer, not a better prop.
+- **Two people in one shot is the limit**, and a hand-over between them is still
+  hand-tuned joint numbers per beat.
