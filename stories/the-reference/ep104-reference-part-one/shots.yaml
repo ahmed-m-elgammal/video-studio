@@ -1,0 +1,320 @@
+# ep104 · the reference, part one: shot list.
+#
+# One shot per narration line, cut to the voice. The picture is paper: a form with
+# six questions, a ticked box, a signature block, an envelope. The two shots that
+# are not paper are the figure and the two counters, and the counters are the same
+# number twice: seven.
+#
+# Fiction, so no frame claims a source.
+
+- id: s01
+  kind: lines
+  start: 0.0
+  end: 14.7
+  label: THE REFERENCE
+  rows:
+  - SEVEN WORDS HE WAS NOT ALLOWED TO READ
+  - FIVE YEARS ON NIGHTS
+  - THE MAN WHO TOOK HIS SHIFT
+  type:
+    enter: rise
+    stagger: 0.18
+- id: s02
+  kind: counter
+  start: 14.7
+  end: 17.9
+  label: THE REFERENCE
+  from: 0
+  to: 7
+  unit: WORDS
+  sub: ONE PAGE, AT THE FOOT OF A FORM
+- id: s03
+  kind: figure
+  start: 17.9
+  end: 28.3
+  label: DANNY ROURKE, 34
+  scene: dark
+  pose: standing
+  x: 0.42
+  height: 430
+  ground: 1400
+- id: s04
+  kind: stat
+  start: 28.3
+  end: 38.2
+  label: THE JOB
+  value: £13.40
+  caption: AN HOUR · AGAINST £11.60 · DAYS, SEVEN TILL THREE
+- id: s05
+  kind: stat
+  start: 38.2
+  end: 47.3
+  label: A MONTH MORE
+  value: £212
+  caption: AND HOME WHEN NELL GETS IN
+  bar:
+    value: 0.35
+    note: Two hundred and twelve pounds a month
+- id: s06
+  kind: card
+  start: 47.3
+  end: 59.3
+  label: THE OFFER
+  title: CONDITIONAL OFFER
+  authors: WILLOWBROOK HOSPICE
+  venue: EMAIL
+  date: THURSDAY
+  stamp: OFFER
+  paper: true
+- id: s07
+  kind: lines
+  start: 59.3
+  end: 67.9
+  label: CONDITIONS
+  rows:
+  - TWO REFERENCES
+  - A DBS CHECK, SIX DAYS
+  - A RIGHT TO WORK, ONE AFTERNOON
+- id: s08
+  kind: still
+  start: 67.9
+  end: 71.2
+  label: THE LAST THING
+  text: The references were the last thing.
+- id: s09
+  kind: lines
+  start: 71.2
+  end: 83.2
+  label: THE FIRST REFERENCE
+  rows:
+  - THE WAREHOUSE, AGE TWENTY-TWO
+  - RANG IN ON THE TUESDAY
+  - FOUR MINUTES
+- id: s10
+  kind: stat
+  start: 83.2
+  end: 88.9
+  label: THE SECOND
+  value: '6'
+  caption: QUESTIONS ON THE FORM
+- id: s11
+  kind: lines
+  start: 88.9
+  end: 96.4
+  label: THE SIX QUESTIONS
+  rows:
+  - DATES OF EMPLOYMENT
+  - SICKNESS RECORD
+  - DISCIPLINARY RECORD
+  - CONDUCT
+  - WOULD YOU RE-EMPLOY
+  - ANY OTHER COMMENTS
+  type:
+    enter: rise
+    stagger: 0.14
+- id: s12
+  kind: still
+  start: 96.4
+  end: 108.4
+  label: THE MANAGER WAS IN PORTUGAL
+  text: Reference requests to the senior on shift.
+- id: s13
+  kind: stat
+  start: 108.4
+  end: 116.6
+  label: THE SENIOR ON SHIFT
+  value: KARL VANE
+  caption: FIFTY-ONE · NINE YEARS · HE WRITES THE ROTA
+- id: s14
+  kind: stat
+  start: 116.6
+  end: 125.7
+  label: THE SHIFT KARL TOOK
+  value: 12 MARCH
+  caption: NELL HAD CHICKENPOX
+  resolve: true
+- id: s15
+  kind: still
+  start: 125.7
+  end: 136.0
+  label: WHAT KARL ASKED
+  text: Keep it off the rota.
+- id: s16
+  kind: timeline
+  start: 136.0
+  end: 142.6
+  label: THE REQUEST
+  ticks: 12
+  from_label: FRIDAY
+  to_label: MONDAY
+  head: true
+- id: s17
+  kind: card
+  start: 142.6
+  end: 153.8
+  label: MONDAY, 16:00
+  title: WE ARE NOT ABLE TO ACCEPT THE REFERENCE
+  authors: WILLOWBROOK HOSPICE
+  venue: EMAIL
+  date: MONDAY
+  stamp: WITHDRAWN
+  paper: true
+- id: s18
+  kind: lines
+  start: 153.8
+  end: 160.8
+  label: THREE LINES
+  rows:
+  - WE ARE WITHDRAWING THE CONDITIONAL OFFER
+  - WE WISH YOU WELL
+  - NO NAME ON THE EMAIL
+- id: s19
+  kind: lines
+  start: 160.8
+  end: 170.3
+  label: NINE THE NEXT MORNING
+  rows:
+  - WHAT DID IT SAY
+  - IT IS CONFIDENTIAL
+- id: s20
+  kind: lines
+  start: 170.3
+  end: 176.4
+  label: ASHGROVE
+  rows:
+  - A COPY OF THE REFERENCE
+  - REFERENCES ARE GIVEN IN CONFIDENCE
+- id: s21
+  kind: title
+  start: 176.4
+  end: 185.1
+  label: HIS OWN DATA
+  display: SUBJECT ACCESS
+  sub: Everything the home holds about him
+- id: s22
+  kind: stat
+  start: 185.1
+  end: 190.8
+  label: THE DEADLINE
+  value: 1 MONTH
+  caption: A CALENDAR MONTH, BY LAW
+- id: s23
+  kind: still
+  start: 190.8
+  end: 196.6
+  label: POSTED
+  text: Signed for. The receipt in the glovebox.
+- id: s24
+  kind: stat
+  start: 196.6
+  end: 205.3
+  label: DAY 28
+  value: '28'
+  caption: 'THE ENVELOPE: CONTRACT, TRAINING, TWO SUPERVISIONS, ONE MORE PAGE'
+  resolve: true
+- id: s25
+  kind: lines
+  start: 205.3
+  end: 208.9
+  label: TWO SUPERVISIONS IN FIVE YEARS
+  rows:
+  - BOTH SATISFACTORY
+- id: s26
+  kind: still
+  start: 208.9
+  end: 216.3
+  label: THE REFERENCE WAS IN THE FILE
+  text: It is his personal data, so it had to be.
+- id: s27
+  kind: counter
+  start: 216.3
+  end: 218.8
+  label: ONE PARAGRAPH
+  from: 0
+  to: 7
+  unit: WORDS
+- id: s28
+  kind: card
+  start: 218.8
+  end: 222.4
+  label: THE REFERENCE
+  title: RELIABLE.
+  authors: Not suitable for unsupervised night shifts.
+  venue: ASHGROVE HOUSE
+  date: MARCH
+  paper: true
+- id: s29
+  kind: lines
+  start: 222.4
+  end: 231.1
+  label: THE BOX AT THE FOOT
+  rows:
+  - WOULD YOU RE-EMPLOY THIS PERSON
+  - 'NO'
+- id: s30
+  kind: stat
+  start: 231.1
+  end: 235.6
+  label: THE FORM
+  value: 4 OF 6
+  caption: QUESTIONS LEFT BLANK
+- id: s31
+  kind: still
+  start: 235.6
+  end: 241.8
+  label: UNDER THE BOX
+  text: The name of the person who completed the form.
+- id: s32
+  kind: stat
+  start: 241.8
+  end: 244.2
+  label: COMPLETED BY
+  value: K. VANE
+  caption: SENIOR CARER
+  resolve: true
+- id: s33
+  kind: lines
+  start: 244.2
+  end: 250.3
+  label: NOT THE MANAGER
+  rows:
+  - NOT THE DEPUTY
+  - THE MAN WHO TOOK HIS SHIFT
+- id: s34
+  kind: lines
+  start: 250.3
+  end: 256.9
+  label: THE BOX AT THE TOP
+  rows:
+  - CAPACITY IN WHICH YOU KNOW THE APPLICANT
+- id: s35
+  kind: stat
+  start: 256.9
+  end: 259.8
+  label: WHAT KARL WROTE
+  value: LINE MANAGER
+  resolve: true
+- id: s36
+  kind: lines
+  start: 259.8
+  end: 267.6
+  label: NEVER
+  rows:
+  - NEVER MANAGED HIM
+  - NEVER SUPERVISED A SHIFT HE WORKED
+  - COVERED ONE
+- id: s37
+  kind: stat
+  start: 267.6
+  end: 271.7
+  label: FIVE YEARS
+  value: '5'
+  caption: OF UNSUPERVISED NIGHTS
+- id: s38
+  kind: finale
+  start: 271.7
+  end: 278.0
+  rows:
+  - HE WANTED TO KNOW
+  - WHICH ONE KARL MEANT
+  note: ep104 · part one of three

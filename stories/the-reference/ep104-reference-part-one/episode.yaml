@@ -1,0 +1,51 @@
+# ep104: the reference, part one. The first film of the second story.
+# Same contract as every episode in this repo: four files, a folder, a duration.
+
+number: 104
+slug: reference-part-one
+title: "Seven Words"
+
+description: |
+  A care assistant is offered a job at a hospice and loses it to a reference he is not allowed to see. The reference is seven words long, and the man who wrote it had taken his shift. Part one of three. This is fiction: the story is invented, and the studio's usual sources do not apply to it.
+
+tags:
+  - short story
+  - fiction
+  - three part story
+  - reference
+  - care work
+  - night shift
+  - injustice
+  - storytime
+  - narrated story
+
+# No sources: the film is fiction and makes no factual claim. See sources.md.
+sources: []
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "24"          # 24 = Entertainment
+language: en
+
+# The studio's registered style, because that is what renders today. The story
+# lane's look is the cartoon rig in stories/style/, and wiring it in as a shot
+# kind is the open item, not something this folder can assume.
+style: lemmino-noir-dossier
+duration: 278
+aspect: "9:16"
+
+motion:
+  texture: film
+  grain: 0.035
+  weave: 0.5
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "STORY 002"
+  right: "THE REFERENCE · PART ONE"
+
+thumbnail: ""

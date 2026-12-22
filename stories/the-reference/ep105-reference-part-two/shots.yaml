@@ -1,0 +1,309 @@
+# ep105 · the reference, part two: shot list.
+#
+# The picture is the same form arriving twice, then a file, then one page of it.
+# The two counters count the same seven, because the point of the part is that
+# nothing about the words changes when they are used a second time.
+#
+# Fiction, so no frame claims a source.
+
+- id: s01
+  kind: lines
+  start: 0.0
+  end: 4.3
+  label: THE SEVEN WORDS
+  rows:
+  - RELIABLE
+  - NOT SUITABLE FOR UNSUPERVISED NIGHT SHIFTS
+- id: s02
+  kind: still
+  start: 4.3
+  end: 7.5
+  label: WHAT THEY MEANT
+  text: This is what those words meant.
+- id: s03
+  kind: figure
+  start: 7.5
+  end: 21.6
+  label: TEN PAST SEVEN, THE CAR PARK
+  scene: dark
+  pose: standing
+  x: 0.45
+  height: 440
+  ground: 1410
+- id: s04
+  kind: lines
+  start: 21.6
+  end: 29.4
+  label: KARL READ IT TWICE
+  rows:
+  - THAT IS THE WORDING, DANNY
+  - THAT IS THE WORDING WE USE
+- id: s05
+  kind: lines
+  start: 29.4
+  end: 36.0
+  label: WHAT WORDING
+  rows:
+  - FOR NIGHTS
+  - FOR PEOPLE ON THEIR OWN
+- id: s06
+  kind: lines
+  start: 36.0
+  end: 41.8
+  label: DANNY
+  rows:
+  - I HAVE DONE NIGHTS ON MY OWN FOR FIVE YEARS
+- id: s07
+  kind: lines
+  start: 41.8
+  end: 46.7
+  label: KARL
+  rows:
+  - I KNOW
+- id: s08
+  kind: stat
+  start: 46.7
+  end: 55.8
+  label: THE MANAGER, BACK ON MONDAY
+  value: 11 MIN
+  caption: IN THE OFFICE, DOOR OPEN
+- id: s09
+  kind: lines
+  start: 55.8
+  end: 65.7
+  label: WHO WROTE IT
+  rows:
+  - THE SENIOR ON SHIFT COMPLETED IT
+  - AS SHE HAD ASKED HIM TO
+- id: s10
+  kind: lines
+  start: 65.7
+  end: 73.1
+  label: HAD SHE READ IT
+  rows:
+  - I WAS ON LEAVE
+- id: s11
+  kind: lines
+  start: 73.1
+  end: 80.9
+  label: DID SHE AGREE WITH IT
+  rows:
+  - I AM NOT GOING TO DISCUSS A REFERENCE
+- id: s12
+  kind: still
+  start: 80.9
+  end: 90.4
+  label: WILLOWBROOK
+  text: The offer was withdrawn, and on their side that was the end of it.
+- id: s13
+  kind: stat
+  start: 90.4
+  end: 97.4
+  label: THE TWENTY-SIXTH OF APRIL
+  value: £11.60
+  caption: STILL AT ASHGROVE, ON NIGHTS
+- id: s14
+  kind: stat
+  start: 97.4
+  end: 106.5
+  label: NORTHCARE
+  value: '3'
+  caption: NIGHTS A WEEK, DIDSBURY
+- id: s15
+  kind: lines
+  start: 106.5
+  end: 113.1
+  label: THE SAME CHECKS
+  rows:
+  - TWO REFERENCES
+  - ONE FROM THE LAST EMPLOYER
+- id: s16
+  kind: still
+  start: 113.1
+  end: 118.8
+  label: NOTHING ELSE TO PUT
+  text: He put Ashgrove down again.
+- id: s17
+  kind: stat
+  start: 118.8
+  end: 122.9
+  label: THE AGENCY'S FORM
+  value: '6'
+  caption: QUESTIONS
+- id: s18
+  kind: stat
+  start: 122.9
+  end: 127.8
+  label: BACK IN TWO DAYS
+  value: '1'
+  caption: BOX FILLED
+- id: s19
+  kind: counter
+  start: 127.8
+  end: 130.2
+  label: THE SAME SEVEN
+  from: 0
+  to: 7
+  unit: WORDS
+- id: s20
+  kind: lines
+  start: 130.2
+  end: 137.7
+  label: PAULINE, THURSDAY
+  rows:
+  - WE CANNOT PUT YOU ON NIGHTS
+- id: s21
+  kind: lines
+  start: 137.7
+  end: 143.8
+  label: WHY
+  rows:
+  - THE REFERENCE SAYS
+  - NOT SUITABLE FOR UNSUPERVISED NIGHTS
+- id: s22
+  kind: lines
+  start: 143.8
+  end: 150.4
+  label: SEVEN WORDS
+  rows:
+  - IT IS SEVEN WORDS
+  - I KNOW. I HAVE READ IT.
+- id: s23
+  kind: lines
+  start: 150.4
+  end: 156.2
+  label: THEN SHE SAID
+  rows:
+  - I HAVE SEEN THAT SENTENCE BEFORE
+  - FROM THAT HOME
+- id: s24
+  kind: lines
+  start: 156.2
+  end: 162.3
+  label: WHAT WAS IT ABOUT
+  rows:
+  - SHE DID NOT KNOW
+- id: s25
+  kind: lines
+  start: 162.3
+  end: 170.6
+  label: THE LAST ONE
+  rows:
+  - TWO YEARS AGO
+  - NOT ON NIGHTS ANYWHERE EITHER
+- id: s26
+  kind: figure
+  start: 170.6
+  end: 175.9
+  label: THE CAR PARK AT NORTHCARE
+  scene: dark
+  pose: seated
+  x: 0.46
+  height: 420
+  ground: 1400
+- id: s27
+  kind: lines
+  start: 175.9
+  end: 181.7
+  label: FORTY-ONE PAGES
+  rows:
+  - CONTRACT
+  - TRAINING
+  - TWO SUPERVISIONS
+  - A LETTER ABOUT A UNIFORM ALLOWANCE
+  type:
+    enter: rise
+    stagger: 0.14
+- id: s28
+  kind: stat
+  start: 181.7
+  end: 187.8
+  label: PAGE NINETEEN
+  value: 13 MARCH
+  caption: A STAFFING NOTE, ONE PARAGRAPH
+  resolve: true
+- id: s29
+  kind: card
+  start: 187.8
+  end: 193.6
+  label: THE STAFFING NOTE
+  title: NIGHT COVER AT ASHGROVE
+  authors: is not suitable for unsupervised shifts pending review
+  venue: STAFFING NOTE
+  date: 13 MARCH
+  paper: true
+- id: s30
+  kind: lines
+  start: 193.6
+  end: 197.2
+  label: NOT A PERSON
+  rows:
+  - COVER
+  - THE SHIFT ITSELF
+- id: s31
+  kind: still
+  start: 197.2
+  end: 203.0
+  label: THE REVIEW, APRIL
+  text: The note stayed in the file.
+- id: s32
+  kind: lines
+  start: 203.0
+  end: 210.4
+  label: ANYTHING DATED THE TWELFTH
+  rows:
+  - THERE WAS NOTHING
+- id: s33
+  kind: lines
+  start: 210.4
+  end: 216.2
+  label: NOTHING
+  rows:
+  - ABOUT A RESIDENT
+  - ABOUT AN INCIDENT
+  - ABOUT THE UNIT
+- id: s34
+  kind: lines
+  start: 216.2
+  end: 229.0
+  label: ONE MORE TIME
+  rows:
+  - PLEASE LOOK AT THE FILE
+  - OUR DECISION WAS BASED ON THE REFERENCE WE RECEIVED
+- id: s35
+  kind: stat
+  start: 229.0
+  end: 235.2
+  label: THE LAST INSPECTION
+  value: GOOD
+  caption: NINE MONTHS OLD, EVERY CATEGORY
+- id: s36
+  kind: lines
+  start: 235.2
+  end: 245.9
+  label: THE HANDOVER LOG
+  rows:
+  - KEPT FOR A YEAR
+  - INTERNAL
+- id: s37
+  kind: lines
+  start: 245.9
+  end: 255.4
+  label: THE TWELFTH OF MARCH
+  rows:
+  - I AM SORRY
+  - I CANNOT DISCUSS A RESIDENT
+- id: s38
+  kind: still
+  start: 255.4
+  end: 259.9
+  label: ONE QUESTION LEFT
+  text: Who was on the unit that night.
+- id: s39
+  kind: finale
+  start: 259.9
+  end: 265.0
+  rows:
+  - THE ANSWER WAS
+  - YOU WERE
+  note: ep105 · part two of three

@@ -1,0 +1,50 @@
+# ep105: the reference, part two. The sentence, and where it came from.
+# Same contract as every episode in this repo: four files, a folder, a duration.
+
+number: 105
+slug: reference-part-two
+title: "Not Suitable"
+
+description: |
+  The same seven words come back from a second employer, and then turn up in the home's own staffing note, where they are about cover rather than about a man. Part two of three. Fiction.
+
+tags:
+  - short story
+  - fiction
+  - three part story
+  - reference
+  - agency work
+  - care work
+  - storytime
+  - narrated story
+
+# No sources: the film is fiction and makes no factual claim. See sources.md.
+sources: []
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "24"          # 24 = Entertainment
+language: en
+
+# The studio's registered style, because that is what renders today. The story
+# lane's look is the cartoon rig in stories/style/, and wiring it in as a shot
+# kind is the open item, not something this folder can assume.
+style: lemmino-noir-dossier
+duration: 265
+aspect: "9:16"
+
+motion:
+  texture: film
+  grain: 0.035
+  weave: 0.5
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "STORY 002"
+  right: "THE REFERENCE · PART TWO"
+
+thumbnail: ""
