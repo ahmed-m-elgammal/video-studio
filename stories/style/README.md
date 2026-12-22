@@ -63,7 +63,7 @@ Per film, once the props a story needs exist:
 | --- | --- |
 | Beats: 40 to 47 declarations, each a pose plus props plus camera | 3 to 4.5 hours |
 | Look at every beat as a still, fix the ones that read wrong | 1 to 2 hours |
-| Render 5 minutes at 30 fps, 1080x1920 | 13 to 15 minutes on CI |
+| Render 5 minutes at 30 fps, 1080x1920 | 14.5 to 16.5 minutes on CI, measured on ep101 (0.12 s a frame) |
 | Shorts: three cuts, no re-render | 15 minutes |
 
 So a three-part story is about one and a half working days of authoring and under
