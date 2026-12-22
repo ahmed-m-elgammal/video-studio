@@ -1,0 +1,539 @@
+# ep102 · the wallet, part two: shot list.
+#
+# The film is the company's document, and every graphic is built out of it: the
+# letter as a card, the door log as a timeline, the allegations as rows. The one
+# sentence the film runs on, "no property was recovered", is given as a display
+# line twice, because the second time it is not a phrase any more, it is the whole
+# argument.
+#
+# The Listener appears three times and never in company: the yard, the kitchen
+# table, the gate. Everything else is paper.
+#
+# Fiction, so no frame claims a source.
+
+- id: s01
+  kind: card
+  start: 0.0
+  end: 5.5
+  label: THE LETTER
+  title: GROSS MISCONDUCT
+  authors: KESTREL DISTRIBUTION
+  venue: TWO PAGES
+  date: THURSDAY
+  stamp: DISMISSED
+  paper: true
+  type:
+    enter: rise
+    label_enter: track
+  camera:
+    move: push
+    amount: 0.03
+
+- id: s02
+  kind: title
+  start: 5.5
+  end: 9.7
+  label: THE COMPANY'S ACCOUNT
+  display: TWO PAGES
+  sub: Of one night, written two days later
+  grow: true
+  type:
+    enter: mask
+  env:
+    light:
+      x: 0.5
+      y: 0.4
+      r: 0.8
+      strength: 0.08
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.3
+
+- id: s03
+  kind: lines
+  start: 9.7
+  end: 18.4
+  label: FRIDAY MORNING
+  rows:
+    - COURIER, BEFORE SEVEN
+    - HIS PARTNER READ IT FIRST
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.012
+
+- id: s04
+  kind: stat
+  start: 18.4
+  end: 27.5
+  label: THE LETTER
+  value: 2
+  caption: PAGES OF A4, ONE SIDE
+  bar:
+    value: 0.3
+    note: His clock number at the top
+  resolve: true
+  camera:
+    move: hold
+
+- id: s05
+  kind: stat
+  start: 27.5
+  end: 35.8
+  label: THE DOOR LOG
+  value: 21:38
+  caption: THE CASH OFFICE DOOR
+  bar:
+    value: 0.42
+    note: Two minutes before he found the wallet
+  resolve: true
+  camera:
+    move: push
+    amount: 0.02
+
+- id: s06
+  kind: figure
+  start: 35.8
+  end: 44.1
+  label: FAR END OF THE YARD
+  scene: dark
+  pose: standing
+  x: 0.3
+  height: 440
+  ground: 1420
+  camera:
+    move: drift
+    amount: 0.018
+    parallax: 0.3
+
+- id: s07
+  kind: still
+  start: 44.1
+  end: 49.9
+  label: NOT EXPLAINED
+  text: The report does not say how it got out of the locker.
+
+- id: s08
+  kind: lines
+  start: 49.9
+  end: 57.0
+  label: HE HAD NEVER BEEN IN THERE
+  rows:
+    - NEVER INSIDE THE CASH OFFICE
+    - NO KEY TO IT
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.012
+
+- id: s09
+  kind: stat
+  start: 57.0
+  end: 65.7
+  label: THE STATEMENT SAYS
+  value: 21:40
+  caption: A SUPERVISOR SAW HIM NEAR THE DOOR
+  resolve: true
+  camera:
+    move: hold
+
+- id: s10
+  kind: card
+  start: 65.7
+  end: 71.5
+  label: THE STATEMENT
+  title: FOUR SENTENCES
+  authors: SITE SUPERVISOR
+  venue: WRITTEN THURSDAY
+  date: TWO DAYS LATER
+  stamp: 4
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: push
+    amount: 0.02
+    parallax: 0.25
+
+- id: s11
+  kind: lines
+  start: 71.5
+  end: 77.8
+  label: THE THIRD ALLEGATION
+  rows:
+    - REMOVAL OF CASH
+    - AMOUNT NOT YET ESTABLISHED
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.012
+
+- id: s12
+  kind: still
+  start: 77.8
+  end: 82.5
+  label: THE PHRASE
+  text: Not yet established.
+
+- id: s13
+  kind: still
+  start: 82.5
+  end: 88.3
+  label: AND NOWHERE
+  text: Does it say how much money was missing.
+
+- id: s14
+  kind: figure
+  start: 88.3
+  end: 94.2
+  label: SIX IN THE MORNING
+  scene: dark
+  pose: seated
+  x: 0.46
+  height: 430
+  ground: 1400
+  camera:
+    move: drift
+    amount: 0.014
+
+- id: s15
+  kind: stat
+  start: 94.2
+  end: 98.4
+  label: HE WROTE
+  value: 3
+  caption: PAGES OF HIS OWN
+  resolve: true
+
+- id: s16
+  kind: lines
+  start: 98.4
+  end: 106.7
+  label: WHAT HE PUT IN IT
+  rows:
+    - THE WALLET
+    - THE HOTEL
+    - THE MAN AT THE GATE
+    - THE EIGHTY NOTES
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.012
+
+- id: s17
+  kind: stat
+  start: 106.7
+  end: 113.8
+  label: HE NAMED
+  value: 214
+  caption: THE ROOM · AND THE TICKET, 4471
+  resolve: true
+
+- id: s18
+  kind: timeline
+  start: 113.8
+  end: 120.9
+  label: FIVE WORKING DAYS
+  ticks: 5
+  from_label: FRIDAY
+  to_label: FRIDAY
+  head: true
+  note: Posted the same day
+  camera:
+    move: hold
+
+- id: s19
+  kind: still
+  start: 120.9
+  end: 128.3
+  label: THE EVIDENCE
+  text: It arrived after the appeal, not before it.
+
+- id: s20
+  kind: stat
+  start: 128.3
+  end: 136.6
+  label: THE APPEAL
+  value: 20
+  caption: MINUTES, BY PHONE
+  bar:
+    value: 0.1
+    note: Nine days after he posted it
+  camera:
+    move: hold
+
+- id: s21
+  kind: lines
+  start: 136.6
+  end: 142.9
+  label: ONE QUESTION
+  rows:
+    - WHAT DID THE MAN LOOK LIKE
+  type:
+    enter: rise
+  camera:
+    move: drift
+    amount: 0.012
+
+- id: s22
+  kind: lines
+  start: 142.9
+  end: 147.9
+  label: TOM SAID
+  rows:
+    - ABOUT SEVENTY
+    - GOOD COAT
+    - BLACK CAR
+    - NO UMBRELLA
+  type:
+    enter: rise
+    stagger: 0.16
+  camera:
+    move: drift
+    amount: 0.012
+
+- id: s23
+  kind: still
+  start: 147.9
+  end: 153.7
+  label: THAT WAS THE END OF IT
+  text: Thank you, the director said.
+
+- id: s24
+  kind: stat
+  start: 153.7
+  end: 159.8
+  label: THE OUTCOME
+  value: 11
+  caption: LINES · DISMISSAL UPHELD
+  resolve: true
+
+- id: s25
+  kind: still
+  start: 159.8
+  end: 164.1
+  label: THE OUTCOME LETTER
+  text: A reference number, and no signature.
+
+- id: s26
+  kind: title
+  start: 164.1
+  end: 169.1
+  label: THE LAST LINE
+  display: NO PROPERTY RECOVERED
+  grow: true
+  type:
+    enter: mask
+    label_enter: track
+  env:
+    light:
+      x: 0.5
+      y: 0.42
+      r: 0.7
+      strength: 0.07
+  camera:
+    move: push
+    amount: 0.03
+    parallax: 0.25
+
+- id: s27
+  kind: still
+  start: 169.1
+  end: 173.7
+  label: THE SENTENCE
+  text: He kept coming back to it.
+
+- id: s28
+  kind: stat
+  start: 173.7
+  end: 183.2
+  label: WHAT HE DID AT THAT TIME
+  value: 23:04
+  caption: IN FRONT OF A CAMERA
+  resolve: true
+  camera:
+    move: hold
+
+- id: s29
+  kind: title
+  start: 183.2
+  end: 186.2
+  label: AGAIN
+  display: NO PROPERTY RECOVERED
+  grow: true
+  type:
+    enter: mask
+  camera:
+    move: hold
+
+- id: s30
+  kind: figure
+  start: 186.2
+  end: 192.3
+  label: IN THE KITCHEN, ONCE
+  scene: dark
+  pose: seated
+  x: 0.5
+  height: 420
+  ground: 1400
+  camera:
+    move: drift
+    amount: 0.012
+
+- id: s31
+  kind: stat
+  start: 192.3
+  end: 198.6
+  label: THE FOOTAGE
+  value: 14
+  caption: DAYS OF RETENTION
+  bar:
+    value: 0.2
+    note: He asked on day nineteen
+  camera:
+    move: hold
+
+- id: s32
+  kind: lines
+  start: 198.6
+  end: 203.3
+  label: THE HOTEL
+  rows:
+    - THE HOTEL
+    - CANNOT DISCUSS A GUEST
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.012
+
+- id: s33
+  kind: lines
+  start: 203.3
+  end: 208.4
+  label: THE POLICE
+  rows:
+    - THE POLICE
+    - AN EMPLOYMENT MATTER
+  type:
+    enter: rise
+    stagger: 0.2
+  camera:
+    move: drift
+    amount: 0.012
+
+- id: s34
+  kind: still
+  start: 208.4
+  end: 215.9
+  label: NOBODY HAD ASKED
+  text: Six years, and he was not in a union.
+
+- id: s35
+  kind: card
+  start: 215.9
+  end: 223.0
+  label: THE SOLICITOR
+  title: ABOVE A CARPET SHOP
+  authors: CONVEYANCING
+  venue: AND ON THURSDAYS
+  date: EMPLOYMENT
+  stamp: £200
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: push
+    amount: 0.02
+    parallax: 0.25
+
+- id: s36
+  kind: stat
+  start: 223.0
+  end: 228.2
+  label: HE READ IT
+  value: 4
+  caption: MINUTES, THEN PUT IT DOWN
+  resolve: true
+
+- id: s37
+  kind: lines
+  start: 228.2
+  end: 235.5
+  label: THE SOLICITOR SAID
+  rows:
+    - NOT ACCUSED OF TAKING MONEY
+    - ACCUSED OF BEING THERE
+  type:
+    enter: rise
+    stagger: 0.18
+  camera:
+    move: drift
+    amount: 0.012
+
+- id: s38
+  kind: still
+  start: 235.5
+  end: 239.8
+  label: A DIFFERENT THING
+  text: And harder to answer.
+
+- id: s39
+  kind: figure
+  start: 239.8
+  end: 246.9
+  label: THE GATE, 23:04
+  scene: dark
+  pose: standing
+  x: 0.5
+  height: 460
+  ground: 1430
+  camera:
+    move: push
+    amount: 0.02
+    parallax: 0.3
+
+- id: s40
+  kind: still
+  start: 246.9
+  end: 253.5
+  label: THE SECOND PAGE
+  text: He turned the letter over.
+
+- id: s41
+  kind: title
+  start: 253.5
+  end: 256.3
+  label: AT THE BOTTOM OF IT
+  display: A NAME
+  grow: true
+  type:
+    enter: mask
+
+- id: s42
+  kind: finale
+  start: 256.3
+  end: 265.0
+  rows:
+    - G. ASHWORTH
+    - DIRECTOR
+  note: ep102 · part two of three
+  type:
+    enter: settle
+    stagger: 0.24
+  transition:
+    in: veil
+    dur: 0.5
+  camera:
+    move: pull
+    amount: 0.02

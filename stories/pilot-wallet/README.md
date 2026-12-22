@@ -1,0 +1,79 @@
+# The story lane: pilot
+
+A second lane for the studio. Same pipeline, same folder contract, same look. The
+difference is the premise: these films are fiction, and the studio's rule that an
+episode argues from a document somebody actually recorded does not apply here.
+
+That is the one thing on this branch that needs a decision from Ali. Everything
+else is the existing machinery, unchanged.
+
+## The format he set
+
+One story is three films of four to five minutes. Each part ends on a turn that
+makes the next part necessary, and part three pays off the first two. Each long
+film is cut into a short afterwards.
+
+| Part | Folder | Title | Runtime | Ends on |
+| --- | --- | --- | --- | --- |
+| one | `ep101-wallet-part-one` | The Wallet | 4:30 | His name goes back with the money. |
+| two | `ep102-wallet-part-two` | No Property Recovered | 4:25 | A signature he has never seen: G. Ashworth, Director. |
+| three | `ep103-wallet-part-three` | Four Four Seven One | 4:52 | The dismissal was unfair. The wallet is not in the judgment. |
+
+The hook Ali approved is the first line of part one, word for word, and the second
+line is the one he approved with it. The three parts carry one thread each: eighty
+notes, then the sentence "no property was recovered", then the ticket number
+4,471.
+
+## The story, in one paragraph
+
+Tom Aldridge finds a wallet with four thousand pounds in it in a depot car park in
+Trafford Park, rings the hotel whose key card is inside, and hands the wallet back
+at the gate at four minutes past eleven. Two hours later he is dismissed for gross
+misconduct. The company's record of that night cannot see the wallet at all. The
+man whose wallet it was signed the dismissal, and signed for the cash.
+
+## The shorts
+
+Each long film is re-cut, not re-scripted: the short is a contiguous stretch of
+the same film, so it is the same picture and the same voice at the same quality.
+The three cuts are in [shorts.md](shorts.md), with the first three seconds of each
+one written down.
+
+## What is real, and what is not
+
+Everything is invented: the company, the people, the address, the figures, the
+documents. `sources.md` in each part says so, and the source gate passes because
+no line claims a fact, not because a claim was dropped.
+
+The procedure is borrowed from the real thing so the story behaves the way it
+would: ACAS conciliation, a subject access request answered in a month, CCTV kept
+for fourteen days, a tribunal that decides the case in front of it and says
+nothing about the rest.
+
+## What the pipeline needs
+
+Each part is a normal episode folder: `episode.yaml`, `script.md`, `shots.yaml`,
+`sources.md`. The three files are checked the same way the other eighty-five are:
+
+```
+python scripts/check_sources.py stories/pilot-wallet/ep101-wallet-part-one
+python scripts/frames.py stories/pilot-wallet/ep101-wallet-part-one --every-shot
+python scripts/render_episode.py stories/pilot-wallet/ep101-wallet-part-one
+```
+
+The shot lists cover 0 to the duration with no gap and no overlap, and the three
+episodes pass the source gate today. Nothing here has been through a full render:
+a five-minute film is roughly five times the frame count of the sixty-second
+episodes, so the render cost per film is the real question for this lane, not the
+writing.
+
+## The one conflict
+
+`README.md` at the root of this repo says every episode is about a signal somebody
+actually recorded, with a primary document behind it, and that the rule does not
+bend. These three films break it. They are not "an episode with a mood and no
+number": they carry numbers and documents, but the documents are invented.
+
+So the lane needs a written exception in the root README, or a separate repo, or
+the rule stands and this pilot does not ship. That is Ali's call, not a thing to
+settle quietly in a branch.

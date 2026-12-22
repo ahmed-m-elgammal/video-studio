@@ -1,0 +1,45 @@
+# ep102: the wallet, part two. What the company's own record says happened.
+
+number: 102
+slug: wallet-part-two
+title: "No Property Recovered"
+
+description: |
+  The letter runs to two pages and never says how much money was missing. The appeal takes twenty minutes and ends with one sentence: no property was recovered. Part two of three. Fiction.
+
+tags:
+  - short story
+  - fiction
+  - three part story
+  - employment
+  - tribunal
+  - storytime
+  - narrated story
+  - injustice
+
+sources: []
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "24"
+language: en
+
+style: lemmino-noir-dossier
+duration: 265
+aspect: "9:16"
+
+motion:
+  texture: film
+  grain: 0.035
+  weave: 0.5
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "STORY 001"
+  right: "THE WALLET · PART TWO"
+
+thumbnail: ""

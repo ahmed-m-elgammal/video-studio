@@ -1,0 +1,47 @@
+# ep101: the wallet, part one. The first film in the story lane.
+# Same contract as every episode in this repo: four files, a folder, a duration.
+
+number: 101
+slug: wallet-part-one
+title: "The Wallet"
+
+description: |
+  A man finds a wallet with four thousand pounds in it on a wet Tuesday night in Trafford Park, and gives it back. Two hours later he is dismissed for gross misconduct. Part one of three. This is fiction: the story is invented, and the studio's usual sources do not apply to it.
+
+tags:
+  - short story
+  - fiction
+  - three part story
+  - manchester
+  - night shift
+  - injustice
+  - storytime
+  - narrated story
+
+# No sources: the film is fiction and makes no factual claim. See sources.md.
+sources: []
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "24"          # 24 = Entertainment
+language: en
+
+style: lemmino-noir-dossier
+duration: 270
+aspect: "9:16"
+
+motion:
+  texture: film
+  grain: 0.035
+  weave: 0.5
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "STORY 001"
+  right: "THE WALLET · PART ONE"
+
+thumbnail: ""

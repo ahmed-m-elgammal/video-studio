@@ -1,0 +1,45 @@
+# ep103: the wallet, part three. The ticket number, the cash book, the judgment.
+
+number: 103
+slug: wallet-part-three
+title: "Four Four Seven One"
+
+description: |
+  A dry-cleaning ticket, a petty cash page and a signature. Part three of three, and the part that pays off the other two. Fiction.
+
+tags:
+  - short story
+  - fiction
+  - three part story
+  - employment tribunal
+  - ending explained
+  - storytime
+  - narrated story
+  - twist ending
+
+sources: []
+
+privacy: unlisted
+publish_at: ""
+made_for_kids: false
+category: "24"
+language: en
+
+style: lemmino-noir-dossier
+duration: 292
+aspect: "9:16"
+
+motion:
+  texture: film
+  grain: 0.035
+  weave: 0.5
+bgm: docu_drone
+bgm_gain: 0.28
+voice: en-US-AndrewMultilingualNeural
+rate: "+8%"
+
+hud:
+  left: "STORY 001"
+  right: "THE WALLET · PART THREE"
+
+thumbnail: ""
