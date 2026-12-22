@@ -96,53 +96,21 @@ lands at 2.6s, and the camera pushes 5.5% across the ten seconds. The chip count
 
 ## Where this sits in the pipeline
 
-The prototype is a standalone scene, not yet a shot kind. Wiring it in means:
+It is wired in. `scripts/scene_template.html` carries the rig, the prop library,
+the backgrounds and the type as the `scene` shot kind, and
+`scripts/render_episode.py` validates a scene shot before a frame is drawn:
 
-1. Adding the rig and the prop library to `scripts/scene_template.html` as a new
-   shot kind, `scene`, which takes `pose`, `props`, `bg` and `camera`.
-2. Letting a beat declare a pose-to-pose move (`from` and `to`), so limbs
-   interpolate between two joint sets. That is the whole animation system: no
-   keyframe editor, no rigging software, and it stays deterministic.
-3. Teaching `frames.py` and `render_episode.py` nothing new: they already render
-   whatever the template draws.
+- a shot says `kind: scene` and a `scene:` mapping of `bg`, `figures`, `props`,
+  `type`, `grade` and `chip`;
+- a figure names a pose, and `from`/`to` (with `move: [at, seconds]`) makes the
+  limbs interpolate across the beat;
+- unknown backgrounds, props and poses fail in Python, with the list of what is
+  allowed, instead of drawing nothing in the browser.
 
-That is one to two days of work, and it is the only path here that stays inside
-the repo's own rules: data in, frames out, same pixels twice.
+`stories/pilot-wallet/rebuild_shots.py` is the beat table for part one and
+regenerates its `shots.yaml` from `script.md`, so the times cannot drift from the
+narration.
 
-## v2: what changed, and what it still cannot do
-
-Ali's note after the first pass was that the visuals should look better. Same rig,
-same determinism, same character. What changed in `story-template.html`:
-
-- **A ground.** Every scene now has a floor plane, a horizon, a soft light pool and
-  contact shadows that sit under the object rather than beside it. Nothing floats.
-- **Depth layers.** Background grid, midground props, the figure, then weather or
-  frame furniture in front of it. Rain is three depths at three weights. The car
-  scene has a windscreen with rain on the glass and streetlights behind it.
-- **Props with the detail the story turns on.** The wallet is open, with cash in one
-  leaf and cards in the other. The bundle has a top face, a side face and a band
-  wrapped over all three, so it reads as notes rather than a green box. The
-  documents carry a letterhead, a fold, a seal and one signature path reused twice.
-  The photograph has a folded corner and the crab in the boy's hand.
-- **A real figure.** Separated legs, sneakers with soles and laces, hands with a
-  thumb and knuckles, sleeve cuffs, a hood, drawstrings with toggles. Six faces:
-  flat, smile, worry, open, shock, squint, plus a blink.
-- **Type with a typeface.** Archivo Black for numbers, Inter for labels, Space Mono
-  for the chip, all three in `fonts/` so the render is the same on any machine.
-- **One grade over the frame**, so a set of flat shapes stops reading as stickers.
-
-Two new beats prove the range: the photograph in the car (night, interior, two
-light sources) and the man at the gate (two figures in one shot, a car with a
-headlight, a coat).
-
-What still looks cheap, and should be said out loud:
-
-- **The figure cannot turn.** Front and slight three-quarter only. Every beat is
-  staged to camera.
-- **Hands are mittens.** Good at a glance, wrong for a close-up on fingers.
-- **The wallet and the notes are still icon-level.** They read at thumbnail size;
-  they do not survive a two-second close-up.
-- **Rain is lines and water is flat colour.** Convincing weather needs a different
-  renderer, not a better prop.
-- **Two people in one shot is the limit**, and a hand-over between them is still
-  hand-tuned joint numbers per beat.
+The prototype in this folder is kept as the reference for the look: it draws six
+composed beats from `?scene=`, and it is where a new prop or pose is worked out
+before it is ported. It is not the renderer.

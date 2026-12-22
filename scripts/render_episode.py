@@ -46,6 +46,8 @@ PERSONA_DIR = REPO_ROOT / "assets"
 # One character, two poses. A shot picks a pose the way it picks a framing.
 POSES = {"seated": "listener.svg", "standing": "listener-standing.svg"}
 PAYLOAD_MARKER = "/*__EPISODE_JSON__*/"
+# The story lane's typefaces, copied beside the scene page on every story render.
+STORY_FONTS = REPO_ROOT / "stories" / "style" / "fonts"
 
 # The engine. Pinned, because a render should not change under you because
 # someone pushed to main.
@@ -68,7 +70,25 @@ SHOT_KINDS = {
     "burst": "a fast cascade of `count` marks, with a hard punch on the first frame",
     "still": "a plain paragraph of text",
     "trace": "a signal that draws itself: `points`, or a `shape`, on an axis",
+    "scene": "the story-lane rig: a background, a pose, props and a camera",
 }
+
+# The story lane's vocabulary, kept here so a typo fails in Python instead of
+# drawing nothing in the browser. Both lists mirror scripts/scene_template.html.
+STORY_BACKGROUNDS = {
+    "plain", "paper", "depot", "street", "gate", "car", "room", "corridor", "night",
+}
+STORY_PROPS = {
+    "note", "money", "wallet", "van", "car", "puddle", "waterFront", "rain", "splashes",
+    "doc", "photo", "keyCard", "ticket", "magnifier", "barrier", "gatePost", "reader",
+    "plate", "badge", "phone", "boxes", "coat", "folder", "quote", "contact",
+}
+STORY_POSES = {
+    "stand", "stand_worry", "walk_a", "walk_b", "reach", "hold", "hold_low", "carry",
+    "lift", "sit_stack", "sit_stack_up", "sit_car", "sit_car_read", "phone", "gate",
+    "gate_talk", "coat_stand", "count", "look_down",
+}
+STORY_CARDS = {"number", "lines", "mono", "span"}
 
 # The motion system. Every one of these is optional on a shot, and a shot that
 # names none of them renders exactly as it did before the system existed: see
@@ -291,6 +311,73 @@ def load_shots(path: Path, duration: float) -> list[dict]:
     return shots
 
 
+def validate_scene(path: Path, shot_id: str, scene) -> None:
+    """A story beat: a background, at least one pose, and known prop names."""
+    if not isinstance(scene, dict):
+        raise RenderError(f"{path}: shot {shot_id} (scene) needs a `scene:` mapping.")
+    background = scene.get("bg")
+    if background is not None and str(background) not in STORY_BACKGROUNDS:
+        raise RenderError(
+            f"{path}: shot {shot_id} (scene) has bg {background!r}. The backgrounds are: "
+            + ", ".join(sorted(STORY_BACKGROUNDS))
+        )
+    figures = scene.get("figures")
+    if figures is None:
+        figures = [{"pose": scene.get("pose")}] if scene.get("pose") else []
+    if not isinstance(figures, list):
+        raise RenderError(f"{path}: shot {shot_id} (scene) needs `figures` as a list.")
+    for figure in figures:
+        if not isinstance(figure, dict):
+            raise RenderError(f"{path}: shot {shot_id} (scene) has a figure that is not a mapping.")
+        for key in ("pose", "to"):
+            name = figure.get(key)
+            if name is None:
+                continue
+            if str(name) not in STORY_POSES:
+                raise RenderError(
+                    f"{path}: shot {shot_id} (scene) has {key} {name!r}. The poses are: "
+                    + ", ".join(sorted(STORY_POSES))
+                )
+        if figure.get("pose") is None and figure.get("to") is None:
+            raise RenderError(f"{path}: shot {shot_id} (scene) has a figure with no pose.")
+    props = scene.get("props") or []
+    if not isinstance(props, list):
+        raise RenderError(f"{path}: shot {shot_id} (scene) needs `props` as a list.")
+    for prop in props:
+        if not isinstance(prop, dict) or "type" not in prop:
+            raise RenderError(f"{path}: shot {shot_id} (scene) has a prop with no `type`.")
+        name = str(prop["type"])
+        if name not in STORY_PROPS:
+            raise RenderError(
+                f"{path}: shot {shot_id} (scene) has prop {name!r}. The props are: "
+                + ", ".join(sorted(STORY_PROPS))
+            )
+        if "at" in prop:
+            at = prop["at"]
+            if not isinstance(at, list) or len(at) != 2:
+                raise RenderError(f"{path}: shot {shot_id} (scene) prop {name} has `at` that is not [x, y].")
+        elif not prop.get("hold") and name != "rain":
+            raise RenderError(
+                f"{path}: shot {shot_id} (scene) prop {name} needs `at: [x, y]` or `hold: L|R|both`."
+            )
+    cards = scene.get("type")
+    if cards is None:
+        cards = []
+    elif isinstance(cards, dict):
+        cards = [cards]
+    if not isinstance(cards, list):
+        raise RenderError(f"{path}: shot {shot_id} (scene) has `type` that is neither a card nor a list.")
+    for card in cards:
+        if not isinstance(card, dict):
+            raise RenderError(f"{path}: shot {shot_id} (scene) has a type card that is not a mapping.")
+        kind = card.get("card")
+        if kind is not None and str(kind) not in STORY_CARDS:
+            raise RenderError(
+                f"{path}: shot {shot_id} (scene) has type card {kind!r}. The cards are: "
+                + ", ".join(sorted(STORY_CARDS))
+            )
+
+
 def validate_shot(path: Path, shot: dict) -> None:
     """Per-kind checks, so a missing field fails here and not inside the browser."""
     kind = shot["kind"]
@@ -304,6 +391,8 @@ def validate_shot(path: Path, shot: dict) -> None:
         raise RenderError(f"{path}: shot {shot_id} (stat) needs `value`.")
     if kind == "still" and not shot.get("text"):
         raise RenderError(f"{path}: shot {shot_id} (still) needs `text`.")
+    if kind == "scene":
+        validate_scene(path, shot_id, shot.get("scene"))
     if kind in {"lines", "finale"} and not shot.get("rows"):
         raise RenderError(f"{path}: shot {shot_id} ({kind}) needs `rows`.")
     if kind == "record":
@@ -632,6 +721,8 @@ def build_payload(
         "lines": timed,
         "personas": {pose: load_persona(pose) for pose in POSES},
         "motion": motion_payload(episode),
+        "chrome": str(episode.get("chrome") or "documentary"),
+        "fonts": "fonts/",
         "shots": shots,
     }
 
@@ -645,9 +736,29 @@ def write_scene(payload: dict, out_dir: Path) -> Path:
     data = json.dumps(payload, ensure_ascii=False, indent=1).replace("</", "<\\/")
     scene_dir = out_dir / "scene"
     scene_dir.mkdir(parents=True, exist_ok=True)
+    if payload.get("chrome") == "story":
+        copy_story_fonts(scene_dir)
     scene = scene_dir / "index.html"
     scene.write_text(template.replace(PAYLOAD_MARKER, data), encoding="utf-8")
     return scene
+
+
+def copy_story_fonts(scene_dir: Path) -> None:
+    """The look's typefaces travel with the scene: the page loads them beside itself.
+
+    A story frame is drawn with Archivo Black, Inter and Space Mono, bundled in
+    stories/style/fonts so the render is the same on any machine. The scene page
+    asks for them as `fonts/<file>`, so they are copied next to it on every render.
+    """
+    if not STORY_FONTS.is_dir():
+        raise RenderError(
+            f"{STORY_FONTS} is missing, so the story typefaces cannot be loaded and "
+            "the film would render in a fallback font."
+        )
+    target = scene_dir / "fonts"
+    target.mkdir(parents=True, exist_ok=True)
+    for face in sorted(STORY_FONTS.glob("*.woff2")):
+        shutil.copyfile(face, target / face.name)
 
 
 # --------------------------------------------------------------------- engine

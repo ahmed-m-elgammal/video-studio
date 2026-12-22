@@ -3,475 +3,1567 @@
     move: push
   end: 9.3
   id: s01
-  kind: lines
-  label: HE GAVE IT BACK
-  rows:
-  - TWO HOURS LATER HE WAS FIRED
-  - EIGHTY NOTES · A KEY CARD · A TICKET · A PHOTOGRAPH
+  kind: scene
+  scene:
+    bg: paper
+    chip: 00:00
+    grade:
+    - '#22465C'
+    - 0.04
+    props:
+    - at:
+      - 540
+      - 1520
+      in: 0.15
+      rot: -4
+      s: 1.55
+      type: wallet
+    - at:
+      - 200
+      - 1180
+      from:
+      - -260
+      - 1400
+      in: 0.9
+      rot: -18
+      s: 0.95
+      type: note
+    - at:
+      - 880
+      - 1240
+      from:
+      - 1340
+      - 1440
+      in: 1.15
+      rot: 14
+      s: 0.9
+      type: note
+    type:
+    - at:
+      - 540
+      - 470
+      card: number
+      in: 0.35
+      sub: EIGHTY NOTES · ALL FIFTIES
+      value: £4,000
+    - at:
+      - 540
+      - 980
+      card: lines
+      in: 2.0
+      rows:
+      - HE GAVE IT BACK
+      size: 62
+    vig: 0.08
   start: 0.0
-  type:
-    enter: rise
-    stagger: 0.16
 - camera:
-    amount: 0.045
+    amount: 0.035
     move: push
-    parallax: 0.3
-  display: TRAFFORD PARK
   end: 13.5
-  env:
-    horizon:
-      alpha: 0.12
-      y: 0.73
-    light:
-      r: 0.8
-      strength: 0.09
-      x: 0.5
-      y: 0.38
-  grow: true
   id: s02
-  kind: title
-  label: TUESDAY, 3 FEBRUARY
+  kind: scene
+  scene:
+    bg: paper
+    chip: 00:09
+    grade:
+    - '#22465C'
+    - 0.04
+    props:
+    - at:
+      - 330
+      - 1010
+      op: 0.09
+      rx: 180
+      ry: 32
+      type: contact
+    - at:
+      - 330
+      - 900
+      h: 310
+      in: 0.15
+      rot: -6
+      type: photo
+      w: 400
+    - at:
+      - 770
+      - 880
+      in: 0.45
+      rot: 8
+      s: 1.5
+      type: keyCard
+    - at:
+      - 330
+      - 1480
+      h: 240
+      in: 0.75
+      layers: 10
+      rot: 2
+      type: money
+      w: 400
+    - at:
+      - 770
+      - 1470
+      in: 1.0
+      rot: -7
+      s: 1.25
+      type: ticket
+    type:
+      at:
+      - 540
+      - 380
+      card: lines
+      in: 0.1
+      rows:
+      - WHAT WAS IN IT
+      size: 58
+    vig: 0.08
   start: 9.3
-  sub: Nine forty at night. Rain since four.
-  type:
-    enter: mask
-    label_enter: track
 - camera:
     amount: 0.02
     move: drift
-    parallax: 0.3
   end: 20.9
-  ground: 1400
-  height: 430
   id: s03
-  kind: figure
-  label: SIX YEARS, LATE SHIFT
-  pose: standing
-  scene: dark
+  kind: scene
+  scene:
+    bg: street
+    chip: 00:13
+    figures:
+    - look: -6
+      move:
+      - 0.2
+      - 2.6
+      pose: walk_a
+      s: 0.95
+      to: walk_b
+      x: 300
+      y: 1435
+    grade:
+    - '#22465C'
+    - 0.06
+    props:
+    - at:
+      - 700
+      - 700
+      s: 1.1
+      type: van
+      z: back
+    - at:
+      - 960
+      - 1660
+      h: 380
+      type: gatePost
+      z: back
+    - at:
+      - 320
+      - 1640
+      rx: 300
+      ry: 70
+      type: puddle
+    type:
+      at:
+      - 540
+      - 400
+      card: mono
+      sub: TRAFFORD PARK · RAIN SINCE FOUR
+      value: '21:40'
+    vig: 0.14
   start: 13.5
-  x: 0.42
-- bar:
-    note: About thirty of them he knew by name
-    value: 0.12
-  camera:
-    move: hold
-  caption: PEOPLE ON THAT SHIFT
+- camera:
+    amount: 0.03
+    move: push
   end: 29.2
   id: s04
-  kind: stat
-  label: ON THE LATE SHIFT
-  resolve: true
+  kind: scene
+  scene:
+    bg: depot
+    chip: 00:21
+    figures:
+    - blink: true
+      pose: stand
+      s: 1.0
+      x: 430
+      y: 1428
+    grade:
+    - '#22465C'
+    - 0.04
+    props:
+    - at:
+      - 870
+      - 1560
+      cols: 2
+      rows: 2
+      s: 0.85
+      type: boxes
+      z: back
+    type:
+      at:
+      - 540
+      - 400
+      card: lines
+      kicker: THE LATE SHIFT
+      rows:
+      - TOM ALDRIDGE · 34
+      - SIX YEARS · BAY FOUR
+      size: 54
+    vig: 0.08
   start: 20.9
-  value: 240
 - camera:
     amount: 0.014
     move: drift
   end: 36.3
   id: s05
-  kind: lines
-  label: HE KNEW THE YARD
-  rows:
-  - WHICH LIGHTS WERE OUT
-  - WHICH GATE THE WIND CAME THROUGH
+  kind: scene
+  scene:
+    bg: depot
+    chip: 00:29
+    figures:
+    - blink: true
+      pose: stand
+      s: 0.78
+      x: 880
+      y: 1435
+    grade:
+    - '#22465C'
+    - 0.04
+    type:
+      at:
+      - 470
+      - 520
+      card: number
+      in: 0.15
+      sub: ON THAT SHIFT · THIRTY BY NAME
+      value: '240'
+    vig: 0.08
   start: 29.2
-  type:
-    enter: rise
-    stagger: 0.2
 - camera:
-    amount: 0.014
-    move: drift
-  end: 45.0
-  id: s06
-  kind: lines
-  label: THE YARD HAD RULES
-  rows:
-  - EVERY GATE HAD A BADGE READER
-  - EVERY MINUTE LOGGED
-  start: 36.3
-  type:
-    enter: rise
-    stagger: 0.18
-- authors: DIRECTOR
-  camera:
     amount: 0.025
     move: push
-    parallax: 0.25
-  date: SIX YEARS
+  end: 45.0
+  id: s06
+  kind: scene
+  scene:
+    bg: depot
+    chip: 00:36
+    figures:
+    - move:
+      - 0.4
+      - 2.0
+      pose: reach
+      s: 0.95
+      to: stand_worry
+      x: 380
+      y: 1435
+    grade:
+    - '#22465C'
+    - 0.05
+    props:
+    - at:
+      - 780
+      - 1620
+      h: 520
+      type: gatePost
+      z: back
+    - at:
+      - 780
+      - 1140
+      in: 0.3
+      'on': true
+      s: 1.15
+      type: reader
+    type:
+      at:
+      - 400
+      - 400
+      card: mono
+      sub: EVERY MINUTE LOGGED
+      value: 23:41 IN
+    vig: 0.1
+  start: 36.3
+- camera:
+    amount: 0.018
+    move: drift
   end: 56.4
   id: s07
-  kind: card
-  label: THE CASH OFFICE DOOR
-  paper: true
-  stamp: null
+  kind: scene
+  scene:
+    bg: corridor
+    chip: 00:45
+    figures:
+    - move:
+      - 0.2
+      - 2.4
+      pose: walk_a
+      s: 0.95
+      to: walk_b
+      x: 300
+      y: 1442
+    grade:
+    - '#22465C'
+    - 0.04
+    props:
+    - at:
+      - 720
+      - 700
+      h: 170
+      in: 0.2
+      type: plate
+      w: 520
+    type:
+      at:
+      - 540
+      - 1080
+      card: lines
+      in: 0.9
+      rows:
+      - NEVER ONCE READ IT
+      size: 54
+    vig: 0.08
   start: 45.0
-  title: G. ASHWORTH
-  type:
-    enter: rise
-  venue: KESTREL DISTRIBUTION
+- camera:
+    amount: 0.02
+    move: drift
+  end: 65.9
+  id: s08
+  kind: scene
+  scene:
+    bg: street
+    chip: 00:56
+    figures:
+    - move:
+      - 0.3
+      - 2.6
+      pose: carry
+      s: 0.95
+      to: walk_a
+      x: 380
+      y: 1435
+    grade:
+    - '#22465C'
+    - 0.06
+    props:
+    - at:
+      - 790
+      - 860
+      light: false
+      s: 0.9
+      type: car
+      z: back
+    - at:
+      - 0
+      - 0
+      dx: 6
+      dy: 6
+      hold: both
+      rot: -8
+      s: 0.9
+      type: folder
+    - at:
+      - 300
+      - 1660
+      rx: 280
+      ry: 64
+      type: puddle
+    type:
+      at:
+      - 400
+      - 380
+      card: mono
+      sub: ON HIS BREAK
+      value: '21:40'
+    vig: 0.14
+  start: 56.4
 - camera:
     amount: 0.03
     move: push
-  end: 65.9
-  id: s08
-  kind: still
-  label: IN THE PUDDLE
-  start: 56.4
-  text: Brown leather, worn pale at the fold.
-- end: 73.4
+  end: 73.4
   id: s09
-  kind: still
-  label: THE WEIGHT
+  kind: scene
+  scene:
+    bg: street
+    chip: 01:06
+    figures:
+    - look: -16
+      move:
+      - 0.5
+      - 2.2
+      pose: stand_worry
+      rot: -6
+      s: 1.04
+      tilt: -11
+      to: reach
+      x: 806
+      y: 1414
+    grade:
+    - '#22465C'
+    - 0.07
+    props:
+    - at:
+      - 540
+      - 560
+      s: 1.22
+      type: van
+      z: back
+    - at:
+      - 400
+      - 1272
+      rx: 468
+      ry: 130
+      type: puddle
+    - at:
+      - 410
+      - 1206
+      in: 0.25
+      rot: -12
+      s: 1.45
+      type: wallet
+    - at:
+      - 400
+      - 1332
+      rx: 430
+      ry: 76
+      type: waterFront
+    vig: 0.13
   start: 65.9
-  text: He picked it up and it was heavy.
+- camera:
+    amount: 0.03
+    move: push
+  end: 77.6
+  id: s10
+  kind: scene
+  scene:
+    bg: street
+    chip: 01:13
+    figures:
+    - look: -4
+      pose: hold_low
+      s: 1.12
+      tilt: 8
+      x: 540
+      y: 1410
+    grade:
+    - '#22465C'
+    - 0.07
+    props:
+    - at:
+      - 620
+      - 620
+      s: 0.95
+      type: van
+      z: back
+    - at:
+      - 0
+      - 0
+      dy: -24
+      hold: both
+      rot: -6
+      s: 1.0
+      type: wallet
+    - at:
+      - 540
+      - 1700
+      rx: 360
+      ry: 70
+      type: puddle
+    vig: 0.13
+  start: 73.4
+- camera:
+    amount: 0.03
+    move: push
+  end: 83.0
+  id: s11
+  kind: scene
+  scene:
+    bg: plain
+    chip: 01:17
+    grade:
+    - '#22465C'
+    - 0.04
+    props:
+    - at:
+      - 540
+      - 1560
+      h: 380
+      layers: 12
+      type: money
+      w: 700
+    - at:
+      - 160
+      - 900
+      from:
+      - -280
+      - 500
+      in: 0.3
+      rot: -16
+      s: 1.0
+      type: note
+    - at:
+      - 920
+      - 840
+      from:
+      - 1360
+      - 460
+      in: 0.55
+      rot: 15
+      s: 0.95
+      type: note
+    - at:
+      - 880
+      - 1140
+      from:
+      - 1360
+      - 1400
+      in: 0.8
+      rot: -9
+      s: 0.85
+      type: note
+    type:
+      at:
+      - 540
+      - 400
+      card: number
+      in: 0.4
+      sub: NOTES · £50 EACH
+      value: '80'
+    vig: 0.08
+  start: 77.6
 - camera:
     amount: 0.025
     move: push
-  caption: ALL FIFTY-POUND NOTES
-  end: 77.6
-  id: s10
-  kind: progress
-  label: COUNTED IN THE CAR
-  segments: 80
-  start: 73.4
-- end: 83.0
-  id: s11
-  kind: stat
-  label: IN HIS HANDS
-  resolve: true
-  start: 77.6
-  value: £4,000
-- camera:
-    move: hold
-  caption: DOOR SHUT, ENGINE OFF
   end: 85.6
   id: s12
-  kind: stat
-  label: COUNTED TWICE
+  kind: scene
+  scene:
+    bg: plain
+    chip: 01:23
+    grade:
+    - '#22465C'
+    - 0.04
+    props:
+    - at:
+      - 540
+      - 1560
+      h: 380
+      layers: 12
+      type: money
+      w: 700
+    type:
+      at:
+      - 540
+      - 640
+      card: number
+      in: 0.15
+      s: 1.1
+      sub: EIGHTY NOTES
+      value: £4,000
+    vig: 0.08
   start: 83.0
-  value: ×2
-- bar:
-    note: The quote was in the glovebox
-    value: 0.22
-  camera:
-    amount: 0.012
-    move: drift
-  caption: THE GARAGE'S NUMBER
-  end: 92.3
-  id: s13
-  kind: stat
-  label: THE CLUTCH
-  start: 85.6
-  value: £900
 - camera:
     move: hold
+  end: 92.3
+  id: s13
+  kind: scene
+  scene:
+    bg: car
+    chip: 01:25
+    figures:
+    - move:
+      - 0.3
+      - 2.0
+      pose: sit_car
+      s: 1.05
+      to: sit_car_read
+      x: 540
+      y: 1400
+    grade:
+    - '#0E1C26'
+    - 0.07
+    props:
+    - at:
+      - 540
+      - 1650
+      h: 170
+      layers: 7
+      rot: -2
+      type: money
+      w: 340
+    - at:
+      - 190
+      - 1700
+      rot: -14
+      s: 0.7
+      type: note
+    type:
+      at:
+      - 540
+      - 380
+      card: mono
+      sub: COUNTED TWICE · DOOR SHUT
+      value: ×2
+    vig: 0.16
+  start: 85.6
+- camera:
+    amount: 0.012
+    move: drift
   end: 102.2
-  ground: 1400
-  height: 430
   id: s14
-  kind: figure
-  label: HE SAT THERE
-  pose: seated
-  scene: dark
+  kind: scene
+  scene:
+    bg: car
+    chip: 01:32
+    figures:
+    - pose: sit_car
+      s: 1.0
+      x: 480
+      y: 1407
+    grade:
+    - '#0E1C26'
+    - 0.07
+    props:
+    - at:
+      - 790
+      - 1360
+      in: 0.5
+      rot: -10
+      s: 1.0
+      type: quote
+    type:
+      at:
+      - 540
+      - 420
+      card: number
+      sub: THE GARAGE'S QUOTE · THREE WEEKS
+      value: £900
+    vig: 0.16
   start: 92.3
-  x: 0.48
+- camera:
+    move: hold
+  end: 107.2
+  id: s15
+  kind: scene
+  scene:
+    bg: car
+    chip: 01:42
+    figures:
+    - pose: sit_car_read
+      s: 1.05
+      x: 540
+      y: 1407
+    fog: 1.0
+    grade:
+    - '#0E1C26'
+    - 0.07
+    vig: 0.16
+  start: 102.2
 - camera:
     amount: 0.014
     move: drift
-  end: 107.2
-  id: s15
-  kind: lines
-  label: WHAT WAS NOT IN IT
-  rows:
-  - NO DRIVING LICENCE
-  - NO BANK CARD
-  - NO NAME
-  start: 102.2
-  type:
-    enter: rise
-    stagger: 0.18
-- authors: THE MIDLAND
-  camera:
-    amount: 0.025
-    move: push
-    parallax: 0.25
-  date: 3 FEBRUARY
   end: 115.5
   id: s16
-  kind: card
-  label: IN THE WALLET
-  paper: true
-  stamp: 214
+  kind: scene
+  scene:
+    bg: plain
+    chip: 01:47
+    grade:
+    - '#22465C'
+    - 0.04
+    props:
+    - at:
+      - 540
+      - 1230
+      rot: -3
+      s: 1.4
+      type: wallet
+    type:
+      at:
+      - 540
+      - 500
+      card: lines
+      rows:
+      - NO LICENCE
+      - NO BANK CARD
+      - NO NAME
+      size: 64
+    vig: 0.08
   start: 107.2
-  title: ROOM 214
-  type:
-    enter: rise
-  venue: HOTEL KEY CARD
 - camera:
-    move: hold
-  caption: ALDERLEY EDGE, FIFTEEN MILES AWAY
+    amount: 0.025
+    move: push
   end: 129.4
   id: s17
-  kind: stat
-  label: THE DRY-CLEANING TICKET
-  resolve: true
+  kind: scene
+  scene:
+    bg: paper
+    chip: 01:55
+    grade:
+    - '#22465C'
+    - 0.04
+    props:
+    - at:
+      - 330
+      - 1020
+      op: 0.1
+      rx: 170
+      ry: 34
+      type: contact
+    - at:
+      - 750
+      - 1090
+      op: 0.1
+      rx: 110
+      ry: 26
+      type: contact
+    - at:
+      - 330
+      - 960
+      in: 0.2
+      rot: -7
+      s: 1.5
+      type: keyCard
+    - at:
+      - 750
+      - 1010
+      in: 0.5
+      rot: 6
+      s: 1.3
+      type: ticket
+    type:
+    - at:
+      - 300
+      - 400
+      card: mono
+      sub: THE MIDLAND
+      value: '214'
+    - at:
+      - 790
+      - 400
+      card: mono
+      sub: ALDERLEY EDGE
+      value: '4471'
+    vig: 0.08
   start: 115.5
-  value: 4471
 - camera:
     amount: 0.03
     move: push
   end: 138.8
   id: s18
-  kind: still
-  label: FOLDED AT ONE CORNER
+  kind: scene
+  scene:
+    bg: night
+    chip: 02:09
+    figures:
+    - look: -6
+      pose: hold_low
+      s: 1.12
+      tilt: -3
+      x: 540
+      y: 1418
+    grade:
+    - '#0E1C26'
+    - 0.08
+    props:
+    - at:
+      - 0
+      - 0
+      dy: -20
+      h: 460
+      hold: both
+      in: 0.2
+      rot: -4
+      s: 1.0
+      type: photo
+      w: 600
+    vig: 0.18
   start: 129.4
-  text: A man and a boy on a beach. The boy is holding a crab.
 - camera:
     amount: 0.012
     move: drift
   end: 147.5
   id: s19
-  kind: lines
-  label: HE LOOKED AT IT
-  rows:
-  - LONGER THAN HE NEEDED TO
-  - THEN HE PUT IT BACK
+  kind: scene
+  scene:
+    bg: car
+    chip: 02:19
+    figures:
+    - move:
+      - 0.6
+      - 2.4
+      pose: sit_car_read
+      s: 1.05
+      to: sit_car
+      x: 540
+      y: 1407
+    grade:
+    - '#0E1C26'
+    - 0.07
+    props:
+    - at:
+      - 0
+      - 0
+      dy: -26
+      h: 330
+      hold: both
+      rot: -6
+      s: 1.0
+      type: photo
+      w: 420
+    type:
+      at:
+      - 540
+      - 380
+      card: lines
+      in: 0.4
+      rows:
+      - LONGER THAN HE NEEDED TO
+      size: 52
+    vig: 0.16
   start: 138.8
-  type:
-    enter: rise
-    stagger: 0.2
 - camera:
     move: hold
   end: 154.6
-  from_label: 1260
-  head: true
   id: s20
-  kind: timeline
-  label: 22:20 · THE HOTEL
+  kind: scene
+  scene:
+    bg: plain
+    chip: 02:27
+    figures:
+    - pose: phone
+      s: 1.0
+      x: 420
+      y: 1428
+    grade:
+    - '#22465C'
+    - 0.04
+    props:
+    - at:
+      - 0
+      - 0
+      dx: 4
+      dy: -6
+      hold: R
+      s: 0.85
+      type: phone
+    type:
+      at:
+      - 540
+      - 400
+      card: mono
+      sub: THE MIDLAND · RECEPTION
+      value: '22:20'
+    vig: 0.08
   start: 147.5
-  ticks: 12
-  to_label: 00:00
-- end: 158.0
-  id: s21
-  kind: stat
-  label: THE PHONE RANG
-  resolve: true
-  start: 154.6
-  value: 1370
-- camera:
-    amount: 0.014
-    move: drift
-  end: 167.1
-  id: s22
-  kind: lines
-  label: A MAN'S VOICE
-  rows:
-  - YOU FOUND A WALLET
-  - I'LL COME TO THE GATE
-  - DON'T GIVE IT TO ANYONE ELSE
-  start: 158.0
-  type:
-    enter: rise
-    stagger: 0.18
-- camera:
-    amount: 0.018
-    move: drift
-    parallax: 0.35
-  end: 177.8
-  ground: 1440
-  height: 470
-  id: s23
-  kind: figure
-  label: 23:04 · THE GATE
-  pose: standing
-  scene: dark
-  start: 167.1
-  x: 0.58
-- camera:
-    amount: 0.012
-    move: drift
-  end: 186.5
-  id: s24
-  kind: lines
-  label: NO NAME GIVEN
-  rows:
-  - SIXTY, MAYBE SEVENTY
-  - NO NAME GIVEN
-  - NONE ASKED FOR
-  start: 177.8
-  type:
-    enter: rise
-    stagger: 0.18
 - camera:
     amount: 0.02
     move: push
-  end: 196.3
-  id: s25
-  kind: progress
-  label: COUNTED IN THE RAIN
-  segments: 80
-  start: 186.5
-- end: 198.1
-  id: s26
-  kind: stat
-  label: HE SAID
-  start: 196.3
-  value: EIGHTY
-- camera:
-    amount: 0.012
-    move: drift
-  end: 204.7
-  id: s27
-  kind: lines
-  label: THEN HE ASKED
-  rows:
-  - DID YOU LOOK INSIDE
-  - HOW MUCH WAS IN IT
-  - FOUR THOUSAND
-  start: 198.1
-  type:
-    enter: rise
-    stagger: 0.18
+  end: 158.0
+  id: s21
+  kind: scene
+  scene:
+    bg: plain
+    chip: 02:34
+    figures:
+    - look: -10
+      pose: stand_worry
+      s: 0.95
+      x: 760
+      y: 1442
+    grade:
+    - '#22465C'
+    - 0.04
+    props:
+    - at:
+      - 400
+      - 900
+      in: 0.2
+      ringing: true
+      s: 1.7
+      type: phone
+    type:
+      at:
+      - 400
+      - 400
+      card: mono
+      sub: THE PHONE RANG
+      value: '22:50'
+    vig: 0.08
+  start: 154.6
 - camera:
     move: hold
+  end: 167.1
+  id: s22
+  kind: scene
+  scene:
+    bg: night
+    chip: 02:38
+    figures:
+    - pose: phone
+      s: 0.9
+      x: 300
+      y: 1442
+    grade:
+    - '#0E1C26'
+    - 0.08
+    props:
+    - at:
+      - 0
+      - 0
+      dx: 4
+      dy: -6
+      hold: R
+      s: 0.8
+      type: phone
+    type:
+      at:
+      - 560
+      - 620
+      card: lines
+      rows:
+      - YOU FOUND A WALLET
+      - I'LL COME TO THE GATE
+      - DON'T GIVE IT TO ANYONE ELSE
+      size: 50
+      stagger: 0.24
+    vig: 0.18
+  start: 158.0
+- camera:
+    amount: 0.018
+    move: drift
+    parallax: 0.3
+  end: 177.8
+  id: s23
+  kind: scene
+  scene:
+    bg: gate
+    chip: 02:47
+    figures:
+    - look: 12
+      pose: gate
+      s: 0.94
+      tilt: 5
+      x: 330
+      y: 1470
+    - coat: true
+      look: -8
+      outfit: coat
+      pose: coat_stand
+      s: 1.0
+      tilt: -3
+      x: 640
+      y: 1456
+    grade:
+    - '#0E1C26'
+    - 0.08
+    props:
+    - at:
+      - 720
+      - 902
+      s: 0.92
+      type: car
+      z: back
+    - arm: -1
+      at:
+      - 900
+      - 1560
+      s: 0.9
+      type: barrier
+      z: back
+    type:
+      at:
+      - 380
+      - 380
+      card: mono
+      sub: THE GATE
+      value: '23:04'
+    vig: 0.2
+  start: 167.1
+- camera:
+    amount: 0.014
+    move: drift
+  end: 186.5
+  id: s24
+  kind: scene
+  scene:
+    bg: gate
+    chip: 02:58
+    figures:
+    - coat: true
+      look: -4
+      outfit: coat
+      pose: coat_stand
+      s: 1.06
+      x: 390
+      y: 1463
+    - look: 10
+      pose: gate
+      s: 0.94
+      x: 760
+      y: 1470
+    grade:
+    - '#0E1C26'
+    - 0.08
+    props:
+    - at:
+      - 800
+      - 960
+      light: false
+      s: 0.8
+      type: car
+      z: back
+    type:
+      at:
+      - 540
+      - 380
+      card: lines
+      rows:
+      - SIXTY, MAYBE SEVENTY
+      - NO NAME GIVEN
+      size: 54
+    vig: 0.2
+  start: 177.8
+- camera:
+    amount: 0.03
+    move: push
+  end: 196.3
+  id: s25
+  kind: scene
+  scene:
+    bg: gate
+    chip: 03:06
+    figures:
+    - look: 0
+      pose: count
+      s: 1.1
+      tilt: 10
+      x: 540
+      y: 1456
+    grade:
+    - '#0E1C26'
+    - 0.08
+    props:
+    - at:
+      - 0
+      - 0
+      dy: -10
+      hold: both
+      rot: -4
+      s: 1.15
+      type: wallet
+    - at:
+      - 860
+      - 1200
+      from:
+      - 1360
+      - 900
+      in: 0.6
+      rot: 14
+      s: 0.8
+      type: note
+    type:
+      at:
+      - 540
+      - 380
+      card: lines
+      in: 0.4
+      rows:
+      - ALL EIGHTY OF THEM
+      size: 50
+    vig: 0.2
+  start: 186.5
+- camera:
+    move: hold
+  end: 198.1
+  id: s26
+  kind: scene
+  scene:
+    bg: gate
+    chip: 03:16
+    figures:
+    - coat: true
+      look: -10
+      outfit: coat
+      pose: coat_stand
+      s: 0.88
+      x: 800
+      y: 1470
+    grade:
+    - '#0E1C26'
+    - 0.08
+    type:
+      at:
+      - 430
+      - 620
+      card: number
+      in: 0.1
+      s: 1.2
+      sub: HE SAID
+      value: '80'
+    vig: 0.2
+  start: 196.3
+- camera:
+    move: hold
+  end: 204.7
+  id: s27
+  kind: scene
+  scene:
+    bg: gate
+    chip: 03:18
+    figures:
+    - look: 8
+      pose: gate
+      s: 0.82
+      x: 250
+      y: 1470
+    - coat: true
+      look: -8
+      outfit: coat
+      pose: coat_stand
+      s: 0.82
+      x: 830
+      y: 1470
+    grade:
+    - '#0E1C26'
+    - 0.08
+    type:
+      at:
+      - 540
+      - 620
+      card: lines
+      rows:
+      - DID YOU LOOK INSIDE
+      - FOUR THOUSAND
+      size: 52
+      stagger: 0.3
+    vig: 0.2
+  start: 198.1
+- camera:
+    amount: 0.02
+    move: push
   end: 209.7
   id: s28
-  kind: lines
-  label: AND YOUR NAME
-  rows:
-  - TOM ALDRIDGE
-  - NIGHTS · BAY FOUR
+  kind: scene
+  scene:
+    bg: gate
+    chip: 03:25
+    grade:
+    - '#0E1C26'
+    - 0.08
+    props:
+    - at:
+      - 540
+      - 1080
+      in: 0.2
+      rot: -6
+      s: 1.7
+      type: badge
+    type:
+      at:
+      - 540
+      - 400
+      card: lines
+      in: 0.5
+      rows:
+      - TOM ALDRIDGE
+      - NIGHTS · BAY FOUR
+      size: 56
+    vig: 0.2
   start: 204.7
-  type:
-    enter: rise
-    stagger: 0.2
 - camera:
     amount: 0.02
     move: pull
   end: 214.4
-  ground: 1420
-  height: 440
   id: s29
-  kind: figure
-  label: 23:06 · THE CAR LEFT
-  pose: standing
-  scene: dark
+  kind: scene
+  scene:
+    bg: gate
+    chip: 03:30
+    figures:
+    - look: 14
+      pose: gate
+      s: 0.95
+      x: 300
+      y: 1470
+    grade:
+    - '#0E1C26'
+    - 0.08
+    props:
+    - at:
+      - 760
+      - 940
+      s: 0.95
+      type: car
+      z: back
+    - arm: -1
+      at:
+      - 920
+      - 1580
+      s: 0.9
+      type: barrier
+      z: back
+    type:
+      at:
+      - 380
+      - 380
+      card: mono
+      sub: THE CAR LEFT
+      value: '23:06'
+    vig: 0.2
   start: 209.7
-  x: 0.62
 - camera:
     amount: 0.014
     move: drift
   end: 223.8
   id: s30
-  kind: still
-  label: ANOTHER HOUR
+  kind: scene
+  scene:
+    bg: depot
+    chip: 03:34
+    figures:
+    - move:
+      - 0.4
+      - 2.2
+      pose: carry
+      s: 1.0
+      to: lift
+      x: 380
+      y: 1435
+    grade:
+    - '#22465C'
+    - 0.04
+    props:
+    - at:
+      - 770
+      - 1500
+      cols: 2
+      rows: 2
+      s: 0.9
+      type: boxes
+      z: back
+    type:
+      at:
+      - 540
+      - 400
+      card: lines
+      rows:
+      - ANOTHER HOUR
+      size: 56
+    vig: 0.08
   start: 214.4
-  text: He went back inside and stacked boxes.
 - camera:
     amount: 0.02
     move: push
   end: 232.8
-  from_label: 1380
-  head: true
   id: s31
-  kind: timeline
-  label: 01:04
-  note: Two hours after the gate
+  kind: scene
+  scene:
+    bg: corridor
+    chip: 03:44
+    figures:
+    - look: 4
+      move:
+      - 0.2
+      - 2.2
+      pose: walk_a
+      s: 0.95
+      to: walk_b
+      x: 340
+      y: 1442
+    - coat: true
+      move:
+      - 0.2
+      - 2.2
+      outfit: coat
+      pose: walk_b
+      s: 0.9
+      to: walk_a
+      x: 700
+      y: 1449
+    grade:
+    - '#22465C'
+    - 0.05
+    props:
+    - at:
+      - 890
+      - 1320
+      in: 0.6
+      rot: 14
+      s: 1.0
+      type: badge
+    type:
+      at:
+      - 380
+      - 380
+      card: mono
+      sub: THE MEETING ROOM
+      value: 01:04
+    vig: 0.12
   start: 223.8
-  ticks: 12
-  to_label: 02:00
-- authors: KESTREL DISTRIBUTION
-  camera:
-    amount: 0.02
+- camera:
+    amount: 0.025
     move: push
     parallax: 0.25
-  date: 01:04
   end: 238.3
   id: s32
-  kind: card
-  label: THE DECISION
-  paper: true
-  stamp: DISMISSED
+  kind: scene
+  scene:
+    bg: room
+    chip: 03:53
+    figures:
+    - face: flat
+      look: 9
+      pose: stand
+      s: 1.0
+      tilt: 7
+      x: 236
+      y: 1400
+    grade:
+    - '#22465C'
+    - 0.04
+    props:
+    - at:
+      - 660
+      - 680
+      h: 820
+      in: 0.2
+      opts:
+        bars: 9
+        label: KESTREL DISTRIBUTION
+        seal: true
+        stamp: DISMISSED
+      rot: -4
+      type: doc
+      w: 640
+    vig: 0.1
   start: 232.8
-  title: GROSS MISCONDUCT
-  transition:
-    dur: 0.4
-    in: dissolve
-  type:
-    enter: rise
-  venue: MEETING ROOM
 - camera:
     amount: 0.012
     move: drift
   end: 244.2
   id: s33
-  kind: lines
-  label: HE ASKED
-  rows:
-  - WHAT HAVE I DONE
-  - THE LETTER WILL EXPLAIN
+  kind: scene
+  scene:
+    bg: room
+    chip: 03:58
+    figures:
+    - look: 6
+      pose: stand_worry
+      s: 0.92
+      x: 300
+      y: 1456
+    grade:
+    - '#22465C'
+    - 0.04
+    props:
+    - at:
+      - 790
+      - 1360
+      h: 560
+      in: 0.4
+      opts:
+        bars: 6
+        label: KESTREL
+      rot: 8
+      type: doc
+      w: 420
+    type:
+      at:
+      - 540
+      - 400
+      card: lines
+      rows:
+      - WHAT HAVE I DONE
+      - THE LETTER WILL EXPLAIN
+      size: 50
+      stagger: 0.3
+    vig: 0.1
   start: 238.3
-  type:
-    enter: rise
-    stagger: 0.2
 - camera:
     move: hold
   end: 251.9
   id: s34
-  kind: lines
-  label: HIS COAT
-  rows:
-  - CAN I GET MY COAT
-  - SOMEONE WILL BRING IT OUT
+  kind: scene
+  scene:
+    bg: corridor
+    chip: 04:04
+    figures:
+    - look: 8
+      pose: stand_worry
+      s: 0.95
+      x: 340
+      y: 1442
+    grade:
+    - '#22465C'
+    - 0.05
+    props:
+    - at:
+      - 800
+      - 1240
+      in: 0.25
+      s: 1.5
+      type: coat
+    type:
+      at:
+      - 540
+      - 400
+      card: lines
+      rows:
+      - CAN I GET MY COAT
+      - SOMEONE WILL BRING IT OUT
+      size: 48
+      stagger: 0.3
+    vig: 0.12
   start: 244.2
-  type:
-    enter: rise
-    stagger: 0.2
 - camera:
-    amount: 0.014
+    amount: 0.012
     move: drift
   end: 257.8
-  ground: 1410
-  height: 420
   id: s35
-  kind: figure
-  label: HE DROVE HOME
-  pose: seated
-  scene: dark
+  kind: scene
+  scene:
+    bg: car
+    chip: 04:12
+    figures:
+    - look: 6
+      pose: sit_car
+      s: 1.05
+      x: 480
+      y: 1407
+    grade:
+    - '#0E1C26'
+    - 0.08
+    props:
+    - at:
+      - 830
+      - 1380
+      rot: -12
+      s: 0.9
+      type: quote
+    vig: 0.18
   start: 251.9
-  x: 0.4
-- camera:
-    move: hold
-  caption: FOUR MINUTES PAST ELEVEN
-  end: 264.9
-  id: s36
-  kind: stat
-  label: THE HANDOVER
-  start: 257.8
-  value: 1384
 - camera:
     amount: 0.03
     move: push
-  caption: AND HIS NAME
+  end: 264.9
+  id: s36
+  kind: scene
+  scene:
+    bg: gate
+    chip: 04:18
+    grade:
+    - '#0E1C26'
+    - 0.08
+    props:
+    - at:
+      - 420
+      - 1560
+      h: 260
+      layers: 9
+      type: money
+      w: 440
+      z: back
+    - at:
+      - 420
+      - 1390
+      in: 0.3
+      rot: -6
+      s: 1.35
+      type: wallet
+    - at:
+      - 420
+      - 1700
+      rx: 380
+      ry: 80
+      type: puddle
+    type:
+      at:
+      - 540
+      - 380
+      card: mono
+      sub: FOUR MINUTES PAST ELEVEN
+      value: '23:04'
+    vig: 0.2
+  start: 257.8
+- camera:
+    amount: 0.02
+    move: push
   end: 268.5
   id: s37
-  kind: stat
-  label: WHAT WENT BACK
+  kind: scene
+  scene:
+    bg: gate
+    chip: 04:25
+    grade:
+    - '#0E1C26'
+    - 0.08
+    props:
+    - at:
+      - 330
+      - 1320
+      in: 0.05
+      rot: -8
+      s: 1.4
+      type: wallet
+    - at:
+      - 760
+      - 1340
+      in: 0.2
+      rot: 8
+      s: 1.3
+      type: badge
+    type:
+      at:
+      - 540
+      - 500
+      card: lines
+      in: 0.35
+      rows:
+      - HIS NAME WENT WITH IT
+      size: 56
+    vig: 0.2
   start: 264.9
-  value: £4,000
 - camera:
     amount: 0.02
     move: pull
   end: 285.0
   id: s38
-  kind: finale
-  note: ep101 · part one of three
-  rows:
-  - THE MONEY WENT BACK
-  - HIS NAME WENT WITH IT
+  kind: scene
+  scene:
+    bg: paper
+    chip: 04:28
+    grade:
+    - '#22465C'
+    - 0.04
+    props:
+    - at:
+      - 250
+      - 1330
+      in: 1.2
+      rot: -8
+      s: 0.95
+      type: wallet
+    - at:
+      - 830
+      - 1330
+      in: 1.6
+      rot: 8
+      s: 0.95
+      type: badge
+    type:
+    - at:
+      - 540
+      - 640
+      card: span
+      dur: 7.0
+      from: '23:04'
+      in: 0.1
+      note: TWO HOURS
+      to: 01:04
+    - at:
+      - 540
+      - 1010
+      card: lines
+      in: 3.4
+      rows:
+      - THE MONEY WENT BACK
+      - HIS NAME WENT WITH IT
+      size: 58
+    vig: 0.08
   start: 268.5
-  transition:
-    dur: 0.5
-    in: veil
-  type:
-    enter: settle
-    stagger: 0.22

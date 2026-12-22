@@ -71,6 +71,15 @@ jobs:
           sudo apt-get install -y -qq ffmpeg
           ffmpeg -version | head -1
 
+      # A story part lives under stories/, a documentary episode under episodes/,
+      # and the job does not care which it was handed.
+      - name: Check the frame hashes
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          set -euo pipefail
+          python scripts/check_motion.py "$EPISODE" --quick --skip-reference
+
       - name: Render
         env:
           EPISODE: ${{ inputs.episode }}
@@ -80,13 +89,26 @@ jobs:
           set -euo pipefail
           python scripts/render_episode.py "$EPISODE" --fps "$FPS"
 
+      # One frame from every shot, hashed: the manifest is how a film is checked
+      # without downloading it, and how two renders are compared.
+      - name: Write the frame manifest
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          set -euo pipefail
+          python scripts/frames.py "$EPISODE" --every-shot --json \
+            > "$EPISODE/out/frames.json"
+          python -c "import json,sys; m=json.load(open('$EPISODE/out/frames.json')); print(len(m['frames']), 'frames hashed')"
+
       # The master is what publish.yml downloads. Ninety days, because it is the
       # thing you would have to re-render to get back.
       - name: Keep the master
         uses: actions/upload-artifact@v7
         with:
           name: episode-master
-          path: episodes/*/out/*-master.mp4
+          path: |
+            episodes/*/out/*-master.mp4
+            stories/*/*/out/*-master.mp4
           if-no-files-found: error
           retention-days: 90
 
@@ -95,9 +117,21 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: episode-review
-          path: episodes/*/out/*-review.mp4
+          path: |
+            episodes/*/out/*-review.mp4
+            stories/*/*/out/*-review.mp4
           if-no-files-found: error
           retention-days: 30
+
+      - name: Keep the frame manifest
+        uses: actions/upload-artifact@v7
+        with:
+          name: episode-frames
+          path: |
+            episodes/*/out/frames.json
+            stories/*/*/out/frames.json
+          if-no-files-found: error
+          retention-days: 90
 
       - name: Write the run summary
         if: always()

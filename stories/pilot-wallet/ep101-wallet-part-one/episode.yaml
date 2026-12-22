@@ -28,6 +28,7 @@ category: "24"          # 24 = Entertainment
 language: en
 
 style: lemmino-noir-dossier
+chrome: story
 duration: 285
 aspect: "9:16"
 

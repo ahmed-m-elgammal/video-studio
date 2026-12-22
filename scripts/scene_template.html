@@ -1722,6 +1722,7 @@ function shotTrace(s, p) {
 }
 
 const KINDS = {
+  scene: shotScene,
   title: shotTitle,
   counter: shotCounter,
   progress: shotProgress,
@@ -1739,6 +1740,1498 @@ const KINDS = {
   trace: shotTrace,
 };
 
+/* ==== STORY LANE BEGIN ==== */
+/* ===================== STORY LANE =====================
+   The story look as a shot kind: a background, a pose, props and a camera.
+   Ported from stories/style/story-template.html (v2) into the renderer, so a
+   story beat is drawn by the same engine as a documentary episode and the same
+   commit draws the same pixels. No clock, no Math.random: one seeded LCG. */
+
+const S = {
+  bg: "#EFF3F5", bgCool: "#E6EDF1", bgWarm: "#FBFBFA",
+  grid: "#DFE7EC", gridBold: "#D3DEE5",
+  ink: "#11151A", outline: "#14181D", ink10: "#1B2027",
+  red: "#F0402B", redDark: "#C22C1B", redDeep: "#8E1B10", redLight: "#FF6E52",
+  money: "#7CBF63", moneyDark: "#4E8F3E", moneyLight: "#A8D98F",
+  band: "#E8C25A", bandDark: "#C39A34",
+  navy: "#2B3A47", navyDark: "#1B2630", navyLight: "#3E5263",
+  glass: "#B9D6E6", glassDark: "#93B7CB",
+  water: "#9CC4DB", waterDeep: "#7BA9C4", waterLight: "#CBE3EF",
+  paper: "#FFFFFF", paperEdge: "#C6D2D9", rule: "#E3EAEF", ruleDark: "#CBD6DD",
+  brown: "#8B5E3C", brownDark: "#5A3922", brownLight: "#AC7B54", stitch: "#EBD8BB",
+  grey: "#93A1A9", greyLight: "#BDC9D0", greyDark: "#6C7A83",
+  gold: "#F2C64B", night: "#1E2B35", nightMid: "#2A3A46", nightSoft: "#3A4C59",
+  sand: "#EFD9A8", sea: "#7FB4CE",
+};
+
+const FONT_DISPLAY = '"Archivo Black", "Inter", sans-serif';
+const FONT_LABEL = '"Inter", sans-serif';
+const FONT_MONO = '"Space Mono", monospace';
+
+const sEaseInOut = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const sEaseOutBack = (p) => { const c = 1.70158; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+
+/* the offset outline is one silhouette pass, painted under the group */
+let SIL = null;
+const paint = (c) => SIL || c;
+
+function sRect(x, y, w, h, r, fill, stroke, sw) {
+  ctx.beginPath();
+  if (r > 0 && ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h);
+  if (fill) { ctx.fillStyle = paint(fill); ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = paint(stroke); ctx.lineWidth = sw || 3; ctx.stroke(); }
+}
+
+function sEll(cx, cy, rx, ry, fill, stroke, sw) {
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, Math.abs(rx), Math.abs(ry), 0, 0, Math.PI * 2);
+  if (fill) { ctx.fillStyle = paint(fill); ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = paint(stroke); ctx.lineWidth = sw || 3; ctx.stroke(); }
+}
+
+function sPath(d, fill, stroke, sw, cap) {
+  const path = new Path2D(d);
+  if (fill) { ctx.fillStyle = paint(fill); ctx.fill(path); }
+  if (stroke) {
+    ctx.strokeStyle = paint(stroke);
+    ctx.lineWidth = sw || 3;
+    ctx.lineCap = cap || "round";
+    ctx.lineJoin = "round";
+    ctx.stroke(path);
+  }
+}
+
+function sPoly(pts, fill, stroke, sw, closed) {
+  ctx.beginPath();
+  pts.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
+  if (closed) ctx.closePath();
+  if (fill) { ctx.fillStyle = paint(fill); ctx.fill(); }
+  if (stroke) {
+    ctx.strokeStyle = paint(stroke);
+    ctx.lineWidth = sw || 3;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.stroke();
+  }
+}
+
+function sLine(x1, y1, x2, y2, stroke, sw, op) {
+  ctx.save();
+  if (op !== undefined) ctx.globalAlpha = op;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.strokeStyle = paint(stroke);
+  ctx.lineWidth = sw || 3;
+  ctx.lineCap = "round";
+  ctx.stroke();
+  ctx.restore();
+}
+
+function sText(str, x, y, o) {
+  /* Type is never part of a silhouette: an offset ghost on a letter reads as a
+     double strike, not as an outline. The chunky outline belongs to shapes. */
+  if (SIL) return;
+  const opt = o || {};
+  ctx.save();
+  ctx.font = (opt.weight || 400) + " " + (opt.size || 32) + "px " + (opt.font || FONT_LABEL);
+  if ("letterSpacing" in ctx) ctx.letterSpacing = (opt.spacing || 0) + "px";
+  ctx.textAlign = opt.align || "left";
+  ctx.textBaseline = opt.baseline || "alphabetic";
+  if (opt.alpha !== undefined) ctx.globalAlpha = opt.alpha;
+  ctx.fillStyle = paint(opt.fill || S.ink);
+  ctx.fillText(str, x, y);
+  ctx.restore();
+}
+
+/* a group at a position, rotation in degrees and a scale */
+function at(x, y, rot, s, fn) {
+  ctx.save();
+  ctx.translate(x, y);
+  if (rot) ctx.rotate((rot * Math.PI) / 180);
+  if (s !== undefined && s !== 1) ctx.scale(s, s);
+  fn();
+  ctx.restore();
+}
+
+/* the chunky offset outline: the whole group painted once in the outline colour,
+   offset, then painted normally on top */
+function offset(dx, dy, fn, col) {
+  if (SIL) { fn(); return; }
+  ctx.save();
+  ctx.translate(dx, dy);
+  SIL = col || S.outline;
+  fn();
+  SIL = null;
+  ctx.restore();
+  ctx.save();
+  fn();
+  ctx.restore();
+}
+
+/* ---------------- stage: ground, grid, light, depth ---------------- */
+
+function sGrid(par) {
+  const off = par || 0;
+  ctx.fillStyle = S.bg;
+  ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  ctx.globalAlpha = 0.6;
+  ctx.strokeStyle = S.grid;
+  ctx.lineWidth = 1.6;
+  for (let x = -60; x <= W + 60; x += 45) {
+    ctx.beginPath(); ctx.moveTo(x + off, 0); ctx.lineTo(x + off, H); ctx.stroke();
+  }
+  for (let y = -60; y <= H + 60; y += 45) {
+    ctx.beginPath(); ctx.moveTo(0, y + off); ctx.lineTo(W, y + off); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function hexA(hex, a) {
+  const h = String(hex).replace("#", "");
+  const r = parseInt(h.slice(0, 2), 16);
+  const g = parseInt(h.slice(2, 4), 16);
+  const b = parseInt(h.slice(4, 6), 16);
+  return "rgba(" + r + "," + g + "," + b + "," + a + ")";
+}
+
+function sGlow(x, y, rx, ry, colour, op) {
+  if (SIL) { sEll(x, y, rx, ry, SIL); return; }
+  ctx.save();
+  const grad = ctx.createRadialGradient(x, y, 0, x, y, Math.max(rx, ry));
+  const a = op === undefined ? 0.9 : op;
+  /* the light fades to the same colour at no alpha: fading to white would put a
+     white halo on a dark frame */
+  grad.addColorStop(0, hexA(colour, 1));
+  grad.addColorStop(0.62, hexA(colour, 0.85));
+  grad.addColorStop(1, hexA(colour, 0));
+  ctx.globalAlpha = a;
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.ellipse(x, y, Math.abs(rx), Math.abs(ry), 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function sFloor(horizon, poolX, poolRx, tone) {
+  const h = horizon === undefined ? 1240 : horizon;
+  ctx.fillStyle = tone || "#DFE8EE";
+  ctx.fillRect(0, h, W, H - h);
+  ctx.strokeStyle = S.gridBold;
+  for (let i = 1; i <= 6; i++) {
+    const y = h + Math.pow(i, 1.7) * 9;
+    ctx.save();
+    ctx.globalAlpha = 0.55 - i * 0.06;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    ctx.restore();
+  }
+  ctx.save();
+  ctx.globalAlpha = 0.9;
+  ctx.strokeStyle = S.gridBold;
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(0, h); ctx.lineTo(W, h); ctx.stroke();
+  ctx.restore();
+  sGlow(poolX === undefined ? 540 : poolX, h + 200, (poolRx || 520) * 1.5, 440, S.bgWarm, 0.9);
+}
+
+function sContact(x, y, rx, ry, op) {
+  const r = ry === undefined ? rx * 0.26 : ry;
+  const o = op === undefined ? 0.16 : op;
+  ctx.save();
+  ctx.globalAlpha = o * 0.55;
+  ctx.fillStyle = S.ink;
+  ctx.beginPath(); ctx.ellipse(x, y + r * 0.5, Math.abs(rx), Math.abs(r), 0, 0, Math.PI * 2); ctx.fill();
+  ctx.globalAlpha = o;
+  ctx.beginPath(); ctx.ellipse(x, y, Math.abs(rx * 0.62), Math.abs(r * 0.62), 0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function sGrade(colour, op) {
+  if (SIL) return;
+  ctx.save();
+  ctx.globalAlpha = op === undefined ? 0.08 : op;
+  ctx.fillStyle = colour || "#2A4A5E";
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
+
+function sVignette(strength) {
+  if (SIL) return;
+  ctx.save();
+  const grad = ctx.createRadialGradient(W / 2, H * 0.46, H * 0.36, W / 2, H * 0.5, H * 0.78);
+  grad.addColorStop(0, "rgba(17,21,26,0)");
+  grad.addColorStop(1, "rgba(17,21,26," + (strength === undefined ? 0.1 : strength) + ")");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
+
+/* the small rounded time chip: chrome, it never moves with the camera */
+function sChip(label, x, y) {
+  const cx = x === undefined ? 800 : x;
+  const cy = y === undefined ? 1756 : y;
+  at(cx, cy, 0, 1, () => {
+    sRect(0, 0, 212, 92, 30, S.outline);
+    sEll(34, 46, 7, 7, S.red);
+    sText(label, 122, 62, { size: 40, weight: 700, font: FONT_MONO, fill: S.paper, align: "center", spacing: 1 });
+  });
+}
+
+/* ---------------- the character ----------------
+   Hips at (0,0), up is negative y. A pose is twelve pairs of numbers: two
+   shoulders, two elbows, two hands, two hips, two knees, two feet. */
+
+function sFace(kind, look, blink, blush) {
+  const lk = look || 0;
+  const ex1 = -25 + lk, ex2 = 23 + lk;
+  if (blush) {
+    ctx.save();
+    ctx.globalAlpha = 0.32 * blush;
+    sEll(-46 + lk, -284, 17, 10, S.red);
+    sEll(46 + lk, -284, 17, 10, S.red);
+    ctx.restore();
+  }
+  sEll(0, -294, 62, 54, S.paper);
+  if (kind === "worry") {
+    sPath("M " + (ex1 - 15) + " -333 Q " + ex1 + " -340 " + (ex1 + 14) + " -326", null, S.ink, 7.5);
+    sPath("M " + (ex2 - 14) + " -326 Q " + ex2 + " -340 " + (ex2 + 15) + " -333", null, S.ink, 7.5);
+  } else if (kind === "shock") {
+    sPath("M " + (ex1 - 16) + " -339 Q " + ex1 + " -348 " + (ex1 + 15) + " -341", null, S.ink, 7.5);
+    sPath("M " + (ex2 - 15) + " -341 Q " + ex2 + " -348 " + (ex2 + 16) + " -339", null, S.ink, 7.5);
+  } else {
+    sPath("M " + (ex1 - 15) + " -331 L " + (ex1 + 14) + " -334", null, S.ink, 7.5);
+    sPath("M " + (ex2 - 14) + " -334 L " + (ex2 + 15) + " -331", null, S.ink, 7.5);
+  }
+  if (blink) {
+    sPath("M " + (ex1 - 12) + " -306 Q " + ex1 + " -295 " + (ex1 + 12) + " -306", null, S.ink, 7);
+    sPath("M " + (ex2 - 12) + " -306 Q " + ex2 + " -295 " + (ex2 + 12) + " -306", null, S.ink, 7);
+  } else if (kind === "shock") {
+    sEll(ex1, -306, 14, 14, S.ink);
+    sEll(ex2, -306, 14, 14, S.ink);
+    sEll(ex1 + 4, -311, 4.5, 4.5, S.paper);
+    sEll(ex2 + 4, -311, 4.5, 4.5, S.paper);
+  } else if (kind === "squint") {
+    sPath("M " + (ex1 - 13) + " -308 Q " + ex1 + " -319 " + (ex1 + 13) + " -308", null, S.ink, 8);
+    sPath("M " + (ex2 - 13) + " -308 Q " + ex2 + " -319 " + (ex2 + 13) + " -308", null, S.ink, 8);
+  } else {
+    sEll(ex1, -306, 10.5, 12, S.ink);
+    sEll(ex2, -306, 10.5, 12, S.ink);
+    sEll(ex1 + 3.5, -311, 3.6, 3.6, S.paper);
+    sEll(ex2 + 3.5, -311, 3.6, 3.6, S.paper);
+  }
+  if (kind === "smile") sPath("M -22 -283 Q " + lk + " -253 22 -283", null, S.ink, 9);
+  else if (kind === "flat") sPath("M -18 -276 L 20 -276", null, S.ink, 9);
+  else if (kind === "worry") sPath("M -19 -271 Q " + lk + " -285 19 -271", null, S.ink, 9);
+  else if (kind === "open") sPath("M -20 -286 Q " + lk + " -248 20 -286 Q " + lk + " -266 -20 -286 Z", S.ink);
+  else if (kind === "shock") sEll(lk * 0.5, -266, 15, 20, S.ink);
+  else sPath("M -22 -283 Q " + lk + " -253 22 -283", null, S.ink, 9);
+}
+
+function sShoe(foot, angle, far) {
+  at(foot[0], foot[1], angle || 0, 1, () => {
+    sPath("M -54 -6 Q -56 -34 -30 -36 L 30 -36 Q 58 -36 62 -6 L 62 14 L -54 14 Z",
+      far ? "#DDE3E7" : S.paper, S.ink, 6);
+    sRect(-58, 10, 124, 26, 12, S.ink);
+    sPath("M -38 -12 L 4 -12 M -36 0 L 12 0", null, S.ink, 5);
+    ctx.save();
+    ctx.globalAlpha = 0.6;
+    sPath("M 40 -22 L 58 -6", null, S.ink, 5);
+    ctx.restore();
+  });
+}
+
+function sHand(pt, rot, far) {
+  at(pt[0], pt[1], rot || 0, 1, () => {
+    const fill = far ? "#DDE3E7" : S.paper;
+    sPath("M -27 -22 Q -40 2 -26 22 Q -6 38 20 28 Q 40 20 36 -4 Q 32 -26 8 -28 Q -14 -30 -27 -22 Z", fill, S.ink, 6);
+    sPath("M 30 4 Q 46 12 40 26 Q 32 34 18 26", fill, S.ink, 6);
+    ctx.save();
+    ctx.globalAlpha = 0.35;
+    sPath("M 2 -24 L 4 10 M 18 -22 L 20 8", null, S.ink, 4);
+    ctx.restore();
+  });
+}
+
+function sLimb(pts, colour, width) {
+  ctx.beginPath();
+  pts.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
+  ctx.strokeStyle = paint(colour);
+  ctx.lineWidth = width;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.stroke();
+}
+
+function sCuff(pt, prev, colour) {
+  const a = (Math.atan2(pt[1] - prev[1], pt[0] - prev[0]) * 180) / Math.PI;
+  at(pt[0], pt[1], a, 1, () => sRect(-30, -26, 26, 52, 11, colour, S.ink, 5));
+}
+
+const OUTFIT_RED = { main: S.red, dark: S.redDark, light: S.redLight, deep: S.redDeep, trim: S.paper };
+const OUTFIT_COAT = { main: S.navy, dark: S.navyDark, light: S.navyLight, deep: "#111820", trim: S.paper };
+
+function sCharacter(fig) {
+  const p = fig || {};
+  const outfit = p.outfit || OUTFIT_RED;
+  const coat = !!p.coat;
+  const faceKind = p.face || "flat";
+  const look = p.look || 0;
+  const headTilt = p.tilt || 0;
+  const blink = p.blink || 0;
+  const blush = p.blush || 0;
+
+  at(p.x === undefined ? 540 : p.x, p.y === undefined ? 1240 : p.y, p.rot || 0, p.s === undefined ? 1 : p.s, () => {
+    const draw = () => {
+      /* far limbs first, in a darker tone, so a standing figure reads as two legs */
+      sLimb(p.armL, outfit.dark, 46);
+      sCuff(p.armL[2], p.armL[1], outfit.deep);
+      sHand(p.armL[2], -6, true);
+      sLimb(p.legL, "#39434B", 50);
+      sShoe(p.legL[2], -8, true);
+
+      if (coat) {
+        sPoly([[-64, -70], [64, -70], [84, 190], [-84, 190]], outfit.main, null);
+        sPoly([[-64, -70], [-28, -70], [-38, 190], [-84, 190]], outfit.dark, null);
+        ctx.save();
+        ctx.globalAlpha = 0.6;
+        sPath("M 2 -70 L 6 190", null, outfit.dark, 6);
+        ctx.restore();
+        sEll(2, 20, 7, 7, outfit.light);
+        sEll(2, 86, 7, 7, outfit.light);
+        sPoly([[-64, -70], [64, -70], [60, -96], [-60, -96]], outfit.dark, null);
+      }
+
+      sPath("M -66 -148 Q -70 -212 -30 -220 L 30 -220 Q 70 -212 66 -148 L 62 -16 Q 60 4 40 4 L -40 4 Q -60 4 -62 -16 Z",
+        outfit.main, null);
+      sPath("M -66 -148 Q -70 -212 -30 -220 L -30 -6 L -40 4 Q -60 4 -62 -16 Z", outfit.dark, null);
+      ctx.save();
+      ctx.globalAlpha = 0.3;
+      sPath("M 30 -220 Q 70 -212 66 -148 L 62 -16 Q 60 4 40 4 L 30 4 Z", outfit.light, null);
+      ctx.globalAlpha = 0.45;
+      sPath("M -42 -56 Q 0 -42 42 -56 L 44 -10 Q 0 4 -44 -10 Z", outfit.deep, null);
+      ctx.restore();
+      sPath("M -22 -212 Q 0 -194 22 -212", null, outfit.deep, 7);
+      sPath("M -13 -204 L -17 -148", null, outfit.trim, 7);
+      sPath("M 13 -204 L 17 -148", null, outfit.trim, 7);
+      sEll(-18, -144, 8, 8, outfit.trim, S.ink, 3);
+      sEll(18, -144, 8, 8, outfit.trim, S.ink, 3);
+
+      sLimb(p.legR, "#1A1F24", 50);
+      sShoe(p.legR[2], 6, false);
+
+      at(0, 0, headTilt, 1, () => {
+        sEll(0, -266, 120, 104, outfit.dark);
+        ctx.save();
+        ctx.globalAlpha = 0.55;
+        sEll(0, -286, 102, 86, outfit.main);
+        ctx.restore();
+        sEll(0, -302, 100, 100, S.ink);
+        sPath("M -80 -348 Q -34 -398 34 -384", null, "#2B333B", 13);
+        sFace(faceKind, look, blink, blush);
+      });
+
+      sLimb(p.armR, outfit.main, 46);
+      sCuff(p.armR[2], p.armR[1], outfit.deep);
+      sHand(p.armR[2], 6, false);
+    };
+    if (p.shadowOn === false) draw();
+    else offset(18, 18, draw);
+  });
+}
+
+/* ---------------- props ---------------- */
+
+/* One squiggle, drawn once. Both documents carry the same path, because the whole
+   beat is that the two signatures are the same hand. */
+const SIGNATURE_D =
+  "M 0 0 C 40 -60, 70 30, 110 -20 C 150 -70, 180 10, 220 -30 C 250 -60, 275 -40, 300 -55 C 330 -72, 350 -40, 380 -60";
+
+/* a fifty. Flat, but it carries what the eye checks for: a portrait, the value,
+   a serial, a security thread. */
+function sNote(x, y, rot, s, label) {
+  at(x, y, rot || 0, s === undefined ? 1 : s, () => {
+    offset(10, 10, () => {
+      sRect(-80, -46, 160, 92, 9, S.money, S.moneyDark, 4);
+      sRect(-72, -38, 144, 76, 6, null, S.paper, 2);
+      sEll(-38, 0, 23, 23, S.moneyLight, S.moneyDark, 3);
+      sEll(-38, -8, 8.5, 8.5, S.moneyDark);
+      sPath("M -56 16 Q -38 2 -20 16 Z", S.moneyDark);
+      sRect(26, -32, 5, 64, 0, S.paper);
+      sText(label || "\u00a350", 56, 10, { size: 30, font: FONT_DISPLAY, fill: S.paper, align: "center" });
+      sText("AH 447 19", 56, 34, { size: 13, weight: 700, fill: S.paper, align: "center" });
+    });
+  });
+}
+
+/* a bundle of notes, seen slightly from above so it reads as a solid block:
+   front edges, a top face, a side face, and the band over all three */
+function sMoneyStack(x, y, w, h, layers, rot) {
+  const ww = w || 620, hh = h || 300, n = layers || 12;
+  const lh = hh / n, dx = 52, dy = -62;
+  at(x, y, rot || 0, 1, () => {
+    offset(16, 16, () => {
+      sPoly([[ww / 2, -hh], [ww / 2 + dx, -hh + dy], [ww / 2 + dx, dy], [ww / 2, 0]], S.moneyDark);
+      sRect(-ww / 2, -hh, ww, hh, 4, S.moneyDark);
+      for (let i = n - 1; i >= 0; i--) {
+        const yy = -i * lh - lh;
+        sRect(-ww / 2 + 4, yy + 2, ww - 8, lh - 4, 0, i % 2 ? S.money : S.moneyLight);
+        ctx.save();
+        ctx.globalAlpha = 0.65;
+        sRect(-ww / 2 + 4, yy + 1, ww - 8, Math.min(4, lh * 0.3), 0, S.paper);
+        ctx.restore();
+      }
+      sPoly([[-ww / 2, -hh], [ww / 2, -hh], [ww / 2 + dx, -hh + dy], [-ww / 2 + dx, -hh + dy]], S.moneyLight, S.moneyDark, 3);
+      sPoly([[-ww / 2 + 26, -hh - 18], [ww / 2 - 26, -hh - 18], [ww / 2 + dx - 26, -hh + dy - 18], [-ww / 2 + dx + 26, -hh + dy - 18]], S.money, S.moneyDark, 3);
+      sEll(-ww / 2 + dx + 96, -hh + dy - 2, Math.abs(dy) * 0.24, Math.abs(dy) * 0.24, S.moneyLight, S.moneyDark, 2.5);
+      sText("\u00a350", ww / 2 + dx - 120, -hh + dy + 14, { size: Math.abs(dy) * 0.5, font: FONT_DISPLAY, fill: S.paper, align: "center" });
+      const bx = -ww * 0.2;
+      sPoly([[bx - 19, -hh - 18], [bx + 19, -hh - 18], [bx + 19 + dx, -hh + dy - 18], [bx - 19 + dx, -hh + dy - 18]], S.band, S.bandDark, 3);
+      sRect(bx - 19, -hh - 18, 38, hh + 22, 0, S.band, S.bandDark, 3);
+      sLine(bx - 19, -hh + 8, bx + 19, -hh + 8, S.bandDark, 3, 0.7);
+    });
+  });
+}
+
+/* the wallet, open: two leaves, a spine, cash in one half and cards in the other */
+function sWallet(x, y, rot, s) {
+  at(x, y, rot || 0, s === undefined ? 1 : s, () => {
+    offset(14, 14, () => {
+      at(-64, 4, -5, 1, () => {
+        sPath("M -72 -84 Q -78 -92 -66 -92 L 62 -92 Q 74 -92 74 -80 L 74 72 Q 74 84 62 84 L -62 84 Q -74 84 -74 72 Z", S.brown, S.brownDark, 5);
+        sPath("M -72 -84 Q -78 -92 -66 -92 L 62 -92 Q 74 -92 74 -80 L 74 -72 L -72 -72 Z", S.brownLight);
+      });
+      at(-34, -58, -7, 1, () => {
+        sRect(-58, -64, 116, 118, 7, S.money, S.moneyDark, 3.5);
+        sRect(-46, -52, 92, 94, 4, null, S.paper, 2.5);
+        sEll(-20, -14, 17, 17, S.moneyLight, S.moneyDark, 3);
+        sEll(-20, -20, 6.5, 6.5, S.moneyDark);
+        sText("\u00a350", 22, 26, { size: 26, font: FONT_DISPLAY, fill: S.paper, align: "center" });
+      });
+      at(66, 0, 4, 1, () => {
+        sPath("M -72 -84 Q -78 -92 -66 -92 L 62 -92 Q 74 -92 74 -80 L 74 72 Q 74 84 62 84 L -62 84 Q -74 84 -74 72 Z", S.brownLight, S.brownDark, 5);
+        sPath("M -72 -84 Q -78 -92 -66 -92 L 62 -92 Q 74 -92 74 -80 L 74 -72 L -72 -72 Z", "#C08F63");
+      });
+      sLine(2, -88, 2, 84, S.brownDark, 8);
+      sLine(18, -60, 58, -60, S.stitch, 4);
+      sRect(18, -40, 44, 30, 4, "#3E5A6B", "#2A404D", 3);
+      sRect(18, -4, 44, 30, 4, S.paper, S.paperEdge, 3);
+      ctx.save();
+      ctx.globalAlpha = 0.85;
+      const stitches = [[-128, -80, -128, 78], [128, -84, 128, 74],
+        [-134, -64, -122, -64], [-134, -28, -122, -28], [-134, 8, -122, 8], [-134, 44, -122, 44], [-134, 76, -122, 76],
+        [122, -68, 134, -68], [122, -32, 134, -32], [122, 4, 134, 4], [122, 40, 134, 40], [122, 72, 134, 72]];
+      stitches.forEach((q) => sLine(q[0], q[1], q[2], q[3], S.stitch, 3.5));
+      ctx.restore();
+    });
+  });
+}
+
+/* a transit van, seen from the side, flat */
+function sVan(x, y, s, tone) {
+  at(x, y, 0, s === undefined ? 1 : s, () => {
+    offset(20, 20, () => {
+      ctx.save();
+      ctx.globalAlpha = 0.22;
+      sEll(-226, 152, 92, 18, S.ink);
+      sEll(224, 152, 92, 18, S.ink);
+      ctx.restore();
+      const body = tone || S.navy;
+      sRect(-370, -250, 740, 330, 30, body);
+      sRect(-370, -250, 740, 46, 22, S.navyLight);
+      ctx.save();
+      ctx.globalAlpha = 0.5;
+      sLine(-330, -206, 330, -206, S.navyDark, 4);
+      ctx.restore();
+      sRect(-316, -186, 286, 126, 12, S.glass, S.navyDark, 5);
+      sLine(-300, -70, -256, -180, S.glassDark, 7);
+      ctx.save();
+      ctx.globalAlpha = 0.14;
+      sRect(-300, -186, 60, 126, 0, S.paper);
+      ctx.restore();
+      sRect(26, -186, 240, 126, 12, S.glass, S.navyDark, 5);
+      sLine(40, -70, 84, -180, S.glassDark, 7);
+      ctx.save();
+      ctx.globalAlpha = 0.7;
+      sLine(-6, -196, -6, 84, S.navyDark, 6);
+      ctx.restore();
+      sRect(-2, -30, 34, 12, 6, S.navyDark);
+      ctx.save();
+      ctx.globalAlpha = 0.6;
+      sLine(-370, 44, 370, 44, S.navyDark, 8);
+      ctx.restore();
+      sRect(-370, 66, 740, 26, 0, S.navyDark);
+      sRect(300, -140, 46, 26, 8, S.gold);
+      ctx.save();
+      ctx.globalAlpha = 0.6;
+      sRect(300, -108, 46, 26, 8, S.gold);
+      ctx.restore();
+      sRect(-372, -96, 26, 46, 10, S.navyDark);
+      sRect(-66, 18, 132, 42, 8, S.paper, S.navyDark, 4);
+      sText("KV19 4RT", 0, 48, { size: 24, weight: 800, fill: S.ink, align: "center", spacing: 1 });
+      sEll(-226, 98, 66, 66, S.ink); sEll(-226, 98, 30, 30, S.grey); sEll(-226, 98, 11, 11, S.greyDark);
+      sEll(224, 98, 66, 66, S.ink); sEll(224, 98, 30, 30, S.grey); sEll(224, 98, 11, 11, S.greyDark);
+      sPath("M -300 52 Q -226 12 -152 52", null, S.navyDark, 9);
+      sPath("M 150 52 Q 224 12 298 52", null, S.navyDark, 9);
+      sLine(-292, 100, -292, 132, S.navyDark, 10);
+      sLine(290, 100, 290, 132, S.navyDark, 10);
+    });
+  });
+}
+
+/* seeded noise: one LCG, so the same beat draws the same rain every time */
+function seeded(seed) {
+  let v = seed;
+  return () => ((v = (v * 9301 + 49297) % 233280) / 233280);
+}
+
+/* rain in three depths: far is thin and pale, near is thick and dark */
+function sRain(seed, layer, count, drift) {
+  const rnd = seeded((seed || 11) + (layer || 0) * 977);
+  const width = [1.3, 2, 3.4][layer || 0];
+  const op = [0.22, 0.34, 0.48][layer || 0];
+  const len = [80, 140, 220][layer || 0];
+  const col = [S.waterLight, S.water, S.waterDeep][layer || 0];
+  const n = count === undefined ? 60 : count;
+  const dr = drift || 0;
+  ctx.save();
+  ctx.globalAlpha = op;
+  ctx.strokeStyle = paint(col);
+  ctx.lineWidth = width;
+  ctx.lineCap = "round";
+  for (let i = 0; i < n; i++) {
+    const x = rnd() * (W + 260) - 130;
+    const y = rnd() * (H + 240) - 120;
+    const l = len * (0.7 + rnd() * 0.6);
+    ctx.beginPath();
+    ctx.moveTo(x + dr, y);
+    ctx.lineTo(x - l * 0.1 + dr, y + l);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function sSplashes(seed, count, yMin, yMax) {
+  const rnd = seeded(seed || 5);
+  const n = count === undefined ? 26 : count;
+  const lo = yMin === undefined ? 900 : yMin;
+  const hi = yMax === undefined ? 1750 : yMax;
+  ctx.save();
+  ctx.globalAlpha = 0.35;
+  for (let i = 0; i < n; i++) {
+    const x = rnd() * W, y = lo + rnd() * (hi - lo), r = 3 + rnd() * 6;
+    ctx.strokeStyle = paint(S.waterDeep);
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(x, y, r * 2.2, r * 0.55, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = 0.4;
+    sPath("M " + (x - 5) + " " + (y - 4) + " L " + (x - 9) + " " + (y - 16), null, S.waterDeep, 2.5);
+    sPath("M " + (x + 5) + " " + (y - 4) + " L " + (x + 9) + " " + (y - 15), null, S.waterDeep, 2.5);
+    ctx.globalAlpha = 0.35;
+  }
+  ctx.restore();
+}
+
+function sPuddle(x, y, rx, ry) {
+  const a = rx === undefined ? 430 : rx, b = ry === undefined ? 96 : ry;
+  ctx.save();
+  ctx.globalAlpha = 0.5;
+  sEll(x, y, a, b, S.waterDeep);
+  ctx.restore();
+  sEll(x - 6, y - 4, a * 0.96, b * 0.92, S.water);
+  ctx.save();
+  ctx.globalAlpha = 0.5;
+  sEll(x - 18, y - 10, a * 0.8, b * 0.72, S.waterLight);
+  ctx.globalAlpha = 0.3;
+  sEll(x + a * 0.4, y + b * 0.18, a * 0.18, b * 0.26, S.waterDeep);
+  ctx.globalAlpha = 0.7;
+  ctx.strokeStyle = paint(S.paper);
+  ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.ellipse(x - 90, y + 6, 86, 21, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.globalAlpha = 0.42;
+  ctx.beginPath(); ctx.ellipse(x + 176, y + 20, 62, 15, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+}
+
+/* the front face of the water, drawn over whatever is in the puddle */
+function sWaterFront(x, y, rx, ry) {
+  ctx.save();
+  ctx.globalAlpha = 0.62;
+  ctx.fillStyle = paint(S.water);
+  ctx.beginPath();
+  ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI, false);
+  ctx.closePath();
+  ctx.fill();
+  ctx.globalAlpha = 0.5;
+  ctx.strokeStyle = paint(S.paper);
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI, false);
+  ctx.stroke();
+  ctx.restore();
+}
+
+/* a document that decides something: letterhead, ruled lines, a signature, an
+   optional stamp, a fold */
+function sDoc(x, y, w, h, rot, o) {
+  const opt = o || {};
+  const bars = opt.bars === undefined ? 8 : opt.bars;
+  const accent = opt.accent || S.ink;
+  at(x, y, rot || 0, 1, () => {
+    offset(16, 16, () => {
+      sRect(-w / 2, -h / 2, w, h, 10, S.paper, S.paperEdge, 4);
+      ctx.save();
+      ctx.globalAlpha = 0.5;
+      sLine(-w / 2 + 6, -h / 2 + 6, -w / 2 + 6, h / 2 - 40, S.paperEdge, 3);
+      ctx.restore();
+      sRect(-w / 2 + 40, -h / 2 + 38, 52, 52, 8, accent);
+      sPath("M " + (-w / 2 + 54) + " " + (-h / 2 + 78) + " L " + (-w / 2 + 64) + " " + (-h / 2 + 56) +
+        " L " + (-w / 2 + 74) + " " + (-h / 2 + 72) + " L " + (-w / 2 + 80) + " " + (-h / 2 + 50), null, S.paper, 6);
+      if (opt.label) {
+        sText(opt.label, -w / 2 + 108, -h / 2 + 62, { size: Math.min(34, w / 14), weight: 800, fill: S.ink, spacing: 1.5 });
+      }
+      ctx.save();
+      ctx.globalAlpha = 0.85;
+      sLine(-w / 2 + 40, -h / 2 + 108, w / 2 - 40, -h / 2 + 108, S.ink, 5);
+      ctx.restore();
+      const top = -h / 2 + 150;
+      const step = (h - 300) / bars;
+      for (let i = 0; i < bars; i++) {
+        const bw = w * (i === bars - 1 ? 0.42 : 0.72 + ((i * 37) % 24) / 100);
+        sRect(-w / 2 + 44, top + i * step, bw, 11, 5.5, S.rule);
+      }
+      if (opt.sign) {
+        const sy = h / 2 - 108;
+        ctx.save();
+        ctx.globalAlpha = 0.7;
+        sLine(-w / 2 + 50, sy + 34, -w / 2 + 300, sy + 34, S.ink, 4);
+        ctx.restore();
+        at(-w / 2 + 58, sy - 8, 0, 0.62, () => sPath(SIGNATURE_D, null, S.ink, 9));
+        sText("SIGNED", -w / 2 + 50, sy + 66, { size: 18, weight: 700, fill: S.greyDark });
+      }
+      if (opt.seal) {
+        ctx.save();
+        ctx.globalAlpha = 0.8;
+        sEll(w / 2 - 90, h / 2 - 96, 42, 42, null, S.red, 7);
+        ctx.globalAlpha = 0.6;
+        sEll(w / 2 - 90, h / 2 - 96, 30, 30, null, S.red, 3);
+        ctx.restore();
+      }
+      if (opt.stamp) {
+        at(w * 0.06, h * 0.06, -9, 1, () => {
+          sRect(-160, -58, 320, 112, 10, null, S.red, 11);
+          ctx.save();
+          ctx.globalAlpha = 0.7;
+          sRect(-146, -44, 292, 84, 6, null, S.red, 3);
+          ctx.restore();
+          sText(opt.stamp, 0, 18, { size: 52, font: FONT_DISPLAY, fill: S.red, align: "center", spacing: 1 });
+        });
+      }
+      ctx.save();
+      ctx.globalAlpha = 0.06;
+      sPoly([[-w / 2 + 4, h / 2 - 6], [w / 2 - 4, h / 2 - 6], [w / 2 - 4, h / 2 - 26], [-w / 2 + 4, h / 2 - 26]], S.ink);
+      ctx.restore();
+    });
+  });
+}
+
+/* the photograph: a man and a boy on a beach, folded at one corner */
+function sPhoto(x, y, w, h, rot) {
+  const ww = w || 420, hh = h || 330;
+  at(x, y, rot || 0, 1, () => {
+    offset(16, 16, () => {
+      sRect(-ww / 2, -hh / 2, ww, hh, 6, S.paper, S.paperEdge, 4);
+      sRect(-ww / 2 + 22, -hh / 2 + 22, ww - 44, hh - 78, 0, S.sea);
+      sRect(-ww / 2 + 22, -hh / 2 + 22, ww - 44, (hh - 78) * 0.42, 0, S.glass);
+      sEll(ww / 2 - 92, -hh / 2 + 74, 34, 34, S.gold);
+      sRect(-ww / 2 + 22, hh / 2 - 150, ww - 44, 94, 0, S.sand);
+      ctx.save();
+      ctx.globalAlpha = 0.7;
+      sLine(-ww / 2 + 22, hh / 2 - 56, ww / 2 - 22, hh / 2 - 56, S.paper, 5);
+      ctx.restore();
+      at(-ww * 0.16, hh / 2 - 60, 0, 1, () => {
+        sEll(0, -96, 21, 21, S.ink);
+        sPoly([[-22, -70], [22, -70], [30, 4], [-30, 4]], S.red);
+        sLine(-14, 4, -18, 40, S.ink, 9);
+        sLine(14, 4, 18, 40, S.ink, 9);
+      });
+      at(ww * 0.14, hh / 2 - 54, 0, 1, () => {
+        sEll(0, -62, 15, 15, S.ink);
+        sPoly([[-16, -44], [16, -44], [21, 4], [-21, 4]], S.gold);
+        sLine(-10, 4, -13, 26, S.ink, 7);
+        sLine(10, 4, 13, 26, S.ink, 7);
+        sLine(18, -26, 44, -40, S.ink, 7);
+        sEll(50, -44, 13, 9, S.redDark);
+        sPath("M 56 -50 L 62 -60", null, S.redDark, 3);
+        sPath("M 50 -52 L 48 -62", null, S.redDark, 3);
+      });
+      ctx.save();
+      ctx.globalAlpha = 0.25;
+      sLine(-ww / 2 + 22, hh / 2 - 22, ww / 2 - 96, hh / 2 - 22, S.ink, 3);
+      ctx.globalAlpha = 0.2;
+      sLine(ww / 2 - 22, hh / 2 - 22, ww / 2 - 22, -hh / 2 + 22, S.ink, 3);
+      ctx.restore();
+      sPoly([[ww / 2 - 96, hh / 2 - 22], [ww / 2 - 22, hh / 2 - 96], [ww / 2 - 22, hh / 2 - 22]], S.paperEdge);
+      ctx.save();
+      ctx.globalAlpha = 0.35;
+      sLine(ww / 2 - 96, hh / 2 - 22, ww / 2 - 22, hh / 2 - 96, S.ink, 3);
+      ctx.restore();
+    });
+  });
+}
+
+/* a car in the rain: black, flat, one headlight on */
+function sCar(x, y, s, light) {
+  at(x, y, 0, s === undefined ? 1 : s, () => {
+    if (light !== false) {
+      ctx.save();
+      ctx.globalAlpha = 0.22;
+      sPoly([[-306, -30], [-520, -120], [-520, 60], [-306, 12]], S.gold);
+      ctx.restore();
+    }
+    ctx.save();
+    ctx.globalAlpha = 0.3;
+    sEll(0, 96, 320, 26, S.ink);
+    ctx.restore();
+    offset(18, 18, () => {
+      sPath("M -300 20 Q -300 -40 -240 -54 L -150 -70 Q -110 -130 -30 -134 L 90 -134 Q 170 -130 210 -70 L 288 -54 Q 320 -44 318 16 L 318 60 L -300 60 Z", S.night);
+      ctx.save();
+      ctx.globalAlpha = 0.85;
+      sPath("M -140 -64 Q -104 -118 -30 -122 L 84 -122 Q 158 -118 196 -64 Z", S.glass);
+      ctx.restore();
+      sPoly([[-140, -64], [-140, -58], [196, -58], [196, -64]], S.nightMid);
+      sLine(-6, -122, -6, -58, S.nightMid, 8);
+      ctx.save();
+      ctx.globalAlpha = 0.9;
+      sLine(-300, -6, 318, -6, S.nightMid, 7);
+      ctx.globalAlpha = 0.8;
+      sRect(-300, 18, 618, 14, 0, S.nightSoft);
+      ctx.restore();
+      sRect(150, -24, 46, 12, 6, S.grey);
+      sEll(-206, 58, 54, 54, S.ink); sEll(-206, 58, 22, 22, S.grey);
+      sEll(212, 58, 54, 54, S.ink); sEll(212, 58, 22, 22, S.grey);
+      sRect(-306, -40, 34, 26, 8, S.gold);
+      sRect(290, -40, 30, 24, 8, S.redDark);
+    });
+  });
+}
+
+function sKeyCard(x, y, rot, s) {
+  at(x, y, rot || 0, s === undefined ? 1 : s, () => {
+    offset(10, 10, () => {
+      sRect(-70, -46, 140, 92, 9, S.paper, S.paperEdge, 4);
+      sRect(-70, -32, 140, 26, 0, S.navy);
+      sRect(-56, 8, 60, 10, 5, S.ruleDark);
+      sText("214", 52, 26, { size: 26, weight: 700, font: FONT_MONO, fill: S.ink, align: "center" });
+    });
+  });
+}
+
+function sTicket(x, y, rot, s) {
+  at(x, y, rot || 0, s === undefined ? 1 : s, () => {
+    offset(10, 10, () => {
+      sRect(-64, -88, 128, 176, 8, "#F6E7C6", S.bandDark, 4);
+      sRect(-52, -76, 104, 26, 0, S.bandDark);
+      sText("4471", 0, 20, { size: 34, weight: 700, font: FONT_MONO, fill: S.ink, align: "center" });
+      ctx.save();
+      ctx.globalAlpha = 0.7;
+      sLine(-46, 42, 46, 42, S.bandDark, 4);
+      sLine(-46, 58, 30, 58, S.bandDark, 4);
+      ctx.restore();
+    });
+  });
+}
+
+function sMagnifier(x, y, r, rot) {
+  const rr = r || 120;
+  at(x, y, rot || 0, 1, () => {
+    offset(14, 14, () => {
+      ctx.save();
+      ctx.globalAlpha = 0.5;
+      sEll(0, 0, rr, rr, S.paper, S.outline, 16);
+      ctx.restore();
+      sEll(0, 0, rr, rr, null, S.outline, 16);
+      sLine(rr * 0.72, rr * 0.72, rr * 1.5, rr * 1.5, S.outline, 34);
+      ctx.save();
+      ctx.globalAlpha = 0.9;
+      sPath("M " + (-rr * 0.5) + " " + (-rr * 0.5) + " Q " + (-rr * 0.7) + " " + (-rr * 0.1) + " " + (-rr * 0.5) + " " + (rr * 0.2), null, S.paper, 10);
+      ctx.restore();
+    });
+  });
+}
+
+/* a barrier gate: post, striped arm */
+function sBarrier(x, y, s, arm) {
+  at(x, y, arm === undefined ? 0 : arm, s === undefined ? 1 : s, () => {
+    offset(12, 12, () => {
+      sRect(-24, -190, 48, 190, 8, S.grey);
+      sRect(-34, -202, 68, 26, 8, S.greyDark);
+      sRect(0, -120, 286, 26, 10, S.paper, S.greyDark, 3);
+      for (let i = 0; i < 6; i++) if (i % 2) sRect(20 + i * 44, -108, 44, 26, 0, S.red);
+      sEll(0, -107, 16, 16, S.greyDark);
+    });
+  });
+}
+
+function sGatePost(x, y, h, s) {
+  const hh = h || 420;
+  at(x, y, 0, s === undefined ? 1 : s, () => {
+    offset(12, 12, () => {
+      sRect(-26, -hh, 52, hh, 10, S.grey);
+      sRect(-40, -hh - 22, 80, 30, 8, S.greyDark);
+      sLine(26, -hh + 90, 190, -hh + 60, S.grey, 18);
+      sLine(26, -hh + 190, 190, -hh + 160, S.grey, 18);
+    });
+  });
+}
+
+/* a badge reader: the thing that logs the minute you go in and the minute you go out */
+function sReader(x, y, s, on) {
+  at(x, y, 0, s === undefined ? 1 : s, () => {
+    offset(12, 12, () => {
+      sRect(-56, -96, 112, 150, 14, S.navy, S.navyDark, 4);
+      sRect(-38, -76, 76, 46, 6, on ? S.money : S.nightMid);
+      sText(on ? "IN" : "OUT", 0, -44, { size: 26, weight: 700, font: FONT_MONO, fill: on ? S.ink : S.paper, align: "center" });
+      sEll(-20, 14, 12, 12, S.greyDark);
+      sEll(20, 14, 12, 12, S.greyDark);
+      sRect(-38, 40, 76, 8, 4, S.greyDark);
+    });
+  });
+}
+
+/* a brass plate on a door: the name nobody reads */
+function sPlate(x, y, w, h) {
+  const ww = w || 420, hh = h || 150;
+  at(x, y, 0, 1, () => {
+    offset(14, 14, () => {
+      sRect(-ww / 2, -hh / 2, ww, hh, 10, S.band, S.bandDark, 6);
+      sRect(-ww / 2 + 14, -hh / 2 + 14, ww - 28, hh - 28, 6, null, S.bandDark, 3);
+      sText("G. ASHWORTH", 0, -8, { size: 40, font: FONT_DISPLAY, fill: S.brownDark, align: "center", spacing: 1 });
+      sText("DIRECTOR", 0, 40, { size: 26, weight: 800, fill: S.brownDark, align: "center", spacing: 4 });
+    });
+  });
+}
+
+/* a staff badge: the thing they take off him */
+function sBadge(x, y, rot, s) {
+  at(x, y, rot || 0, s === undefined ? 1 : s, () => {
+    offset(10, 10, () => {
+      sRect(-58, -86, 116, 150, 8, S.paper, S.paperEdge, 4);
+      sRect(-58, -86, 116, 34, 0, S.navy);
+      sText("KESTREL", 0, -62, { size: 17, weight: 800, fill: S.paper, align: "center", spacing: 1.5 });
+      sEll(0, -18, 22, 22, S.greyLight);
+      sRect(-42, 14, 84, 9, 4, S.ruleDark);
+      sRect(-42, 30, 62, 9, 4, S.ruleDark);
+      sText("ALDRIDGE", 0, 58, { size: 15, weight: 800, fill: S.ink, align: "center" });
+    });
+  });
+}
+
+/* a phone, ringing */
+function sPhone(x, y, rot, s, ringing) {
+  at(x, y, rot || 0, s === undefined ? 1 : s, () => {
+    offset(10, 10, () => {
+      sRect(-58, -104, 116, 208, 16, S.navy, S.navyDark, 5);
+      sRect(-46, -84, 92, 150, 6, S.paper);
+      sText("22:50", 0, -30, { size: 26, weight: 700, font: FONT_MONO, fill: S.ink, align: "center" });
+      sEll(0, 30, 14, 14, S.red);
+      sEll(0, 84, 12, 12, S.greyDark);
+    });
+    if (ringing) {
+      [[-96, -70], [-120, -30], [-96, 10]].forEach((q) => {
+        ctx.save();
+        ctx.globalAlpha = 0.7;
+        sPath("M " + q[0] + " " + q[1] + " q -22 30 0 60", null, S.ink, 7);
+        ctx.restore();
+      });
+      [[96, -70], [120, -30], [96, 10]].forEach((q) => {
+        ctx.save();
+        ctx.globalAlpha = 0.7;
+        sPath("M " + q[0] + " " + q[1] + " q 22 30 0 60", null, S.ink, 7);
+        ctx.restore();
+      });
+    }
+  });
+}
+
+/* a stack of boxes, the shift work the story is made of */
+function sBoxes(x, y, cols, rows, s) {
+  const c = cols || 3, r = rows || 2;
+  at(x, y, 0, s === undefined ? 1 : s, () => {
+    offset(14, 14, () => {
+      for (let row = 0; row < r; row++) {
+        for (let col = 0; col < c; col++) {
+          const bx = (col - (c - 1) / 2) * 200;
+          const by = -row * 132;
+          sRect(bx - 92, by - 118, 184, 118, 6, "#C9A470", "#8E6B3E", 4);
+          sLine(bx - 92, by - 88, bx + 92, by - 88, "#8E6B3E", 4);
+          sLine(bx, by - 118, bx, by - 88, "#8E6B3E", 4);
+          sRect(bx - 26, by - 74, 52, 20, 4, S.paper);
+        }
+      }
+    });
+  });
+}
+
+/* a coat on a hook: the thing he asks for and does not get */
+function sCoat(x, y, s) {
+  at(x, y, 0, s === undefined ? 1 : s, () => {
+    offset(12, 12, () => {
+      /* the hanger */
+      sPath("M 0 -170 L 0 -196", null, S.greyDark, 8);
+      sPath("M -92 -132 L 0 -170 L 92 -132", null, S.greyDark, 9);
+      /* shoulders and body, open at the front so it reads as a coat and not trousers */
+      sPath("M -92 -132 Q -140 -120 -150 -60 L -170 130 L -120 138 L -96 10 L -88 130 L 88 130 L 96 10 L 120 138 L 170 130 L 150 -60 Q 140 -120 92 -132 L 0 -170 Z",
+        S.navy, S.navyDark, 5);
+      sPath("M -92 -132 Q -60 -150 0 -170 Q 60 -150 92 -132 L 60 -96 Q 0 -120 -60 -96 Z", S.navyDark, S.navyDark, 4);
+      sPath("M -60 -96 L -88 130", null, S.navyDark, 4);
+      sPath("M 60 -96 L 88 130", null, S.navyDark, 4);
+      sEll(-18, -40, 8, 8, S.gold);
+      sEll(-18, 30, 8, 8, S.gold);
+      sRect(-40, 52, 80, 12, 6, S.navyDark);
+      sPath("M -150 -60 L -120 138", null, S.navyDark, 4);
+      sPath("M 150 -60 L 120 138", null, S.navyDark, 4);
+    });
+  });
+}
+
+/* a child's reading folder: the reason he was at the car */
+function sFolder(x, y, rot, s) {
+  at(x, y, rot || 0, s === undefined ? 1 : s, () => {
+    offset(10, 10, () => {
+      sRect(-84, -60, 168, 120, 8, S.band, S.bandDark, 4);
+      sRect(-96, -72, 90, 34, 6, S.bandDark, S.bandDark, 4);
+      sRect(-40, -26, 108, 12, 6, S.paper);
+      sRect(-40, -4, 84, 12, 6, S.paper);
+    });
+  });
+}
+
+/* the quote in the glovebox: a small paper with a number on it */
+function sQuote(x, y, rot, s) {
+  at(x, y, rot || 0, s === undefined ? 1 : s, () => {
+    offset(8, 8, () => {
+      sRect(-92, -64, 184, 128, 6, S.paper, S.paperEdge, 4);
+      sText("CLUTCH", -74, -34, { size: 18, weight: 800, fill: S.greyDark, spacing: 2 });
+      sText("\u00a3900", 0, 18, { size: 52, font: FONT_DISPLAY, fill: S.ink, align: "center" });
+      sLine(-74, 40, 74, 40, S.ruleDark, 3);
+    });
+  });
+}
+
+/* the two hours, as one bar: the closing beat turns on this span */
+function sSpan(x, y, w, p, from, to, note) {
+  const ww = w || 760;
+  at(x, y, 0, 1, () => {
+    offset(12, 12, () => {
+      sRect(-ww / 2, -13, ww, 26, 13, S.ruleDark);
+      sRect(-ww / 2, -13, Math.max(8, ww * p), 26, 13, S.red);
+      for (let i = 1; i < 8; i++) {
+        const tx = -ww / 2 + (ww * i) / 8;
+        sLine(tx, -22, tx, 22, S.ruleDark, 3, 0.7);
+      }
+      sEll(-ww / 2, 0, 22, 22, S.ink, S.paper, 5);
+      sEll(ww / 2, 0, 22, 22, S.ink, S.paper, 5);
+      sEll(-ww / 2 + ww * p, 0, 15, 15, S.red, S.paper, 5);
+      sText(from, -ww / 2, -64, { size: 42, weight: 700, font: FONT_MONO, fill: S.ink, align: "left" });
+      sText(to, ww / 2, -64, { size: 42, weight: 700, font: FONT_MONO, fill: S.ink, align: "right" });
+      if (note) sText(note, 0, 104, { size: 46, font: FONT_DISPLAY, fill: S.ink, align: "center", spacing: 3 });
+    });
+  });
+}
+
+/* ---------------- poses ----------------
+   A pose is the twelve joint points plus a face. Named so a shot can say
+   `pose: walk` and a beat can say `to: walk_mid` and the limbs interpolate. */
+
+const POSE_STAND = {
+  armL: [[-60, -186], [-98, -66], [-106, 26]],
+  armR: [[60, -186], [98, -66], [106, 26]],
+  legL: [[-30, -8], [-56, 86], [-64, 178]],
+  legR: [[30, -8], [56, 86], [64, 178]],
+  face: "flat", look: 0, tilt: 0,
+};
+
+const POSES = {
+  stand: POSE_STAND,
+  stand_worry: Object.assign({}, POSE_STAND, {
+    armL: [[-60, -186], [-92, -90], [-84, 6]],
+    armR: [[60, -186], [92, -90], [84, 6]],
+    face: "worry", look: 6,
+  }),
+  walk_a: Object.assign({}, POSE_STAND, {
+    armL: [[-60, -186], [-76, -80], [-52, 14]],
+    armR: [[60, -186], [88, -96], [114, -8]],
+    legL: [[-30, -8], [-84, 62], [-110, 152]],
+    legR: [[30, -8], [72, 72], [98, 168]],
+    face: "flat", look: -4,
+  }),
+  walk_b: Object.assign({}, POSE_STAND, {
+    armL: [[-60, -186], [-88, -96], [-114, -8]],
+    armR: [[60, -186], [76, -80], [52, 14]],
+    legL: [[-30, -8], [-72, 72], [-98, 168]],
+    legR: [[30, -8], [84, 62], [110, 152]],
+    face: "flat", look: -4,
+  }),
+  reach: Object.assign({}, POSE_STAND, {
+    armL: [[-60, -186], [-104, -110], [-128, -22]],
+    armR: [[60, -186], [128, -96], [206, 6]],
+    legL: [[-30, -8], [-62, 86], [-74, 176]],
+    legR: [[30, -8], [64, 88], [78, 178]],
+    face: "worry", look: -14, tilt: -8,
+  }),
+  hold: Object.assign({}, POSE_STAND, {
+    armL: [[-60, -186], [-104, -126], [-42, -104]],
+    armR: [[60, -186], [104, -126], [42, -104]],
+    face: "flat", look: 0, tilt: 4,
+  }),
+  hold_low: Object.assign({}, POSE_STAND, {
+    armL: [[-60, -186], [-96, -104], [-44, -60]],
+    armR: [[60, -186], [96, -104], [44, -60]],
+    face: "flat", look: 0, tilt: 6,
+  }),
+  carry: Object.assign({}, POSE_STAND, {
+    armL: [[-60, -186], [-116, -132], [-92, -54]],
+    armR: [[60, -186], [116, -132], [92, -54]],
+    legL: [[-30, -8], [-58, 88], [-68, 178]],
+    legR: [[30, -8], [58, 88], [68, 178]],
+    face: "flat", look: 0, tilt: 2,
+  }),
+  lift: Object.assign({}, POSE_STAND, {
+    armL: [[-60, -186], [-104, -256], [-72, -330]],
+    armR: [[60, -186], [104, -256], [72, -330]],
+    face: "flat", look: 0, tilt: -4,
+  }),
+  sit_stack: Object.assign({}, POSE_STAND, {
+    armL: [[-60, -186], [-96, -110], [-96, -14]],
+    armR: [[60, -186], [96, -110], [96, -14]],
+    legL: [[-30, -8], [-104, 58], [-108, 168]],
+    legR: [[30, -8], [104, 58], [108, 168]],
+    face: "flat", look: 0,
+  }),
+  sit_stack_up: Object.assign({}, POSE_STAND, {
+    armL: [[-60, -186], [-112, -250], [-82, -332]],
+    armR: [[60, -186], [120, -246], [156, -320]],
+    legL: [[-30, -8], [-104, 58], [-108, 168]],
+    legR: [[30, -8], [104, 58], [108, 168]],
+    face: "smile", look: 0,
+  }),
+  sit_car: Object.assign({}, POSE_STAND, {
+    armL: [[-60, -186], [-84, -120], [-30, -66]],
+    armR: [[60, -186], [84, -120], [30, -66]],
+    legL: [[-30, -8], [-46, 74], [-30, 152]],
+    legR: [[30, -8], [46, 74], [30, 152]],
+    face: "flat", look: 0, tilt: 2,
+  }),
+  sit_car_read: Object.assign({}, POSE_STAND, {
+    armL: [[-60, -186], [-92, -132], [-34, -96]],
+    armR: [[60, -186], [92, -132], [34, -96]],
+    legL: [[-30, -8], [-46, 74], [-30, 152]],
+    legR: [[30, -8], [46, 74], [30, 152]],
+    face: "worry", look: -8, tilt: 8,
+  }),
+  phone: Object.assign({}, POSE_STAND, {
+    armL: [[-60, -186], [-92, -96], [-86, 4]],
+    armR: [[60, -186], [96, -170], [44, -300]],
+    face: "flat", look: 4, tilt: 6,
+  }),
+  gate: Object.assign({}, POSE_STAND, {
+    armL: [[-60, -186], [-88, -84], [-78, 10]],
+    armR: [[60, -186], [88, -84], [78, 10]],
+    face: "worry", look: 10, tilt: 4,
+  }),
+  gate_talk: Object.assign({}, POSE_STAND, {
+    armL: [[-60, -186], [-94, -120], [-64, -40]],
+    armR: [[60, -186], [104, -120], [74, -40]],
+    face: "open", look: -6, tilt: -2,
+  }),
+  coat_stand: Object.assign({}, POSE_STAND, {
+    armL: [[-60, -186], [-90, -96], [-76, 6]],
+    armR: [[60, -186], [94, -100], [86, 4]],
+    face: "flat", look: -8, tilt: -3,
+  }),
+  count: Object.assign({}, POSE_STAND, {
+    armL: [[-60, -186], [-96, -130], [-40, -104]],
+    armR: [[60, -186], [96, -140], [48, -96]],
+    face: "squint", look: 0, tilt: 10,
+  }),
+  look_down: Object.assign({}, POSE_STAND, {
+    armL: [[-60, -186], [-96, -130], [-40, -104]],
+    armR: [[60, -186], [96, -130], [40, -104]],
+    face: "worry", look: 0, tilt: 12,
+  }),
+};
+
+function lerpPts(A, B, p) {
+  return A.map((q, i) => [q[0] + (B[i][0] - q[0]) * p, q[1] + (B[i][1] - q[1]) * p]);
+}
+
+/* ---------------- backgrounds ---------------- */
+
+function bgPlain() {
+  sGrid(0);
+  sFloor(1240, 540, 520);
+}
+
+function bgPaper() {
+  ctx.fillStyle = S.bgWarm;
+  ctx.fillRect(0, 0, W, H);
+  sGrid(0);
+  sGlow(540, 980, 640, 520, S.bgWarm, 1);
+}
+
+function bgDepot() {
+  sGrid(0);
+  ctx.save();
+  ctx.globalAlpha = 0.5;
+  sRect(0, 620, W, 26, 0, S.greyLight);
+  sRect(0, 900, W, 18, 0, S.greyLight);
+  for (let i = 0; i < 4; i++) sRect(90 + i * 260, 646, 26, 254, 0, S.greyLight);
+  ctx.restore();
+  sFloor(1010, 540, 560, "#E7EDF1");
+  sGlow(300, 520, 420, 300, "#FFF3D0", 0.55);
+}
+
+function bgStreet() {
+  ctx.fillStyle = S.nightMid;
+  ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  ctx.globalAlpha = 0.13;
+  sGrid(0);
+  ctx.restore();
+  sFloor(860, 620, 600, S.night);
+  sGlow(220, 420, 520, 420, "#3C5361", 0.85);
+  sGlow(880, 300, 320, 260, "#43596A", 0.5);
+  sRain(11, 0, 130);
+  sRain(11, 1, 70);
+}
+
+function bgGate() {
+  ctx.fillStyle = S.nightMid;
+  ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  ctx.globalAlpha = 0.13;
+  sGrid(0);
+  ctx.restore();
+  sFloor(1000, 620, 600, S.night);
+  sGlow(430, 1180, 620, 380, "#3C5361", 0.85);
+  sRain(31, 0, 110);
+  sRain(31, 1, 64);
+}
+
+function bgCar() {
+  /* inside the car: the windscreen, the rain on it, the dashboard */
+  ctx.fillStyle = S.night;
+  ctx.fillRect(0, 0, W, H);
+  sRect(60, 120, 960, 660, 40, S.nightSoft);
+  ctx.save();
+  ctx.clip();
+  sRect(60, 120, 960, 660, 40, S.nightMid);
+  sGlow(300, 420, 300, 260, "#3E5A6B", 0.7);
+  sGlow(830, 340, 200, 180, "#43596A", 0.45);
+  sRain(17, 0, 90);
+  sRain(17, 1, 50);
+  ctx.restore();
+  sRect(60, 120, 960, 660, 40, null, S.nightSoft, 18);
+  sRect(0, 760, W, 120, 0, S.nightSoft);
+  sRect(0, 880, W, H - 880, "#243440");
+  sGlow(540, 1000, 560, 320, "#33495A", 0.55);
+}
+
+function bgRoom() {
+  sGrid(0);
+  ctx.save();
+  ctx.globalAlpha = 0.6;
+  sRect(0, 1240, W, 26, 0, S.greyLight);
+  ctx.restore();
+  sFloor(1240, 540, 560, "#E9EEF2");
+  sGlow(540, 1000, 520, 360, "#FFF6E0", 0.6);
+}
+
+function bgCorridor() {
+  sGrid(0);
+  ctx.save();
+  ctx.globalAlpha = 0.55;
+  for (let i = 0; i < 3; i++) sRect(120 + i * 330, 380, 240, 800, 6, S.greyLight);
+  ctx.restore();
+  sFloor(1180, 540, 540, "#E6ECF0");
+}
+
+function bgNightPlain() {
+  ctx.fillStyle = S.night;
+  ctx.fillRect(0, 0, W, H);
+  sGlow(540, 900, 620, 460, "#2C3F4C", 0.9);
+  sFloor(1180, 540, 560, S.nightMid);
+}
+
+const DARK_BG = { street: 1, gate: 1, night: 1, car: 1 };
+
+const BACKGROUNDS = {
+  plain: bgPlain, paper: bgPaper, depot: bgDepot, street: bgStreet, gate: bgGate,
+  car: bgCar, room: bgRoom, corridor: bgCorridor, night: bgNightPlain,
+};
+
+/* ---------------- props: dispatch ---------------- */
+
+const PROPS = {
+  note: (q) => sNote(q.at[0], q.at[1], q.rot, q.s, q.label),
+  money: (q) => sMoneyStack(q.at[0], q.at[1], q.w, q.h, q.layers, q.rot),
+  wallet: (q) => sWallet(q.at[0], q.at[1], q.rot, q.s),
+  van: (q) => sVan(q.at[0], q.at[1], q.s, q.tone),
+  car: (q) => sCar(q.at[0], q.at[1], q.s, q.light),
+  puddle: (q) => sPuddle(q.at[0], q.at[1], q.rx, q.ry),
+  waterFront: (q) => sWaterFront(q.at[0], q.at[1], q.rx, q.ry),
+  rain: (q) => sRain(q.seed, q.layer, q.count, q.drift),
+  splashes: (q) => sSplashes(q.seed, q.count, q.yMin, q.yMax),
+  doc: (q) => sDoc(q.at[0], q.at[1], q.w || 560, q.h || 740, q.rot, q.opts || q),
+  photo: (q) => sPhoto(q.at[0], q.at[1], q.w, q.h, q.rot),
+  keyCard: (q) => sKeyCard(q.at[0], q.at[1], q.rot, q.s),
+  ticket: (q) => sTicket(q.at[0], q.at[1], q.rot, q.s),
+  magnifier: (q) => sMagnifier(q.at[0], q.at[1], q.r, q.rot),
+  barrier: (q) => sBarrier(q.at[0], q.at[1], q.s, q.arm),
+  gatePost: (q) => sGatePost(q.at[0], q.at[1], q.h, q.s),
+  reader: (q) => sReader(q.at[0], q.at[1], q.s, q.on),
+  plate: (q) => sPlate(q.at[0], q.at[1], q.w, q.h),
+  badge: (q) => sBadge(q.at[0], q.at[1], q.rot, q.s),
+  phone: (q) => sPhone(q.at[0], q.at[1], q.rot, q.s, q.ringing),
+  boxes: (q) => sBoxes(q.at[0], q.at[1], q.cols, q.rows, q.s),
+  coat: (q) => sCoat(q.at[0], q.at[1], q.s),
+  folder: (q) => sFolder(q.at[0], q.at[1], q.rot, q.s),
+  quote: (q) => sQuote(q.at[0], q.at[1], q.rot, q.s),
+  contact: (q) => sContact(q.at[0], q.at[1], q.rx || 200, q.ry || 40, q.op === undefined ? 0.14 : q.op),
+};
+
+const PROP_NAMES = Object.keys(PROPS).concat(["span"]);
+
+/* ---------------- the beat ---------------- */
+
+function storyFigures(sc) {
+  if (Array.isArray(sc.figures)) return sc.figures;
+  if (sc.pose) return [Object.assign({ pose: sc.pose }, sc.figure || {})];
+  return [];
+}
+
+function figureState(fig, el, span) {
+  const a = POSES[fig.pose] || POSE_STAND;
+  const b = fig.to ? (POSES[fig.to] || a) : a;
+  const mv = fig.move || [0, Math.max(0.8, span * 0.6)];
+  const q = clamp01((el - mv[0]) / Math.max(0.001, mv[1]));
+  const e = fig.ease === "out" ? easeOut(q) : sEaseInOut(q);
+  const face = fig.face || (q > 0.45 ? (b.face || a.face) : (a.face || "flat"));
+  const bob = fig.bob === false ? 0 : 3 * Math.sin((el + (fig.phase || 0)) * 1.7) * (fig.bob || 1);
+  return {
+    x: fig.x === undefined ? 540 : fig.x,
+    y: (fig.y === undefined ? 1240 : fig.y) + bob,
+    s: fig.s === undefined ? 1 : fig.s,
+    rot: fig.rot || 0,
+    coat: !!fig.coat,
+    outfit: fig.outfit === "coat" ? OUTFIT_COAT : (fig.outfit || OUTFIT_RED),
+    face: face,
+    look: fig.look === undefined ? (a.look || 0) : fig.look,
+    tilt: fig.tilt === undefined ? (a.tilt || 0) : fig.tilt,
+    blink: fig.blink ? (Math.sin(el * 1.3 + 2.1) > 0.985 ? 1 : 0) : 0,
+    blush: fig.blush || 0,
+    armL: lerpPts(a.armL, b.armL, e),
+    armR: lerpPts(a.armR, b.armR, e),
+    legL: lerpPts(a.legL, b.legL, e),
+    legR: lerpPts(a.legR, b.legR, e),
+  };
+}
+
+function propPoint(q, figs) {
+  if (!q.hold) return q.at;
+  const idx = q.figure || 0;
+  const f = figs[idx];
+  if (!f) return q.at;
+  const arm = q.hold === "L" ? f.armL : f.armR;
+  let x = f.x + arm[2][0] * f.s;
+  let y = f.y + arm[2][1] * f.s;
+  if (q.hold === "both") {
+    const other = f.armL;
+    x = f.x + ((arm[2][0] + other[2][0]) / 2) * f.s;
+    y = f.y + ((arm[2][1] + other[2][1]) / 2) * f.s;
+  }
+  return [x + (q.dx || 0), y + (q.dy || 0)];
+}
+
+function drawProp(q, figs, el) {
+  const fn = PROPS[q.type];
+  if (!fn) return;
+  const to = propPoint(q, figs);
+  let x = to[0], y = to[1], a = 1;
+  if (q.in !== undefined) {
+    const r = clamp01((el - q.in) / 0.5);
+    if (r <= 0) return;
+    const e = sEaseOutBack(r);
+    const from = q.from || [to[0] + 40, to[1] + 240];
+    x = to[0] + (from[0] - to[0]) * (1 - e);
+    y = to[1] + (from[1] - to[1]) * (1 - e);
+    a = clamp01(r * 2);
+  }
+  ctx.save();
+  ctx.globalAlpha = a;
+  const spec = Object.assign({}, q, { at: [x, y] });
+  fn(spec);
+  ctx.restore();
+}
+
+/* type layouts. A number card, a stack of lines, a mono stamp and the span. */
+function fitText(str, maxWidth, family, weight, size, floor) {
+  let s = size;
+  while (s > (floor || 18)) {
+    ctx.save();
+    ctx.font = (weight || 400) + " " + s + "px " + family;
+    const w = ctx.measureText(String(str)).width;
+    ctx.restore();
+    if (w <= maxWidth) return s;
+    s -= 2;
+  }
+  return s;
+}
+
+function storyType(spec, el, span, dark) {
+  if (!spec) return;
+  const q = clamp01((el - (spec.in === undefined ? 0.15 : spec.in)) / 0.5);
+  if (q <= 0) return;
+  const e = sEaseOutBack(Math.min(1, q));
+  const pos = spec.at || [540, 420];
+  const s = spec.s === undefined ? 1 : spec.s;
+  ctx.save();
+  ctx.globalAlpha = clamp01(q * 2.2);
+
+  if (spec.card === "number") {
+    at(pos[0], pos[1], spec.rot === undefined ? -2 : spec.rot, s * (0.82 + 0.18 * e), () => {
+      offset(20, 20, () => {
+        sRect(-232, -146, 464, 292, 42, S.paper, S.outline, 10);
+        sRect(-232, 34, 464, 6, 0, S.ruleDark);
+        sText(String(spec.value), 0, 18, {
+          size: fitText(spec.value, 410, FONT_DISPLAY, 400, spec.size || 150, 60),
+          font: FONT_DISPLAY, fill: S.ink, align: "center", spacing: -4,
+        });
+        sText(String(spec.sub || ""), 0, 106, {
+          size: fitText(spec.sub || "", 336, FONT_LABEL, 800, 30, 16),
+          weight: 800, fill: S.greyDark, align: "center", spacing: 1.5,
+        });
+      });
+    });
+  } else if (spec.card === "lines") {
+    const rows = spec.rows || [];
+    const size = spec.size || 84;
+    const lead = spec.lead || Math.round(size * 1.24);
+    const top = pos[1] - ((rows.length - 1) * lead) / 2;
+    const ink = spec.fill || (dark ? S.paper : S.ink);
+    rows.forEach((row, i) => {
+      const r = clamp01((el - (spec.in === undefined ? 0.2 : spec.in) - i * (spec.stagger === undefined ? 0.22 : spec.stagger)) / 0.42);
+      if (r <= 0) return;
+      ctx.save();
+      ctx.globalAlpha = clamp01(r * 2.2) * ctx.globalAlpha;
+      at(pos[0], top + i * lead + (1 - easeOut(r)) * 34, 0, s, () => {
+        sText(String(row), 0, 0, {
+          size: fitText(row, 960, FONT_DISPLAY, 400, size, 28),
+          font: FONT_DISPLAY, fill: ink, align: spec.align || "center", spacing: 0,
+        });
+      });
+      ctx.restore();
+    });
+    if (spec.kicker) {
+      sText(String(spec.kicker), pos[0], top - size * 0.95, {
+        size: 30, weight: 800, fill: dark ? S.greyLight : S.greyDark, align: spec.align || "center", spacing: 5,
+      });
+    }
+  } else if (spec.card === "mono") {
+    at(pos[0], pos[1], 0, s, () => {
+      offset(12, 12, () => {
+        sRect(-168, -54, 336, 108, 24, S.outline);
+        sText(String(spec.value), 0, 18, { size: 58, weight: 700, font: FONT_MONO, fill: S.paper, align: "center", spacing: 1 });
+      });
+      if (spec.sub) {
+        sText(String(spec.sub), 0, 96, {
+          size: fitText(spec.sub, 520, FONT_LABEL, 800, 28, 16),
+          weight: 800, fill: dark ? S.paper : S.ink, align: "center", spacing: 4,
+        });
+      }
+    });
+  } else if (spec.card === "span") {
+    const p = clamp01((el - (spec.in === undefined ? 0.4 : spec.in)) / (spec.dur || 2.2));
+    at(pos[0], pos[1], 0, s, () => sSpan(0, 0, spec.w || 760, p, spec.from, spec.to, spec.note));
+  }
+  ctx.restore();
+}
+
+function shotScene(shot, p, t) {
+  const sc = shot.scene || {};
+  const el = t - shot.start;
+  const span = Math.max(0.1, shot.end - shot.start);
+  const bg = BACKGROUNDS[sc.bg] || bgPlain;
+  bg(sc, p, el, t);
+
+  const figs = storyFigures(sc).map((f) => figureState(f, el, span));
+  const props = sc.props || [];
+  props.forEach((q) => { if (q.z === "back") drawProp(q, figs, el); });
+  if (sc.bg !== "car") {
+    /* a figure stands on something: the soft contact under the feet is what stops
+       a flat drawing reading as a sticker */
+    figs.forEach((f) => sContact(f.x, f.y + 176 * f.s, 150 * f.s, 34 * f.s, 0.16));
+  }
+  figs.forEach((f) => sCharacter(f));
+  props.forEach((q) => { if (q.z !== "back") drawProp(q, figs, el); });
+  if (sc.fog) {
+    /* the windscreen fogging over while he sits there */
+    const f = clamp01(sc.fog * (0.35 + 0.65 * clamp01(el / Math.max(1, span * 0.8))));
+    ctx.save();
+    ctx.globalAlpha = 0.55 * f;
+    ctx.fillStyle = "#DCE7EC";
+    ctx.fillRect(60, 120, 960, 660);
+    ctx.restore();
+  }
+  const dark = !!DARK_BG[sc.bg];
+  const cards = Array.isArray(sc.type) ? sc.type : (sc.type ? [sc.type] : []);
+  cards.forEach((card) => storyType(card, el, span, dark));
+
+  if (sc.grade !== false) {
+    const g = sc.grade || ["#22465C", 0.05];
+    sGrade(g[0], g[1]);
+  }
+  if (sc.vig !== false) sVignette(sc.vig === undefined ? 0.1 : sc.vig);
+  if (sc.chip) sChip(sc.chip);
+}
+
+/* the story caption: the narration, on a plate, legible on light and on night */
+function drawStoryCaption(t) {
+  const line = DATA.lines.find((l) => t >= l.start && t < l.end);
+  if (!line) return;
+  const cue = cueFor(line, t);
+  if (!cue) return;
+  const opts = { size: 42, weight: 800, family: FONT_LABEL, tracking: 0, maxWidth: 880, maxLines: 2 };
+  let rows = wrap(cue.text.toUpperCase(), 880, opts);
+  let size = 42;
+  if (rows.length > 2) {
+    size = 34;
+    rows = wrap(cue.text.toUpperCase(), 880, Object.assign({}, opts, { size: 34 }));
+  }
+  const lead = Math.round(size * 1.3);
+  const top = 1672 - (rows.length - 1) * lead;
+  let widest = 0;
+  rows.forEach((row) => {
+    ctx.save();
+    ctx.font = "800 " + size + "px " + FONT_LABEL;
+    widest = Math.max(widest, ctx.measureText(row).width);
+    ctx.restore();
+  });
+  const padX = 34, padY = 22;
+  const boxW = Math.min(960, widest + padX * 2);
+  const boxH = rows.length * lead + padY * 2 - (lead - size);
+  ctx.save();
+  ctx.globalAlpha = 0.92;
+  sRect(540 - boxW / 2 + 12, top - size - padY + 12, boxW, boxH, 18, S.outline);
+  ctx.globalAlpha = 1;
+  sRect(540 - boxW / 2, top - size - padY, boxW, boxH, 18, S.ink);
+  ctx.restore();
+  rows.forEach((row, i) => {
+    sText(row, 540, top + i * lead, { size: size, weight: 800, font: FONT_LABEL, fill: S.paper, align: "center" });
+  });
+}
+/* ==== STORY LANE END ==== */
 /* ---------- transitions, the shot layer, and the frame ----------
 
    A shot is drawn by drawShotContent: the environment at parallax depth, then
@@ -1801,10 +3294,14 @@ function drawShotContent(shot, t) {
 
   if (shot.env) drawEnvironment(shot, p, t, cam);
 
+  /* A story beat draws its own label inside the picture, so the documentary
+     kicker is not drawn over it. */
+  const storyShot = shot.kind === "scene";
+
   /* With a camera rig the kicker is furniture and stays where it is: a rack that
      magnifies the evidence must not drag the label up into the HUD. A shot with
      no rig keeps the original behaviour, where the label drifts with the content. */
-  const labelOutside = !!shot.camera;
+  const labelOutside = !!shot.camera && !storyShot;
   if (labelOutside) drawShotLabel(shot, p);
 
   // The content drifts; the chrome does not.
@@ -1907,7 +3404,34 @@ function drawFrame(t) {
   ctx.restore();
 }
 
-window.seekTo = function (t) { drawFrame(Number(t) || 0); };
+/* The story lane has its own chrome: no HUD, no grain, no dark vignette. The
+   picture carries its own grade, and the narration sits on a plate so it reads
+   on a light frame and on a night one. */
+function drawFrameStory(t) {
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = S.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const index = shotIndexAt(t);
+  const shot = DATA.shots[index];
+  if (shot) {
+    const prev = index > 0 ? DATA.shots[index - 1] : null;
+    const tr = transitionFor(shot, t);
+    if (tr) drawTransition(prev, shot, t, tr);
+    else drawShotContent(shot, t);
+  }
+
+  drawStoryCaption(t);
+  ctx.restore();
+}
+
+const STORY_CHROME = DATA.chrome === "story";
+const drawAnyFrame = STORY_CHROME ? drawFrameStory : drawFrame;
+
+window.seekTo = function (t) { drawAnyFrame(Number(t) || 0); };
 window.DUR = DATA.duration;
 window.EXPLAINER_META = {
   id: DATA.slug,
@@ -1919,8 +3443,36 @@ window.EXPLAINER_META = {
   events: [],
 };
 
-drawFrame(0);
-window.READY = true;
+/* The bundled typefaces are part of the look: Archivo Black for a figure, Inter
+   for a label, Space Mono for a stamp. They are loaded before the first frame so
+   a still and a film never disagree about the type. */
+const STORY_FONTS = [
+  ["Archivo Black", "ArchivoBlack-400.woff2", { weight: "400" }],
+  ["Inter", "Inter-700.woff2", { weight: "700" }],
+  ["Inter", "Inter-800.woff2", { weight: "800" }],
+  ["Space Mono", "SpaceMono-700.woff2", { weight: "700" }],
+];
+
+function loadStoryFonts() {
+  if (typeof FontFace === "undefined" || !document.fonts) return Promise.resolve();
+  const base = DATA.fonts || "fonts/";
+  const jobs = STORY_FONTS.map((spec) => {
+    try {
+      const face = new FontFace(spec[0], 'url("' + base + spec[1] + '")', spec[2]);
+      return face.load().then((loaded) => document.fonts.add(loaded)).catch(() => null);
+    } catch (error) {
+      return Promise.resolve(null);
+    }
+  });
+  return Promise.all(jobs).then(() => document.fonts.ready).catch(() => null);
+}
+
+if (STORY_CHROME) {
+  loadStoryFonts().then(() => { drawAnyFrame(0); window.READY = true; });
+} else {
+  drawAnyFrame(0);
+  window.READY = true;
+}
 </script>
 </body>
 </html>

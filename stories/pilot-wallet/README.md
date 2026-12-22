@@ -67,6 +67,17 @@ a five-minute film is roughly five times the frame count of the sixty-second
 episodes, so the render cost per film is the real question for this lane, not the
 writing.
 
+## Part one in the look
+
+`ep101` is rebuilt in the story look: every shot is `kind: scene`, with a
+background, a pose, props and a card, and the narration sits on a plate at the
+bottom because the film is watched with the sound off. Its beat table is
+[rebuild_shots.py](rebuild_shots.py): change the picture there and re-run it, and
+the times come out of `script.md` again.
+
+`ep102` and `ep103` are still written in the old type-on-black kinds. They render;
+they do not look like part one yet.
+
 ## The rule for this folder
 
 The root README's rule, that every episode is about a signal somebody actually
