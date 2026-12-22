@@ -601,16 +601,16 @@ const SCENES = {
   /* 2 · eighty notes, counted. 01:12.6 */
   2: () => grid() + floor(1210, 540, 580) +
     note(150, 700, -17, 1.05) + note(940, 640, 15, 1.0) + note(900, 960, -9, 0.86) + note(190, 990, 11, 0.82) +
-    character({
-      x: 540, y: 1300, s: 0.96, rot: 0,
-      armL: [[-60, -186], [-112, -250], [-82, -332]],
-      armR: [[60, -186], [120, -246], [156, -320]],
-      legL: [[-30, -8], [-56, 86], [-64, 178]],
-      legR: [[30, -8], [56, 86], [64, 178]],
-      faceKind: "smile", look: 0, blush: 0.6,
-    }) +
     contact(540, 1614, 420, 54, 0.2) +
     moneyStack(540, 1610, 700, 380, 12) +
+    character({
+      x: 540, y: 1168, s: 0.95, rot: 0,
+      armL: [[-60, -186], [-112, -250], [-82, -332]],
+      armR: [[60, -186], [120, -246], [156, -320]],
+      legL: [[-30, -8], [-104, 58], [-108, 168]],
+      legR: [[30, -8], [104, 58], [108, 168]],
+      faceKind: "smile", look: 0, blush: 0.6,
+    }) +
     numberCard("80", "NOTES · £50 EACH", 540, 372, 1, -2) +
     grade("#22465C", 0.04) +
     chip("01:12") + vignette(0.08),
@@ -749,10 +749,10 @@ function scene2m(t) {
 
   /* one forward action: the arms come up and stay up */
   const raise = easeInOut(clamp01((t - 0.8) / 1.5));
-  const armA = [[-58, -190], [-96, -104], [-92, -8]];
-  const armB = [[-58, -190], [-108, -252], [-78, -334]];
-  const armC = [[58, -190], [96, -104], [92, -8]];
-  const armD = [[58, -190], [118, -248], [152, -322]];
+  const armA = [[-60, -186], [-96, -110], [-96, -14]];
+  const armB = [[-60, -186], [-112, -250], [-82, -332]];
+  const armC = [[60, -186], [96, -110], [96, -14]];
+  const armD = [[60, -186], [120, -246], [156, -320]];
   const lerpPts = (A, B, p) => A.map((q, i) => [lerp(q[0], B[i][0], p), lerp(q[1], B[i][1], p)]);
 
   const bob = 4 * Math.sin(t * 1.9) * raise;
@@ -788,15 +788,15 @@ function scene2m(t) {
   const inner = grid(6 * push) + floor(1180 + camY, 540, 560) +
     contact(540, 1614 + camY, 420, 54, 0.2) +
     noteSvg +
+    moneyStack(540, stackY, 700, 380, 12) +
     character({
-      x: 540, y: 1272 + bob, s: 0.95, rot: 0,
+      x: 540, y: 1168 + bob, s: 0.95, rot: 0,
       armL: lerpPts(armA, armB, raise),
       armR: lerpPts(armC, armD, raise),
-      legL: [[-30, -8], [-64, 90], [-70, 180]],
-      legR: [[30, -8], [58, 94], [66, 184]],
+      legL: [[-30, -8], [-104, 58], [-108, 168]],
+      legR: [[30, -8], [104, 58], [108, 168]],
       faceKind, look: 0, blush: 0.6 * raise, blink,
     }) +
-    moneyStack(540, stackY, 700, 380, 12) +
     card + sparkSvg;
 
   const secs = 72 + Math.floor(t);
