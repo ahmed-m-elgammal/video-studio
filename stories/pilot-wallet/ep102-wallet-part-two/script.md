@@ -66,19 +66,19 @@ Then he wrote three pages of his own.
 
 ## L16 · 01:38.4
 
-Two hundred and forty people worked that shift. Not one of them gave a statement for him.
-
-## L17 · 01:46.2
-
 The wallet. The puddle. The hotel. The call at twenty-two fifty. The man at the gate. The eighty notes.
 
-## L18 · 01:54.5
+## L17 · 01:46.7
 
 He named the room, two hundred and fourteen. He named the ticket, four four seven one.
 
-## L19 · 02:01.6
+## L18 · 01:53.8
 
 He posted it on the Friday. The appeal had to be in within five working days.
+
+## L19 · 02:00.9
+
+Two hundred and forty people worked that shift. Not one of them gave a statement for him.
 
 ## L20 · 02:08.7
 

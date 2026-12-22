@@ -1,38 +1,11 @@
 # ep102 · the wallet, part two: shot list.
 #
-# The film is the company's document, and every graphic is built out of it: the
-# letter as a card, the door log as a figure, the allegations as rows. The one
-# sentence the film runs on, "no property was recovered", is given as a display
-# line, because by then it is the whole argument.
-#
-# The zero is the part's other number: two hundred and forty people worked that
-# shift and not one of them gave a statement for him.
-#
-# Fiction, so no frame claims a source. The look is being replaced: see
-# ../style/README.md.
+# One shot per narration line, cut to the voice, as every episode in this repo is.
 
 - id: s01
-  kind: card
+  kind: title
   start: 0.0
   end: 5.5
-  label: THE LETTER
-  title: GROSS MISCONDUCT
-  authors: KESTREL DISTRIBUTION
-  venue: TWO PAGES
-  date: THURSDAY
-  stamp: DISMISSED
-  paper: true
-  type:
-    enter: rise
-    label_enter: track
-  camera:
-    move: push
-    amount: 0.03
-
-- id: s02
-  kind: title
-  start: 5.5
-  end: 9.7
   label: THE COMPANY'S ACCOUNT
   display: TWO PAGES
   sub: Of one night, written two days later
@@ -50,10 +23,10 @@
     amount: 0.03
     parallax: 0.3
 
-- id: s03
+- id: s02
   kind: lines
-  start: 9.7
-  end: 18.4
+  start: 5.5
+  end: 9.7
   label: FRIDAY MORNING
   rows:
     - COURIER, BEFORE SEVEN
@@ -65,10 +38,10 @@
     move: drift
     amount: 0.012
 
-- id: s04
+- id: s03
   kind: stat
-  start: 18.4
-  end: 27.5
+  start: 9.7
+  end: 18.4
   label: THE LETTER
   value: 2
   caption: PAGES OF A4, ONE SIDE
@@ -79,10 +52,10 @@
   camera:
     move: hold
 
-- id: s05
+- id: s04
   kind: stat
-  start: 27.5
-  end: 35.8
+  start: 18.4
+  end: 27.5
   label: THE DOOR LOG
   value: 1298
   caption: THE CASH OFFICE DOOR
@@ -94,10 +67,10 @@
     move: push
     amount: 0.02
 
-- id: s06
+- id: s05
   kind: figure
-  start: 35.8
-  end: 44.1
+  start: 27.5
+  end: 35.8
   label: FAR END OF THE YARD
   scene: dark
   pose: standing
@@ -109,17 +82,17 @@
     amount: 0.018
     parallax: 0.3
 
-- id: s07
+- id: s06
   kind: still
-  start: 44.1
-  end: 49.9
+  start: 35.8
+  end: 44.1
   label: NOT EXPLAINED
   text: The report does not say how it got out of the locker.
 
-- id: s08
+- id: s07
   kind: lines
-  start: 49.9
-  end: 57.0
+  start: 44.1
+  end: 49.9
   label: HE HAD NEVER BEEN IN THERE
   rows:
     - NEVER INSIDE THE CASH OFFICE
@@ -131,10 +104,10 @@
     move: drift
     amount: 0.012
 
-- id: s09
+- id: s08
   kind: stat
-  start: 57.0
-  end: 65.7
+  start: 49.9
+  end: 57.0
   label: THE STATEMENT SAYS
   value: 1300
   caption: A SUPERVISOR SAW HIM NEAR THE DOOR
@@ -142,10 +115,10 @@
   camera:
     move: hold
 
-- id: s10
+- id: s09
   kind: card
-  start: 65.7
-  end: 71.5
+  start: 57.0
+  end: 65.7
   label: THE STATEMENT
   title: FOUR SENTENCES
   authors: SITE SUPERVISOR
@@ -160,10 +133,10 @@
     amount: 0.02
     parallax: 0.25
 
-- id: s11
+- id: s10
   kind: lines
-  start: 71.5
-  end: 77.8
+  start: 65.7
+  end: 71.5
   label: THE THIRD ALLEGATION
   rows:
     - REMOVAL OF CASH
@@ -175,24 +148,24 @@
     move: drift
     amount: 0.012
 
+- id: s11
+  kind: still
+  start: 71.5
+  end: 77.8
+  label: THE PHRASE
+  text: Not yet established.
+
 - id: s12
   kind: still
   start: 77.8
   end: 82.5
-  label: THE PHRASE
-  text: Not yet established.
-
-- id: s13
-  kind: still
-  start: 82.5
-  end: 88.3
   label: AND NOWHERE
   text: Does it say how much money was missing.
 
-- id: s14
+- id: s13
   kind: figure
-  start: 88.3
-  end: 94.2
+  start: 82.5
+  end: 88.3
   label: SIX IN THE MORNING
   scene: dark
   pose: seated
@@ -203,52 +176,19 @@
     move: drift
     amount: 0.014
 
-- id: s15
+- id: s14
   kind: stat
-  start: 94.2
-  end: 98.1
+  start: 88.3
+  end: 94.2
   label: HE WROTE
   value: 3
   caption: PAGES OF HIS OWN
   resolve: true
 
-- kind: stat
-  label: STATEMENTS FOR HIM
-  value: "0"
-  caption: OUT OF TWO HUNDRED AND FORTY PEOPLE
-  resolve: true
-  camera:
-    move: hold
-  id: s16
-  start: 98.1
-  end: 105.9
-
-- kind: stat
-  label: STATEMENTS FOR HIM
-  value: "0"
-  caption: OUT OF TWO HUNDRED AND FORTY PEOPLE
-  resolve: true
-  camera:
-    move: hold
-  id: s17
-  start: 105.9
-  end: 114.2
-
-- kind: stat
-  label: STATEMENTS FOR HIM
-  value: "0"
-  caption: OUT OF TWO HUNDRED AND FORTY PEOPLE
-  resolve: true
-  camera:
-    move: hold
-  id: s18
-  start: 114.2
-  end: 121.3
-
-- id: s19
+- id: s15
   kind: lines
-  start: 121.3
-  end: 128.4
+  start: 94.2
+  end: 98.1
   label: WHAT HE PUT IN IT
   rows:
     - THE WALLET
@@ -262,19 +202,19 @@
     move: drift
     amount: 0.012
 
-- id: s20
+- id: s16
   kind: stat
-  start: 128.4
-  end: 135.8
+  start: 98.1
+  end: 106.4
   label: HE NAMED
   value: 214
   caption: THE ROOM · AND THE TICKET, 4471
   resolve: true
 
-- id: s21
+- id: s17
   kind: timeline
-  start: 135.8
-  end: 144.1
+  start: 106.4
+  end: 113.5
   label: FIVE WORKING DAYS
   ticks: 5
   from_label: FRIDAY
@@ -284,17 +224,24 @@
   camera:
     move: hold
 
-- id: s22
+- id: s18
   kind: still
-  start: 144.1
-  end: 150.4
+  start: 113.5
+  end: 120.6
   label: THE EVIDENCE
   text: It arrived after the appeal, not before it.
 
-- id: s23
+- id: s19
+  kind: still
+  start: 120.6
+  end: 128.4
+  label: THE EVIDENCE
+  text: It arrived after the appeal, not before it.
+
+- id: s20
   kind: stat
-  start: 150.4
-  end: 155.4
+  start: 128.4
+  end: 135.8
   label: THE APPEAL
   value: 20
   caption: MINUTES, BY PHONE
@@ -304,10 +251,10 @@
   camera:
     move: hold
 
-- id: s24
+- id: s21
   kind: lines
-  start: 155.4
-  end: 161.2
+  start: 135.8
+  end: 144.1
   label: ONE QUESTION
   rows:
     - WHAT DID THE MAN LOOK LIKE
@@ -317,10 +264,10 @@
     move: drift
     amount: 0.012
 
-- id: s25
+- id: s22
   kind: lines
-  start: 161.2
-  end: 167.3
+  start: 144.1
+  end: 150.4
   label: TOM SAID
   rows:
     - ABOUT SEVENTY
@@ -334,33 +281,33 @@
     move: drift
     amount: 0.012
 
-- id: s26
+- id: s23
   kind: still
-  start: 167.3
-  end: 171.6
+  start: 150.4
+  end: 155.4
   label: THAT WAS THE END OF IT
   text: Thank you, the director said.
 
-- id: s27
+- id: s24
   kind: stat
-  start: 171.6
-  end: 176.6
+  start: 155.4
+  end: 161.2
   label: THE OUTCOME
   value: 11
   caption: LINES · DISMISSAL UPHELD
   resolve: true
 
-- id: s28
+- id: s25
   kind: still
-  start: 176.6
-  end: 181.2
+  start: 161.2
+  end: 167.3
   label: THE OUTCOME LETTER
   text: A reference number, and no signature.
 
-- id: s29
+- id: s26
   kind: title
-  start: 181.2
-  end: 190.7
+  start: 167.3
+  end: 171.6
   label: THE LAST LINE
   display: NO PROPERTY RECOVERED
   grow: true
@@ -378,10 +325,28 @@
     amount: 0.03
     parallax: 0.25
 
-- id: s30
+- id: s27
+  kind: still
+  start: 171.6
+  end: 176.6
+  label: THE SENTENCE
+  text: He kept coming back to it.
+
+- id: s28
+  kind: stat
+  start: 176.6
+  end: 181.2
+  label: WHAT HE DID AT THAT TIME
+  value: 1384
+  caption: IN FRONT OF A CAMERA
+  resolve: true
+  camera:
+    move: hold
+
+- id: s29
   kind: figure
-  start: 190.7
-  end: 197.0
+  start: 181.2
+  end: 190.7
   label: IN THE KITCHEN, ONCE
   scene: dark
   pose: seated
@@ -392,10 +357,10 @@
     move: drift
     amount: 0.012
 
-- id: s31
+- id: s30
   kind: stat
-  start: 197.0
-  end: 203.3
+  start: 190.7
+  end: 197.0
   label: THE FOOTAGE
   value: 14
   caption: DAYS OF RETENTION
@@ -405,10 +370,10 @@
   camera:
     move: hold
 
-- id: s32
+- id: s31
   kind: lines
-  start: 203.3
-  end: 208.0
+  start: 197.0
+  end: 203.3
   label: THE HOTEL
   rows:
     - THE HOTEL
@@ -420,10 +385,10 @@
     move: drift
     amount: 0.012
 
-- id: s33
+- id: s32
   kind: lines
-  start: 208.0
-  end: 213.1
+  start: 203.3
+  end: 208.0
   label: THE POLICE
   rows:
     - THE POLICE
@@ -435,17 +400,17 @@
     move: drift
     amount: 0.012
 
-- id: s34
+- id: s33
   kind: still
-  start: 213.1
-  end: 220.6
+  start: 208.0
+  end: 213.1
   label: NOBODY HAD ASKED
   text: Six years, and he was not in a union.
 
-- id: s35
+- id: s34
   kind: card
-  start: 220.6
-  end: 227.7
+  start: 213.1
+  end: 220.6
   label: THE SOLICITOR
   title: ABOVE A CARPET SHOP
   authors: CONVEYANCING
@@ -460,19 +425,19 @@
     amount: 0.02
     parallax: 0.25
 
-- id: s36
+- id: s35
   kind: stat
-  start: 227.7
-  end: 232.9
+  start: 220.6
+  end: 227.7
   label: HE READ IT
   value: 4
   caption: MINUTES, THEN PUT IT DOWN
   resolve: true
 
-- id: s37
+- id: s36
   kind: lines
-  start: 232.9
-  end: 240.2
+  start: 227.7
+  end: 232.9
   label: THE SOLICITOR SAID
   rows:
     - NOT ACCUSED OF TAKING MONEY
@@ -484,17 +449,17 @@
     move: drift
     amount: 0.012
 
-- id: s38
+- id: s37
   kind: still
-  start: 240.2
-  end: 244.5
+  start: 232.9
+  end: 240.2
   label: A DIFFERENT THING
   text: And harder to answer.
 
-- id: s39
+- id: s38
   kind: figure
-  start: 244.5
-  end: 251.6
+  start: 240.2
+  end: 244.5
   label: THE GATE, 23:04
   scene: dark
   pose: standing
@@ -506,37 +471,47 @@
     amount: 0.02
     parallax: 0.3
 
-- id: s40
+- id: s39
   kind: still
-  start: 251.6
-  end: 258.2
+  start: 244.5
+  end: 251.6
   label: THE SECOND PAGE
   text: He turned the letter over.
 
-- id: s41
+- id: s40
   kind: title
-  start: 258.2
-  end: 261.0
+  start: 251.6
+  end: 258.2
   label: AT THE BOTTOM OF IT
   display: A NAME
   grow: true
   type:
     enter: mask
 
-- id: s42
-  kind: finale
+- kind: still
+  label: THE BOTTOM OF THE PAGE
+  text: There was a name.
+  camera:
+    move: push
+    amount: 0.03
+  id: s41
+  start: 258.2
+  end: 261.0
+
+- kind: card
+  label: THE SIGNATURE
+  title: G. ASHWORTH
+  authors: DIRECTOR
+  venue: KESTREL DISTRIBUTION
+  date: 
+  stamp: 
+  paper: true
+  type:
+    enter: rise
+  camera:
+    move: push
+    amount: 0.025
+    parallax: 0.25
+  id: s42
   start: 261.0
   end: 270.0
-  rows:
-    - G. ASHWORTH
-    - DIRECTOR
-  note: ep102 · part two of three
-  type:
-    enter: settle
-    stagger: 0.24
-  transition:
-    in: veil
-    dur: 0.5
-  camera:
-    move: pull
-    amount: 0.02

@@ -14,4 +14,4 @@ one sentence the company's own record ends on.
 State: script and shot list written, source gate passing, shot coverage checked,
 frames rendered and looked at. No full render and no upload.
 
-Short: 02:56.6 to 03:32.6. See `../shorts.md`.
+Short: 02:47.3 to 03:23.3, shots s26 to s31. See `../shorts.md`.

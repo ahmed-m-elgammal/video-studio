@@ -1,520 +1,477 @@
-# ep101 · the wallet, part one: shot list.
-#
-# One shot per narration line, cut to the voice, as every episode in this repo is.
-# The film opens on the number rather than on a title card: the figure 4,000
-# resolving, because the first three seconds have to be moving and the number is
-# the promise the rest of the film pays off. The wallet's contents follow as a
-# list, because that is the question the second line asks.
-#
-# The name is planted in the first minute, on the door Tom has walked past for six
-# years, so that the signature in part two is recognition and not news.
-#
-# The counting is the spine of the picture: eighty cells fill twice, once in the
-# car and once in the rain, and the second time it is the man doing it.
-#
-# Fiction, so no frame claims a source. The visual grammar is the studio's, and it
-# is being replaced: see ../style/README.md.
-
-- id: s01
-  kind: stat
-  start: 0.0
+- camera:
+    amount: 0.03
+    move: push
   end: 9.3
-  label: FOUND IN THE RAIN
-  value: £4,000
-  caption: UNDER A TRANSIT VAN, 21:40
-  resolve: true
-  camera:
-    move: hold
-
-- id: s02
+  id: s01
   kind: lines
-  start: 9.3
-  end: 13.5
-  label: FOUR THINGS
+  label: HE GAVE IT BACK
   rows:
-    - EIGHTY NOTES
-    - A KEY CARD
-    - A TICKET
-    - A PHOTOGRAPH
+  - TWO HOURS LATER HE WAS FIRED
+  - EIGHTY NOTES · A KEY CARD · A TICKET · A PHOTOGRAPH
+  start: 0.0
   type:
     enter: rise
     stagger: 0.16
-  camera:
+- camera:
+    amount: 0.045
     move: push
-    amount: 0.03
-
-- id: s03
-  kind: title
-  start: 13.5
-  end: 20.9
-  label: TUESDAY, 3 FEBRUARY
+    parallax: 0.3
   display: TRAFFORD PARK
-  sub: Nine forty at night. Rain since four.
+  end: 13.5
+  env:
+    horizon:
+      alpha: 0.12
+      y: 0.73
+    light:
+      r: 0.8
+      strength: 0.09
+      x: 0.5
+      y: 0.38
   grow: true
+  id: s02
+  kind: title
+  label: TUESDAY, 3 FEBRUARY
+  start: 9.3
+  sub: Nine forty at night. Rain since four.
   type:
     enter: mask
     label_enter: track
-  env:
-    light:
-      x: 0.5
-      y: 0.38
-      r: 0.8
-      strength: 0.09
-    horizon:
-      y: 0.73
-      alpha: 0.12
-  camera:
-    move: push
-    amount: 0.045
-    parallax: 0.3
-
-- id: s04
-  kind: figure
-  start: 20.9
-  end: 29.2
-  label: SIX YEARS, LATE SHIFT
-  scene: dark
-  pose: standing
-  x: 0.42
-  height: 430
-  ground: 1400
-  camera:
-    move: drift
+- camera:
     amount: 0.02
+    move: drift
     parallax: 0.3
-
-- id: s05
-  kind: stat
-  start: 29.2
-  end: 36.3
-  label: ON THE LATE SHIFT
-  value: 240
-  caption: PEOPLE ON THAT SHIFT
-  bar:
-    value: 0.12
+  end: 20.9
+  ground: 1400
+  height: 430
+  id: s03
+  kind: figure
+  label: SIX YEARS, LATE SHIFT
+  pose: standing
+  scene: dark
+  start: 13.5
+  x: 0.42
+- bar:
     note: About thirty of them he knew by name
-  resolve: true
+    value: 0.12
   camera:
     move: hold
-
-- kind: lines
+  caption: PEOPLE ON THAT SHIFT
+  end: 29.2
+  id: s04
+  kind: stat
+  label: ON THE LATE SHIFT
+  resolve: true
+  start: 20.9
+  value: 240
+- camera:
+    amount: 0.014
+    move: drift
+  end: 36.3
+  id: s05
+  kind: lines
+  label: HE KNEW THE YARD
+  rows:
+  - WHICH LIGHTS WERE OUT
+  - WHICH GATE THE WIND CAME THROUGH
+  start: 29.2
+  type:
+    enter: rise
+    stagger: 0.2
+- camera:
+    amount: 0.014
+    move: drift
+  end: 45.0
+  id: s06
+  kind: lines
   label: THE YARD HAD RULES
   rows:
-    - EVERY GATE HAD A BADGE READER
-    - EVERY MINUTE LOGGED
+  - EVERY GATE HAD A BADGE READER
+  - EVERY MINUTE LOGGED
+  start: 36.3
   type:
     enter: rise
     stagger: 0.18
+- authors: DIRECTOR
   camera:
-    move: drift
-    amount: 0.014
-  id: s06
-  start: 36.3
-  end: 45.0
-
-- kind: card
-  label: THE CASH OFFICE DOOR
-  title: G. ASHWORTH
-  authors: DIRECTOR
-  venue: KESTREL DISTRIBUTION
-  date: SIX YEARS
-  stamp: 
-  paper: true
-  type:
-    enter: rise
-  camera:
-    move: push
     amount: 0.025
+    move: push
     parallax: 0.25
+  date: SIX YEARS
+  end: 56.4
   id: s07
+  kind: card
+  label: THE CASH OFFICE DOOR
+  paper: true
+  stamp: null
   start: 45.0
-  end: 54.4
-
-- kind: card
-  label: THE CASH OFFICE DOOR
   title: G. ASHWORTH
-  authors: DIRECTOR
-  venue: KESTREL DISTRIBUTION
-  date: SIX YEARS
-  stamp: None
-  paper: true
   type:
     enter: rise
-  camera:
-    move: push
-    amount: 0.025
-    parallax: 0.25
-  id: s08
-  start: 54.4
-  end: 63.9
-
-- kind: card
-  label: THE CASH OFFICE DOOR
-  title: G. ASHWORTH
-  authors: DIRECTOR
   venue: KESTREL DISTRIBUTION
-  date: SIX YEARS
-  stamp: None
-  paper: true
-  type:
-    enter: rise
-  camera:
-    move: push
-    amount: 0.025
-    parallax: 0.25
-  id: s09
-  start: 63.9
-  end: 71.4
-
-- id: s10
-  kind: figure
-  start: 71.4
-  end: 75.6
-  label: ON HIS BREAK
-  scene: dark
-  pose: standing
-  x: 0.3
-  height: 450
-  ground: 1420
-  camera:
-    move: drift
-    amount: 0.018
-    parallax: 0.35
-
-- id: s11
-  kind: still
-  start: 75.6
-  end: 81.0
-  label: IN THE PUDDLE
-  text: Brown leather, worn pale at the fold.
-  camera:
-    move: push
+- camera:
     amount: 0.03
-
-- id: s12
+    move: push
+  end: 65.9
+  id: s08
   kind: still
-  start: 81.0
-  end: 83.6
+  label: IN THE PUDDLE
+  start: 56.4
+  text: Brown leather, worn pale at the fold.
+- end: 73.4
+  id: s09
+  kind: still
   label: THE WEIGHT
+  start: 65.9
   text: He picked it up and it was heavy.
-
-- id: s13
+- camera:
+    amount: 0.025
+    move: push
+  caption: ALL FIFTY-POUND NOTES
+  end: 77.6
+  id: s10
   kind: progress
-  start: 83.6
-  end: 90.3
   label: COUNTED IN THE CAR
   segments: 80
-  caption: ALL FIFTY-POUND NOTES
-  camera:
-    move: push
-    amount: 0.025
-
-- id: s14
+  start: 73.4
+- end: 83.0
+  id: s11
   kind: stat
-  start: 90.3
-  end: 100.2
   label: IN HIS HANDS
-  value: £4,000
   resolve: true
-
-- id: s15
-  kind: stat
-  start: 100.2
-  end: 105.2
-  label: COUNTED TWICE
-  value: ×2
+  start: 77.6
+  value: £4,000
+- camera:
+    move: hold
   caption: DOOR SHUT, ENGINE OFF
-  camera:
-    move: hold
-
-- id: s16
+  end: 85.6
+  id: s12
   kind: stat
-  start: 105.2
-  end: 113.5
-  label: THE CLUTCH
-  value: £900
-  caption: THE GARAGE'S NUMBER
-  bar:
-    value: 0.22
+  label: COUNTED TWICE
+  start: 83.0
+  value: ×2
+- bar:
     note: The quote was in the glovebox
+    value: 0.22
   camera:
-    move: drift
     amount: 0.012
-
-- id: s17
-  kind: figure
-  start: 113.5
-  end: 127.4
-  label: HE SAT THERE
-  scene: dark
-  pose: seated
-  x: 0.48
-  height: 430
-  ground: 1400
-  camera:
+    move: drift
+  caption: THE GARAGE'S NUMBER
+  end: 92.3
+  id: s13
+  kind: stat
+  label: THE CLUTCH
+  start: 85.6
+  value: £900
+- camera:
     move: hold
-
-- id: s18
+  end: 102.2
+  ground: 1400
+  height: 430
+  id: s14
+  kind: figure
+  label: HE SAT THERE
+  pose: seated
+  scene: dark
+  start: 92.3
+  x: 0.48
+- camera:
+    amount: 0.014
+    move: drift
+  end: 107.2
+  id: s15
   kind: lines
-  start: 127.4
-  end: 136.8
   label: WHAT WAS NOT IN IT
   rows:
-    - NO DRIVING LICENCE
-    - NO BANK CARD
-    - NO NAME
+  - NO DRIVING LICENCE
+  - NO BANK CARD
+  - NO NAME
+  start: 102.2
   type:
     enter: rise
     stagger: 0.18
+- authors: THE MIDLAND
   camera:
-    move: drift
-    amount: 0.014
-
-- id: s19
-  kind: card
-  start: 136.8
-  end: 145.5
-  label: IN THE WALLET
-  title: ROOM 214
-  authors: THE MIDLAND
-  venue: HOTEL KEY CARD
+    amount: 0.025
+    move: push
+    parallax: 0.25
   date: 3 FEBRUARY
-  stamp: 214
+  end: 115.5
+  id: s16
+  kind: card
+  label: IN THE WALLET
   paper: true
+  stamp: 214
+  start: 107.2
+  title: ROOM 214
   type:
     enter: rise
-  camera:
-    move: push
-    amount: 0.025
-    parallax: 0.25
-
-- id: s20
-  kind: stat
-  start: 145.5
-  end: 152.6
-  label: THE DRY-CLEANING TICKET
-  value: 4471
-  caption: ALDERLEY EDGE, FIFTEEN MILES AWAY
-  resolve: true
-  camera:
+  venue: HOTEL KEY CARD
+- camera:
     move: hold
-
-- id: s21
-  kind: still
-  start: 152.6
-  end: 156.0
-  label: FOLDED AT ONE CORNER
-  text: A man and a boy on a beach. The boy is holding a crab.
-  camera:
-    move: push
+  caption: ALDERLEY EDGE, FIFTEEN MILES AWAY
+  end: 129.4
+  id: s17
+  kind: stat
+  label: THE DRY-CLEANING TICKET
+  resolve: true
+  start: 115.5
+  value: 4471
+- camera:
     amount: 0.03
-
-- id: s22
+    move: push
+  end: 138.8
+  id: s18
+  kind: still
+  label: FOLDED AT ONE CORNER
+  start: 129.4
+  text: A man and a boy on a beach. The boy is holding a crab.
+- camera:
+    amount: 0.012
+    move: drift
+  end: 147.5
+  id: s19
   kind: lines
-  start: 156.0
-  end: 165.1
   label: HE LOOKED AT IT
   rows:
-    - LONGER THAN HE NEEDED TO
-    - THEN HE PUT IT BACK
+  - LONGER THAN HE NEEDED TO
+  - THEN HE PUT IT BACK
+  start: 138.8
   type:
     enter: rise
     stagger: 0.2
-  camera:
-    move: drift
-    amount: 0.012
-
-- id: s23
-  kind: timeline
-  start: 165.1
-  end: 175.8
-  label: 22:20 · THE HOTEL
-  ticks: 12
-  from_label: 1260
-  to_label: 00:00
-  head: true
-  camera:
+- camera:
     move: hold
-
-- id: s24
+  end: 154.6
+  from_label: 1260
+  head: true
+  id: s20
+  kind: timeline
+  label: 22:20 · THE HOTEL
+  start: 147.5
+  ticks: 12
+  to_label: 00:00
+- end: 158.0
+  id: s21
   kind: stat
-  start: 175.8
-  end: 184.5
   label: THE PHONE RANG
-  value: 1370
   resolve: true
-
-- id: s25
+  start: 154.6
+  value: 1370
+- camera:
+    amount: 0.014
+    move: drift
+  end: 167.1
+  id: s22
   kind: lines
-  start: 184.5
-  end: 194.3
   label: A MAN'S VOICE
   rows:
-    - YOU FOUND A WALLET
-    - I'LL COME TO THE GATE
-    - DON'T GIVE IT TO ANYONE ELSE
+  - YOU FOUND A WALLET
+  - I'LL COME TO THE GATE
+  - DON'T GIVE IT TO ANYONE ELSE
+  start: 158.0
   type:
     enter: rise
     stagger: 0.18
-  camera:
+- camera:
+    amount: 0.018
     move: drift
-    amount: 0.014
-
-- id: s26
-  kind: figure
-  start: 194.3
-  end: 196.1
-  label: 23:04 · THE GATE
-  scene: dark
-  pose: standing
-  x: 0.58
-  height: 470
+    parallax: 0.35
+  end: 177.8
   ground: 1440
-  camera:
-    move: hold
-
-- id: s27
+  height: 470
+  id: s23
+  kind: figure
+  label: 23:04 · THE GATE
+  pose: standing
+  scene: dark
+  start: 167.1
+  x: 0.58
+- camera:
+    amount: 0.012
+    move: drift
+  end: 186.5
+  id: s24
   kind: lines
-  start: 196.1
-  end: 202.7
   label: NO NAME GIVEN
   rows:
-    - SIXTY, MAYBE SEVENTY
-    - NO NAME GIVEN
-    - NONE ASKED FOR
+  - SIXTY, MAYBE SEVENTY
+  - NO NAME GIVEN
+  - NONE ASKED FOR
+  start: 177.8
   type:
     enter: rise
     stagger: 0.18
-  camera:
-    move: drift
-    amount: 0.012
-
-- id: s28
+- camera:
+    amount: 0.02
+    move: push
+  end: 196.3
+  id: s25
   kind: progress
-  start: 202.7
-  end: 207.7
   label: COUNTED IN THE RAIN
   segments: 80
-  camera:
-    move: push
-    amount: 0.02
-
-- id: s29
+  start: 186.5
+- end: 198.1
+  id: s26
   kind: stat
-  start: 207.7
-  end: 217.1
   label: HE SAID
+  start: 196.3
   value: EIGHTY
-
-- id: s30
-  kind: still
-  start: 217.1
-  end: 226.1
-  label: ANOTHER HOUR
-  text: He went back inside and stacked boxes.
-
-- id: s31
-  kind: timeline
-  start: 226.1
-  end: 231.6
-  label: 01:04
-  ticks: 12
-  from_label: 1380
-  to_label: 02:00
-  head: true
-  note: Two hours after the gate
-  camera:
-    move: push
-    amount: 0.02
-
-- id: s32
-  kind: card
-  start: 231.6
-  end: 237.5
-  label: THE DECISION
-  title: GROSS MISCONDUCT
-  authors: KESTREL DISTRIBUTION
-  venue: MEETING ROOM
-  date: 01:04
-  stamp: DISMISSED
-  paper: true
+- camera:
+    amount: 0.012
+    move: drift
+  end: 204.7
+  id: s27
+  kind: lines
+  label: THEN HE ASKED
+  rows:
+  - DID YOU LOOK INSIDE
+  - HOW MUCH WAS IN IT
+  - FOUR THOUSAND
+  start: 198.1
   type:
     enter: rise
-  transition:
-    in: dissolve
-    dur: 0.4
-  camera:
-    move: push
-    amount: 0.02
-    parallax: 0.25
-
-- id: s33
+    stagger: 0.18
+- camera:
+    move: hold
+  end: 209.7
+  id: s28
   kind: lines
-  start: 237.5
-  end: 245.2
+  label: AND YOUR NAME
+  rows:
+  - TOM ALDRIDGE
+  - NIGHTS · BAY FOUR
+  start: 204.7
+  type:
+    enter: rise
+    stagger: 0.2
+- camera:
+    amount: 0.02
+    move: pull
+  end: 214.4
+  ground: 1420
+  height: 440
+  id: s29
+  kind: figure
+  label: 23:06 · THE CAR LEFT
+  pose: standing
+  scene: dark
+  start: 209.7
+  x: 0.62
+- camera:
+    amount: 0.014
+    move: drift
+  end: 223.8
+  id: s30
+  kind: still
+  label: ANOTHER HOUR
+  start: 214.4
+  text: He went back inside and stacked boxes.
+- camera:
+    amount: 0.02
+    move: push
+  end: 232.8
+  from_label: 1380
+  head: true
+  id: s31
+  kind: timeline
+  label: 01:04
+  note: Two hours after the gate
+  start: 223.8
+  ticks: 12
+  to_label: 02:00
+- authors: KESTREL DISTRIBUTION
+  camera:
+    amount: 0.02
+    move: push
+    parallax: 0.25
+  date: 01:04
+  end: 238.3
+  id: s32
+  kind: card
+  label: THE DECISION
+  paper: true
+  stamp: DISMISSED
+  start: 232.8
+  title: GROSS MISCONDUCT
+  transition:
+    dur: 0.4
+    in: dissolve
+  type:
+    enter: rise
+  venue: MEETING ROOM
+- camera:
+    amount: 0.012
+    move: drift
+  end: 244.2
+  id: s33
+  kind: lines
   label: HE ASKED
   rows:
-    - WHAT HAVE I DONE
-    - THE LETTER WILL EXPLAIN
+  - WHAT HAVE I DONE
+  - THE LETTER WILL EXPLAIN
+  start: 238.3
   type:
     enter: rise
     stagger: 0.2
-  camera:
-    move: drift
-    amount: 0.012
-
-- id: s34
+- camera:
+    move: hold
+  end: 251.9
+  id: s34
   kind: lines
-  start: 245.2
-  end: 251.1
   label: HIS COAT
   rows:
-    - CAN I GET MY COAT
-    - SOMEONE WILL BRING IT OUT
+  - CAN I GET MY COAT
+  - SOMEONE WILL BRING IT OUT
+  start: 244.2
   type:
     enter: rise
     stagger: 0.2
-  camera:
-    move: hold
-
-- id: s35
-  kind: figure
-  start: 251.1
-  end: 258.2
-  label: HE DROVE HOME
-  scene: dark
-  pose: seated
-  x: 0.4
-  height: 420
-  ground: 1410
-  camera:
-    move: drift
+- camera:
     amount: 0.014
-
-- id: s36
-  kind: stat
-  start: 258.2
-  end: 261.8
-  label: THE HANDOVER
-  value: 1384
-  caption: FOUR MINUTES PAST ELEVEN
-  camera:
+    move: drift
+  end: 257.8
+  ground: 1410
+  height: 420
+  id: s35
+  kind: figure
+  label: HE DROVE HOME
+  pose: seated
+  scene: dark
+  start: 251.9
+  x: 0.4
+- camera:
     move: hold
-
-- id: s37
+  caption: FOUR MINUTES PAST ELEVEN
+  end: 264.9
+  id: s36
+  kind: stat
+  label: THE HANDOVER
+  start: 257.8
+  value: 1384
+- camera:
+    amount: 0.03
+    move: push
+  caption: AND HIS NAME
+  end: 268.5
+  id: s37
+  kind: stat
+  label: WHAT WENT BACK
+  start: 264.9
+  value: £4,000
+- camera:
+    amount: 0.02
+    move: pull
+  end: 285.0
+  id: s38
   kind: finale
-  start: 261.8
-  end: 275.0
-  rows:
-    - NOBODY ASKED
-    - NOT ONCE
   note: ep101 · part one of three
+  rows:
+  - THE MONEY WENT BACK
+  - HIS NAME WENT WITH IT
+  start: 268.5
+  transition:
+    dur: 0.5
+    in: veil
   type:
     enter: settle
     stagger: 0.22
-  transition:
-    in: veil
-    dur: 0.5
-  camera:
-    move: pull
-    amount: 0.02

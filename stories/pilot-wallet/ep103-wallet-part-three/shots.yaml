@@ -1,631 +1,531 @@
-# ep103 · the wallet, part three: shot list.
-#
-# The film is an audit, so the picture is paper: the ticket number, the Companies
-# House card, the petty cash page, the gate log, the judgment. The one image that
-# is not a document is the signature, given as a comparison of two rows, because
-# that is the reveal: one hand on the withdrawal and on the dismissal.
-#
-# Fiction, so no frame claims a source. The look is being replaced: see
-# ../style/README.md.
-
-- id: s01
-  kind: stat
-  start: 0.0
-  end: 7.9
-  label: THE DRY-CLEANING TICKET
-  value: 4471
-  resolve: true
-  camera:
-    move: push
-    amount: 0.03
-
-- id: s02
-  kind: still
-  start: 7.9
-  end: 13.5
-  label: THE ONLY THREAD
-  text: The only thing in that wallet that led anywhere.
-  camera:
-    move: drift
+- camera:
     amount: 0.012
-
-- id: s03
+    move: drift
+  end: 7.9
+  id: s01
+  kind: still
+  label: THE ONLY THREAD
+  start: 0.0
+  text: The only thing in that wallet that led anywhere.
+- camera:
+    amount: 0.012
+    move: drift
+  end: 17.9
+  id: s02
   kind: lines
-  start: 13.5
-  end: 19.0
   label: COMPANIES HOUSE
   rows:
-    - ONE SHAREHOLDER
-    - ASHWORTH HOLDINGS
-    - ONE DIRECTOR
-    - GERALD ASHWORTH, 71
+  - ONE SHAREHOLDER
+  - ASHWORTH HOLDINGS
+  - ONE DIRECTOR
+  - GERALD ASHWORTH, 71
+  start: 7.9
   type:
     enter: rise
     stagger: 0.16
-  camera:
-    move: drift
-    amount: 0.012
-
-- kind: stat
-  label: THE PAGE
-  value: 11
-  caption: SECONDS TO LOAD
-  bar:
+- bar:
+    note: Three pounds for the copy
     value: 0.08
-    note: The page was free
-  resolve: true
   camera:
     move: hold
-  id: s04
-  start: 19.0
-  end: 24.5
-
-- id: s05
-  kind: card
-  start: 24.5
-  end: 30.0
-  label: REGISTERED OFFICE
-  title: A HOUSE
-  authors: ALDERLEY EDGE
-  venue: SOLE DIRECTOR SINCE 1998
+  caption: SECONDS TO LOAD
+  end: 23.4
+  id: s03
+  kind: stat
+  label: THE PAGE
+  resolve: true
+  start: 17.9
+  value: 11
+- authors: ALDERLEY EDGE
+  camera:
+    amount: 0.02
+    move: push
+    parallax: 0.25
   date: ONE ROAD
-  stamp: 71
+  end: 28.9
+  id: s04
+  kind: card
+  label: REGISTERED OFFICE
   paper: true
+  stamp: 71
+  start: 23.4
+  title: A HOUSE
   type:
     enter: rise
-  camera:
-    move: push
-    amount: 0.02
-    parallax: 0.25
-
-- id: s06
-  kind: still
-  start: 30.0
-  end: 34.7
-  label: HE READ IT TWICE
-  text: Then he read the address again.
-
-- id: s07
-  kind: stat
-  start: 34.7
-  end: 40.5
-  label: THE CLEANERS
-  value: 200
+  venue: SOLE DIRECTOR SINCE 1998
+- camera:
+    move: hold
   caption: METRES FROM THE HOUSE
-  resolve: true
-  camera:
-    move: hold
-
-- id: s08
-  kind: figure
-  start: 40.5
-  end: 49.6
-  label: SATURDAY · THE END OF THE ROAD
-  scene: dark
-  pose: standing
-  x: 0.62
-  height: 440
-  ground: 1430
-  camera:
-    move: drift
-    amount: 0.02
-    parallax: 0.35
-
-- id: s09
-  kind: still
-  start: 49.6
-  end: 54.0
-  label: AN HOUR
-  text: He did not knock.
-
-- id: s10
-  kind: figure
-  start: 54.0
-  end: 62.1
-  label: MONDAY · THE DEPOT
-  scene: dark
-  pose: standing
-  x: 0.36
-  height: 440
-  ground: 1420
-  camera:
-    move: drift
-    amount: 0.016
-    parallax: 0.3
-
-- id: s11
+  end: 34.4
+  id: s05
   kind: stat
-  start: 62.1
-  end: 68.6
-  label: NADIA, IN ACCOUNTS
-  value: 22
-  caption: YEARS THERE
-  bar:
-    value: 0.35
-    note: Two site managers came and went
+  label: THE CLEANERS
   resolve: true
+  start: 28.9
+  value: 200
+- camera:
+    amount: 0.02
+    move: drift
+    parallax: 0.35
+  end: 40.2
+  ground: 1430
+  height: 440
+  id: s06
+  kind: figure
+  label: SATURDAY · THE END OF THE ROAD
+  pose: standing
+  scene: dark
+  start: 34.4
+  x: 0.62
+- end: 49.3
+  id: s07
+  kind: still
+  label: AN HOUR
+  start: 40.2
+  text: He did not knock.
+- camera:
+    amount: 0.016
+    move: drift
+    parallax: 0.3
+  end: 53.7
+  ground: 1420
+  height: 440
+  id: s08
+  kind: figure
+  label: MONDAY · THE DEPOT
+  pose: standing
+  scene: dark
+  start: 49.3
+  x: 0.36
+- bar:
+    note: Two site managers came and went
+    value: 0.35
   camera:
     move: hold
-
-- id: s12
-  kind: still
-  start: 68.6
-  end: 76.1
-  label: ONE COPY
-  text: Folded twice, under the desk.
-  camera:
-    move: push
+  caption: YEARS THERE
+  end: 61.8
+  id: s09
+  kind: stat
+  label: NADIA, IN ACCOUNTS
+  resolve: true
+  start: 53.7
+  value: 22
+- camera:
     amount: 0.025
-
-- id: s13
+    move: push
+  end: 68.3
+  id: s10
+  kind: still
+  label: ONE COPY
+  start: 61.8
+  text: Folded twice, under the desk.
+- camera:
+    amount: 0.012
+    move: drift
+  end: 75.8
+  id: s11
   kind: lines
-  start: 76.1
-  end: 81.9
   label: HER HANDS
   rows:
-    - NOT STEADY
-    - AND SHE SAID NOTHING
+  - NOT STEADY
+  - AND SHE SAID NOTHING
+  start: 68.3
   type:
     enter: rise
     stagger: 0.2
+- authors: DIRECTOR'S CASH
   camera:
-    move: drift
-    amount: 0.012
-
-- id: s14
-  kind: card
-  start: 81.9
-  end: 86.6
-  label: PETTY CASH
-  title: £4,000
-  authors: DIRECTOR'S CASH
-  venue: 3 FEBRUARY
+    amount: 0.025
+    move: push
+    parallax: 0.25
   date: 1275
-  stamp: SIGNED
+  end: 81.6
+  id: s12
+  kind: card
+  label: PETTY CASH
   paper: true
+  stamp: SIGNED
+  start: 75.8
+  title: £4,000
   type:
     enter: rise
-  camera:
-    move: push
-    amount: 0.025
-    parallax: 0.25
-
-- id: s15
+  venue: 3 FEBRUARY
+- camera:
+    move: hold
+  end: 86.3
+  id: s13
   kind: lines
-  start: 86.6
-  end: 89.7
   label: THE PAGE
   rows:
-    - FOUR THOUSAND POUNDS
-    - DIRECTOR'S CASH
-    - SIGNED
+  - FOUR THOUSAND POUNDS
+  - DIRECTOR'S CASH
+  - SIGNED
+  start: 81.6
   type:
     enter: rise
     stagger: 0.16
-  camera:
-    move: hold
-
-- id: s16
+- camera:
+    amount: 0.014
+    move: drift
+  end: 89.4
+  ground: 1400
+  height: 430
+  id: s14
+  kind: figure
+  label: THE KITCHEN TABLE
+  pose: seated
+  scene: dark
+  start: 86.3
+  x: 0.46
+- camera:
+    amount: 0.02
+    move: push
+  end: 94.9
+  id: s15
   kind: lines
-  start: 89.7
-  end: 95.2
   label: TWO DOCUMENTS
   rows:
-    - THE WITHDRAWAL
-    - THE DISMISSAL
-    - THE SAME HAND
+  - THE WITHDRAWAL
+  - THE DISMISSAL
+  - THE SAME HAND
+  start: 89.4
   type:
     enter: rise
     stagger: 0.18
-  camera:
+- camera:
+    amount: 0.025
     move: push
-    amount: 0.02
-
-- id: s17
-  kind: title
-  start: 95.2
-  end: 101.4
-  label: WHAT IT MEANS
+    parallax: 0.3
   display: ONE SIGNATURE
+  end: 101.1
+  env:
+    light:
+      r: 0.75
+      strength: 0.08
+      x: 0.5
+      y: 0.42
+  grow: true
+  id: s16
+  kind: title
+  label: WHAT IT MEANS
+  start: 94.9
   sub: On both of them
-  grow: true
   type:
     enter: mask
-  env:
-    light:
-      x: 0.5
-      y: 0.42
-      r: 0.75
-      strength: 0.08
-  camera:
-    move: push
-    amount: 0.025
-    parallax: 0.3
-
-- kind: title
-  label: WHAT THE NAME WAS FOR
-  display: HE ASKED FOR HIS NAME
-  sub: So it could go on the letter
-  grow: true
-  type:
-    enter: mask
-  env:
-    light:
-      x: 0.5
-      y: 0.42
-      r: 0.75
-      strength: 0.08
-  camera:
-    move: push
-    amount: 0.025
-    parallax: 0.3
-  id: s18
-  start: 101.4
-  end: 107.2
-
-- kind: title
-  label: WHAT THE NAME WAS FOR
-  display: HE ASKED FOR HIS NAME
-  sub: So it could go on the letter
-  grow: true
-  type:
-    enter: mask
-  env:
-    light:
-      x: 0.5
-      y: 0.42
-      r: 0.75
-      strength: 0.08
-  camera:
-    move: push
-    amount: 0.025
-    parallax: 0.3
-  id: s19
-  start: 107.2
-  end: 115.0
-
-- id: s20
+- end: 106.9
+  id: s17
   kind: still
-  start: 115.0
-  end: 120.9
   label: NEW THAT WEEK
+  start: 101.1
   text: He had never seen the handwriting before. He knew it anyway.
-
-- id: s21
-  kind: timeline
-  start: 120.9
-  end: 126.0
-  label: 21:15 · THE CASH LEFT
-  ticks: 15
+- end: 114.7
+  id: s18
+  kind: still
+  label: NEW THAT WEEK
+  start: 106.9
+  text: He had never seen the handwriting before. He knew it anyway.
+- camera:
+    move: hold
+  end: 120.6
   from_label: 1260
-  to_label: 1410
   head: true
+  id: s19
+  kind: timeline
+  label: 21:15 · THE CASH LEFT
   note: Four thousand pounds, out of the building
-  camera:
+  start: 114.7
+  ticks: 15
+  to_label: 1410
+- camera:
     move: hold
-
-- kind: stat
-  label: IN THE YARD
-  value: 25
   caption: MINUTES BEFORE HE SAW IT
-  resolve: true
-  camera:
-    move: hold
-  id: s22
-  start: 126.0
-  end: 135.4
-
-- id: s23
+  end: 125.7
+  id: s20
   kind: stat
-  start: 135.4
-  end: 143.9
-  label: THE FILE
-  value: 30
-  caption: DAYS TO ARRIVE
-  bar:
-    value: 0.25
+  label: IN THE YARD
+  resolve: true
+  start: 120.6
+  value: 50
+- bar:
     note: Door log, statement, letter, and a note
+    value: 0.25
   camera:
     move: hold
-
-- id: s24
+  caption: DAYS TO ARRIVE
+  end: 135.1
+  id: s21
+  kind: stat
+  label: THE FILE
+  start: 125.7
+  value: 30
+- camera:
+    amount: 0.012
+    move: drift
+  end: 143.6
+  id: s22
   kind: lines
-  start: 143.9
-  end: 150.9
   label: THE NOTE
   rows:
-    - THE GATE LOG
-    - NOT RELEVANT TO THE ALLEGATION
+  - THE GATE LOG
+  - NOT RELEVANT TO THE ALLEGATION
+  start: 135.1
   type:
     enter: rise
     stagger: 0.18
-  camera:
-    move: drift
-    amount: 0.012
-
-- id: s25
-  kind: timeline
-  start: 150.9
-  end: 159.6
-  label: THE GATE LOG
-  ticks: 9
-  from_label: 1365
-  to_label: 1410
-  head: true
-  note: In 23:01 · Out 23:09
-  camera:
-    move: push
+- camera:
     amount: 0.02
-
-- id: s26
+    move: push
+  end: 150.6
+  from_label: 1365
+  head: true
+  id: s23
+  kind: timeline
+  label: THE GATE LOG
+  note: In 23:01 · Out 23:09
+  start: 143.6
+  ticks: 9
+  to_label: 1410
+- end: 159.3
+  id: s24
   kind: still
-  start: 159.6
-  end: 164.6
   label: HE READ IT AGAIN
+  start: 150.6
   text: Not relevant to the allegation.
-
-- id: s27
-  kind: stat
-  start: 164.6
-  end: 170.5
-  label: THE OFFER
-  value: £11,000
-  caption: WITH A CLAUSE
-  bar:
-    value: 0.6
+- bar:
     note: That stopped him discussing it
-  resolve: true
+    value: 0.6
   camera:
     move: hold
-
-- id: s28
-  kind: still
-  start: 170.5
-  end: 176.4
-  label: HE SAID NO
-  text: He wanted the two pages read out loud.
-  camera:
-    move: push
+  caption: WITH A CLAUSE
+  end: 164.3
+  id: s25
+  kind: stat
+  label: THE OFFER
+  resolve: true
+  start: 159.3
+  value: £11,000
+- camera:
     amount: 0.025
-
-- id: s29
-  kind: card
-  start: 176.4
-  end: 183.8
-  label: THE HEARING
-  title: MANCHESTER
-  authors: EMPLOYMENT TRIBUNAL
-  venue: JULY
+    move: push
+  end: 170.2
+  id: s26
+  kind: still
+  label: HE SAID NO
+  start: 164.3
+  text: He wanted the two pages read out loud.
+- authors: EMPLOYMENT TRIBUNAL
+  camera:
+    amount: 0.02
+    move: push
+    parallax: 0.25
   date: ONE CARPET TILE MISSING
-  stamp: JULY
+  end: 176.1
+  id: s27
+  kind: card
+  label: THE HEARING
   paper: true
+  stamp: JULY
+  start: 170.2
+  title: MANCHESTER
   type:
     enter: rise
-  camera:
-    move: push
-    amount: 0.02
-    parallax: 0.25
-
-- id: s30
+  venue: JULY
+- end: 183.5
+  id: s28
   kind: still
-  start: 183.8
-  end: 190.5
   label: THE WAITING ROOM
+  start: 176.1
   text: A coffee machine and a notice about behaviour.
-
-- id: s31
+- camera:
+    move: hold
+  end: 190.2
+  id: s29
+  kind: lines
+  label: THE WITNESS
+  rows:
+  - THE SITE MANAGER
+  - WHO WROTE THE STATEMENT
+  start: 183.5
+  type:
+    enter: rise
+    stagger: 0.2
+- end: 197.3
+  id: s30
   kind: still
-  start: 190.5
-  end: 197.6
   label: THE QUESTION
+  start: 190.2
   text: Why did you not report it to the police.
-
-- id: s32
-  kind: title
-  start: 197.6
-  end: 204.7
-  label: HE SAID
-  display: BECAUSE I GAVE IT BACK
+- display: BECAUSE I GAVE IT BACK
+  end: 204.4
   grow: true
+  id: s31
+  kind: title
+  label: HE SAID
+  start: 197.3
   type:
     enter: mask
-
-- id: s33
+- end: 210.3
+  id: s32
   kind: still
-  start: 204.7
-  end: 210.6
   label: HE WAS ASKED
+  start: 204.4
   text: Whether he understood that was not the issue.
-
-- id: s34
+- end: 214.1
+  id: s33
   kind: still
-  start: 210.6
-  end: 214.4
   label: AND THEN
+  start: 210.3
   text: Why did he not tell anyone that night.
-
-- id: s35
-  kind: title
-  start: 214.4
-  end: 222.3
-  label: HE SAID
-  display: BECAUSE IT TOOK FOUR MINUTES
+- display: BECAUSE IT TOOK FOUR MINUTES
+  end: 222.0
   grow: true
+  id: s34
+  kind: title
+  label: HE SAID
+  start: 214.1
   type:
     enter: mask
-
-- id: s36
-  kind: title
-  start: 222.3
-  end: 228.2
-  label: HIS QUESTION
+- camera:
+    amount: 0.025
+    move: push
+    parallax: 0.3
   display: WHO WAS AT THE GATE
-  sub: Four minutes past eleven
+  end: 227.9
+  env:
+    light:
+      r: 0.8
+      strength: 0.08
+      x: 0.5
+      y: 0.4
   grow: true
+  id: s35
+  kind: title
+  label: HIS QUESTION
+  start: 222.0
+  sub: Four minutes past eleven
   type:
     enter: mask
     label_enter: track
-  env:
-    light:
-      x: 0.5
-      y: 0.4
-      r: 0.8
-      strength: 0.08
-  camera:
-    move: push
-    amount: 0.025
-    parallax: 0.3
-
-- id: s37
+- end: 233.4
+  id: s36
   kind: still
-  start: 228.2
-  end: 233.7
   label: THE ANSWER
+  start: 227.9
   text: He did not know. The tribunal wrote it down.
-
-- id: s38
-  kind: still
-  start: 233.7
-  end: 241.6
-  label: AND
-  text: Nobody asked who wrote the note.
-
-- id: s39
-  kind: figure
-  start: 241.6
-  end: 247.5
-  label: THE CORRIDOR
-  scene: dark
-  pose: standing
-  x: 0.5
-  height: 460
-  ground: 1430
-  camera:
+- camera:
+    amount: 0.03
     move: push
+  end: 241.3
+  id: s37
+  kind: still
+  label: THE SAME HAND SIGNED BOTH
+  start: 233.4
+  text: Then he asked one question of his own. Who was at the gate.
+- camera:
     amount: 0.02
+    move: push
     parallax: 0.3
-
-- id: s40
+  end: 247.2
+  ground: 1430
+  height: 460
+  id: s38
+  kind: figure
+  label: THE CORRIDOR
+  pose: standing
+  scene: dark
+  start: 241.3
+  x: 0.5
+- camera:
+    move: hold
+  end: 250.8
+  id: s39
   kind: lines
-  start: 247.5
-  end: 251.1
   label: TOM SAID
   rows:
-    - YOU COUNTED IT
-    - IN THE RAIN
+  - YOU COUNTED IT
+  - IN THE RAIN
+  start: 247.2
   type:
     enter: rise
     stagger: 0.2
-  camera:
-    move: hold
-
-- id: s41
+- display: I DID
+  end: 257.5
+  grow: true
+  id: s40
   kind: title
-  start: 251.1
-  end: 257.8
   label: THE MAN SAID
-  display: I DID
-  grow: true
-  type:
-    enter: mask
+  start: 250.8
   transition:
-    in: veil
     dur: 0.4
-
-- id: s42
-  kind: stat
-  start: 257.8
-  end: 261.9
-  label: THE JUDGMENT
-  value: 9
-  caption: PAGES · THE DISMISSAL WAS UNFAIR
+    in: veil
+  type:
+    enter: mask
+- camera:
+    amount: 0.03
+    move: push
+  end: 261.6
+  id: s41
+  kind: still
+  label: TOM SAID
   resolve: true
-  camera:
+  start: 257.5
+  text: You counted it in the rain.
+- camera:
+    amount: 0.03
     move: push
-    amount: 0.02
-
-- kind: title
-  label: WHAT THE NAME WAS FOR
-  display: HE ASKED FOR HIS NAME
-  sub: So it could go on the letter
-  grow: true
-  type:
-    enter: mask
-  env:
-    light:
-      x: 0.5
-      y: 0.42
-      r: 0.75
-      strength: 0.08
-  camera:
-    move: push
-    amount: 0.025
-    parallax: 0.3
+  end: 269.0
+  id: s42
+  kind: still
+  label: THE MAN SAID
+  resolve: true
+  start: 261.6
+  text: I did. Then he put on his coat and went down the stairs.
+- camera:
+    amount: 0.014
+    move: drift
+  end: 275.2
   id: s43
-  start: 261.9
-  end: 269.3
-
-- kind: title
-  label: WHAT THE NAME WAS FOR
-  display: HE ASKED FOR HIS NAME
-  sub: So it could go on the letter
-  grow: true
-  type:
-    enter: mask
-  env:
-    light:
-      x: 0.5
-      y: 0.42
-      r: 0.75
-      strength: 0.08
-  camera:
-    move: push
-    amount: 0.025
-    parallax: 0.3
-  id: s44
-  start: 269.3
-  end: 275.5
-
-- kind: still
-  label: STILL IN HIS COAT
+  kind: still
+  label: THE PHOTOGRAPH
+  resolve: true
+  start: 269.0
   text: A man and a boy on a beach.
-  camera:
-    move: push
-    amount: 0.025
-  id: s45
-  start: 275.5
-  end: 280.6
-
-- id: s46
+- camera:
+    amount: 0.014
+    move: drift
+  end: 282.3
+  id: s44
   kind: lines
-  start: 280.6
-  end: 284.1
-  label: WHAT IT DOES NOT MENTION
+  label: THE JUDGMENT
   rows:
-    - NO WALLET
-    - NO HOTEL
-    - NO FOUR THOUSAND POUNDS
+  - NINE PAGES
+  - SEPTEMBER
+  start: 275.2
   type:
     enter: rise
     stagger: 0.18
-  camera:
-    move: drift
-    amount: 0.012
-
-- id: s47
-  kind: finale
-  start: 284.1
+- camera:
+    amount: 0.03
+    move: push
+  caption: NINE PAGES, SEPTEMBER
+  end: 285.8
+  id: s45
+  kind: stat
+  label: THE AWARD
+  start: 282.3
+  value: £9,180
+- camera:
+    amount: 0.02
+    move: pull
   end: 295.0
-  rows:
-    - THE DISMISSAL WAS UNFAIR
-    - THE WALLET IS NOT IN THE JUDGMENT
+  id: s46
+  kind: finale
+  label: THE WALLET
   note: ep103 · part three of three
+  rows:
+  - THE DISMISSAL WAS UNFAIR
+  - THE WALLET IS NOT IN IT
+  start: 285.8
   type:
     enter: settle
     stagger: 0.22
-  transition:
-    in: veil
-    dur: 0.5
-  camera:
-    move: pull
-    amount: 0.02
