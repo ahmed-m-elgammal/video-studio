@@ -121,28 +121,28 @@
 - id: s13
   kind: stat
   start: 108.4
-  end: 116.6
+  end: 116.2
   label: THE SENIOR ON SHIFT
   value: KARL VANE
-  caption: FIFTY-ONE · NINE YEARS · HE WRITES THE ROTA
+  caption: NINE YEARS · HE WRITES THE ROTA
 - id: s14
   kind: stat
-  start: 116.6
-  end: 125.7
+  start: 116.2
+  end: 125.3
   label: THE SHIFT KARL TOOK
   value: 12 MARCH
   caption: NELL HAD CHICKENPOX
   resolve: true
 - id: s15
   kind: still
-  start: 125.7
-  end: 136.0
+  start: 125.3
+  end: 135.6
   label: WHAT KARL ASKED
   text: Keep it off the rota.
 - id: s16
   kind: timeline
-  start: 136.0
-  end: 142.6
+  start: 135.6
+  end: 142.2
   label: THE REQUEST
   ticks: 12
   from_label: FRIDAY
@@ -150,8 +150,8 @@
   head: true
 - id: s17
   kind: card
-  start: 142.6
-  end: 153.8
+  start: 142.2
+  end: 153.3
   label: MONDAY, 16:00
   title: WE ARE NOT ABLE TO ACCEPT THE REFERENCE
   authors: WILLOWBROOK HOSPICE
@@ -161,8 +161,8 @@
   paper: true
 - id: s18
   kind: lines
-  start: 153.8
-  end: 160.8
+  start: 153.3
+  end: 160.3
   label: THREE LINES
   rows:
   - WE ARE WITHDRAWING THE CONDITIONAL OFFER
@@ -170,73 +170,73 @@
   - NO NAME ON THE EMAIL
 - id: s19
   kind: lines
-  start: 160.8
-  end: 170.3
+  start: 160.3
+  end: 169.8
   label: NINE THE NEXT MORNING
   rows:
   - WHAT DID IT SAY
   - IT IS CONFIDENTIAL
 - id: s20
   kind: lines
-  start: 170.3
-  end: 176.4
+  start: 169.8
+  end: 176.0
   label: ASHGROVE
   rows:
   - A COPY OF THE REFERENCE
   - REFERENCES ARE GIVEN IN CONFIDENCE
 - id: s21
   kind: title
-  start: 176.4
-  end: 185.1
+  start: 176.0
+  end: 184.7
   label: HIS OWN DATA
   display: SUBJECT ACCESS
   sub: Everything the home holds about him
 - id: s22
   kind: stat
-  start: 185.1
-  end: 190.8
+  start: 184.7
+  end: 190.4
   label: THE DEADLINE
   value: 1 MONTH
   caption: A CALENDAR MONTH, BY LAW
 - id: s23
   kind: still
-  start: 190.8
-  end: 196.6
+  start: 190.4
+  end: 194.5
   label: POSTED
-  text: Signed for. The receipt in the glovebox.
+  text: He posted it on the Tuesday, signed for.
 - id: s24
   kind: stat
-  start: 196.6
-  end: 205.3
+  start: 194.5
+  end: 203.2
   label: DAY 28
   value: '28'
   caption: 'THE ENVELOPE: CONTRACT, TRAINING, TWO SUPERVISIONS, ONE MORE PAGE'
   resolve: true
 - id: s25
   kind: lines
-  start: 205.3
-  end: 208.9
+  start: 203.2
+  end: 206.8
   label: TWO SUPERVISIONS IN FIVE YEARS
   rows:
   - BOTH SATISFACTORY
 - id: s26
   kind: still
-  start: 208.9
-  end: 216.3
+  start: 206.8
+  end: 214.3
   label: THE REFERENCE WAS IN THE FILE
   text: It is his personal data, so it had to be.
 - id: s27
   kind: counter
-  start: 216.3
-  end: 218.8
+  start: 214.3
+  end: 216.7
   label: ONE PARAGRAPH
   from: 0
   to: 7
   unit: WORDS
 - id: s28
   kind: card
-  start: 218.8
-  end: 222.4
+  start: 216.7
+  end: 220.3
   label: THE REFERENCE
   title: RELIABLE.
   authors: Not suitable for unsupervised night shifts.
@@ -245,59 +245,59 @@
   paper: true
 - id: s29
   kind: lines
-  start: 222.4
-  end: 231.1
+  start: 220.3
+  end: 229.0
   label: THE BOX AT THE FOOT
   rows:
   - WOULD YOU RE-EMPLOY THIS PERSON
   - 'NO'
 - id: s30
   kind: stat
-  start: 231.1
-  end: 235.6
+  start: 229.0
+  end: 233.5
   label: THE FORM
   value: 4 OF 6
   caption: QUESTIONS LEFT BLANK
 - id: s31
   kind: still
-  start: 235.6
-  end: 241.8
+  start: 233.5
+  end: 239.7
   label: UNDER THE BOX
   text: The name of the person who completed the form.
 - id: s32
   kind: stat
-  start: 241.8
-  end: 244.2
+  start: 239.7
+  end: 242.1
   label: COMPLETED BY
   value: K. VANE
   caption: SENIOR CARER
   resolve: true
 - id: s33
   kind: lines
-  start: 244.2
-  end: 250.3
+  start: 242.1
+  end: 248.3
   label: NOT THE MANAGER
   rows:
   - NOT THE DEPUTY
   - THE MAN WHO TOOK HIS SHIFT
 - id: s34
   kind: lines
-  start: 250.3
-  end: 256.9
+  start: 248.3
+  end: 254.8
   label: THE BOX AT THE TOP
   rows:
   - CAPACITY IN WHICH YOU KNOW THE APPLICANT
 - id: s35
   kind: stat
-  start: 256.9
-  end: 259.8
+  start: 254.8
+  end: 257.7
   label: WHAT KARL WROTE
   value: LINE MANAGER
   resolve: true
 - id: s36
   kind: lines
-  start: 259.8
-  end: 267.6
+  start: 257.7
+  end: 265.5
   label: NEVER
   rows:
   - NEVER MANAGED HIM
@@ -305,15 +305,15 @@
   - COVERED ONE
 - id: s37
   kind: stat
-  start: 267.6
-  end: 271.7
+  start: 265.5
+  end: 269.6
   label: FIVE YEARS
   value: '5'
   caption: OF UNSUPERVISED NIGHTS
 - id: s38
   kind: finale
-  start: 271.7
-  end: 278.0
+  start: 269.6
+  end: 276.0
   rows:
   - HE WANTED TO KNOW
   - WHICH ONE KARL MEANT

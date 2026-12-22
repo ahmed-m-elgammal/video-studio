@@ -41,7 +41,7 @@ Karl said: I know. Then he got in his car.
 
 ## L08 · 00:46.7
 
-Bernadette came back from Portugal on the Monday. She gave him eleven minutes in the office, with the door open.
+Bernadette came back from Portugal on the Monday. She gave him a meeting in the office, with the door open.
 
 ## L09 · 00:55.8
 
@@ -61,7 +61,7 @@ The hospice would not say any more. The offer was withdrawn, and on their side t
 
 ## L13 · 01:30.4
 
-The twenty-sixth of April came. He was still at Ashgrove, on nights, on eleven sixty.
+The twenty-third of April came. He was still at Ashgrove, on nights, on eleven sixty.
 
 ## L14 · 01:37.4
 

@@ -61,12 +61,11 @@
   rows:
   - I KNOW
 - id: s08
-  kind: stat
+  kind: still
   start: 46.7
   end: 55.8
   label: THE MANAGER, BACK ON MONDAY
-  value: 11 MIN
-  caption: IN THE OFFICE, DOOR OPEN
+  text: A meeting in the office, with the door open.
 - id: s09
   kind: lines
   start: 55.8
@@ -99,7 +98,7 @@
   kind: stat
   start: 90.4
   end: 97.4
-  label: THE TWENTY-SIXTH OF APRIL
+  label: THE TWENTY-THIRD OF APRIL
   value: £11.60
   caption: STILL AT ASHGROVE, ON NIGHTS
 - id: s14
