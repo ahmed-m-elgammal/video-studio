@@ -262,8 +262,70 @@ const SCENES = {
     }) + chip("01:44"),
 };
 
+/* ---------------- motion ----------------
+   The beat as a function of time, so the same file that renders a still renders a
+   frame. Limbs interpolate between two joint sets, props fly in with a stagger,
+   the camera pushes, and the chrome does not move. */
+
+const PARAMS = new URLSearchParams(location.search);
+const T = PARAMS.get("t") === null ? null : Number(PARAMS.get("t"));
+const lerp = (a, b, p) => a + (b - a) * p;
+const easeOut = (p) => 1 - Math.pow(1 - p, 3);
+const lerpPts = (A, B, p) => A.map((q, i) => [lerp(q[0], B[i][0], p), lerp(q[1], B[i][1], p)]);
+
+function scene2m(t) {
+  const raise = easeOut(Math.min(1, Math.max(0, (t - 0.7) / 1.4)));
+  const armA = [[-58, -190], [-96, -104], [-92, -8]];
+  const armB = [[-58, -190], [-104, -250], [-74, -330]];
+  const armC = [[58, -190], [96, -104], [92, -8]];
+  const armD = [[58, -190], [116, -246], [150, -320]];
+  const faceKind = t < 1.4 ? "flat" : "smile";
+
+  const camS = 1 + 0.055 * easeOut(Math.min(1, t / 10));
+
+  const cardP = Math.min(1, Math.max(0, (t - 2.6) / 0.55));
+  const cardS = cardP <= 0 ? 0 : 0.78 + 0.22 * easeOut(cardP) + 0.05 * Math.sin(Math.PI * Math.min(1, cardP));
+
+  const notes = [
+    { x: 170, y: 640, r: -16, s: 1.0, at: 1.1, from: [-260, 320] },
+    { x: 900, y: 560, r: 14, s: 0.95, at: 1.5, from: [1360, 240] },
+    { x: 860, y: 880, r: -8, s: 0.8, at: 1.9, from: [1360, 1120] },
+    { x: 210, y: 900, r: 10, s: 0.75, at: 2.3, from: [-260, 1060] },
+  ];
+  let noteSvg = "";
+  notes.forEach((n, i) => {
+    const p = easeOut(Math.min(1, Math.max(0, (t - n.at) / 0.9)));
+    if (p <= 0) return;
+    const x = lerp(n.from[0], n.x, p);
+    const y = lerp(n.from[1], n.y, p) + 8 * Math.sin(t * 1.6 + i);
+    noteSvg += note(x, y, n.r * (0.4 + 0.6 * p) + 4 * Math.sin(t * 0.9 + i), n.s);
+  });
+
+  const card = cardP <= 0 ? "" : `<g transform="translate(540 420) scale(${cardS})">${shadow(
+    `<rect x="-230" y="-140" width="460" height="280" rx="40" fill="${C.paper}" stroke="${C.outline}" stroke-width="10"/>
+     <text x="0" y="30" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="150" font-weight="700" fill="${C.ink}">80</text>
+     <text x="0" y="100" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="38" font-weight="700" fill="${C.grey}">NOTES · £50 EACH</text>`,
+    18, 18)}</g>`;
+
+  const inner =
+    grid() + noteSvg + moneyStack(540, 1520, 660, 320, 5) + card +
+    character({
+      x: 540, y: 1195, s: 0.95, rot: 0,
+      armL: lerpPts(armA, armB, raise),
+      armR: lerpPts(armC, armD, raise),
+      legL: [[-34, -26], [-120, 20], [-176, 52]],
+      legR: [[34, -26], [-26, 34], [58, 66]],
+      faceKind, look: 0,
+    });
+
+  const secs = 67 + Math.floor(t);
+  const chipText = "01:" + String(secs % 60).padStart(2, "0");
+  return `<g transform="translate(540 1100) scale(${camS}) translate(-540 -1100)">${inner}</g>` + chip(chipText);
+}
+
 const n = Number(new URLSearchParams(location.search).get("scene") || "1");
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${(SCENES[n] || SCENES[1])()}</svg>`;
+const body = (n === 2 && T !== null) ? scene2m(T) : (SCENES[n] || SCENES[1])();
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${body}</svg>`;
 document.getElementById("stage").innerHTML = svg;
 document.title = "scene " + n;
 </script>

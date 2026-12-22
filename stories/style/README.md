@@ -74,6 +74,26 @@ The first story of a new kind is slower, because every prop it needs does not
 exist yet. The wallet story needed a van, a puddle, rain, a wallet, notes, a money
 stack, a document and a magnifier: about two hours of prop work on top.
 
+## Motion
+
+The same file renders a still and a frame. Give it a time and it animates:
+
+```
+node motion-test.mjs --scene 2 --seconds 10 --fps 30 --out /tmp/mf --engine ../.engine
+ffmpeg -framerate 30 -i /tmp/mf/f%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 out.mp4
+```
+
+A beat is a function of `t`: two joint sets are interpolated for the limbs, props
+fly in on a stagger, the card pops, the camera pushes, and the chrome (the time
+chip) never moves. Nothing reads a clock or a random number, so the same `t` draws
+the same frame every time, which is the property the studio's `check_motion.py`
+already relies on.
+
+The ten-second test that was sent to Ali is the eighty-notes beat, scene 2, at
+30 fps: arms rise from 0.7s, four notes arrive between 1.1s and 3.2s, the 80 card
+lands at 2.6s, and the camera pushes 5.5% across the ten seconds. The chip counts
+01:07 to 01:17.
+
 ## Where this sits in the pipeline
 
 The prototype is a standalone scene, not yet a shot kind. Wiring it in means:
