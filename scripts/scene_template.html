@@ -2122,11 +2122,11 @@ function sCharacter(fig) {
       sShoe(p.legR[2], 6, false);
 
       at(0, 0, headTilt, 1, () => {
-        sEll(0, -266, 120, 104, outfit.dark);
-        ctx.save();
-        ctx.globalAlpha = 0.55;
-        sEll(0, -286, 102, 86, outfit.main);
-        ctx.restore();
+        /* A black round head on a red hoodie, which is the character the look was
+           drawn from. A red hood behind the head was reading as an arm raised to
+           scratch: the collar sits below the jaw now and nothing red reaches the
+           temple. */
+        sEll(0, -214, 84, 40, outfit.dark);
         sEll(0, -302, 100, 100, S.ink);
         sPath("M -80 -348 Q -34 -398 34 -384", null, "#2B333B", 13);
         sFace(faceKind, look, blink, blush);
@@ -2677,8 +2677,10 @@ function sBoxes(x, y, cols, rows, s) {
 function sCoat(x, y, s) {
   at(x, y, 0, s === undefined ? 1 : s, () => {
     offset(12, 12, () => {
-      /* the hanger */
-      sPath("M 0 -170 L 0 -196", null, S.greyDark, 8);
+      /* the rail and the hanger: a coat in mid-air reads as a mistake */
+      sRect(-170, -212, 340, 12, 6, S.greyDark);
+      sPath("M 0 -170 L 0 -200", null, S.greyDark, 8);
+      sPath("M 0 -200 Q 0 -216 16 -212", null, S.greyDark, 7);
       sPath("M -92 -132 L 0 -170 L 92 -132", null, S.greyDark, 9);
       /* shoulders and body, open at the front so it reads as a coat and not trousers */
       sPath("M -92 -132 Q -140 -120 -150 -60 L -170 130 L -120 138 L -96 10 L -88 130 L 88 130 L 96 10 L 120 138 L 170 130 L 150 -60 Q 140 -120 92 -132 L 0 -170 Z",
@@ -2720,7 +2722,7 @@ function sQuote(x, y, rot, s) {
 }
 
 /* the two hours, as one bar: the closing beat turns on this span */
-function sSpan(x, y, w, p, from, to, note) {
+function sSpan(x, y, w, p, from, to, note, el) {
   const ww = w || 760;
   at(x, y, 0, 1, () => {
     offset(12, 12, () => {
@@ -2732,7 +2734,9 @@ function sSpan(x, y, w, p, from, to, note) {
       }
       sEll(-ww / 2, 0, 22, 22, S.ink, S.paper, 5);
       sEll(ww / 2, 0, 22, 22, S.ink, S.paper, 5);
-      sEll(-ww / 2 + ww * p, 0, 15, 15, S.red, S.paper, 5);
+      const pulse = 15 + 2.5 * Math.sin((el || 0) * 2.6);
+      sEll(-ww / 2 + ww * p, 0, pulse + 7, pulse + 7, null, S.red, 3);
+      sEll(-ww / 2 + ww * p, 0, pulse, pulse, S.red, S.paper, 5);
       sText(from, -ww / 2, -64, { size: 42, weight: 700, font: FONT_MONO, fill: S.ink, align: "left" });
       sText(to, ww / 2, -64, { size: 42, weight: 700, font: FONT_MONO, fill: S.ink, align: "right" });
       if (note) sText(note, 0, 104, { size: 46, font: FONT_DISPLAY, fill: S.ink, align: "center", spacing: 3 });
@@ -2791,8 +2795,8 @@ const POSES = {
     face: "flat", look: 0, tilt: 6,
   }),
   carry: Object.assign({}, POSE_STAND, {
-    armL: [[-60, -186], [-116, -132], [-92, -54]],
-    armR: [[60, -186], [116, -132], [92, -54]],
+    armL: [[-60, -186], [-98, -106], [-44, -64]],
+    armR: [[60, -186], [98, -106], [44, -64]],
     legL: [[-30, -8], [-58, 88], [-68, 178]],
     legR: [[30, -8], [58, 88], [68, 178]],
     face: "flat", look: 0, tilt: 2,
@@ -2832,7 +2836,7 @@ const POSES = {
   }),
   phone: Object.assign({}, POSE_STAND, {
     armL: [[-60, -186], [-92, -96], [-86, 4]],
-    armR: [[60, -186], [96, -170], [44, -300]],
+    armR: [[60, -186], [108, -146], [58, -258]],
     face: "flat", look: 4, tilt: 6,
   }),
   gate: Object.assign({}, POSE_STAND, {
@@ -3068,6 +3072,10 @@ function drawProp(q, figs, el) {
     y = to[1] + (from[1] - to[1]) * (1 - e);
     a = clamp01(r * 2);
   }
+  if (q.drift) {
+    y += 5 * Math.sin(el * 0.9 + (q.phase || 0));
+    x += 2 * Math.sin(el * 0.7 + (q.phase || 1));
+  }
   ctx.save();
   ctx.globalAlpha = a;
   const spec = Object.assign({}, q, { at: [x, y] });
@@ -3153,7 +3161,7 @@ function storyType(spec, el, span, dark) {
     });
   } else if (spec.card === "span") {
     const p = clamp01((el - (spec.in === undefined ? 0.4 : spec.in)) / (spec.dur || 2.2));
-    at(pos[0], pos[1], 0, s, () => sSpan(0, 0, spec.w || 760, p, spec.from, spec.to, spec.note));
+    at(pos[0], pos[1], 0, s, () => sSpan(0, 0, spec.w || 760, p, spec.from, spec.to, spec.note, el));
   }
   ctx.restore();
 }
@@ -3198,6 +3206,8 @@ function shotScene(shot, p, t) {
 
 /* the story caption: the narration, on a plate, legible on light and on night */
 function drawStoryCaption(t) {
+  const here = DATA.shots[shotIndexAt(t)];
+  if (here && here.scene && here.scene.caption === false) return;
   const line = DATA.lines.find((l) => t >= l.start && t < l.end);
   if (!line) return;
   const cue = cueFor(line, t);

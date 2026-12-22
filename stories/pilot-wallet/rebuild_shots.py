@@ -232,8 +232,8 @@ BEATS = [
             "bg": "car",
             "figures": [figure("sit_car", 540, 1400, 1.05, to="sit_car_read", move=[0.3, 2.0])],
             "props": [
-                prop("money", (540, 1650), w=340, h=170, layers=7, rot=-2),
-                prop("note", (190, 1700), rot=-14, s=0.7),
+                prop("money", (770, 1620), w=320, h=160, layers=7, rot=-3),
+                prop("note", (200, 1700), rot=-14, s=0.7),
             ],
             "type": card(card="mono", value="×2", sub="COUNTED TWICE · DOOR SHUT", at=[540, 380]),
             "grade": ["#0E1C26", 0.07],
@@ -322,7 +322,7 @@ BEATS = [
         scene={
             "bg": "plain",
             "figures": [figure("phone", 420, 1480, 1.0)],
-            "props": [prop("phone", (0, 0), hold="R", dx=4, dy=-6, s=0.85)],
+            "props": [prop("phone", (0, 0), hold="R", dx=46, dy=0, s=0.8, rot=8)],
             "type": card(card="mono", value="22:20", sub="THE MIDLAND · RECEPTION", at=[540, 400]),
             "grade": ["#22465C", 0.04],
             "vig": 0.08,
@@ -346,9 +346,10 @@ BEATS = [
         scene={
             "bg": "night",
             "figures": [figure("phone", 300, 1520, 0.9)],
-            "props": [prop("phone", (0, 0), hold="R", dx=4, dy=-6, s=0.8)],
+            "props": [prop("phone", (0, 0), hold="R", dx=46, dy=0, s=0.78, rot=8)],
             "type": card(card="lines", rows=["YOU FOUND A WALLET", "I'LL COME TO THE GATE", "DON'T GIVE IT TO ANYONE ELSE"],
                          size=50, at=[560, 620], stagger=0.24),
+            "caption": False,
             "grade": ["#0E1C26", 0.08],
             "vig": 0.18,
         },
@@ -377,8 +378,8 @@ BEATS = [
         scene={
             "bg": "gate",
             "figures": [
-                figure("coat_stand", 390, 1580, 1.06, coat=True, outfit="coat", look=-4),
-                figure("gate", 760, 1600, 0.94, look=10),
+                figure("gate", 360, 1600, 0.94, look=10),
+                figure("coat_stand", 740, 1580, 1.06, coat=True, outfit="coat", look=-4),
             ],
             "props": [prop("car", (800, 960), s=0.8, light=False, **{"z": "back"})],
             "type": card(card="lines", rows=["SIXTY, MAYBE SEVENTY", "NO NAME GIVEN"], size=54, at=[540, 380]),
@@ -553,6 +554,7 @@ BEATS = [
                 prop("badge", (760, 1340), rot=8, s=1.3, **{"in": 0.2}),
             ],
             "type": card(card="lines", rows=["HIS NAME WENT WITH IT"], size=56, at=[540, 500], **{"in": 0.35}),
+            "caption": False,
             "grade": ["#0E1C26", 0.08],
             "vig": 0.2,
         },
@@ -563,8 +565,8 @@ BEATS = [
         scene={
             "bg": "paper",
             "props": [
-                prop("wallet", (250, 1330), s=0.95, rot=-8, **{"in": 1.2}),
-                prop("badge", (830, 1330), rot=8, s=0.95, **{"in": 1.6}),
+                prop("wallet", (250, 1330), s=0.95, rot=-8, drift=True, **{"in": 1.2}),
+                prop("badge", (830, 1330), rot=8, s=0.95, drift=True, phase=2.2, **{"in": 1.6}),
             ],
             "type": [
                 card(card="span", from_="23:04", to="01:04", note="TWO HOURS", at=[540, 640], **{"in": 0.1, "dur": 7.0}),

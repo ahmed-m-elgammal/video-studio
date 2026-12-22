@@ -579,15 +579,15 @@
     - 0.07
     props:
     - at:
-      - 540
-      - 1650
-      h: 170
+      - 770
+      - 1620
+      h: 160
       layers: 7
-      rot: -2
+      rot: -3
       type: money
-      w: 340
+      w: 320
     - at:
-      - 190
+      - 200
       - 1700
       rot: -14
       s: 0.7
@@ -837,10 +837,11 @@
     - at:
       - 0
       - 0
-      dx: 4
-      dy: -6
+      dx: 46
+      dy: 0
       hold: R
-      s: 0.85
+      rot: 8
+      s: 0.8
       type: phone
     type:
       at:
@@ -893,6 +894,7 @@
   kind: scene
   scene:
     bg: night
+    caption: false
     chip: 02:38
     figures:
     - pose: phone
@@ -906,10 +908,11 @@
     - at:
       - 0
       - 0
-      dx: 4
-      dy: -6
+      dx: 46
+      dy: 0
       hold: R
-      s: 0.8
+      rot: 8
+      s: 0.78
       type: phone
     type:
       at:
@@ -985,18 +988,18 @@
     bg: gate
     chip: 02:58
     figures:
+    - look: 10
+      pose: gate
+      s: 0.94
+      x: 360
+      y: 1470
     - coat: true
       look: -4
       outfit: coat
       pose: coat_stand
       s: 1.06
-      x: 390
+      x: 740
       y: 1463
-    - look: 10
-      pose: gate
-      s: 0.94
-      x: 760
-      y: 1470
     grade:
     - '#0E1C26'
     - 0.08
@@ -1489,6 +1492,7 @@
   kind: scene
   scene:
     bg: gate
+    caption: false
     chip: 04:25
     grade:
     - '#0E1C26'
@@ -1535,6 +1539,7 @@
     - at:
       - 250
       - 1330
+      drift: true
       in: 1.2
       rot: -8
       s: 0.95
@@ -1542,7 +1547,9 @@
     - at:
       - 830
       - 1330
+      drift: true
       in: 1.6
+      phase: 2.2
       rot: 8
       s: 0.95
       type: badge
