@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>story scene</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #E9EEF2; overflow: hidden; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+/* Story-lane scene renderer: one character, a prop library, flat colour, no texture.
+   Everything is a function of the beat index, so the same beat draws the same pixels. */
+
+const W = 1080, H = 1920;
+const C = {
+  bg: "#E9EEF2", grid: "#DCE5EB",
+  ink: "#141414", outline: "#1B1B1B",
+  red: "#E8402A", redDark: "#C22E1C",
+  paper: "#FFFFFF", paperEdge: "#C9D3D9",
+  green: "#8FBF6B", greenDark: "#6E9B4E", band: "#D9C08A",
+  navy: "#33404D", glass: "#CFE1EC",
+  brown: "#8B5E3C", brownDark: "#6E472C",
+  water: "#B9D3E4", rain: "#A9C0CF",
+  grey: "#9AA7AF",
+};
+
+/* One squiggle, drawn once. Both documents carry the same path, because the whole
+   beat is that the two signatures are the same hand. */
+const SIGNATURE = `<path d="M 0 0 C 40 -60, 70 30, 110 -20 C 150 -70, 180 10, 220 -30 C 250 -60, 275 -40, 300 -55 C 330 -72, 350 -40, 380 -60" fill="none" stroke="#141414" stroke-width="11" stroke-linecap="round"/>`;
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const g = (inner, style) => `<g${style ? ` style="${style}"` : ""}>${inner}</g>`;
+const shadow = (inner, dx = 16, dy = 16, col = C.outline) =>
+  `<g style="filter: drop-shadow(${dx}px ${dy}px 0 ${col})">${inner}</g>`;
+
+function grid() {
+  let out = `<rect x="0" y="0" width="${W}" height="${H}" fill="${C.bg}"/>`;
+  for (let x = 0; x <= W; x += 54) out += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="${C.grid}" stroke-width="2"/>`;
+  for (let y = 0; y <= H; y += 54) out += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${C.grid}" stroke-width="2"/>`;
+  return out;
+}
+
+/* ---------------- the character ----------------
+   Hips at (0,0), up is negative y. Every pose is joint coordinates, so a new pose
+   is a few numbers, not a new drawing. */
+
+function face(kind, look = 0) {
+  const eyes = `<circle cx="${-24 + look}" cy="-306" r="9.5" fill="${C.ink}"/>
+                <circle cx="${22 + look}" cy="-306" r="9.5" fill="${C.ink}"/>`;
+  const brows = `<path d="M ${-36 + look} -326 L ${-14 + look} -329" stroke="${C.ink}" stroke-width="7" stroke-linecap="round" fill="none"/>
+                 <path d="M ${10 + look} -329 L ${32 + look} -326" stroke="${C.ink}" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+  const mouths = {
+    smile: `M -20 -282 Q ${look} -258 20 -282`,
+    flat:  `M -16 -276 L 18 -276`,
+    open:  `M -18 -284 Q ${look} -252 18 -284 Q ${look} -268 -18 -284 Z`,
+  };
+  const mouth = kind === "open"
+    ? `<path d="${mouths.open}" fill="${C.ink}"/>`
+    : `<path d="${mouths[kind] || mouths.smile}" stroke="${C.ink}" stroke-width="8" stroke-linecap="round" fill="none"/>`;
+  return `<ellipse cx="0" cy="-296" rx="60" ry="52" fill="${C.paper}"/>${brows}${eyes}${mouth}`;
+}
+
+function character(p) {
+  const {
+    x = 540, y = 1240, s = 1, rot = 0,
+    armL = [[-58, -190], [-96, -70], [-104, 20]],
+    armR = [[58, -190], [96, -70], [104, 20]],
+    legL = [[-34, -26], [-52, 80], [-62, 168]],
+    legR = [[34, -26], [52, 80], [62, 168]],
+    faceKind = "smile", look = 0, headTilt = 0,
+  } = p;
+
+  const shoe = (foot, angle) => {
+    const [fx, fy] = foot;
+    return `<g transform="translate(${fx} ${fy}) rotate(${angle})">
+      <rect x="-46" y="-16" width="96" height="46" rx="21" fill="${C.paper}"/>
+      <rect x="-46" y="18" width="96" height="15" rx="7" fill="${C.ink}"/>
+      <path d="M -16 -4 L 20 -4" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/>
+    </g>`;
+  };
+
+  const limb = (pts, colour, width) =>
+    `<polyline points="${pts.map((q) => q.join(",")).join(" ")}" fill="none" stroke="${colour}"
+      stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+  const hand = (pt) => `<circle cx="${pt[0]}" cy="${pt[1]}" r="25" fill="${C.paper}"/>`;
+
+  /* Far limbs first, in a darker tone, so a standing figure reads as two legs and
+     two arms rather than one column. */
+  const farArm = limb([armL[0], armL[1], armL[2]], "#B32A19", 46) + hand(armL[2]);
+  const farLeg = limb([legL[0], legL[1], legL[2]], "#050505", 54) + shoe(legL[2], -10);
+  const nearArm = limb([armR[0], armR[1], armR[2]], C.red, 46) + hand(armR[2]);
+  const nearLeg = limb([legR[0], legR[1], legR[2]], "#171717", 54) + shoe(legR[2], 8);
+
+  const body = `
+    ${farArm}
+    ${farLeg}
+    <ellipse cx="0" cy="-206" rx="46" ry="28" fill="${C.redDark}"/>
+    <rect x="-64" y="-212" width="128" height="200" rx="46" fill="${C.red}"/>
+    <path d="M -16 -204 L -22 -158" stroke="${C.paper}" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 16 -204 L 22 -158" stroke="${C.paper}" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="-22" cy="-156" r="7" fill="${C.paper}"/>
+    <circle cx="22" cy="-156" r="7" fill="${C.paper}"/>
+    ${nearLeg}
+    ${nearArm}
+    <g transform="rotate(${headTilt} 0 -300)">
+      <circle cx="0" cy="-302" r="98" fill="${C.ink}"/>
+      <path d="M -26 -390 L -44 -432" stroke="${C.ink}" stroke-width="11" stroke-linecap="round"/>
+      <path d="M 0 -398 L 2 -444" stroke="${C.ink}" stroke-width="11" stroke-linecap="round"/>
+      <path d="M 26 -390 L 46 -424" stroke="${C.ink}" stroke-width="11" stroke-linecap="round"/>
+      ${face(faceKind, look)}
+    </g>`;
+
+  return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${rot})">${shadow(body, 18, 18)}</g>`;
+}
+
+/* ---------------- props ---------------- */
+
+function moneyStack(x, y, w = 420, h = 190, layers = 4, rot = 0) {
+  let out = "";
+  for (let i = layers - 1; i >= 0; i--) {
+    const yy = -i * (h / layers);
+    out += `<rect x="${-w / 2}" y="${yy - h / layers}" width="${w}" height="${h / layers - 6}" rx="10"
+              fill="${i % 2 ? C.green : "#97C674"}" stroke="${C.greenDark}" stroke-width="3"/>`;
+    out += `<rect x="${-w / 2 + 40}" y="${yy - h / layers}" width="34" height="${h / layers - 6}" fill="${C.band}"/>`;
+    out += `<rect x="${w / 2 - 74}" y="${yy - h / layers}" width="34" height="${h / layers - 6}" fill="${C.band}"/>`;
+  }
+  return `<g transform="translate(${x} ${y}) rotate(${rot})">${shadow(out)}</g>`;
+}
+
+function note(x, y, rot = 0, s = 1, label = "£50") {
+  const body = `<rect x="-78" y="-44" width="156" height="88" rx="10" fill="${C.green}" stroke="${C.greenDark}" stroke-width="4"/>
+    <circle cx="0" cy="0" r="26" fill="none" stroke="${C.paper}" stroke-width="4" opacity="0.85"/>
+    <text x="0" y="12" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="26" font-weight="700" fill="${C.paper}">${esc(label)}</text>`;
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${shadow(body, 10, 10)}</g>`;
+}
+
+function wallet(x, y, rot = 0, s = 1) {
+  const body = `<rect x="-130" y="-84" width="260" height="168" rx="22" fill="${C.brown}" stroke="${C.brownDark}" stroke-width="4"/>
+    <path d="M -130 -20 L 130 -20" stroke="${C.brownDark}" stroke-width="6"/>
+    <rect x="-96" y="-64" width="120" height="40" rx="8" fill="#F2E7D2"/>
+    <rect x="52" y="-52" width="52" height="28" rx="6" fill="${C.paper}"/>`;
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${shadow(body)}</g>`;
+}
+
+function van(x, y, s = 1) {
+  const body = `<rect x="-360" y="-230" width="720" height="330" rx="34" fill="${C.navy}"/>
+    <rect x="-300" y="-186" width="300" height="120" rx="14" fill="${C.glass}"/>
+    <rect x="30" y="-186" width="250" height="120" rx="14" fill="${C.glass}"/>
+    <rect x="-360" y="60" width="720" height="34" fill="#22303B"/>
+    <circle cx="-220" cy="110" r="58" fill="#1B242C"/><circle cx="-220" cy="110" r="22" fill="${C.grey}"/>
+    <circle cx="220" cy="110" r="58" fill="#1B242C"/><circle cx="220" cy="110" r="22" fill="${C.grey}"/>
+    <rect x="330" y="-120" width="34" height="40" rx="8" fill="#F4D35E"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})">${shadow(body)}</g>`;
+}
+
+function rain(count = 70, seed = 7) {
+  let out = "";
+  let v = seed;
+  const rnd = () => ((v = (v * 9301 + 49297) % 233280) / 233280);
+  for (let i = 0; i < count; i++) {
+    const x = rnd() * (W + 200) - 100, y = rnd() * H, len = 46 + rnd() * 60;
+    out += `<line x1="${x}" y1="${y}" x2="${x - 16}" y2="${y + len}" stroke="${C.rain}" stroke-width="3" opacity="0.75"/>`;
+  }
+  return out;
+}
+
+function puddle(x, y, rx = 420, ry = 90) {
+  return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${C.water}"/>
+          <ellipse cx="${x - 40}" cy="${y - 12}" rx="${rx * 0.55}" ry="${ry * 0.5}" fill="#CBE0EE"/>`;
+}
+
+function doc(x, y, w, h, rot = 0, opts = {}) {
+  const { label = "", stamp = "", sign = false, bars = 7 } = opts;
+  let inner = `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="12" fill="${C.paper}" stroke="${C.paperEdge}" stroke-width="4"/>`;
+  for (let i = 0; i < bars; i++) {
+    const bw = w * (0.52 + ((i * 37) % 30) / 100);
+    inner += `<rect x="${-w / 2 + 44}" y="${-h / 2 + 70 + i * (h - 190) / bars}" width="${bw}" height="12" rx="6" fill="#DDE4E8"/>`;
+  }
+  if (label) inner += `<text x="${-w / 2 + 44}" y="${-h / 2 + 44}" font-family="DejaVu Sans, Arial" font-size="30" font-weight="700" fill="${C.ink}">${esc(label)}</text>`;
+  if (stamp) inner += `<g transform="rotate(-8 0 ${h / 2 - 120})">
+      <rect x="${-150}" y="${h / 2 - 190}" width="300" height="96" rx="10" fill="none" stroke="${C.red}" stroke-width="9"/>
+      <text x="0" y="${h / 2 - 122}" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="46" font-weight="700" fill="${C.red}">${esc(stamp)}</text></g>`;
+  if (sign) inner += `<g transform="translate(${-w / 2 + 60} ${h / 2 - 90}) scale(0.62)">${SIGNATURE}</g>`;
+  return `<g transform="translate(${x} ${y}) rotate(${rot})">${shadow(inner, 14, 14)}</g>`;
+}
+
+function magnifier(x, y, r = 120, rot = 0) {
+  const body = `<circle cx="0" cy="0" r="${r}" fill="${C.paper}" opacity="0.55" stroke="${C.outline}" stroke-width="16"/>
+    <rect x="${r - 6}" y="${r - 6}" width="150" height="34" rx="17" transform="rotate(40 ${r - 6} ${r - 6})" fill="${C.outline}"/>`;
+  return `<g transform="translate(${x} ${y}) rotate(${rot})">${shadow(body)}</g>`;
+}
+
+function chip(text, x = 812, y = 1772) {
+  return `<g transform="translate(${x} ${y})">
+    <rect x="0" y="0" width="196" height="86" rx="26" fill="${C.outline}"/>
+    <text x="98" y="58" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="42" font-weight="700" fill="${C.paper}">${esc(text)}</text>
+  </g>`;
+}
+
+function bigNumber(value, sub, x = 540, y = 470) {
+  const body = `<rect x="-230" y="-140" width="460" height="280" rx="40" fill="${C.paper}" stroke="${C.outline}" stroke-width="10"/>
+    <text x="0" y="30" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="150" font-weight="700" fill="${C.ink}">${esc(value)}</text>
+    <text x="0" y="100" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="38" font-weight="700" fill="${C.grey}">${esc(sub)}</text>`;
+  return `<g transform="translate(${x} ${y})">${shadow(body, 18, 18)}</g>`;
+}
+
+/* ---------------- the four beats ---------------- */
+
+const SCENES = {
+  /* 1 · the wallet under the van, in the rain. 00:47 */
+  1: () => grid() + van(540, 600, 1.15) + rain(90, 11) +
+    puddle(620, 1520, 430, 94) +
+    wallet(536, 1424, -14, 0.62) +
+    character({
+      x: 700, y: 1330, s: 0.95, rot: -12,
+      armL: [[-58, -190], [-86, -60], [-64, 30]],
+      armR: [[58, -190], [-70, -40], [-200, 60]],
+      legL: [[-34, -26], [-84, 90], [-76, 192]],
+      legR: [[34, -26], [16, 100], [56, 200]],
+      faceKind: "flat", look: -10, headTilt: -6,
+    }) + chip("00:47"),
+
+  /* 2 · eighty notes, counted. 01:12 */
+  2: () => grid() +
+    note(170, 640, -16, 1.0) + note(900, 560, 14, 0.95) + note(860, 880, -8, 0.8) + note(210, 900, 10, 0.75) +
+    moneyStack(540, 1520, 660, 320, 5) +
+    bigNumber("80", "NOTES · £50 EACH", 540, 420) +
+    character({
+      x: 540, y: 1195, s: 0.95, rot: 0,
+      armL: [[-58, -190], [-104, -250], [-74, -330]],
+      armR: [[58, -190], [116, -246], [150, -320]],
+      legL: [[-34, -26], [-120, 20], [-176, 52]],
+      legR: [[34, -26], [-26, 34], [58, 66]],
+      faceKind: "smile", look: 0,
+    }) + chip("01:12"),
+
+  /* 3 · the dismissal. 03:41 */
+  3: () => grid() +
+    doc(640, 760, 720, 920, -4, { label: "KESTREL DISTRIBUTION", stamp: "DISMISSED", bars: 9 }) +
+    character({
+      x: 250, y: 1640, s: 0.8, rot: 0,
+      armL: [[-58, -190], [-98, -110], [-86, -16]],
+      armR: [[58, -190], [98, -110], [86, -16]],
+      faceKind: "flat", look: 6, headTilt: 8,
+    }) + chip("03:41"),
+
+  /* 4 · the two signatures. 01:44 */
+  4: () => grid() +
+    doc(320, 720, 470, 620, -6, { label: "PETTY CASH", sign: true, bars: 4 }) +
+    doc(780, 800, 470, 620, 5, { label: "DISMISSAL", sign: true, bars: 4 }) +
+    `<path d="M 386 942 Q 496 1032 606 1022" fill="none" stroke="${C.red}" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 18"/>
+     <circle cx="386" cy="942" r="12" fill="${C.red}"/><circle cx="606" cy="1022" r="12" fill="${C.red}"/>` +
+    character({
+      x: 540, y: 1700, s: 0.76, rot: 0,
+      armL: [[-58, -190], [-86, -110], [-70, -20]],
+      armR: [[58, -190], [120, -260], [168, -330]],
+      faceKind: "open", look: 4, headTilt: 0,
+    }) + chip("01:44"),
+};
+
+const n = Number(new URLSearchParams(location.search).get("scene") || "1");
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${(SCENES[n] || SCENES[1])()}</svg>`;
+document.getElementById("stage").innerHTML = svg;
+document.title = "scene " + n;
+</script>
+</body>
+</html>
