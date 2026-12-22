@@ -67,13 +67,14 @@ a five-minute film is roughly five times the frame count of the sixty-second
 episodes, so the render cost per film is the real question for this lane, not the
 writing.
 
-## The one conflict
+## The rule for this folder
 
-`README.md` at the root of this repo says every episode is about a signal somebody
-actually recorded, with a primary document behind it, and that the rule does not
-bend. These three films break it. They are not "an episode with a mood and no
-number": they carry numbers and documents, but the documents are invented.
+The root README's rule, that every episode is about a signal somebody actually
+recorded with a primary document behind it, is the rule for `episodes/`. It does
+not apply to `stories/`. Ali decided that on 22 December 2026 when he put the
+story channel in this repo, and `stories/README.md` is the exception written down:
+what replaces the recorded-signal rule here is one number a viewer can carry, a
+document that decides something, and a split at the end.
 
-So the lane needs a written exception in the root README, or a separate repo, or
-the rule stands and this pilot does not ship. That is Ali's call, not a thing to
-settle quietly in a branch.
+Nothing about the documentary episodes changes. Their rule and their gate are what
+they were.

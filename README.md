@@ -6,6 +6,10 @@ A studio for one channel: short vertical films about real things, made from a st
 
 Every episode is about a signal somebody actually recorded and nobody has explained. A real measurement, from a real instrument, with a primary document behind it. That is the whole premise and it does not bend.
 
+It is the rule for `episodes/`. The story lane in `stories/` is the one
+exception, decided on 22 December 2026, and [stories/README.md](stories/README.md)
+says what replaces it there.
+
 Two things hold every film up, and both have to be there before it is written. **One number**, because a number is what a viewer can hold: 72 seconds, 4625 kilohertz, six times louder than predicted, 58 seconds observed. And **the document**, because the film argues from the paper, the press release or the log rather than from the retelling. An episode with a mood and no number is a vibe. An episode with a number and no document is a rumour.
 
 The trap in this niche is the ending where the answer is that we may never know. It is cheap, every channel in this space does it, and it is not true often enough to carry a film. So the films here do not end there. They end on the split between what was recorded and what was claimed about it:
